@@ -1664,6 +1664,12 @@
       "level": "intermediate",
       "why": "Uses modular recurrences and a 65,536-way state search, explained step by step beside the picture.",
       "reviewed": "2026-12-28: README, exhibit scope and src/generators"
+    },
+    "crypto-lab-structure-lens": {
+      "title": "Structure Lens",
+      "level": "advanced",
+      "why": "Expects polynomial rings modulo x^n + 1, relative norms and lattice reduction, and reasons about when an overstretched modulus lets a subfield attack recover an NTRU key.",
+      "reviewed": "2026-12-28: README, exhibit scope, docs/accuracy-findings.md and src/attack"
     }
   }
 }

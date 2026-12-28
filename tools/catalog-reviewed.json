@@ -2601,16 +2601,19 @@
     "reviewedCommit": "ef201a3e378e21e9dea5aa7887669bb4ed40bfcf"
   },
   "crypto-lab-structured-vs-unstructured-lattices": {
-    "commit": "ac11cc64bfcd10d0de82192c6161aa38736a43d3",
-    "range": "ac11cc64bfcd10d0de82192c6161aa38736a43d3..ac11cc64bfcd10d0de82192c6161aa38736a43d3",
+    "commit": "3f8855017c5d753a528041fcfd731b86c480625b",
+    "range": "ac11cc64bfcd10d0de82192c6161aa38736a43d3..3f8855017c5d753a528041fcfd731b86c480625b",
     "reviewed": "2026-12-28",
-    "reason": "First catalog pin, at the deployed main commit ac11cc64bfcd10d0de82192c6161aa38736a43d3. Read at that exact commit: README, index.html, src/math.js, src/math.test.js, src/main.js and src/scene.js. The lab was built in its own session and is read here by the hub session that cards it.",
+    "reason": "Re-read at 3f8855017c5d753a528041fcfd731b86c480625b over ac11cc64bfcd10d0de82192c6161aa38736a43d3..3f8855017c5d753a528041fcfd731b86c480625b, every changed hunk. Under src/: src/main.js, src/reading.json, src/related.json and src/style.css. src/main.js changes the exhibit strip selectors, control names and the toast; src/reading.json and src/related.json are the new Further reading and Related demos data; src/style.css is presentation. src/math.js and src/scene.js did not change. Outside src/: the README, license, Playwright gate, deploy and Dependabot files, and the Vite 8 and Three.js 0.188 updates. The arithmetic, the match counts and the quoted byte sizes are the same.",
     "state": "N/A",
     "remove": [
       "Factoring"
     ],
-    "note": "src/math.js holds everything the page computes: two integer bases of determinant 26, the map (a,b,c) to (c,-a,-b) with exact membership in the infinite lattice by Cramer's rule, and the expansion of one polynomial in Z17[x]/(x^4+1) into its negacyclic matrix. N/A means no named algorithm in this index: there is no key generation, encapsulation, LWE sample or KEM on the page, and ML-KEM and FrodoKEM appear only as what the two shapes stand for, with their published sizes. Factoring is removed: the only hit is the note in src/main.js that x^3+1 factors, which describes the toy polynomial and attacks nothing. LWE, ML-KEM, FrodoKEM, AES and SHAKE stay references.",
-    "reviewedCommit": "ac11cc64bfcd10d0de82192c6161aa38736a43d3"
+    "note": "src/math.js holds everything the page computes: two integer bases of determinant 26, the map (a,b,c) to (c,-a,-b) with exact membership in the infinite lattice by Cramer's rule, and the expansion of one polynomial in Z17[x]/(x^4+1) into its negacyclic matrix. N/A means no named algorithm in this index: there is no key generation, encapsulation, LWE sample or KEM on the page, and ML-KEM and FrodoKEM appear only as what the two shapes stand for, with their published sizes. Factoring is removed: the only hit is the note in src/main.js that x^3+1 factors, which describes the toy polynomial and attacks nothing. LWE, ML-KEM, FrodoKEM, AES and SHAKE stay references. Kyber is removed as a reference: it is only the title of a related demo.",
+    "reviewedCommit": "3f8855017c5d753a528041fcfd731b86c480625b",
+    "removeReferences": [
+      "Kyber"
+    ]
   },
   "crypto-lab-random-planes": {
     "commit": "339f9fabdd2a1444cf574b9698b437585a81248c",
@@ -2620,5 +2623,22 @@
     "state": "N/A",
     "note": "src/generators/randu.ts runs the RANDU recurrence in BigInt, predicts the next output from two or from one, and labels each triple with its exact sheet index. src/generators/javaRandom.ts implements the Java SE 21 recurrence and recoverJavaCandidates tries all 65,536 low halves without stopping at the first match. Browser values come only from crypto.getRandomValues. N/A means no named algorithm in this index, not no computation: linear congruential generators have no term in the vocabulary. One-time pad stays a reference, from the closing link to the ShannonPad model. The page says a patternless picture is not evidence of security.",
     "reviewedCommit": "339f9fabdd2a1444cf574b9698b437585a81248c"
+  },
+  "crypto-lab-structure-lens": {
+    "commit": "cb5c1adb5e55bb5e69b3d0b515b3cf077964114b",
+    "range": "cb5c1adb5e55bb5e69b3d0b515b3cf077964114b..cb5c1adb5e55bb5e69b3d0b515b3cf077964114b",
+    "reviewed": "2026-12-28",
+    "reason": "First catalog pin, at the deployed main commit cb5c1adb5e55bb5e69b3d0b515b3cf077964114b. Read at that exact commit: README, docs/accuracy-findings.md, src/attack/subfield.ts, src/attack/decrypt.ts, src/lattice/lll.ts, src/ntru/toy.ts, src/ring/rand.ts, src/ring/primes.ts, src/structure/families.ts, src/structure/rebuild.ts, src/reading.ts and the deployed-parameter part of src/main.ts. The lab was built in its own session and is read here by the hub session that cards it.",
+    "remove": [
+      "Brute force",
+      "FrodoKEM",
+      "ML-KEM"
+    ],
+    "removeReferences": [
+      "SHA-3"
+    ],
+    "implementation": "hand-rolled TypeScript: negacyclic ring arithmetic, toy NTRU key generation and textbook encryption, exact integer LLL and the Albrecht–Bai–Ducas subfield attack; SHAKE128 seed expansion from @noble/hashes",
+    "note": "src/ntru/toy.ts and src/structure/families.ts build toy NTRU keys h = g/f, and src/attack/decrypt.ts encrypts and decrypts one message with textbook NTRU, so NTRU is an implementation at toy degrees 16 to 128 and never at a deployed parameter set. src/ring/rand.ts expands a seed with SHAKE128 from @noble/hashes. src/attack/subfield.ts norms the public key down, reduces the subfield lattice with the exact integer LLL in src/lattice/lll.ts, lifts each row and lets a referee prove a multiple of the key over the integers; that is the lattice reduction credit. FrodoKEM and ML-KEM are removed as implementations: src/main.ts looks up their published sizes in a table and runs neither. Brute force is removed: the README uses the phrase for a unit test that checks ring inversion. SHA-3 is the module path of the SHAKE import. LWE, Ring-LWE and Module-LWE are matrix shapes here, with no error samples and no scheme. src/ring/primes.ts runs a real Miller–Rabin test but names it only in a comment, so it stays a reference. The page says that nothing it computes bears on a deployed scheme.",
+    "reviewedCommit": "cb5c1adb5e55bb5e69b3d0b515b3cf077964114b"
   }
 }

@@ -10,7 +10,7 @@ Three levels, as the hub filters on them:
 | `intermediate` | expects the basics (hashes, keys, certificates, everyday computing terms) and at most algebra or basic modular arithmetic | hashing, symmetric and asymmetric basics, simple attacks |
 | `advanced` | expects the underlying maths (groups, fields, lattices) | lattices, ZK, FHE, MPC, PQC internals, side channels, formal security games |
 
-**Counts:** Beginner — 12 · Intermediate — 100 · Advanced — 162. Total 274.
+**Counts:** Beginner — 12 · Intermediate — 100 · Advanced — 163. Total 275.
 
 Each level was read from that lab's own README and card copy, never from its name. Where a keyword rule and a reading disagreed, the reading won and the row says `hand`.
 
@@ -157,7 +157,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/) | 2026-12-28: live page, opening and first activity | opens by saying what a hash is, but the lab itself compares national standards by construction, block size and compliance regime; Hash Zoo is the first look at hashing **(flagged)** |
 | [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) | rule | school-level primitives: SHA-256, HKDF, Diffie-Hellman |
 
-## Advanced — `advanced` (162)
+## Advanced — `advanced` (163)
 
 | Lab | Source | Reason |
 |---|---|---|
@@ -304,6 +304,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Sphinx Mix](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/) | hand | Sphinx mix-network packet format with per-hop ristretto255 blinding and LIONESS |
 | [Split Point](https://systemslibrarian.github.io/crypto-lab-split-point/) | rule | needs specialist background: private information retrieval, secret sharing |
 | [STARK Tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/) | rule | needs specialist background: zero-knowledge, STARK, Groth16 |
+| [Structure Lens](https://systemslibrarian.github.io/crypto-lab-structure-lens/) | 2026-12-28: README, exhibit scope, docs/accuracy-findings.md and src/attack | Expects polynomial rings modulo x^n + 1, relative norms and lattice reduction, and reasons about when an overstretched modulus lets a subfield attack recover an NTRU key. |
 | [Subliminal Channels](https://systemslibrarian.github.io/crypto-lab-subliminal-channels/) | hand | Explores ECDSA signature field encoding, independent verification, randomized valid-signature selection, and deterministic signing. |
 | [Syndrome Drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/) | rule | needs specialist background: code-based, syndrome decoding |
 | [Syndrome Hints](https://systemslibrarian.github.io/crypto-lab-syndrome-hints/) | rule | needs specialist background: side-channel, syndrome decoding |

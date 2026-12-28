@@ -2200,8 +2200,8 @@
    "addedOn": "2026-12-27",
    "updated": "2026-12",
    "addedFrom": "2026-12-27T13:05:56Z",
-   "updatedFrom": "2026-12-28T11:02:11-05:00",
-   "updatedCommit": "ac11cc64bfcd10d0de82192c6161aa38736a43d3"
+   "updatedFrom": "2026-12-28T12:11:32-05:00",
+   "updatedCommit": "b46b869e927d2c34791e52924378ba2ab9ae93ed"
   },
   "crypto-lab-random-planes": {
    "added": "2026-12",
@@ -2210,6 +2210,14 @@
    "addedFrom": "2026-12-27T13:45:22Z",
    "updatedFrom": "2026-12-27T14:45:13-05:00",
    "updatedCommit": "339f9fabdd2a1444cf574b9698b437585a81248c"
+  },
+  "crypto-lab-structure-lens": {
+   "added": "2026-12",
+   "addedOn": "2026-12-18",
+   "updated": "2026-12",
+   "addedFrom": "2026-12-18T09:13:58Z",
+   "updatedFrom": "2026-12-20T07:41:59-05:00",
+   "updatedCommit": "7683c8fcedd453247b1fa13b9739876d2dae927b"
   }
  }
 }

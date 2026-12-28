@@ -4,7 +4,7 @@ What kind of Challenge tab, if any, each Crypto Lab lab could carry. Planning do
 
 **Source.** Every row comes from the catalog's own data at hub commit `0cc6fb4dfcdf`: the cards in `index.html` (read with `tools/card-reader.js`) and each lab's exhibit map in `CATALOG.md` (visible sections and learner actions). Labs were not cloned or run. 19 labs have no learner actions in their catalog entry yet, so their rows rest on the card description alone; they are marked † below.
 
-**Scope.** 274 standalone labs, one row each: the 269 reconciled at the rollout baseline below, plus five carded after that baseline (Predicate Gate and Circuit Gate on 2026-12-17; Quantum Link, Structured vs Unstructured Lattices and Random Planes on 2026-12-28) and appended as the last five rows so that no baseline row's order moves. The checker admits them only through its own `ADDITIONS` list; the baseline inventory stays immutable at 269. The hub-hosted interactive studies under `learn/` are outside the standalone-lab count and are not mapped.
+**Scope.** 275 standalone labs, one row each: the 269 reconciled at the rollout baseline below, plus six carded after that baseline (Predicate Gate and Circuit Gate on 2026-12-17; Quantum Link, Structured vs Unstructured Lattices, Random Planes and Structure Lens on 2026-12-28) and appended as the last six rows so that no baseline row's order moves. The checker admits them only through its own `ADDITIONS` list; the baseline inventory stays immutable at 269. The hub-hosted interactive studies under `learn/` are outside the standalone-lab count and are not mapped.
 
 **Status is explicit per row.** Planned and legacy rows remain candidates until their source review, game contract, implementation, deployment and live gates pass. Completed rows have that lab-by-lab evidence recorded in the recovery checkpoint; blocked rows retain the exact unresolved decision instead of being treated as complete.
 
@@ -24,9 +24,9 @@ The tier changes repeated mutation depth only. Source review, the five-primary-s
 |---|---:|---|
 | A | 154 | The Challenge wins only when a cryptographic attack succeeds: distinguishing, forgery/integrity bypass, key or secret recovery, or collision/preimage. Run per-condition oracle mutations. |
 | B | 60 | Every other Challenge: unit, Python-kit and browser tests, one accessibility configuration, and one mutation of the oracle win/lose check. |
-| C | 60 | Exactly the no-Challenge rows: Further reading and Accuracy pass only. |
+| C | 61 | Exactly the no-Challenge rows: Further reading and Accuracy pass only. |
 
-Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, and five benign construction rows. Tier C is exactly the 60 `NONE` rows.
+Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, and five benign construction rows. Tier C is exactly the 61 `NONE` rows.
 
 ### Tier A IDs and win-condition reasons
 
@@ -202,10 +202,10 @@ Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, 
 | GAME-SEARCH | 5 | 48 | 66 | 119 |
 | CONSTRUCT | 1 | 6 | 16 | 23 |
 | SCENARIO | 0 | 18 | 27 | 45 |
-| NONE | 5 | 16 | 39 | 60 |
-| **All** | 12 | 100 | 162 | 274 |
+| NONE | 5 | 16 | 40 | 61 |
+| **All** | 12 | 100 | 163 | 275 |
 
-- Labs with some challenge: 214 of 274. Game-shaped (the shared runner fits): 146.
+- Labs with some challenge: 214 of 275. Game-shaped (the shared runner fits): 146.
 - Effort among non-NONE rows: S 113, M 95, L 6.
 - Rows flagged as overlapping another lab's challenge: 67 (23 of them marked NONE for that reason). Build the challenge once, in the lab named first, and link to it from the others.
 - Rows with a browser-feasibility condition: 12. Two timing labs need a modelled timing oracle: real `performance.now()` inside a sandboxed worker is too coarse and noisy to grade.
@@ -522,8 +522,9 @@ Columns: **Kind**; **Task** (concrete, or why NONE); **Success check** (exact, e
 | [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) | Advanced | GAME-SEARCH | Write recover(oracle) that identifies a value from 1 to 32 encrypted under a fresh Wee17 master key, asking at most five authorised comparison keys for x ≤ a. | Returned value equals the encrypted value and is consistent with every answer given; a fixed guess wins 1 in 32. | real | OK | S | function-key | predicate-gate | own | Recover | A | key / secret recovery | completed | completed | completed |
 | [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) | Advanced | CONSTRUCT | Write build_input() returning a circuit, three bytes per gate, for odd parity of four attributes that still decrypts under the lab's toy BGG+14 parameters. | Under a fresh setup and a real key per trial, exactly the 8 odd-parity attribute vectors decrypt. | toy | OK | S |  | circuit-gate | own | Build | B | other Challenge | completed | completed | completed |
 | [Quantum Link](https://systemslibrarian.github.io/crypto-lab-quantum-link/) | Intermediate | GAME-SEARCH | Write recover(oracle) that measures and resends 1,000 fresh matching-basis photons and guesses each hidden bit. | At least 800 of 1,000 returned guesses equal the hidden bits; the error rate the attack causes is reported separately. | toy | OK | S |  | quantum-link | own; contract review pending | Recover | A | key / secret recovery | in-progress | in-progress | in-progress |
-| [Structured vs Unstructured Lattices](https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/) | Intermediate | NONE | Visual comparison of two lattice shapes; it has no secret to recover. | — | n/a | OK | — |  | structured-vs-unstructured-lattices | none | — | C | no Challenge | not-applicable | planned | planned |
+| [Structured vs Unstructured Lattices](https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/) | Intermediate | NONE | Visual comparison of two lattice shapes; it has no secret to recover. | — | n/a | OK | — |  | structured-vs-unstructured-lattices | none | — | C | no Challenge | not-applicable | in-progress | in-progress |
 | [Random Planes](https://systemslibrarian.github.io/crypto-lab-random-planes/) | Intermediate | NONE | Predicting the next output repeats Next Number's Challenge. | — | n/a | OK | — | next-number | random-planes | none | — | C | no Challenge | not-applicable | in-progress | in-progress |
+| [Structure Lens](https://systemslibrarian.github.io/crypto-lab-structure-lens/) | Advanced | NONE | The page runs its attack itself; LLL Break and NTRU Classic own the lattice Challenges. | — | n/a | OK | — | lll-break | structure-lens | none | — | C | no Challenge | not-applicable | in-progress | in-progress |
 
 † Classified from the card description only; the catalog entry has no learner actions yet.
 

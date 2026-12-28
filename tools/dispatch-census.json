@@ -3,9 +3,9 @@
   "generated": "2026-12-28",
   "root": "..",
   "totals": {
-    "labs": 278,
-    "autoMergeJobs": 275,
-    "dispatchSites": 274
+    "labs": 279,
+    "autoMergeJobs": 277,
+    "dispatchSites": 276
   },
   "withDispatchSite": [
     "crypto-compare",
@@ -249,6 +249,8 @@
     "crypto-lab-stark-tower",
     "crypto-lab-stego-suite",
     "crypto-lab-stream-ward",
+    "crypto-lab-structure-lens",
+    "crypto-lab-structured-vs-unstructured-lattices",
     "crypto-lab-subliminal-channels",
     "crypto-lab-subverted-cipher",
     "crypto-lab-syndrome-drain",
@@ -288,7 +290,6 @@
   ],
   "noAutoMergeJob": [
     "crypto-lab",
-    "crypto-lab-confirmer-signatures",
-    "crypto-lab-structured-vs-unstructured-lattices"
+    "crypto-lab-confirmer-signatures"
   ]
 }

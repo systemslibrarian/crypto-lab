@@ -1,4 +1,4 @@
-# Crypto Lab — learn cryptography with 273 interactive browser labs
+# Crypto Lab — learn cryptography with 274 interactive browser labs
 
 > Hands-on labs that run in your browser and show how cryptography works — and how it breaks — from first principles to post-quantum. Every lab states what is real versus simulated and what it does not prove; each is a teaching demo, not production cryptography.
 
@@ -330,7 +330,7 @@ Zero-knowledge proofs, homomorphic encryption, multiparty computation, PIR, ORAM
 - [Exposure Notification](https://systemslibrarian.github.io/crypto-lab-exposure-notification/) — Intermediate. Exposure notification as deployed in 2020: the Apple/Google key schedule beside the DP-3T designs on real HKDF, HMAC-SHA-256 and AES, matching on the phone, and what the cryptography cannot stop: a relayed identifier and a linkable day.
 - [Verifiable Ballot](https://systemslibrarian.github.io/crypto-lab-verifiable-ballot/) — Advanced. Cast or audit an encrypted ballot, find its tracker on the public board, and verify the tally. Compare what each check tells a voter with what an independent observer can verify.
 
-### Post-Quantum (41)
+### Post-Quantum (42)
 
 Post-quantum KEMs and signatures, hybrids, migration planning, and the quantum algorithms behind the threat.
 
@@ -375,6 +375,7 @@ Post-quantum KEMs and signatures, hybrids, migration planning, and the quantum a
 - [Rank Metric](https://systemslibrarian.github.io/crypto-lab-rank-metric/) — Advanced. Turn GF(16)⁴ vectors into binary matrices, compare Hamming and rank weight, exhaust a [4,2,3] Gabidulin code, then run radius-one correction, refusal, miscorrection and every rank-two error.
 - [Quantum Link](https://systemslibrarian.github.io/crypto-lab-quantum-link/) — Intermediate. Follow simulated BB84 photons from measurement to a delivered message. Compare an eavesdropper with ordinary noise, correct the errors, and see how short the key must become before it is safe to use.
 - [Structured vs Unstructured Lattices](https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/) — Intermediate. Turn two 3D lattices by 120° and see which one lands back on itself. That extra symmetry separates ML-KEM's structured lattices from FrodoKEM's unstructured ones.
+- [Structure Lens](https://systemslibrarian.github.io/crypto-lab-structure-lens/) — Advanced. Build LWE, Ring-LWE, Module-LWE and NTRU matrices from one seed and count what repeats. Then run a subfield attack that recovers a toy NTRU key, and see where it stops working.
 
 ### Cryptanalysis (59)
 

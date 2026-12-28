@@ -683,6 +683,8 @@ status change; §27 was already `DEEP` and §11 already `COVERED`. Catalogued to
 
 *Version 81 — cards three labs live on GitHub Pages as of 2026-12-28: Random Planes under §2 (RANDU's 15 sheets, Java state recovery and Web Crypto from one camera, deployed at `339f9fabdd2a`), Structured vs Unstructured Lattices under §10 (the extra symmetry of a structured lattice in 3D, toy arithmetic only, deployed at `ac11cc64bfcd`) and Quantum Link under §34 (BB84 through Cascade and a finite-key bound to a delivered message, deployed at `ef201a3e378e`). No concept changes status: §2 and §10 stay `DEEP` and §34 stays `COVERED`. Catalogued total moves to 274.*
 
+*Version 82 — cards Structure Lens under §10, live on GitHub Pages since 2026-12-18 and missed until 2026-12-28 (four lattice families from one seed, the NTRU key's rotations and norm, and the Albrecht–Bai–Ducas subfield attack run on a toy overstretched key, deployed at `cb5c1adb5e55`). §10 stays `DEEP`. Catalogued total moves to 275.*
+
 **Purpose.** Crypto Lab is not trying to enumerate every cryptographic artifact — the
 artifact space is effectively unbounded (hundreds of standardized primitives, plus every
 named attack and variant). It is trying to cover the *concept* space: the finite set of
@@ -995,7 +997,7 @@ directory remains outside the construction.
 Kyber Vault · Frodo Vault · Scloud+ Vault · NTRU Classic · GGH Trapdoor · Dilithium Seal ·
 Dilithium Reject · Falcon Seal · HAWK · LLL Break · LWE Hints · Quantum Vault KpqC ·
 Lattice Gentle · Lattice Builder · KpqC Pair · RSA Small Roots · Lattice IBE · LtHash ·
-Circuit Gate · Structured vs Unstructured Lattices.
+Circuit Gate · Structured vs Unstructured Lattices · Structure Lens.
 Lattice Gentle is the entry point by hand — SVP/CVP and LLL worked through before any named
 scheme appears — and Lattice Builder is the entry point by eye, two dials straightening a
 scrambled field until the shortest vector is readable.
@@ -1061,6 +1063,13 @@ three-dimensional lattices of equal density turn 120° about the same axis: ever
 points of the structured one lands on a lattice point, and 5 of 125 of the other's do. The same
 symmetry then appears as the repeated coefficients of a polynomial's matrix. It runs no KEM and
 says nothing about whether the structure can be attacked.
+
+Structure Lens answers that last question for one case. It builds LWE, Ring-LWE, Module-LWE and
+NTRU matrices from one seed and counts the independent entries, 256 against 16, 32 and 16. Then it
+runs the Albrecht–Bai–Ducas subfield attack on a toy NTRU key of degree 128: the public key is
+normed down, exact integer LLL reduces the smaller lattice, and the lifted result decrypts a
+message. The same attack fails at a smaller modulus, and the page places the deployed parameters
+below the threshold instead of implying that they are at risk.
 
 *Optional depth, not a gap:* the NTT appears **inside** Lattice Fault, KyberSlash, and
 Ciphertext Mirror but never as the transform itself. It is an enabling computational
@@ -2129,7 +2138,7 @@ specific construction, composition and teaching depth beyond this coarse taxonom
 map retains the concept boundaries; the roadmap tracks the implementation work and does
 not count a first exercise as completion of its broader proposal.
 
-**Catalogued total: 274.**
+**Catalogued total: 275.**
 
 ---
 

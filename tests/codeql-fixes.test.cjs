@@ -347,9 +347,10 @@ test('excluding the open bracket does not change what is parsed', () => {
        Circuit Gate     §10 and §47
      Carding them later clears the markers and leaves this count unchanged. */
   /* 2026-12-28: 355 -> 358. Three new cards each add one citation: Random Planes
-     §2, Structured vs Unstructured Lattices §10, Quantum Link §34. */
+     §2, Structured vs Unstructured Lattices §10, Quantum Link §34.
+     Later that day: 358 -> 359, Structure Lens §10. */
   assert.equal(before.length, 48, 'the input should still hold 48 concepts');
-  assert.equal(before.reduce((n, c) => n + c.cites.length, 0), 358);
+  assert.equal(before.reduce((n, c) => n + c.cites.length, 0), 359);
   assert.equal(JSON.stringify(after), JSON.stringify(before), 'output must be byte-identical');
 });
 

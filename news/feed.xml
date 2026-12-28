@@ -36,6 +36,13 @@
     <summary>Follow simulated BB84 photons from measurement to a delivered message. Compare an eavesdropper with ordinary noise, correct the errors, and see how short the key must become before it is safe to use.</summary>
   </entry>
   <entry>
+    <title>New lab: Structure Lens</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-structure-lens/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-18-structure-lens</id>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary>Build LWE, Ring-LWE, Module-LWE and NTRU matrices from one seed and count what repeats. Then run a subfield attack that recovers a toy NTRU key, and see where it stops working.</summary>
+  </entry>
+  <entry>
     <title>New lab: Circuit Gate</title>
     <link href="https://systemslibrarian.github.io/crypto-lab-circuit-gate/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-17-circuit-gate</id>

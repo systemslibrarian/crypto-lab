@@ -1,4 +1,4 @@
-# Crypto Lab — every lab (273)
+# Crypto Lab — every lab (274)
 
 > Generated from https://crypto-lab.systemslibrarian.dev/ by tools/findability.js. One entry per interactive lab: where it lives, its level and section, what it teaches, the algorithms its own source implements (each anchored to a source line in the catalog's evidence), and the standards it cites. Labs are teaching demos, not production cryptography.
 
@@ -2886,6 +2886,20 @@ Follow simulated BB84 photons from measurement to a delivered message. Compare a
 - Added: 2026-12-27
 
 Turn two 3D lattices by 120° and see which one lands back on itself. That extra symmetry separates ML-KEM's structured lattices from FrodoKEM's unstructured ones.
+
+### Structure Lens
+
+- URL: https://systemslibrarian.github.io/crypto-lab-structure-lens/
+- Level: Advanced
+- Section: Post-Quantum
+- Categories: POST-QUANTUM, ATTACKS
+- Topic: Structured Lattices
+- Tags: Ring-LWE (Matrix), Toy NTRU, Subfield Attack, Exact LLL
+- Implements: NTRU, SHAKE
+- Standards bodies: NIST
+- Added: 2026-12-18
+
+Build LWE, Ring-LWE, Module-LWE and NTRU matrices from one seed and count what repeats. Then run a subfield attack that recovers a toy NTRU key, and see where it stops working.
 
 ## Cryptanalysis
 

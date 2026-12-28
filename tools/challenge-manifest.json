@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "scope": {
-    "denominator": 274,
-    "mapBlob": "3dd024da1821bcf5c6028fa5d21f05818f88ff6e",
+    "denominator": 275,
+    "mapBlob": "41e925bf35f28c5b298d701b8d7b95695f0ea5d1",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -24182,13 +24182,13 @@
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "structured-vs-unstructured-lattices",
         "blocker": null
       },
@@ -24222,6 +24222,38 @@
       "accuracy": {
         "state": "in-progress",
         "sectionKey": "random-planes",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "structure-lens",
+      "repo": "crypto-lab-structure-lens",
+      "title": "Structure Lens",
+      "url": "https://systemslibrarian.github.io/crypto-lab-structure-lens/",
+      "order": 275,
+      "mapKind": "NONE",
+      "ownership": "none",
+      "uiKind": null,
+      "level": "Advanced",
+      "tier": "C",
+      "tierBasis": "no Challenge",
+      "challenge": {
+        "state": "not-applicable",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "structure-lens",
         "blocker": null
       },
       "verifiedBuild": null,

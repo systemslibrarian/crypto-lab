@@ -276,6 +276,10 @@
   "lab": "crypto-lab-random-planes"
  },
  {
+  "port": 4268,
+  "lab": "crypto-lab-structured-vs-unstructured-lattices"
+ },
+ {
   "port": 4270,
   "lab": "crypto-lab-pairing-gate"
  },

@@ -1,25 +1,25 @@
 {
-  "recordedAt": "2026-12-28T18:38:04.022Z",
+  "recordedAt": "2026-12-28T19:14:04.550Z",
   "proxyConfigured": true,
-  "mapBlob": "3dd024da1821bcf5c6028fa5d21f05818f88ff6e",
-  "manifestSha256": "e08519a53cd8af767f0a09da70083abc68c5bdc1c3deae1e00f2bf7568698f4a",
-  "checkerSha256": "57df212394667199974558155756c3cdebe624e1bbadb73e02559c32657c2564",
-  "scope": 274,
+  "mapBlob": "41e925bf35f28c5b298d701b8d7b95695f0ea5d1",
+  "manifestSha256": "6e90efdf43911ab15f1e3bf47d39ddc450b2e8f57badec94c269992cdb85134a",
+  "checkerSha256": "cd88755be87f025191e2f13b3f36583d73511aba3afa26cf2d07f5f7558b16a3",
+  "scope": 275,
   "tiers": {
     "A": 154,
     "B": 60,
-    "C": 60
+    "C": 61
   },
   "tracks": {
     "challenge": {
-      "denominator": 274,
+      "denominator": 275,
       "states": {
         "planned": 27,
         "legacy-awaiting-migration": 0,
         "in-progress": 1,
         "blocked": 0,
         "completed": 186,
-        "not-applicable": 60
+        "not-applicable": 61
       },
       "outstanding": [
         {
@@ -165,11 +165,11 @@
       ]
     },
     "reading": {
-      "denominator": 274,
+      "denominator": 275,
       "states": {
-        "planned": 201,
+        "planned": 200,
         "completed-pending-recheck": 0,
-        "in-progress": 7,
+        "in-progress": 9,
         "blocked": 1,
         "completed": 65
       },
@@ -1211,21 +1211,26 @@
         },
         {
           "id": "structured-vs-unstructured-lattices",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "random-planes",
           "state": "in-progress",
           "blocker": null
+        },
+        {
+          "id": "structure-lens",
+          "state": "in-progress",
+          "blocker": null
         }
       ]
     },
     "accuracy": {
-      "denominator": 274,
+      "denominator": 275,
       "states": {
-        "planned": 196,
-        "in-progress": 2,
+        "planned": 195,
+        "in-progress": 4,
         "blocked": 22,
         "completed": 54
       },
@@ -2322,11 +2327,16 @@
         },
         {
           "id": "structured-vs-unstructured-lattices",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "random-planes",
+          "state": "in-progress",
+          "blocker": null
+        },
+        {
+          "id": "structure-lens",
           "state": "in-progress",
           "blocker": null
         }
@@ -16865,7 +16875,7 @@
         {
           "track": "challenge",
           "ownership": "own",
-          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-matsui-line/?sbox=heys&rounds=3&half=high&n=1024&approx=auto&k=44141&dl=aligned&dlb=96#challenge",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-matsui-line/?sbox=heys&rounds=3&half=high&n=1024&approx=auto&k=10711&dl=aligned&dlb=96#challenge",
           "release": "2026.12.10.1"
         },
         {

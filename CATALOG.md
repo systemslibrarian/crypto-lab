@@ -71,7 +71,7 @@ text a learner can read, with no interactive implementation implied.
 A `related` term is context only, never proof that a concept is taught or implemented.
 The implementation index farther down answers a different question.
 
-The exhibit map currently records **1848 sections in 250 of 274 labs**
+The exhibit map currently records **1848 sections in 250 of 275 labs**
 (242 complete lab inventories, 8 selected-section reviews).
 **COMPLETE SOURCE REVIEW** means all substantive visible sections were inventoried
 at the pinned revision; it is not a security audit or a claim about future edits.
@@ -284,12 +284,12 @@ A lab in *italics* references the algorithm without implementing it.
 #### ML-KEM
 
 - **Implemented by:** [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) `ratchet-wire/src/crypto/hybrid-session.ts:11`; [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) `demos/kyber-vault/src/crypto/hybrid.ts:101`; [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/) `demos/hybrid-wire/src/crypto/mlkem768.ts:12`; [Downgrade Wire](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/) `src/kex/mlkem768.ts:21`; [Frodo Vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/) `src/frodo-kem.ts:63`; [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) `src/primitives.ts:92`; [Scloud+ Vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) `src/crypto/params.ts:204`; [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/) `src/lib/mlkem/fips203.ts:304`; [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) `src/engine.ts:476`; [Hybrid PQC](https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/) `src/crypto/attack.ts:64`; [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) `src/kem/acvp-vectors.ts:27`; [Ablation Wire](https://systemslibrarian.github.io/crypto-lab-ablation-wire/) `codetalker-core/src/kem.rs:253`; [PQXDH Wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/) `src/pqxdh/alice.ts:2`; [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) `src/AdvancedMode.tsx:12`; [PQ Chooser](https://systemslibrarian.github.io/crypto-lab-pq-chooser/) `src/derive/adapters.ts:15`; [What Is PQC](https://systemslibrarian.github.io/crypto-lab-what-is-pqc/) `src/exchange/mlkem.ts:39`
-- **Also referenced by:** *Quantum Vault KpqC*, *BB84*, *Shor*, *Grover*, *Dilithium Seal*, *World Ciphers*, *SPHINCS+ Ledger*, *Educational RSA*, *RSA Forge*, *Curve Lens*, *X3DH Wire*, *Noise Pipe*, *Timing Oracle*, *McEliece Gate*, *BIKE Vault*, *HQC Vault*, *World Hashes*, *Harvest Vault*, *Isogeny Gate*, *Lattice Fault*, *LLL Break*, *Curve448*, *Dilithium Reject*, *Harvest Timeline*, *HAWK*, *HQC Timing Break*, *Hybrid Sign*, *KyberSlash*, *NTRU Classic*, *PQ Rotation*, *Nonce Lattice*, *MLS Group*, *Jevil*, *HQC Timing*, *PQ Families*, *SSH Handshake*, *Hybrid Guide*, *Multivariate UOV*, *LWE Hints*, *Syndrome Drain*, *Broken Trust*, *PAKE Gate*, *TLS Handshake*, *HPKE Envelope*, *Lattice Gentle*, *KMAC Gate*, *GGH Trapdoor*, *Hidden Bit*, *Locks and Keys*, *Vector Gate*, *RSA Small Roots*, *Lattice IBE*, *Structured vs Unstructured Lattices*
+- **Also referenced by:** *Quantum Vault KpqC*, *BB84*, *Shor*, *Grover*, *Dilithium Seal*, *World Ciphers*, *SPHINCS+ Ledger*, *Educational RSA*, *RSA Forge*, *Curve Lens*, *X3DH Wire*, *Noise Pipe*, *Timing Oracle*, *McEliece Gate*, *BIKE Vault*, *HQC Vault*, *World Hashes*, *Harvest Vault*, *Isogeny Gate*, *Lattice Fault*, *LLL Break*, *Curve448*, *Dilithium Reject*, *Harvest Timeline*, *HAWK*, *HQC Timing Break*, *Hybrid Sign*, *KyberSlash*, *NTRU Classic*, *PQ Rotation*, *Nonce Lattice*, *MLS Group*, *Jevil*, *HQC Timing*, *PQ Families*, *SSH Handshake*, *Hybrid Guide*, *Multivariate UOV*, *LWE Hints*, *Syndrome Drain*, *Broken Trust*, *PAKE Gate*, *TLS Handshake*, *HPKE Envelope*, *Lattice Gentle*, *KMAC Gate*, *GGH Trapdoor*, *Hidden Bit*, *Locks and Keys*, *Vector Gate*, *RSA Small Roots*, *Lattice IBE*, *Structured vs Unstructured Lattices*, *Structure Lens*
 
 #### NTRU
 
-- **Implemented by:** [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) `src/trapdoor.ts:306`; [NTRU Classic](https://systemslibrarian.github.io/crypto-lab-ntru-classic/) `src/main.ts:14`
-- **Also referenced by:** *KpqC Pair*, *SPHINCS+ Ledger*, *McEliece Gate*, *BIKE Vault*, *LMS Ledger*, *LLL Break*, *MPCitH Sign*, *HAWK*, *LMS/XMSS*, *Scloud+ Vault*, *PQ Families*, *Multivariate UOV*, *GGH Trapdoor*, *PQ Chooser*
+- **Implemented by:** [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) `src/trapdoor.ts:306`; [NTRU Classic](https://systemslibrarian.github.io/crypto-lab-ntru-classic/) `src/main.ts:14`; [Structure Lens](https://systemslibrarian.github.io/crypto-lab-structure-lens/) `src/structure/families.ts:79`
+- **Also referenced by:** *KpqC Pair*, *SPHINCS+ Ledger*, *McEliece Gate*, *BIKE Vault*, *LMS Ledger*, *LLL Break*, *MPCitH Sign*, *HAWK*, *LMS/XMSS*, *Scloud+ Vault*, *PQ Families*, *Multivariate UOV*, *GGH Trapdoor*, *PQ Chooser*, *Structured vs Unstructured Lattices*
 
 #### NTRU+
 
@@ -316,7 +316,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Falcon
 
 - **Implemented by:** [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) `src/falcon.ts:187`; [HAWK](https://systemslibrarian.github.io/crypto-lab-hawk/) `src/gaussian.ts:248`; [PQ Chooser](https://systemslibrarian.github.io/crypto-lab-pq-chooser/) `src/derive/adapters.ts:30`
-- **Also referenced by:** *Dilithium Seal*, *SPHINCS+ Ledger*, *Frodo Vault*, *LMS Ledger*, *Bcrypt Forge*, *LLL Break*, *MPCitH Sign*, *Dilithium Reject*, *LMS/XMSS*, *NTRU Classic*, *Scloud+ Vault*, *PQ Families*, *Multivariate UOV*, *MAYO Seal*, *GGH Trapdoor*, *Circuit Gate*
+- **Also referenced by:** *Dilithium Seal*, *SPHINCS+ Ledger*, *Frodo Vault*, *LMS Ledger*, *Bcrypt Forge*, *LLL Break*, *MPCitH Sign*, *Dilithium Reject*, *LMS/XMSS*, *NTRU Classic*, *Scloud+ Vault*, *PQ Families*, *Multivariate UOV*, *MAYO Seal*, *GGH Trapdoor*, *Circuit Gate*, *Structure Lens*
 
 #### HAETAE
 
@@ -331,7 +331,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### ML-DSA
 
 - **Implemented by:** [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) `src/crypto/mldsa.ts:47`; [Dilithium Reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/) `src/mldsa-primitives.ts:6`; [HAWK](https://systemslibrarian.github.io/crypto-lab-hawk/) `src/hawk.ts:982`; [Hybrid Sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/) `src/composite.ts:172`; [PQ Rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/) `src/hybrid-cert.ts:2`; [Threshold ML-DSA](https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/) `src/threshold-sign.ts:114`; [Hybrid PQC](https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/) `src/crypto/attack.ts:118`; [Ablation Wire](https://systemslibrarian.github.io/crypto-lab-ablation-wire/) `codetalker-core/src/identity.rs:221`; [PQ Chooser](https://systemslibrarian.github.io/crypto-lab-pq-chooser/) `src/derive/adapters.ts:16`
-- **Also referenced by:** *Quantum Vault KpqC*, *BB84*, *Shor*, *Grover*, *FROST Threshold*, *World Ciphers*, *Shamir Gate*, *SPHINCS+ Ledger*, *Educational RSA*, *RSA Forge*, *Frodo Vault*, *BIKE Vault*, *Falcon Seal*, *World Hashes*, *LMS Ledger*, *GG20 Wallet*, *PKI Chain*, *Harvest Vault*, *Isogeny Gate*, *LLL Break*, *MPCitH Sign*, *Curve448*, *Harvest Timeline*, *HQC Timing Break*, *KyberSlash*, *LMS/XMSS*, *MLS Group*, *Jevil*, *Ciphertext Mirror*, *PQ Families*, *Key Exchange*, *SSH Handshake*, *Multivariate UOV*, *MAYO Seal*, *LWE Hints*, *Broken Trust*, *Reshare Circle*, *Power Trace*, *Lattice Gentle*, *KMAC Gate*, *GGH Trapdoor*
+- **Also referenced by:** *Quantum Vault KpqC*, *BB84*, *Shor*, *Grover*, *FROST Threshold*, *World Ciphers*, *Shamir Gate*, *SPHINCS+ Ledger*, *Educational RSA*, *RSA Forge*, *Frodo Vault*, *BIKE Vault*, *Falcon Seal*, *World Hashes*, *LMS Ledger*, *GG20 Wallet*, *PKI Chain*, *Harvest Vault*, *Isogeny Gate*, *LLL Break*, *MPCitH Sign*, *Curve448*, *Harvest Timeline*, *HQC Timing Break*, *KyberSlash*, *LMS/XMSS*, *MLS Group*, *Jevil*, *Ciphertext Mirror*, *PQ Families*, *Key Exchange*, *SSH Handshake*, *Multivariate UOV*, *MAYO Seal*, *LWE Hints*, *Broken Trust*, *Reshare Circle*, *Power Trace*, *Lattice Gentle*, *KMAC Gate*, *GGH Trapdoor*, *Structure Lens*
 
 #### SLH-DSA
 
@@ -376,7 +376,7 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### SHAKE
 
-- **Implemented by:** [KpqC Pair](https://systemslibrarian.github.io/crypto-lab-kpqc-pair/) `src/aimer/aim.ts:130`; [Lattice Fault](https://systemslibrarian.github.io/crypto-lab-lattice-fault/) `src/shake256.ts:88`; [Curve448](https://systemslibrarian.github.io/crypto-lab-curve448/) `src/hashdemo.ts:43`; [Dilithium Reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/) `src/real-sign.ts:25`; [Scloud+ Vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) `src/crypto/keccak.ts:140`; [Threshold ML-DSA](https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/) `src/toy-threshold.ts:58`; [Jevil](https://systemslibrarian.github.io/crypto-lab-jevil/) `src/hash.ts:34`; [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/) `src/lib/mlkem/sha3.ts:180`; [MAYO Seal](https://systemslibrarian.github.io/crypto-lab-mayo-seal/) `src/mayo/prf.ts:18`; [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) `src/kem/fo-transform.ts:99`; [KMAC Gate](https://systemslibrarian.github.io/crypto-lab-kmac-gate/) `src/demo/trace.ts:88`; [Proof Tally](https://systemslibrarian.github.io/crypto-lab-proof-tally/) `src/xof/turboshake.ts:33`; [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) `src/keccak.ts:235`; [Point Ledger](https://systemslibrarian.github.io/crypto-lab-point-ledger/) `src/fuzz.ts:2`
+- **Implemented by:** [KpqC Pair](https://systemslibrarian.github.io/crypto-lab-kpqc-pair/) `src/aimer/aim.ts:130`; [Lattice Fault](https://systemslibrarian.github.io/crypto-lab-lattice-fault/) `src/shake256.ts:88`; [Curve448](https://systemslibrarian.github.io/crypto-lab-curve448/) `src/hashdemo.ts:43`; [Dilithium Reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/) `src/real-sign.ts:25`; [Scloud+ Vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) `src/crypto/keccak.ts:140`; [Threshold ML-DSA](https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/) `src/toy-threshold.ts:58`; [Jevil](https://systemslibrarian.github.io/crypto-lab-jevil/) `src/hash.ts:34`; [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/) `src/lib/mlkem/sha3.ts:180`; [MAYO Seal](https://systemslibrarian.github.io/crypto-lab-mayo-seal/) `src/mayo/prf.ts:18`; [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) `src/kem/fo-transform.ts:99`; [KMAC Gate](https://systemslibrarian.github.io/crypto-lab-kmac-gate/) `src/demo/trace.ts:88`; [Proof Tally](https://systemslibrarian.github.io/crypto-lab-proof-tally/) `src/xof/turboshake.ts:33`; [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) `src/keccak.ts:235`; [Point Ledger](https://systemslibrarian.github.io/crypto-lab-point-ledger/) `src/fuzz.ts:2`; [Structure Lens](https://systemslibrarian.github.io/crypto-lab-structure-lens/) `src/ring/rand.ts:29`
 - **Also referenced by:** *Dilithium Seal*, *SPHINCS+ Ledger*, *Frodo Vault*, *LMS Ledger*, *MPCitH Sign*, *HAWK*, *LMS/XMSS*, *PQ Families*, *Credential Veil*, *Lattice Gentle*, *Ablation Wire*, *Structured vs Unstructured Lattices*
 
 ### anonymous attestation
@@ -924,7 +924,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### NTT
 
 - **Implemented by:** [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) `demos/kyber-vault/src/crypto/ntt.ts:53`; [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) `src/ntt.ts:45`; [Lattice Fault](https://systemslibrarian.github.io/crypto-lab-lattice-fault/) `src/loopabort.ts:116`; [Dilithium Reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/) `src/real-sign.ts:164`; [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/) `src/lib/mlkem/fips203.ts:55`; [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) `src/kem/fo-transform.ts:82`; [Shelf Oracle](https://systemslibrarian.github.io/crypto-lab-shelf-oracle/) `src/pir/ntt.ts:61`; [Proof Tally](https://systemslibrarian.github.io/crypto-lab-proof-tally/) `src/field/field64.ts:95`; [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) `src/mlkem-poly.ts:133`
-- **Also referenced by:** *KpqC Pair*, *STARK Tower*, *CKKS Lab*, *FHE Arena*, *Dilithium Seal*, *World Ciphers*, *Frodo Vault*, *HAWK*, *NTRU Classic*, *Key Exchange*, *LWE Hints*, *Polynomial Forge*, *What Is PQC*
+- **Also referenced by:** *KpqC Pair*, *STARK Tower*, *CKKS Lab*, *FHE Arena*, *Dilithium Seal*, *World Ciphers*, *Frodo Vault*, *HAWK*, *NTRU Classic*, *Key Exchange*, *LWE Hints*, *Polynomial Forge*, *What Is PQC*, *Structure Lens*
 
 ### lattice cryptosystem
 
@@ -938,12 +938,12 @@ A lab in *italics* references the algorithm without implementing it.
 #### LWE
 
 - **Implemented by:** [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) `demos/kyber-vault/src/crypto/lwe.ts:141`; [Frodo Vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/) `src/math.ts:173`; [LLL Break](https://systemslibrarian.github.io/crypto-lab-lll-break/) `src/bkz.ts:222`; [Scloud+ Vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) `src/crypto/kem.ts:422`; [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) `src/ui.ts:1917`; [LWE Hints](https://systemslibrarian.github.io/crypto-lab-lwe-hints/) `src/attack.ts:103`; [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/) `src/fq/lwe.ts:51`; [Lattice IBE](https://systemslibrarian.github.io/crypto-lab-lattice-ibe/) `src/ibe.ts:41`; [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) `src/abe/bgg.ts:113`
-- **Also referenced by:** *Quantum Vault KpqC*, *CKKS Lab*, *Dilithium Seal*, *SPHINCS+ Ledger*, *McEliece Gate*, *BIKE Vault*, *HQC Vault*, *Falcon Seal*, *OT Gate*, *Oblivious Shelf*, *Harvest Vault*, *Harvest Timeline*, *HAWK*, *Hybrid Sign*, *NTRU Classic*, *Nonce Lattice*, *PQ Families*, *Broken Trust*, *Hybrid PQC*, *KEM Trap*, *Shelf Oracle*, *Lattice Builder*, *Function Key*, *What Is PQC*, *Predicate Gate*, *Structured vs Unstructured Lattices*
+- **Also referenced by:** *Quantum Vault KpqC*, *CKKS Lab*, *Dilithium Seal*, *SPHINCS+ Ledger*, *McEliece Gate*, *BIKE Vault*, *HQC Vault*, *Falcon Seal*, *OT Gate*, *Oblivious Shelf*, *Harvest Vault*, *Harvest Timeline*, *HAWK*, *Hybrid Sign*, *NTRU Classic*, *Nonce Lattice*, *PQ Families*, *Broken Trust*, *Hybrid PQC*, *KEM Trap*, *Shelf Oracle*, *Lattice Builder*, *Function Key*, *What Is PQC*, *Predicate Gate*, *Structured vs Unstructured Lattices*, *Structure Lens*
 
 #### Ring-LWE
 
 - **Implemented by:** [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) `src/lattice.ts:28`; [Shelf Oracle](https://systemslibrarian.github.io/crypto-lab-shelf-oracle/) `src/pir/bfv.ts:88`
-- **Also referenced by:** *CKKS Lab*, *FHE Arena*, *Kyber Vault*, *Frodo Vault*, *NTRU Classic*, *Scloud+ Vault*
+- **Also referenced by:** *CKKS Lab*, *FHE Arena*, *Kyber Vault*, *Frodo Vault*, *NTRU Classic*, *Scloud+ Vault*, *Structured vs Unstructured Lattices*, *Structure Lens*
 
 ### modular arithmetic
 
@@ -1052,7 +1052,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Miller–Rabin
 
 - **Implemented by:** [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) `js/field.js:39`; [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) `src/textbook.ts:38`; [VRF Gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/) `src/vdf.ts:77`; [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/) `src/factor/primality.ts:52`; [Prime Witness](https://systemslibrarian.github.io/crypto-lab-prime-witness/) `src/primality/millerRabin.ts:11`; [Residue Gate](https://systemslibrarian.github.io/crypto-lab-residue-gate/) `src/nt/primes.ts:3`; [Log Forge](https://systemslibrarian.github.io/crypto-lab-log-forge/) `src/data/orders.ts:17`
-- **Also referenced by:** *Educational RSA*, *GG20 Wallet*, *Harvest Timeline*, *Accumulator*, *RSA Small Roots*, *Clock Arithmetic*, *Weak Curves*, *Verifiable Ballot*
+- **Also referenced by:** *Educational RSA*, *GG20 Wallet*, *Harvest Timeline*, *Accumulator*, *RSA Small Roots*, *Clock Arithmetic*, *Weak Curves*, *Verifiable Ballot*, *Structure Lens*
 
 ### proof system
 
@@ -1538,7 +1538,7 @@ disagree about who owns SHA-256.
 | SHA-3 | FIPS 202 | 11 |
 | SHA-384 | FIPS 180-4 | 3 |
 | SHA-512 | FIPS 180-4 | 27 |
-| SHAKE | FIPS 202 | 14 |
+| SHAKE | FIPS 202 | 15 |
 | SLH-DSA | FIPS 205 | 2 |
 | SPHINCS+ | FIPS 205 (as SLH-DSA) | 1 |
 
@@ -1632,7 +1632,7 @@ disagree about who owns SHA-256.
 | Montgomery ladder | — | 1 |
 | Montgomery multiplication | — | 1 |
 | Noise protocol | — | 1 |
-| NTRU | — | 2 |
+| NTRU | — | 3 |
 | NTRU+ | — | 1 |
 | NTT | — | 9 |
 | Oblivious transfer | — | 1 |
@@ -1848,11 +1848,6 @@ that asks for a decision.
 - **Shared:** HKDF, HMAC, ML-KEM, SHA-256, TLS 1.3, X25519
 - **Stated difference:** **none stated**
 
-**Ciphertext Mirror / Lattice Builder**
-
-- **Shared:** Keccak, ML-KEM, NTT, SHA-3, SHAKE
-- **Stated difference:** **none stated**
-
 **DKG Gate / Reshare Circle**
 
 - **Shared:** Feldman VSS, Pedersen commitment
@@ -1861,6 +1856,11 @@ that asks for a decision.
 **VSS Gate / DKG Gate**
 
 - **Shared:** Feldman VSS, Pedersen commitment
+- **Stated difference:** **none stated**
+
+**Ciphertext Mirror / Lattice Builder**
+
+- **Shared:** Keccak, ML-KEM, NTT, SHA-3, SHAKE
 - **Stated difference:** **none stated**
 
 **X3DH Wire / PQXDH Wire**
@@ -2023,16 +2023,6 @@ that asks for a decision.
 - **Shared:** AES, AES-CBC, AES-CTR, ECDH, HMAC, P-256, SHA-256, X25519
 - **Stated difference:** **none stated**
 
-**Scloud+ Vault / Ciphertext Mirror**
-
-- **Shared:** Keccak, ML-KEM, SHA-3, SHAKE
-- **Stated difference:** **none stated**
-
-**Scloud+ Vault / Lattice Builder**
-
-- **Shared:** Keccak, ML-KEM, SHA-3, SHAKE
-- **Stated difference:** **none stated**
-
 **Kyber Vault / Lattice Gentle**
 
 - **Shared:** Kyber, LWE, SHA-256
@@ -2041,6 +2031,16 @@ that asks for a decision.
 **KDF Arena / OPAQUE Gate**
 
 - **Shared:** HKDF, scrypt, SHA-256
+- **Stated difference:** **none stated**
+
+**Scloud+ Vault / Ciphertext Mirror**
+
+- **Shared:** Keccak, ML-KEM, SHA-3, SHAKE
+- **Stated difference:** **none stated**
+
+**Scloud+ Vault / Lattice Builder**
+
+- **Shared:** Keccak, ML-KEM, SHA-3, SHAKE
 - **Stated difference:** **none stated**
 
 **Nonce Guard / Order Leak**
@@ -2070,7 +2070,7 @@ that asks for a decision.
 
 ## Labs
 
-274 labs. Implementation findings and source coverage are separate questions.
+275 labs. Implementation findings and source coverage are separate questions.
 
 **N/A (9)** — source-reviewed labs that model an attack or
 system but implement no named algorithm in this index. N/A is a reviewed
@@ -16574,6 +16574,22 @@ Encrypting a large file in separately authenticated chunks saves memory but lose
     - **Concepts taught:** integrity experiment; naive chunking; stream completeness
     - **Evidence at pinned commit:** `index.html:452`, `index.html:466`, `src/ui/stream-exhibit.ts:296`, `src/ui/stream-exhibit.ts:358`
 
+### Structure Lens
+
+[`crypto-lab-structure-lens`](https://systemslibrarian.github.io/crypto-lab-structure-lens/) · Structured Lattices · POST-QUANTUM, ATTACKS
+
+Build LWE, Ring-LWE, Module-LWE and NTRU matrices from one seed and count what repeats. Then run a subfield attack that recovers a toy NTRU key, and see where it stops working.
+
+- **Card topics (discovery only):** Ring-LWE (Matrix), Toy NTRU, Subfield Attack, Exact LLL — labels do not establish what any section runs.
+- **Implements:** NTRU `src/structure/families.ts:79`, SHAKE `src/ring/rand.ts:29`
+- **Source review:** [cb5c1adb5e55](https://github.com/systemslibrarian/crypto-lab-structure-lens/commit/cb5c1adb5e55bb5e69b3d0b515b3cf077964114b) — src/ntru/toy.ts and src/structure/families.ts build toy NTRU keys h = g/f, and src/attack/decrypt.ts encrypts and decrypts one message with textbook NTRU, so NTRU is an implementation at toy degrees 16 to 128 and never at a deployed parameter set. src/ring/rand.ts expands a seed with SHAKE128 from @noble/hashes. src/attack/subfield.ts norms the public key down, reduces the subfield lattice with the exact integer LLL in src/lattice/lll.ts, lifts each row and lets a referee prove a multiple of the key over the integers; that is the lattice reduction credit. FrodoKEM and ML-KEM are removed as implementations: src/main.ts looks up their published sizes in a table and runs neither. Brute force is removed: the README uses the phrase for a unit test that checks ring inversion. SHA-3 is the module path of the SHAKE import. LWE, Ring-LWE and Module-LWE are matrix shapes here, with no error samples and no scheme. src/ring/primes.ts runs a real Miller–Rabin test but names it only in a comment, so it stays a reference. The page says that nothing it computes bears on a deployed scheme.
+- **References:** Falcon, LWE, ML-DSA, ML-KEM, Miller–Rabin, NTT, Ring-LWE
+- **Attacks shown:** Lattice reduction `src/attack/subfield.ts:67`
+- **Standards body:** NIST
+- **Implementation:** hand-rolled TypeScript: negacyclic ring arithmetic, toy NTRU key generation and textbook encryption, exact integer LLL and the Albrecht–Bai–Ducas subfield attack; SHAKE128 seed expansion from @noble/hashes
+- **Overlaps:** `crypto-lab-structured-vs-unstructured-lattices` — That lab shows what structure looks like, as a rotation and one expanded polynomial; Structure Lens counts it in four families' matrices and then runs an attack that uses it.; `crypto-lab-lll-break` — LLL Break teaches the reduction algorithm on several problems; Structure Lens uses exact LLL as one step of a subfield attack and asks when norming down helps.; `crypto-lab-ntru-classic` — NTRU Classic encrypts and decrypts with NTRU at small degrees; Structure Lens studies the key's rotations, its norm and the modulus at which a toy key falls.
+- **Exhibit map:** NOT REVIEWED — no source-backed panel inventory yet; inspect the current lab before ruling out a concept.
+
 ### Structured vs Unstructured Lattices
 
 [`crypto-lab-structured-vs-unstructured-lattices`](https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/) · Lattice Geometry · POST-QUANTUM
@@ -16582,8 +16598,8 @@ Turn two 3D lattices by 120° and see which one lands back on itself. That extra
 
 - **Card topics (discovery only):** 3D Lattices, Polynomial Rings (Toy), vs. ML-KEM, vs. FrodoKEM — labels do not establish what any section runs.
 - **Implements:** N/A — reviewed source implements no named algorithm in this index
-- **Source review:** [ac11cc64bfcd](https://github.com/systemslibrarian/crypto-lab-structured-vs-unstructured-lattices/commit/ac11cc64bfcd10d0de82192c6161aa38736a43d3) — src/math.js holds everything the page computes: two integer bases of determinant 26, the map (a,b,c) to (c,-a,-b) with exact membership in the infinite lattice by Cramer's rule, and the expansion of one polynomial in Z17[x]/(x^4+1) into its negacyclic matrix. N/A means no named algorithm in this index: there is no key generation, encapsulation, LWE sample or KEM on the page, and ML-KEM and FrodoKEM appear only as what the two shapes stand for, with their published sizes. Factoring is removed: the only hit is the note in src/main.js that x^3+1 factors, which describes the toy polynomial and attacks nothing. LWE, ML-KEM, FrodoKEM, AES and SHAKE stay references.
-- **References:** AES, FrodoKEM, LWE, ML-KEM, SHAKE
+- **Source review:** [3f8855017c5d](https://github.com/systemslibrarian/crypto-lab-structured-vs-unstructured-lattices/commit/3f8855017c5d753a528041fcfd731b86c480625b) — src/math.js holds everything the page computes: two integer bases of determinant 26, the map (a,b,c) to (c,-a,-b) with exact membership in the infinite lattice by Cramer's rule, and the expansion of one polynomial in Z17[x]/(x^4+1) into its negacyclic matrix. N/A means no named algorithm in this index: there is no key generation, encapsulation, LWE sample or KEM on the page, and ML-KEM and FrodoKEM appear only as what the two shapes stand for, with their published sizes. Factoring is removed: the only hit is the note in src/main.js that x^3+1 factors, which describes the toy polynomial and attacks nothing. LWE, ML-KEM, FrodoKEM, AES and SHAKE stay references. Kyber is removed as a reference: it is only the title of a related demo.
+- **References:** AES, FrodoKEM, LWE, ML-KEM, NTRU, Ring-LWE, SHAKE
 - **Standards body:** —
 - **Implementation:** N/A (model or attack)
 - **Overlaps:** `crypto-lab-lattice-gentle` — Lattice Gentle works through short vectors, LLL, SIS and LWE; this lab asks one question, what structure adds, by turning two 3D lattices and expanding one polynomial into its matrix.; `crypto-lab-frodo-vault` — Frodo Vault runs FrodoKEM itself and compares sizes; this lab uses toy arithmetic to show the structure FrodoKEM leaves out and runs no KEM.

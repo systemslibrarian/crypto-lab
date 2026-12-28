@@ -76,25 +76,27 @@ function firesForPaths(on, files) {
 
 /**
  * The check names a pull request touching `files` should receive.
- * Returns { checks, workflows } -- workflows is what must be dispatched when the
- * pull_request event was never raised.
+ * Returns { checks, counts, workflows } -- workflows is what must be dispatched
+ * when the pull_request event was never raised. `counts` is how many runs each
+ * name owes: readme-sync.yml and teach.yml both have a job called `check`, so
+ * one `check` that reported is one of two.
  */
 function expectedChecks(files) {
   if (!Array.isArray(files) || !files.length) throw new Error('pr-check-set: no changed paths given');
-  const checks = new Set(SECURITY_CHECKS);
+  const counts = new Map(SECURITY_CHECKS.map((c) => [c, 1]));
   const workflows = [];
   for (const name of fs.readdirSync(WF_DIR).filter((f) => f.endsWith('.yml')).sort()) {
     const doc = loadWorkflow(path.join(WF_DIR, name));
     const on = doc.on ?? doc[true];
     if (!firesForPaths(on, files)) continue;
     const jobs = Object.keys(doc.jobs || {});
-    for (const j of jobs) checks.add(j);
+    for (const j of jobs) counts.set(j, (counts.get(j) || 0) + 1);
     workflows.push({ file: name, jobs, dispatchable: !!(on && 'workflow_dispatch' in on) });
   }
-  return { checks: [...checks].sort(), workflows };
+  return { checks: [...counts.keys()].sort(), counts, workflows };
 }
 
-/** What actually reported on a SHA, latest run per name. */
+/** What actually reported on a SHA: every latest run's state, grouped by name. */
 function actualChecks(sha, repo) {
   const out = execFileSync('gh', ['api',
     `repos/${repo}/commits/${sha}/check-runs?per_page=100&filter=latest`,
@@ -103,7 +105,7 @@ function actualChecks(sha, repo) {
   const map = new Map();
   for (const line of out.split('\n').filter(Boolean)) {
     const [name, state] = line.split('\t');
-    map.set(name, state);
+    map.set(name, [...(map.get(name) || []), state]);
   }
   return map;
 }
@@ -115,12 +117,30 @@ function actualChecks(sha, repo) {
    exists to stop. */
 const OK = new Set(['success', 'skipped']);
 
+/* No verdict YET, which is neither a pass nor a failure. Until 2026-12-28 these
+   states were counted as failures as well, so `await` gave up on its first look,
+   seconds after the pull request opened.
+   `neutral` is here because of CodeQL. Its umbrella check said neutral, "N
+   configurations not found", on every corpus refresh merged before the
+   `Analyze` jobs had finished (#535 to #556), and success on every pull request
+   that stayed open for them. So it is waited on, and it never passes: still
+   neutral at the deadline leaves the pull request open. */
+const UNSETTLED = new Set(['queued', 'in_progress', 'waiting', 'pending', 'requested', 'neutral']);
+
+/** One state for a name that may have several runs: the worst one decides. */
+function worstState(states) {
+  return states.find((s) => !OK.has(s) && !UNSETTLED.has(s))
+    ?? states.find((s) => UNSETTLED.has(s))
+    ?? states[0];
+}
+
 function verify(sha, files, repo) {
-  const { checks } = expectedChecks(files);
-  const actual = actualChecks(sha, repo);
-  const missing = checks.filter((c) => !actual.has(c));
-  const bad = checks.filter((c) => actual.has(c) && !OK.has(actual.get(c)));
-  const pending = checks.filter((c) => ['queued', 'in_progress', 'waiting', 'pending'].includes(actual.get(c)));
+  const { checks, counts } = expectedChecks(files);
+  const reported = actualChecks(sha, repo);
+  const actual = new Map([...reported].map(([name, states]) => [name, worstState(states)]));
+  const missing = checks.filter((c) => (reported.get(c) || []).length < counts.get(c));
+  const pending = checks.filter((c) => UNSETTLED.has(actual.get(c)));
+  const bad = checks.filter((c) => actual.has(c) && !OK.has(actual.get(c)) && !UNSETTLED.has(actual.get(c)));
   return { checks, missing, bad, pending, ok: !missing.length && !bad.length && !pending.length, actual };
 }
 
@@ -168,7 +188,7 @@ async function awaitChecks(sha, files, repo, timeoutMs, pollMs = 20000) {
   }
 }
 
-module.exports = { expectedChecks, firesForPaths, globMatches, verify, dispatchFor, awaitChecks, SECURITY_CHECKS, OK };
+module.exports = { expectedChecks, firesForPaths, globMatches, verify, dispatchFor, awaitChecks, SECURITY_CHECKS, OK, UNSETTLED };
 
 if (require.main === module) {
   const argv = process.argv.slice(2);
@@ -218,7 +238,7 @@ if (require.main === module) {
       if (r.ok) { console.log(`all ${r.checks.length} expected check(s) reported success on ${sha.slice(0, 12)}`); process.exit(0); }
       if (r.bad.length) console.log(`FAILED: ${r.bad.map((c) => `${c}=${r.actual.get(c)}`).join(', ')}`);
       if (r.missing.length) console.log(`NEVER REQUESTED: ${r.missing.join(', ')}`);
-      if (r.pending.length) console.log(`STILL RUNNING at the deadline: ${r.pending.join(', ')}`);
+      if (r.pending.length) console.log(`NO VERDICT YET: ${r.pending.map((c) => `${c}=${r.actual.get(c)}`).join(', ')}`);
       process.exit(1);
     });
     return;

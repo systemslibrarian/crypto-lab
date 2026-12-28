@@ -220,3 +220,141 @@ test('an already-open PR is re-checked on the new SHA, because the PUSH raises i
     }
   }
 });
+
+/* ---- the wait itself, and the merge that obeys it ----
+   #556 merged 26 seconds after it opened, with 11 of its checks still running.
+   Two faults had to line up: `await` took a running check for a failed one and
+   returned at once, and the workflow piped it into `tee`, whose exit code is
+   always 0. Everything above reads the files; these RUN them. */
+
+const os = require('node:os');
+const { spawnSync } = require('node:child_process');
+const { awaitChecks, verify, UNSETTLED } = require('../tools/pr-check-set.js');
+
+/* A `gh` that answers check-runs from a list of snapshots, one per call, the
+   last one repeating. A snapshot is `[name, state]` pairs. */
+function withFakeGh(snapshots, fn) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fake-gh-'));
+  snapshots.forEach((rows, i) => {
+    fs.writeFileSync(path.join(dir, `${i + 1}.tsv`), rows.map((r) => r.join('\t')).join('\n') + '\n');
+  });
+  fs.writeFileSync(path.join(dir, 'gh'), `#!/bin/sh
+n=$(( $(cat "${dir}/calls" 2>/dev/null || echo 0) + 1 ))
+echo "$n" > "${dir}/calls"
+[ "$n" -gt ${snapshots.length} ] && n=${snapshots.length}
+cat "${dir}/$n.tsv"
+`, { mode: 0o755 });
+  const before = process.env.PATH;
+  process.env.PATH = `${dir}${path.delimiter}${before}`;
+  const calls = () => Number(fs.readFileSync(path.join(dir, 'calls'), 'utf8'));
+  const done = () => { process.env.PATH = before; fs.rmSync(dir, { recursive: true, force: true }); };
+  return Promise.resolve(fn(calls)).finally(done);
+}
+
+/** Every run a corpus-only pull request owes, all in `state`, then overrides. */
+function runs(state, overrides = {}) {
+  const { checks, counts } = expectedChecks(CORPUS_ONLY);
+  return checks.flatMap((c) => {
+    const given = overrides[c];
+    if (given) return given.map((s) => [c, s]);
+    return Array.from({ length: counts.get(c) }, () => [c, state]);
+  });
+}
+
+test('await waits while checks are running, and passes once they all have', async () => {
+  await withFakeGh([
+    runs('in_progress', { CodeQL: [] }),                 // #556, at the moment it merged
+    runs('queued', { CodeQL: ['neutral'] }),
+    runs('success', { drift: ['skipped'], verify: ['in_progress'] }),
+    runs('success', { drift: ['skipped'] }),
+  ], async (calls) => {
+    const r = await awaitChecks('0'.repeat(40), CORPUS_ONLY, 'o/r', 30000, 1);
+    assert.equal(r.ok, true);
+    assert.equal(calls(), 4, 'a running check is not a verdict, so it must look again until there is one');
+  });
+});
+
+test('a real failure ends the wait, even while others are still running', async () => {
+  await withFakeGh([runs('in_progress', { verify: ['failure'] })], async (calls) => {
+    const r = await awaitChecks('0'.repeat(40), CORPUS_ONLY, 'o/r', 30000, 1);
+    assert.equal(r.ok, false);
+    assert.deepEqual(r.bad, ['verify']);
+    assert.equal(calls(), 1);
+  });
+});
+
+test('no unfinished, missing or neutral check passes at the deadline', async () => {
+  for (const state of [...UNSETTLED]) {
+    await withFakeGh([runs('success', { verify: [state] })], async () => {
+      const r = await awaitChecks('0'.repeat(40), CORPUS_ONLY, 'o/r', 0, 1);
+      assert.equal(r.ok, false, `${state} must never pass`);
+      assert.deepEqual(r.pending, ['verify']);
+    });
+  }
+  await withFakeGh([runs('success', { verify: [] })], async () => {
+    const r = await awaitChecks('0'.repeat(40), CORPUS_ONLY, 'o/r', 0, 1);
+    assert.equal(r.ok, false);
+    assert.deepEqual(r.missing, ['verify']);
+  });
+});
+
+/* readme-sync.yml and teach.yml both name a job `check`. Keyed by name alone,
+   whichever came last in the answer spoke for both. */
+test('two jobs with one name are both owed, and the worse one decides', async () => {
+  assert.equal(expectedChecks(CORPUS_ONLY).counts.get('check'), 2);
+  const look = (states) => withFakeGh([runs('success', { check: states })],
+    () => verify('0'.repeat(40), CORPUS_ONLY, 'o/r'));
+  assert.equal((await look(['success', 'success'])).ok, true);
+  for (const pair of [['failure', 'success'], ['success', 'failure']]) {
+    assert.deepEqual((await look(pair)).bad, ['check'], pair.join(' then '));
+  }
+  for (const pair of [['in_progress', 'success'], ['success', 'in_progress']]) {
+    assert.deepEqual((await look(pair)).pending, ['check'], pair.join(' then '));
+  }
+  assert.deepEqual((await look(['success'])).missing, ['check'], 'one of two is not both');
+});
+
+/** The workflow's own await-then-merge block, run as GitHub runs it. */
+function runMergeBlock(edit, awaitExit) {
+  const step = WF('audit-corpus.yml').jobs.corpus.steps
+    .find((s) => String(s.run || '').includes('pr-check-set.js await'));
+  /* No `shell:` means `bash -e {0}`, WITHOUT pipefail. If a shell is ever
+     declared, this harness has to follow it. */
+  assert.equal(step.shell, undefined);
+  assert.equal(WF('audit-corpus.yml').defaults, undefined);
+  const [block] = step.run.match(/^( *)if node tools\/pr-check-set\.js await[\s\S]*?\n\1fi$/m) || [];
+  assert.ok(block, 'the await-then-merge block is no longer where this test looks');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'merge-block-'));
+  fs.writeFileSync(path.join(dir, 'node'), `#!/bin/sh\necho "  in_progress  verify"\nexit ${awaitExit}\n`, { mode: 0o755 });
+  fs.writeFileSync(path.join(dir, 'gh'), `#!/bin/sh\necho "$@" >> "${dir}/gh.log"\n`, { mode: 0o755 });
+  fs.writeFileSync(path.join(dir, 'step.sh'), edit(block).replaceAll('/tmp/', `${dir}/`));
+  const r = spawnSync('bash', ['-e', path.join(dir, 'step.sh')], {
+    encoding: 'utf8',
+    env: { ...process.env, PATH: `${dir}${path.delimiter}${process.env.PATH}`,
+      head_sha: 'a'.repeat(40), pr_url: 'https://example.invalid/pull/1', GITHUB_STEP_SUMMARY: path.join(dir, 'summary.md') },
+  });
+  const read = (f) => (fs.existsSync(path.join(dir, f)) ? fs.readFileSync(path.join(dir, f), 'utf8') : '');
+  const out = { status: r.status, log: r.stdout, gh: read('gh.log'), summary: read('summary.md') };
+  fs.rmSync(dir, { recursive: true, force: true });
+  return out;
+}
+
+test('the job merges the checked commit when await passes, and nothing when it does not', () => {
+  const passed = runMergeBlock((b) => b, 0);
+  assert.equal(passed.status, 0);
+  assert.match(passed.gh, new RegExp(`^pr merge --squash --match-head-commit ${'a'.repeat(40)} `));
+
+  const refused = runMergeBlock((b) => b, 1);
+  assert.equal(refused.gh, '', 'await said no, so nothing may be merged');
+  assert.match(refused.summary, /left for review/);
+  assert.match(refused.log, /in_progress {2}verify/, 'and the run log still shows what it was waiting for');
+});
+
+test('MUTATION: piping await into tee merges on a failed await', () => {
+  const piped = (b) => {
+    const out = b.replace(' > /tmp/await.txt 2>&1; then', ' | tee /tmp/await.txt; then');
+    assert.notEqual(out, b, 'the mutation must apply');
+    return out;
+  };
+  assert.match(runMergeBlock(piped, 1).gh, /^pr merge/, 'which is how #556 merged, and what the test above rejects');
+});

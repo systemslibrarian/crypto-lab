@@ -64,7 +64,10 @@ async function solve(page,kind,{mistake=false}={}){
     }else if(kind==='abort'){
       assert.equal(await page.locator('#robot-opening').count(),0);
       if(mistake){await page.locator('#declare-win').click();assert.equal(await page.locator('#lesson-result').isVisible(),false);}
+      // Switch never opened its seal, so Reveal and Verify are not done, before or after the verdict.
+      assert.equal(await page.locator('#steps li.done').count(),2);
       await page.locator('#incomplete').click();
+      assert.equal(await page.locator('#steps li.done').count(),2);
     }else{assert.equal(H(await page.locator('#robot-opening').textContent()),seal);assert.match(await page.locator('#verification-title').innerText(),/matches/);}
   }
   await page.locator('#lesson-result').waitFor({state:'visible'});
@@ -100,6 +103,7 @@ test('five-round arena keeps RPS results separate and verifies every opening',as
   try{
     await page.locator('[data-mode=arena]').click();await ready(page);
     for(let i=0;i<5;i++){await solve(page,'sealed');const total=await page.locator('#arena-score strong').evaluateAll(ns=>ns.reduce((s,n)=>s+Number(n.textContent),0));assert.equal(total,i+1);await action(page);}
+    assert.match(await page.locator('#progress').innerText(),/^Arena best: \d \/ 5 wins$/);
     assert.match(await page.locator('#finish-text').innerText(),/5\/5 verified rounds/);const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('crypto-lab-sealed-showdown-v1')));assert.deepEqual(stored.best,[0,0,0,0,0,0]);assert.equal(stored.arenaBest,Number(await page.locator('#you-score').innerText()));assert.deepEqual(errors,[]);
   }finally{await page.close();}
 });

@@ -22,7 +22,7 @@ function stats(){
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   $('#chapters').hidden=mode!=='school';
   $('#chapters').innerHTML=LESSONS.map((d,i)=>`<button data-chapter="${i}" ${i===chapter?'aria-current="step"':''}><span>0${i+1}<em>${progress.best[i]?progress.best[i]+'/3':''}</em></span>${d.title}</button>`).join('');
-  $('#progress').textContent=mode==='school'?`${progress.best.reduce((a,b)=>a+b,0)} / 18 learning badges`:mode==='daily'?`${daily.date} UTC · ${progress.daily?.date===daily.date?'Best '+progress.daily.score+'/3':'New challenge'}`:`Arena best: ${progress.arenaBest===null?'unplayed':progress.arenaBest+' wins / 5'}`;
+  $('#progress').textContent=mode==='school'?`${progress.best.reduce((a,b)=>a+b,0)} / 18 learning badges`:mode==='daily'?`${daily.date} UTC · ${progress.daily?.date===daily.date?'Best '+progress.daily.score+'/3':'New challenge'}`:`Arena best: ${progress.arenaBest===null?'unplayed':progress.arenaBest+' / 5 wins'}`;
   $('#arena-score').hidden=mode!=='arena';
   $('#you-score').textContent=arena.filter(x=>x==='win').length;$('#tie-score').textContent=arena.filter(x=>x==='tie').length;$('#bot-score').textContent=arena.filter(x=>x==='loss').length;
 }
@@ -73,6 +73,7 @@ function render(){
   const step=s.done||s.phase==='checked'?4:s.humanRevealed?3:s.humanSeal?2:1;
   $('#steps').innerHTML=['Choose','Commit','Reveal','Verify'].map((name,i)=>`<li class="${i<step?'done':''}">${name}${d.kind==='open'&&i>0?' · skipped':''}</li>`).join('');
   if(d.kind==='open')$('#steps').innerHTML='<li class="done">Choose</li><li>No seal</li><li>Show first</li><li>No check</li>';
+  if(d.kind==='abort'&&(s.phase==='withheld'||s.done))$('#steps').innerHTML='<li class="done">Choose</li><li class="done">Commit</li><li>Half revealed</li><li>Not verified</li>';
   const decision=s.phase==='checked'||s.phase==='withheld';
   $('#decisions').hidden=!decision;$('#accept').hidden=s.phase!=='checked';$('#reject').hidden=s.phase!=='checked';$('#declare-win').hidden=s.phase!=='withheld';$('#incomplete').hidden=s.phase!=='withheld';
   $('#action').hidden=decision;$('#action').disabled=s.busy||!s.ready||!!s.error;
@@ -134,7 +135,7 @@ function complete(resultTitle){
   if(mode==='daily'&&dailyStage===2)progress.daily={date:daily.date,score:Math.max(progress.daily?.date===daily.date?progress.daily.score:0,badges())};
   if(mode==='arena'){arena.push(s.outcome);if(arenaRound===4)progress.arenaBest=Math.max(progress.arenaBest||0,arena.filter(x=>x==='win').length);}
   save();$('#lesson-result').hidden=false;
-  $('#earned').textContent=mode==='arena'?`Verified round ${arenaRound+1} / 5`:mode==='daily'&&dailyStage<2?`Lesson ${dailyStage+1} complete · ${badges()} badges still available`:`${badges()} / 3 learning badges`;
+  $('#earned').textContent=mode==='arena'?`Verified round ${arenaRound+1} / 5`:mode==='daily'&&dailyStage<2?`Lesson ${dailyStage+1} complete · ${badges()} badge${badges()===1?'':'s'} still available`:`${badges()} / 3 learning badges`;
   $('#outcome-title').textContent=resultTitle;$('#what-happened').textContent=roundEvidence();$('#lesson').textContent=s.def.lesson;$('#use-case').textContent=s.def.application;
   $('#feedback').textContent='Read what happened, then continue.';render();$('#lesson-result').focus({preventScroll:true});$('#lesson-result').scrollIntoView({block:'nearest'});
 }

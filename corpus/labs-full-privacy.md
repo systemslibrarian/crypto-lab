@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — PRIVACY
 
-Generated 2026-12-28T06:35:08.424Z from 12 lab record(s).
+Generated 2026-12-28T21:25:03.834Z from 12 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -519,7 +519,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-oblivious-shelf/blob
 - **slug**: `crypto-lab-oram-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-oram-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-oram-vault/
-- **commit_sha**: `15034500684ec5be3af4812ae147f119d9054fe1` (the commit these bytes were read from)
+- **commit_sha**: `a28106e9cda0525475c6c2aef5c6136cf1b721e3` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY  ·  **level**: advanced  ·  **--accent**: var(--client)
 - **MISSING FIELDS**: verification
@@ -559,7 +559,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-oblivious-shelf/blob
 - `10.1145/3177872` — first seen README.md:252 (3×)
 - `10.3233/jcs-171030` — first seen README.md:256 (2×)
 - `arXiv:1007.1259v2` — first seen README.md:165 (1×)
-- `arXiv:1811.04366` — first seen src/main.ts:778 (1×)
+- `arXiv:1811.04366` — first seen src/main.ts:779 (1×)
 - `arXiv:1811.04366v4` — first seen src/multiclient/naive.ts:26 (2×)
 - `ASIACRYPT 2020` — first seen README.md:238 (1×)
 - `doi.org/10.1007/978-3-030-71522-9_1550` — first seen README.md:240 (1×)
@@ -833,176 +833,180 @@ Full README: https://github.com/systemslibrarian/crypto-lab-oblivious-shelf/blob
     - :825 `toContainText` expected `'comparing access sequences of equal length'` _(literal)_
     - :826 `toBeVisible` expected _no expected value_ _(none)_
     - :827 `toHaveAttribute` expected `'href', '#caveats'` _(expression)_
-    - :833 `toEqual` expected `[]` _(expression)_
-- `scope copy distinguishes TEE leakage, Ring ORAM, and missing freshness` — e2e/claims.spec.ts:836
-    - :840 `toContainText` expected `'A TEE alone does not automatically hide its access pattern'` _(literal)_
-    - :841 `toContainText` expected `'Obladi'` _(literal)_
-    - :842 `toContainText` expected `'Ring ORAM rather than Path ORAM'` _(literal)_
-    - :843 `toContainText` expected `'no authenticated tree for path completeness or freshness'` _(literal)_
-    - :844 `toContainText` expected `'paper proves an exponential tail for Z=5'` _(literal)_
-    - :845 `toContainText` expected `'reports empirical support for Z=4'` _(literal)_
-    - :846 `toContainText` expected `'perfect access-pattern privacy'` _(literal)_
-- `server-view copy retains the transcript information the server really observes` — e2e/claims.spec.ts:849
-    - :853 `toContainText` expected `'encrypted path reads/writes and their size, order, and timing'` _(literal)_
-    - :854 `toContainText` expected `'receives no logical block ID or logical READ/WRITE label'` _(literal)_
-    - :855 `toContainText` expected `'does not prove that client timing hides the logical operation'` _(literal)_
-    - :856 `toContainText` expected `'Nothing else'` _(literal)_
-- `the caveats link from exhibit 1 crosses to the exhibit that holds them` — e2e/claims.spec.ts:859
-    - :861 `toBeVisible` expected _no expected value_ _(none)_
-    - :862 `toBeHidden` expected _no expected value_ _(none)_
-    - :865 `toBeVisible` expected _no expected value_ _(none)_
-    - :866 `toBeHidden` expected _no expected value_ _(none)_
-    - :867 `toHaveAttribute` expected `'aria-selected', 'true'` _(expression)_
-    - :868 `toBeVisible` expected _no expected value_ _(none)_
-    - :869 `toHaveCount` expected `1` _(literal)_
-- `the comparison table recomputes real Path and hierarchy traffic` — e2e/claims.spec.ts:874
-    - :879 `toContainText` expected _no expected value_ _(none)_
-    - :896 `toHaveCount` expected `expectedOperations.length` _(expression)_
-    - :903 `toBe` expected `expectedOperations[index]` _(expression)_
-    - :904 `toBe` expected `expectedResults[index]` _(expression)_
-    - :908 `expect` expected _no expected value_ _(none)_
-    - :909 `toBe` expected `pathOneWay` _(expression)_
-    - :910 `toBe` expected `pathOneWay` _(expression)_
-    - :911 `toBe` expected `2 * pathOneWay` _(expression)_
-    - :914 `toBe` expected `2 * fixedHierarchyOneWay` _(expression)_
-    - :929 `toBe` expected `'${expectedLevels} / ${expectedRebuildSlots}'` _(expression)_
-    - :930 `expect` expected _no expected value_ _(none)_
-    - :934 `expect` expected _no expected value_ _(none)_
-    - :935 `expect` expected _no expected value_ _(none)_
-    - :936 `expect` expected _no expected value_ _(none)_
-    - :940 `expect` expected _no expected value_ _(none)_
-    - :941 `expect` expected _no expected value_ _(none)_
+    - :829 `expect` expected _no expected value_ _(none)_
+    - :831 `expect` expected _no expected value_ _(none)_
+    - :834 `toContainText` expected `'PIR hides the requested index under its protocol assumptions.'` _(literal)_
+    - :835 `toContainText` expected `'Differential privacy limits how much one person’s data can change the distribution of a released analysis.'` _(literal)_
+    - :841 `toEqual` expected `[]` _(expression)_
+- `scope copy distinguishes TEE leakage, Ring ORAM, and missing freshness` — e2e/claims.spec.ts:844
+    - :848 `toContainText` expected `'A TEE alone does not automatically hide its access pattern'` _(literal)_
+    - :849 `toContainText` expected `'Obladi'` _(literal)_
+    - :850 `toContainText` expected `'Ring ORAM rather than Path ORAM'` _(literal)_
+    - :851 `toContainText` expected `'no authenticated tree for path completeness or freshness'` _(literal)_
+    - :852 `toContainText` expected `'paper proves an exponential tail for Z=5'` _(literal)_
+    - :853 `toContainText` expected `'reports empirical support for Z=4'` _(literal)_
+    - :854 `toContainText` expected `'perfect access-pattern privacy'` _(literal)_
+- `server-view copy retains the transcript information the server really observes` — e2e/claims.spec.ts:857
+    - :861 `toContainText` expected `'encrypted path reads/writes and their size, order, and timing'` _(literal)_
+    - :862 `toContainText` expected `'receives no logical block ID or logical READ/WRITE label'` _(literal)_
+    - :863 `toContainText` expected `'does not prove that client timing hides the logical operation'` _(literal)_
+    - :864 `toContainText` expected `'Nothing else'` _(literal)_
+- `the caveats link from exhibit 1 crosses to the exhibit that holds them` — e2e/claims.spec.ts:867
+    - :869 `toBeVisible` expected _no expected value_ _(none)_
+    - :870 `toBeHidden` expected _no expected value_ _(none)_
+    - :873 `toBeVisible` expected _no expected value_ _(none)_
+    - :874 `toBeHidden` expected _no expected value_ _(none)_
+    - :875 `toHaveAttribute` expected `'aria-selected', 'true'` _(expression)_
+    - :876 `toBeVisible` expected _no expected value_ _(none)_
+    - :877 `toHaveCount` expected `1` _(literal)_
+- `the comparison table recomputes real Path and hierarchy traffic` — e2e/claims.spec.ts:882
+    - :887 `toContainText` expected _no expected value_ _(none)_
+    - :904 `toHaveCount` expected `expectedOperations.length` _(expression)_
+    - :911 `toBe` expected `expectedOperations[index]` _(expression)_
+    - :912 `toBe` expected `expectedResults[index]` _(expression)_
+    - :916 `expect` expected _no expected value_ _(none)_
+    - :917 `toBe` expected `pathOneWay` _(expression)_
+    - :918 `toBe` expected `pathOneWay` _(expression)_
+    - :919 `toBe` expected `2 * pathOneWay` _(expression)_
+    - :922 `toBe` expected `2 * fixedHierarchyOneWay` _(expression)_
+    - :937 `toBe` expected `'${expectedLevels} / ${expectedRebuildSlots}'` _(expression)_
+    - :938 `expect` expected _no expected value_ _(none)_
     - :942 `expect` expected _no expected value_ _(none)_
     - :943 `expect` expected _no expected value_ _(none)_
-- `the skipped-probe control returns equal data but exposes the cache hit` — e2e/claims.spec.ts:946
-    - :950 `toContainText` expected _no expected value_ _(none)_
-    - :955 `toHaveCount` expected `2` _(literal)_
-    - :956 `toContainText` expected `'DEPTH-CONTROL'` _(literal)_
-    - :957 `toContainText` expected `'DEPTH-CONTROL'` _(literal)_
-    - :958 `toContainText` expected `'5 probes and read 31 lookup slots'` _(literal)_
-    - :959 `toContainText` expected `'stopped after 1 probe and 1 lookup slot'` _(literal)_
-    - :960 `toContainText` expected `'correct plaintext did not imply an oblivious access'` _(literal)_
-- `the hierarchy lesson keeps its finite adaptation and threat-model limits visible` — e2e/claims.spec.ts:963
-    - :967 `toContainText` expected `'about 21.31N server slots'` _(literal)_
-    - :968 `toContainText` expected `'transient O(N) client memory'` _(literal)_
-    - :969 `toContainText` expected `'not a performance benchmark'` _(literal)_
-    - :970 `toContainText` expected `'not a transferred security proof'` _(literal)_
-    - :971 `toContainText` expected `'does not reproduce Alibi\'s combined-stash attack or repair'` _(literal)_
-    - :972 `toContainText` expected `'informational, not process isolation'` _(literal)_
-    - :973 `toContainText` expected `'does not hide timing or termination'` _(literal)_
-    - :974 `toHaveCount` expected `1` _(literal)_
-    - :975 `toHaveCount` expected `1` _(literal)_
-    - :976 `toHaveCount` expected `1` _(literal)_
-    - :993 `toBeVisible` expected _no expected value_ _(none)_
-- `every multi-client refusal is the one the rendered rights table predicts` — e2e/claims.spec.ts:1013
-    - :1021 `toBe` expected `16` _(literal)_
-    - :1025 `toContainText` expected `'released', HEAVY` _(expression)_
-    - :1029 `expect` expected _no expected value_ _(none)_
-    - :1034 `expect` expected _no expected value_ _(none)_
-    - :1041 `toBe` expected _no expected value_ _(none)_
-    - :1051 `toBe` expected _no expected value_ _(none)_
-    - :1057 `toMatch` expected `/AccessDeniedError|EntryVerificationError|EnvelopeAuthError/` _(regex)_
-    - :1060 `expect` expected _no expected value_ _(none)_
-    - :1061 `toEqual` expected `[]` _(expression)_
-- `the shared-key deployment exposes a clinician entry to the billing client` — e2e/claims.spec.ts:1064
-    - :1070 `toContainText` expected `'Three outcomes computed', HEAVY` _(expression)_
-    - :1077 `expect` expected _no expected value_ _(none)_
-    - :1079 `toBe` expected `entry` _(expression)_
-    - :1080 `expect` expected _no expected value_ _(none)_
-    - :1081 `expect` expected _no expected value_ _(none)_
-    - :1088 `toBe` expected `leaves[2]` _(expression)_
-    - :1092 `expect` expected _no expected value_ _(none)_
-    - :1093 `expect` expected _no expected value_ _(none)_
-    - :1095 `expect` expected _no expected value_ _(none)_
-    - :1096 `expect` expected _no expected value_ _(none)_
-    - :1098 `toEqual` expected `[]` _(expression)_
-- `the collusion table’s candidate set always contains the entry it names` — e2e/claims.spec.ts:1101
-    - :1105 `toContainText` expected `'mean candidate set', HEAVY` _(expression)_
-    - :1108 `toBe` expected `8` _(literal)_
-    - :1121 `toBe` expected `candidates.length` _(expression)_
-    - :1123 `expect` expected _no expected value_ _(none)_
-    - :1124 `expect` expected _no expected value_ _(none)_
-    - :1127 `toEqual` expected `[actual]` _(expression)_
+    - :944 `expect` expected _no expected value_ _(none)_
+    - :948 `expect` expected _no expected value_ _(none)_
+    - :949 `expect` expected _no expected value_ _(none)_
+    - :950 `expect` expected _no expected value_ _(none)_
+    - :951 `expect` expected _no expected value_ _(none)_
+- `the skipped-probe control returns equal data but exposes the cache hit` — e2e/claims.spec.ts:954
+    - :958 `toContainText` expected _no expected value_ _(none)_
+    - :963 `toHaveCount` expected `2` _(literal)_
+    - :964 `toContainText` expected `'DEPTH-CONTROL'` _(literal)_
+    - :965 `toContainText` expected `'DEPTH-CONTROL'` _(literal)_
+    - :966 `toContainText` expected `'5 probes and read 31 lookup slots'` _(literal)_
+    - :967 `toContainText` expected `'stopped after 1 probe and 1 lookup slot'` _(literal)_
+    - :968 `toContainText` expected `'correct plaintext did not imply an oblivious access'` _(literal)_
+- `the hierarchy lesson keeps its finite adaptation and threat-model limits visible` — e2e/claims.spec.ts:971
+    - :975 `toContainText` expected `'about 21.31N server slots'` _(literal)_
+    - :976 `toContainText` expected `'transient O(N) client memory'` _(literal)_
+    - :977 `toContainText` expected `'not a performance benchmark'` _(literal)_
+    - :978 `toContainText` expected `'not a transferred security proof'` _(literal)_
+    - :979 `toContainText` expected `'does not reproduce Alibi\'s combined-stash attack or repair'` _(literal)_
+    - :980 `toContainText` expected `'informational, not process isolation'` _(literal)_
+    - :981 `toContainText` expected `'does not hide timing or termination'` _(literal)_
+    - :982 `toHaveCount` expected `1` _(literal)_
+    - :983 `toHaveCount` expected `1` _(literal)_
+    - :984 `toHaveCount` expected `1` _(literal)_
+    - :1001 `toBeVisible` expected _no expected value_ _(none)_
+- `every multi-client refusal is the one the rendered rights table predicts` — e2e/claims.spec.ts:1021
+    - :1029 `toBe` expected `16` _(literal)_
+    - :1033 `toContainText` expected `'released', HEAVY` _(expression)_
+    - :1037 `expect` expected _no expected value_ _(none)_
+    - :1042 `expect` expected _no expected value_ _(none)_
+    - :1049 `toBe` expected _no expected value_ _(none)_
+    - :1059 `toBe` expected _no expected value_ _(none)_
+    - :1065 `toMatch` expected `/AccessDeniedError|EntryVerificationError|EnvelopeAuthError/` _(regex)_
+    - :1068 `expect` expected _no expected value_ _(none)_
+    - :1069 `toEqual` expected `[]` _(expression)_
+- `the shared-key deployment exposes a clinician entry to the billing client` — e2e/claims.spec.ts:1072
+    - :1078 `toContainText` expected `'Three outcomes computed', HEAVY` _(expression)_
+    - :1085 `expect` expected _no expected value_ _(none)_
+    - :1087 `toBe` expected `entry` _(expression)_
+    - :1088 `expect` expected _no expected value_ _(none)_
+    - :1089 `expect` expected _no expected value_ _(none)_
+    - :1096 `toBe` expected `leaves[2]` _(expression)_
+    - :1100 `expect` expected _no expected value_ _(none)_
+    - :1101 `expect` expected _no expected value_ _(none)_
+    - :1103 `expect` expected _no expected value_ _(none)_
+    - :1104 `expect` expected _no expected value_ _(none)_
+    - :1106 `toEqual` expected `[]` _(expression)_
+- `the collusion table’s candidate set always contains the entry it names` — e2e/claims.spec.ts:1109
+    - :1113 `toContainText` expected `'mean candidate set', HEAVY` _(expression)_
+    - :1116 `toBe` expected `8` _(literal)_
+    - :1129 `toBe` expected `candidates.length` _(expression)_
+    - :1131 `expect` expected _no expected value_ _(none)_
     - :1132 `expect` expected _no expected value_ _(none)_
-    - :1136 `toBe` expected `narrowed` _(expression)_
-    - :1137 `toEqual` expected `[]` _(expression)_
-- `the collusion panel states the bound as evidence rather than as a proof` — e2e/claims.spec.ts:1140
-    - :1143 `toContainText` expected `'mean candidate set', HEAVY` _(expression)_
-    - :1145 `toContainText` expected `'evidence consistent with'` _(literal)_
-    - :1146 `toContainText` expected `'not a proof of it'` _(literal)_
-    - :1147 `toContainText` expected `'o(n)'` _(literal)_
-    - :1148 `toContainText` expected `'implements neither'` _(literal)_
-- `every multi-client control behaves as the page says it expects` — e2e/claims.spec.ts:1151
-    - :1155 `toContainText` expected `'controls', HEAVY` _(expression)_
-    - :1158 `toBe` expected `12` _(literal)_
-    - :1161 `toBe` expected _no expected value_ _(none)_
-    - :1166 `toContainText` expected _no expected value_ _(none)_
-    - :1172 `toContainText` expected `'EnvelopeAuthError'` _(literal)_
-    - :1173 `toContainText` expected `'EntryVerificationError'` _(literal)_
-    - :1174 `toContainText` expected `'StaleEntryError'` _(literal)_
-    - :1175 `toContainText` expected `'ConcurrencyRefusedError'` _(literal)_
-    - :1176 `toContainText` expected `'AccessDeniedError'` _(literal)_
-    - :1177 `toEqual` expected `[]` _(expression)_
-- `the server view and the omniscient view are different panels with different content` — e2e/claims.spec.ts:1180
-    - :1185 `toContainText` expected `'controls', HEAVY` _(expression)_
-    - :1192 `toMatch` expected `/path:read:\d+/` _(regex)_
-    - :1193 `expect` expected _no expected value_ _(none)_
-    - :1194 `expect` expected _no expected value_ _(none)_
-    - :1195 `expect` expected _no expected value_ _(none)_
-    - :1200 `toMatch` expected `/^(?:(?:log|state|path|stash):(?:read|write):\d+\|?)+$/` _(regex)_
-    - :1210 `expect` expected _no expected value_ _(none)_
-    - :1211 `toBe` expected `reads` _(expression)_
-    - :1212 `toBe` expected `writes` _(expression)_
-    - :1215 `toMatch` expected `/(Clinician|Billing|Contractor) (read|write) entry \d+ via leaf \d+/` _(regex)_
-    - :1216 `toMatch` expected `/(Clinician|Billing|Contractor) (read|write) entry \d+ via leaf/` _(regex)_
-    - :1217 `expect` expected _no expected value_ _(none)_
-- `starting one multi-client scenario retires the others` — e2e/claims.spec.ts:1220
-    - :1223 `toContainText` expected `'released', HEAVY` _(expression)_
+    - :1135 `toEqual` expected `[actual]` _(expression)_
+    - :1140 `expect` expected _no expected value_ _(none)_
+    - :1144 `toBe` expected `narrowed` _(expression)_
+    - :1145 `toEqual` expected `[]` _(expression)_
+- `the collusion panel states the bound as evidence rather than as a proof` — e2e/claims.spec.ts:1148
+    - :1151 `toContainText` expected `'mean candidate set', HEAVY` _(expression)_
+    - :1153 `toContainText` expected `'evidence consistent with'` _(literal)_
+    - :1154 `toContainText` expected `'not a proof of it'` _(literal)_
+    - :1155 `toContainText` expected `'o(n)'` _(literal)_
+    - :1156 `toContainText` expected `'implements neither'` _(literal)_
+- `every multi-client control behaves as the page says it expects` — e2e/claims.spec.ts:1159
+    - :1163 `toContainText` expected `'controls', HEAVY` _(expression)_
+    - :1166 `toBe` expected `12` _(literal)_
+    - :1169 `toBe` expected _no expected value_ _(none)_
+    - :1174 `toContainText` expected _no expected value_ _(none)_
+    - :1180 `toContainText` expected `'EnvelopeAuthError'` _(literal)_
+    - :1181 `toContainText` expected `'EntryVerificationError'` _(literal)_
+    - :1182 `toContainText` expected `'StaleEntryError'` _(literal)_
+    - :1183 `toContainText` expected `'ConcurrencyRefusedError'` _(literal)_
+    - :1184 `toContainText` expected `'AccessDeniedError'` _(literal)_
+    - :1185 `toEqual` expected `[]` _(expression)_
+- `the server view and the omniscient view are different panels with different content` — e2e/claims.spec.ts:1188
+    - :1193 `toContainText` expected `'controls', HEAVY` _(expression)_
+    - :1200 `toMatch` expected `/path:read:\d+/` _(regex)_
+    - :1201 `expect` expected _no expected value_ _(none)_
+    - :1202 `expect` expected _no expected value_ _(none)_
+    - :1203 `expect` expected _no expected value_ _(none)_
+    - :1208 `toMatch` expected `/^(?:(?:log|state|path|stash):(?:read|write):\d+\|?)+$/` _(regex)_
+    - :1218 `expect` expected _no expected value_ _(none)_
+    - :1219 `toBe` expected `reads` _(expression)_
+    - :1220 `toBe` expected `writes` _(expression)_
+    - :1223 `toMatch` expected `/(Clinician|Billing|Contractor) (read|write) entry \d+ via leaf \d+/` _(regex)_
+    - :1224 `toMatch` expected `/(Clinician|Billing|Contractor) (read|write) entry \d+ via leaf/` _(regex)_
     - :1225 `expect` expected _no expected value_ _(none)_
-    - :1228 `toContainText` expected `'controls', HEAVY` _(expression)_
-    - :1232 `toContainText` expected `'Retired'` _(literal)_
-    - :1233 `toContainText` expected `'Retired'` _(literal)_
-    - :1234 `toHaveCount` expected `1` _(literal)_
-    - :1235 `toContainText` expected `'AccessDeniedError'` _(literal)_
-- `the multi-client lesson keeps its actors, collusion model and non-claims visible` — e2e/claims.spec.ts:1238
-    - :1244 `toContainText` expected `'Data owner'` _(literal)_
-    - :1245 `toContainText` expected `'honest by assumption'` _(literal)_
-    - :1246 `toContainText` expected `'No coordinator and no key service'` _(literal)_
-    - :1248 `toContainText` expected `'Client ↔ client'` _(literal)_
-    - :1249 `toContainText` expected `'Client ↔ server'` _(literal)_
-    - :1250 `toContainText` expected `'Server → client'` _(literal)_
-    - :1252 `toContainText` expected `'Secrecy — claimed'` _(literal)_
-    - :1253 `toContainText` expected `'Tamper resistance — claimed'` _(literal)_
-    - :1254 `toContainText` expected `'Accountable integrity — claimed'` _(literal)_
-    - :1259 `toContainText` expected `'Write-prevention integrity — outside this demo'` _(literal)_
-    - :1260 `toContainText` expected `'An unauthorized update can land on the server'` _(literal)_
-    - :1261 `toContainText` expected `'honest readers reject it'` _(literal)_
-    - :1262 `toContainText` expected `/(?<!Accountable )integrity — claimed/i` _(regex)_
-    - :1263 `toContainText` expected `'Anonymity — NOT claimed'` _(literal)_
-    - :1264 `toContainText` expected `'Concurrency or linearizability — refused outright'` _(literal)_
-    - :1265 `toContainText` expected `'Freshness / rollback resistance'` _(literal)_
-    - :1266 `toContainText` expected `'A first-contact client cannot detect the same rollback'` _(literal)_
-    - :1267 `toContainText` expected `'The lower bound is on server work. Communication can still be sublinear.'` _(literal)_
-    - :1268 `toContainText` expected `'five of thirty-one buckets on one path, which is a count for this configuration'` _(literal)_
-    - :1273 `toEqual` expected `[]` _(expression)_
-    - :1275 `toContainText` expected `'key-exposure-free'` _(literal)_
-    - :1276 `toContainText` expected `'oblivious gossiping protocol'` _(literal)_
-    - :1277 `toContainText` expected `'informational'` _(literal)_
-    - :1278 `toContainText` expected `'docs/multi-client-design.md'` _(literal)_
-    - :1280 `toHaveCount` expected `1` _(literal)_
-    - :1281 `toHaveCount` expected `1` _(literal)_
-    - :1282 `toHaveCount` expected `1` _(literal)_
-    - :1283 `toHaveCount` expected `1` _(literal)_
-    - :1284 `toHaveCount` expected `1` _(literal)_
-- `multi-client lesson separates private write prevention from later detection` — e2e/claims.spec.ts:1287
-    - :1292 `toContainText` expected `'before accepting the write'` _(literal)_
-    - :1293 `toContainText` expected `'without revealing the entry index'` _(literal)_
-    - :1294 `toContainText` expected `'after storage'` _(literal)_
-    - :1295 `toBeVisible` expected _no expected value_ _(none)_
-    - :1296 `toBeVisible` expected _no expected value_ _(none)_
-    - :1297 `toHaveText` expected `'Not yet run.'` _(literal)_
-    - :1298 `toHaveText` expected `'Not yet run.'` _(literal)_
-    - :1301 `toEqual` expected `[]` _(expression)_
+- `starting one multi-client scenario retires the others` — e2e/claims.spec.ts:1228
+    - :1231 `toContainText` expected `'released', HEAVY` _(expression)_
+    - :1233 `expect` expected _no expected value_ _(none)_
+    - :1236 `toContainText` expected `'controls', HEAVY` _(expression)_
+    - :1240 `toContainText` expected `'Retired'` _(literal)_
+    - :1241 `toContainText` expected `'Retired'` _(literal)_
+    - :1242 `toHaveCount` expected `1` _(literal)_
+    - :1243 `toContainText` expected `'AccessDeniedError'` _(literal)_
+- `the multi-client lesson keeps its actors, collusion model and non-claims visible` — e2e/claims.spec.ts:1246
+    - :1252 `toContainText` expected `'Data owner'` _(literal)_
+    - :1253 `toContainText` expected `'honest by assumption'` _(literal)_
+    - :1254 `toContainText` expected `'No coordinator and no key service'` _(literal)_
+    - :1256 `toContainText` expected `'Client ↔ client'` _(literal)_
+    - :1257 `toContainText` expected `'Client ↔ server'` _(literal)_
+    - :1258 `toContainText` expected `'Server → client'` _(literal)_
+    - :1260 `toContainText` expected `'Secrecy — claimed'` _(literal)_
+    - :1261 `toContainText` expected `'Tamper resistance — claimed'` _(literal)_
+    - :1262 `toContainText` expected `'Accountable integrity — claimed'` _(literal)_
+    - :1267 `toContainText` expected `'Write-prevention integrity — outside this demo'` _(literal)_
+    - :1268 `toContainText` expected `'An unauthorized update can land on the server'` _(literal)_
+    - :1269 `toContainText` expected `'honest readers reject it'` _(literal)_
+    - :1270 `toContainText` expected `/(?<!Accountable )integrity — claimed/i` _(regex)_
+    - :1271 `toContainText` expected `'Anonymity — NOT claimed'` _(literal)_
+    - :1272 `toContainText` expected `'Concurrency or linearizability — refused outright'` _(literal)_
+    - :1273 `toContainText` expected `'Freshness / rollback resistance'` _(literal)_
+    - :1274 `toContainText` expected `'A first-contact client cannot detect the same rollback'` _(literal)_
+    - :1275 `toContainText` expected `'The lower bound is on server work. Communication can still be sublinear.'` _(literal)_
+    - :1276 `toContainText` expected `'five of thirty-one buckets on one path, which is a count for this configuration'` _(literal)_
+    - :1281 `toEqual` expected `[]` _(expression)_
+    - :1283 `toContainText` expected `'key-exposure-free'` _(literal)_
+    - :1284 `toContainText` expected `'oblivious gossiping protocol'` _(literal)_
+    - :1285 `toContainText` expected `'informational'` _(literal)_
+    - :1286 `toContainText` expected `'docs/multi-client-design.md'` _(literal)_
+    - :1288 `toHaveCount` expected `1` _(literal)_
+    - :1289 `toHaveCount` expected `1` _(literal)_
+    - :1290 `toHaveCount` expected `1` _(literal)_
+    - :1291 `toHaveCount` expected `1` _(literal)_
+    - :1292 `toHaveCount` expected `1` _(literal)_
+- `multi-client lesson separates private write prevention from later detection` — e2e/claims.spec.ts:1295
+    - :1300 `toContainText` expected `'before accepting the write'` _(literal)_
+    - :1301 `toContainText` expected `'without revealing the entry index'` _(literal)_
+    - :1302 `toContainText` expected `'after storage'` _(literal)_
+    - :1303 `toBeVisible` expected _no expected value_ _(none)_
+    - :1304 `toBeVisible` expected _no expected value_ _(none)_
+    - :1305 `toHaveText` expected `'Not yet run.'` _(literal)_
+    - :1306 `toHaveText` expected `'Not yet run.'` _(literal)_
+    - :1309 `toEqual` expected `[]` _(expression)_
 
 **Mutation records** (3 file(s)):
 
@@ -2967,7 +2971,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-shelf-oracle/blob/HE
 - **slug**: `crypto-lab-sphinx-mix`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-sphinx-mix
 - **live**: https://systemslibrarian.github.io/crypto-lab-sphinx-mix/
-- **commit_sha**: `249a6a0ac5a3401a155e6562d2e015855abb9d54` (the commit these bytes were read from)
+- **commit_sha**: `a1cec8e4528bb1f5434e071c2f366fa56709770b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY  ·  **level**: advanced  ·  **--accent**: #a58cff
 - **MISSING FIELDS**: verification
@@ -3252,186 +3256,186 @@ packet would be dropped behind it as a replay. That is a o
     - :595 `toHaveText` expected _no expected value_ _(none)_
     - :603 `toBe` expected `injected` _(expression)_
 - `retirement: changing the path length clears the stale filler figure` — e2e/claims.spec.ts:606
-    - :620 `toBe` expected `two` _(expression)_
-    - :621 `toBe` expected `2 * 4 * KAPPA` _(expression)_
-    - :622 `toHaveCount` expected `0` _(literal)_
-    - :623 `toContainText` expected `'5 hops'` _(literal)_
-    - :624 `toContainText` expected `'2 hops'` _(literal)_
-    - :625 `expect` expected _no expected value_ _(none)_
-    - :628 `expect` expected _no expected value_ _(none)_
-    - :629 `expect` expected _no expected value_ _(none)_
-    - :632 `toEqual` expected `[]` _(expression)_
-- `no-op guard: re-selecting the same path length does not retire a fresh result` — e2e/claims.spec.ts:635
-    - :644 `toBe` expected `before` _(expression)_
-    - :645 `toContainText` expected `'4 hops'` _(literal)_
-- `the honest-scoping notice says what is real and what is simulated` — e2e/claims.spec.ts:648
-    - :651 `expect` expected _no expected value_ _(none)_
-    - :652 `toMatch` expected `/What is real/` _(regex)_
-    - :653 `toMatch` expected `/What is simulated/` _(regex)_
-    - :654 `expect` expected _no expected value_ _(none)_
-    - :655 `expect` expected _no expected value_ _(none)_
-    - :656 `toMatch` expected `/nothing here is constant-time/i` _(regex)_
-- `the parameters panel and the length act agree on kappa and r` — e2e/claims.spec.ts:659
-    - :663 `expect` expected _no expected value_ _(none)_
-    - :664 `expect` expected _no expected value_ _(none)_
+    - :622 `toBe` expected `two` _(expression)_
+    - :623 `toBe` expected `2 * 4 * KAPPA` _(expression)_
+    - :624 `toHaveCount` expected `0` _(literal)_
+    - :625 `toContainText` expected `'5 hops'` _(literal)_
+    - :626 `toContainText` expected `'2 hops'` _(literal)_
+    - :627 `expect` expected _no expected value_ _(none)_
+    - :630 `expect` expected _no expected value_ _(none)_
+    - :631 `expect` expected _no expected value_ _(none)_
+    - :634 `toEqual` expected `[]` _(expression)_
+- `no-op guard: re-selecting the same path length does not retire a fresh result` — e2e/claims.spec.ts:637
+    - :646 `toBe` expected `before` _(expression)_
+    - :647 `toContainText` expected `'4 hops'` _(literal)_
+- `the honest-scoping notice says what is real and what is simulated` — e2e/claims.spec.ts:650
+    - :653 `expect` expected _no expected value_ _(none)_
+    - :654 `toMatch` expected `/What is real/` _(regex)_
+    - :655 `toMatch` expected `/What is simulated/` _(regex)_
+    - :656 `expect` expected _no expected value_ _(none)_
+    - :657 `expect` expected _no expected value_ _(none)_
+    - :658 `toMatch` expected `/nothing here is constant-time/i` _(regex)_
+- `the parameters panel and the length act agree on kappa and r` — e2e/claims.spec.ts:661
     - :665 `expect` expected _no expected value_ _(none)_
     - :666 `expect` expected _no expected value_ _(none)_
     - :667 `expect` expected _no expected value_ _(none)_
-    - :673 `toBe` expected `KAPPA` _(expression)_
-    - :674 `toBe` expected `packet` _(expression)_
-    - :676 `toBe` expected `32 + (2 * r + 1) * kappa + kappa` _(expression)_
-    - :680 `toBe` expected `r` _(expression)_
-    - :682 `toBe` expected `header` _(expression)_
-- `no act denies the padding leak, and act 3 names it` — e2e/claims.spec.ts:695
-    - :707 `toMatch` expected `/no way to tell/i` _(regex)_
-    - :708 `toMatch` expected `/cannot tell (which|where|the padding)/i` _(regex)_
-    - :714 `toMatch` expected `/uses the original paper's zero-padding rule in this panel/` _(regex)_
-    - :715 `toMatch` expected `/zero-padding boundary can reveal the route length to the exit/` _(regex)_
-    - :716 `expect` expected _no expected value_ _(none)_
-    - :720 `toMatch` expected `/With zero padding the exit learns the path length/` _(regex)_
-    - :721 `toMatch` expected `/exit may learn/` _(regex)_
-- `zero padding: the exit’s path length is the one on the control, for every length, from the bytes on screen` — e2e/claims.spec.ts:730
-    - :733 `toHaveValue` expected `'zero'` _(literal)_
-    - :736 `toHaveCount` expected `nu` _(expression)_
-    - :738 `toBe` expected `(2 * MAX_HOPS + 1) * KAPPA` _(expression)_
-    - :745 `toBe` expected `1` _(literal)_
-    - :747 `toBe` expected `nu` _(expression)_
-    - :749 `toBe` expected `true` _(expression)_
-    - :752 `toBe` expected `run` _(expression)_
-    - :753 `toBe` expected `blocks` _(expression)_
-    - :754 `toBe` expected `nu` _(expression)_
-    - :755 `toBe` expected `nu` _(expression)_
-    - :759 `toBe` expected `block.length` _(expression)_
-    - :760 `expect` expected _no expected value_ _(none)_
-    - :762 `toContainText` expected `'padding: ${nu}.'` _(expression)_
-    - :763 `toContainText` expected `'Delivered'` _(literal)_
-- `random padding: the run is gone, the page claims no reading, and the packet is still delivered` — e2e/claims.spec.ts:767
-    - :773 `toHaveCount` expected `nu` _(expression)_
-    - :778 `expect` expected _no expected value_ _(none)_
-    - :780 `toBe` expected `run` _(expression)_
-    - :781 `toMatch` expected `/Exit computes\s*no run to read/` _(regex)_
-    - :782 `toMatch` expected `/Padding\s*\d+ bytes of random bytes/` _(regex)_
-    - :783 `toHaveCount` expected `0` _(literal)_
-    - :784 `toContainText` expected `'Delivered'` _(literal)_
-    - :785 `toContainText` expected `'No run to count'` _(literal)_
-    - :789 `toContainText` expected `'padding: ${MAX_HOPS}.'` _(expression)_
-- `the “partially” disclosure gives the paper’s real reason, not the tagging one` — e2e/claims.spec.ts:801
-    - :806 `expect` expected _no expected value_ _(none)_
-    - :807 `expect` expected _no expected value_ _(none)_
-    - :808 `toMatch` expected `/says\s*[“"]partially[”"]\s*for that reason/` _(regex)_
+    - :668 `expect` expected _no expected value_ _(none)_
+    - :669 `expect` expected _no expected value_ _(none)_
+    - :675 `toBe` expected `KAPPA` _(expression)_
+    - :676 `toBe` expected `packet` _(expression)_
+    - :678 `toBe` expected `32 + (2 * r + 1) * kappa + kappa` _(expression)_
+    - :682 `toBe` expected `r` _(expression)_
+    - :684 `toBe` expected `header` _(expression)_
+- `no act denies the padding leak, and act 3 names it` — e2e/claims.spec.ts:697
+    - :709 `toMatch` expected `/no way to tell/i` _(regex)_
+    - :710 `toMatch` expected `/cannot tell (which|where|the padding)/i` _(regex)_
+    - :716 `toMatch` expected `/uses the original paper's zero-padding rule in this panel/` _(regex)_
+    - :717 `toMatch` expected `/zero-padding boundary can reveal the route length to the exit/` _(regex)_
+    - :718 `expect` expected _no expected value_ _(none)_
+    - :722 `toMatch` expected `/With zero padding the exit learns the path length/` _(regex)_
+    - :723 `toMatch` expected `/exit may learn/` _(regex)_
+- `zero padding: the exit’s path length is the one on the control, for every length, from the bytes on screen` — e2e/claims.spec.ts:732
+    - :735 `toHaveValue` expected `'zero'` _(literal)_
+    - :738 `toHaveCount` expected `nu` _(expression)_
+    - :740 `toBe` expected `(2 * MAX_HOPS + 1) * KAPPA` _(expression)_
+    - :747 `toBe` expected `1` _(literal)_
+    - :749 `toBe` expected `nu` _(expression)_
+    - :751 `toBe` expected `true` _(expression)_
+    - :754 `toBe` expected `run` _(expression)_
+    - :755 `toBe` expected `blocks` _(expression)_
+    - :756 `toBe` expected `nu` _(expression)_
+    - :757 `toBe` expected `nu` _(expression)_
+    - :761 `toBe` expected `block.length` _(expression)_
+    - :762 `expect` expected _no expected value_ _(none)_
+    - :764 `toContainText` expected `'padding: ${nu}.'` _(expression)_
+    - :765 `toContainText` expected `'Delivered'` _(literal)_
+- `random padding: the run is gone, the page claims no reading, and the packet is still delivered` — e2e/claims.spec.ts:769
+    - :775 `toHaveCount` expected `nu` _(expression)_
+    - :780 `expect` expected _no expected value_ _(none)_
+    - :782 `toBe` expected `run` _(expression)_
+    - :783 `toMatch` expected `/Exit computes\s*no run to read/` _(regex)_
+    - :784 `toMatch` expected `/Padding\s*\d+ bytes of random bytes/` _(regex)_
+    - :785 `toHaveCount` expected `0` _(literal)_
+    - :786 `toContainText` expected `'Delivered'` _(literal)_
+    - :787 `toContainText` expected `'No run to count'` _(literal)_
+    - :791 `toContainText` expected `'padding: ${MAX_HOPS}.'` _(expression)_
+- `the “partially” disclosure gives the paper’s real reason, not the tagging one` — e2e/claims.spec.ts:803
+    - :808 `expect` expected _no expected value_ _(none)_
     - :809 `expect` expected _no expected value_ _(none)_
-- `many packets: every length recovered under zero padding, chance under random, all delivered` — e2e/claims.spec.ts:812
-    - :816 `toBeVisible` expected `{ timeout: 120_000 }` _(expression)_
-    - :819 `toHaveLength` expected `MAX_HOPS + 1` _(expression)_
-    - :825 `expect` expected _no expected value_ _(none)_
-    - :827 `toBe` expected `perRow` _(expression)_
+    - :810 `toMatch` expected `/says\s*[“"]partially[”"]\s*for that reason/` _(regex)_
+    - :811 `expect` expected _no expected value_ _(none)_
+- `many packets: every length recovered under zero padding, chance under random, all delivered` — e2e/claims.spec.ts:814
+    - :818 `toBeVisible` expected `{ timeout: 120_000 }` _(expression)_
+    - :821 `toHaveLength` expected `MAX_HOPS + 1` _(expression)_
+    - :827 `expect` expected _no expected value_ _(none)_
     - :829 `toBe` expected `perRow` _(expression)_
-    - :836 `toBe` expected `zeroSum` _(expression)_
-    - :837 `toBe` expected `randomSum` _(expression)_
-    - :838 `toBe` expected `total` _(expression)_
-    - :839 `toBe` expected `total` _(expression)_
-    - :845 `expect` expected _no expected value_ _(none)_
-    - :846 `expect` expected _no expected value_ _(none)_
-    - :849 `toBe` expected `total` _(expression)_
-    - :850 `toBe` expected `total` _(expression)_
-    - :851 `toBeCloseTo` expected _no expected value_ _(none)_
-    - :855 `toBeCloseTo` expected `total * p, 1` _(expression)_
-    - :856 `toBeCloseTo` expected `sigma, 2` _(expression)_
-- `a marked payload: exactly one arrival fails its check and it is the sender on the control` — e2e/claims.spec.ts:859
-    - :865 `toContainText` expected `'it is ${sender}’s'` _(expression)_
-    - :867 `toHaveLength` expected `3` _(literal)_
-    - :870 `toHaveLength` expected `1` _(literal)_
-    - :871 `toHaveLength` expected `1` _(literal)_
-    - :872 `toBe` expected `marked[0]` _(expression)_
-    - :873 `expect` expected _no expected value_ _(none)_
-    - :875 `toMatch` expected `/all 3/` _(regex)_
-    - :876 `toHaveLength` expected `2` _(literal)_
-- `a closed disclosure really is hidden — the [hidden] cascade probe` — e2e/claims.spec.ts:880
-    - :899 `toEqual` expected `[]` _(expression)_
-- `research boundary is visible in the rendered lesson` — e2e/claims.spec.ts:903
-    - :905 `toContainText` expected `'diffusion/format diagnostics only'` _(literal)_
-- `a fresh Peel sample preserves the tags recorded in Replay` — e2e/claims.spec.ts:908
-    - :912 `toContainText` expected `'remembering 1 shared-secret tag'` _(literal)_
-    - :920 `toContainText` expected `'remembering 1 shared-secret tag'` _(literal)_
-    - :922 `toContainText` expected `'remembering 2 shared-secret tags'` _(literal)_
-- `a separate timing run preserves the Replay panel cache` — e2e/claims.spec.ts:925
-    - :928 `toBeEnabled` expected _no expected value_ _(none)_
-    - :936 `toContainText` expected `'remembering ${startingCount + 3} shared-secret tags'` _(expression)_
-    - :943 `toBeVisible` expected _no expected value_ _(none)_
-    - :947 `toContainText` expected `'remembering ${startingCount + 3} shared-secret tags'` _(expression)_
-    - :949 `toContainText` expected `'remembering ${startingCount + 4} shared-secret tags'` _(expression)_
-- `the exit recognises its role and the length panel identifies what a rebuild changes` — e2e/claims.spec.ts:952
-    - :961 `toContainText` expected `'An exit sees END and the delivery identifier'` _(literal)_
-    - :962 `toContainText` expected `'checks each relay’s replay cache without recording new tags'` _(literal)_
-    - :965 `toHaveAttribute` expected `'role', 'status'` _(expression)_
-    - :966 `toHaveAttribute` expected `'role', 'status'` _(expression)_
-    - :969 `toHaveText` expected `/^[0-9a-f]{32}$/, { timeout: 3000 }` _(expression)_
-    - :971 `toHaveText` expected `'meet at the docks'` _(literal)_
-    - :973 `toContainText` expected `'END — this mix is the exit'` _(literal)_
-    - :974 `toContainText` expected `'Routing completed at the exit'` _(literal)_
-    - :975 `toContainText` expected `'meet at the docks'` _(literal)_
-    - :976 `toHaveText` expected `firstId` _(expression)_
-    - :977 `toBeVisible` expected _no expected value_ _(none)_
-    - :978 `toHaveText` expected `'Hop 3 / 3: Mix C delivered the sample. The identifier and 17 message bytes match.'` _(literal)_
-    - :979 `toContainText` expected `'END is a routing instruction.'` _(literal)_
-    - :980 `toContainText` expected `'1024 bytes, a 16-byte zero prefix, and a declared message length of at most 1006 bytes'` _(literal)_
-    - :981 `toContainText` expected `'They do not authenticate the message.'` _(literal)_
-    - :984 `toEqual` expected `[]` _(expression)_
-    - :986 `toHaveText` expected `'At the sender — no hop taken yet'` _(literal)_
-    - :987 `toContainText` expected `'Recovered message'` _(literal)_
-    - :988 `toContainText` expected `'message bytes match this sample'` _(literal)_
-    - :989 `toHaveText` expected `firstId` _(expression)_
-    - :991 `expect` expected _no expected value_ _(none)_
-    - :992 `toContainText` expected `'keeps the relay keys for this page session'` _(literal)_
-- `timing actions retain keyboard focus while a run is busy` — e2e/claims.spec.ts:995
-    - :1003 `toBeEnabled` expected _no expected value_ _(none)_
-    - :1010 `toContainText` expected `'Building real Sphinx packets'` _(literal)_
-    - :1011 `expect` expected _no expected value_ _(none)_
-    - :1012 `toBeDisabled` expected _no expected value_ _(none)_
-    - :1016 `expect` expected _no expected value_ _(none)_
-    - :1017 `toBeDisabled` expected _no expected value_ _(none)_
-    - :1019 `toHaveValue` expected `'1'` _(literal)_
-    - :1020 `toHaveValue` expected `'2'` _(literal)_
-    - :1021 `toHaveValue` expected `'8'` _(literal)_
-    - :1022 `toHaveCount` expected `0` _(literal)_
-    - :1024 `toBeVisible` expected _no expected value_ _(none)_
-    - :1025 `expect` expected _no expected value_ _(none)_
-    - :1026 `toBeEnabled` expected _no expected value_ _(none)_
-    - :1027 `toBeEnabled` expected _no expected value_ _(none)_
-    - :1030 `toEqual` expected `[]` _(expression)_
-- `timing results retire on edit and empty delivery has no entropy verdict` — e2e/claims.spec.ts:1033
-    - :1039 `toBeVisible` expected _no expected value_ _(none)_
-    - :1040 `toContainText` expected `'SENDER CERTAIN FOR EVERY DELIVERY'` _(literal)_
-    - :1042 `toContainText` expected `'2 of 2 packets'` _(literal)_
-    - :1046 `toHaveCount` expected `0` _(literal)_
-    - :1047 `toContainText` expected `'Settings changed'` _(literal)_
-    - :1049 `toContainText` expected `'No packets delivered'` _(literal)_
-    - :1050 `toContainText` expected `'0 of 2 packets'` _(literal)_
-    - :1051 `toContainText` expected `'No delivered packet was available for an entropy calculation'` _(literal)_
-    - :1052 `toHaveCount` expected `0` _(literal)_
-    - :1055 `toEqual` expected `[]` _(expression)_
-    - :1059 `toBeVisible` expected _no expected value_ _(none)_
-    - :1060 `toContainText` expected `'2 of 2 packets'` _(literal)_
-    - :1061 `toContainText` expected `'Effective size (2^H)'` _(literal)_
-- `timing evidence separates simulator labels from modeled uncertainty and missing deliveries` — e2e/claims.spec.ts:1064
-    - :1070 `toBeVisible` expected _no expected value_ _(none)_
-    - :1071 `toHaveText` expected _no expected value_ _(none)_
-    - :1074 `toContainText` expected `'simulator annotation'` _(literal)_
-    - :1075 `toContainText` expected `'summarize the modeled observer’s uncertainty'` _(literal)_
-    - :1077 `toBe` expected `2` _(literal)_
-    - :1078 `toHaveCount` expected `packets` _(expression)_
-    - :1081 `toBe` expected `0` _(literal)_
-    - :1082 `toBe` expected `1` _(literal)_
-    - :1086 `toEqual` expected `[]` _(expression)_
-    - :1089 `toHaveCount` expected `0` _(literal)_
-    - :1091 `toBeVisible` expected _no expected value_ _(none)_
-    - :1092 `toContainText` expected `'0 of 2 packets'` _(literal)_
-    - :1093 `toHaveText` expected _no expected value_ _(none)_
-    - :1096 `toHaveCount` expected `0` _(literal)_
-    - :1101 `toContainText` expected `'6 of 6 packets'` _(literal)_
-    - :1102 `toHaveCount` expected `4` _(literal)_
-    - :1103 `toContainText` expected `'SENDER CERTAIN FOR EVERY DELIVERY'` _(literal)_
-    - :1104 `toContainText` expected `'leaves open which of that person’s messages'` _(literal)_
+    - :831 `toBe` expected `perRow` _(expression)_
+    - :838 `toBe` expected `zeroSum` _(expression)_
+    - :839 `toBe` expected `randomSum` _(expression)_
+    - :840 `toBe` expected `total` _(expression)_
+    - :841 `toBe` expected `total` _(expression)_
+    - :847 `expect` expected _no expected value_ _(none)_
+    - :848 `expect` expected _no expected value_ _(none)_
+    - :851 `toBe` expected `total` _(expression)_
+    - :852 `toBe` expected `total` _(expression)_
+    - :853 `toBeCloseTo` expected _no expected value_ _(none)_
+    - :857 `toBeCloseTo` expected `total * p, 1` _(expression)_
+    - :858 `toBeCloseTo` expected `sigma, 2` _(expression)_
+- `a marked payload: exactly one arrival fails its check and it is the sender on the control` — e2e/claims.spec.ts:861
+    - :867 `toContainText` expected `'it is ${sender}’s'` _(expression)_
+    - :869 `toHaveLength` expected `3` _(literal)_
+    - :872 `toHaveLength` expected `1` _(literal)_
+    - :873 `toHaveLength` expected `1` _(literal)_
+    - :874 `toBe` expected `marked[0]` _(expression)_
+    - :875 `expect` expected _no expected value_ _(none)_
+    - :877 `toMatch` expected `/all 3/` _(regex)_
+    - :878 `toHaveLength` expected `2` _(literal)_
+- `a closed disclosure really is hidden — the [hidden] cascade probe` — e2e/claims.spec.ts:882
+    - :901 `toEqual` expected `[]` _(expression)_
+- `research boundary is visible in the rendered lesson` — e2e/claims.spec.ts:905
+    - :907 `toContainText` expected `'diffusion/format diagnostics only'` _(literal)_
+- `a fresh Peel sample preserves the tags recorded in Replay` — e2e/claims.spec.ts:910
+    - :914 `toContainText` expected `'remembering 1 shared-secret tag'` _(literal)_
+    - :922 `toContainText` expected `'remembering 1 shared-secret tag'` _(literal)_
+    - :924 `toContainText` expected `'remembering 2 shared-secret tags'` _(literal)_
+- `a separate timing run preserves the Replay panel cache` — e2e/claims.spec.ts:927
+    - :930 `toBeEnabled` expected _no expected value_ _(none)_
+    - :938 `toContainText` expected `'remembering ${startingCount + 3} shared-secret tags'` _(expression)_
+    - :945 `toBeVisible` expected _no expected value_ _(none)_
+    - :949 `toContainText` expected `'remembering ${startingCount + 3} shared-secret tags'` _(expression)_
+    - :951 `toContainText` expected `'remembering ${startingCount + 4} shared-secret tags'` _(expression)_
+- `the exit recognises its role and the length panel identifies what a rebuild changes` — e2e/claims.spec.ts:954
+    - :963 `toContainText` expected `'An exit sees END and the delivery identifier'` _(literal)_
+    - :964 `toContainText` expected `'checks each relay’s replay cache without recording new tags'` _(literal)_
+    - :967 `toHaveAttribute` expected `'role', 'status'` _(expression)_
+    - :968 `toHaveAttribute` expected `'role', 'status'` _(expression)_
+    - :971 `toHaveText` expected `/^[0-9a-f]{32}$/, { timeout: 3000 }` _(expression)_
+    - :973 `toHaveText` expected `'meet at the docks'` _(literal)_
+    - :975 `toContainText` expected `'END — this mix is the exit'` _(literal)_
+    - :976 `toContainText` expected `'Routing completed at the exit'` _(literal)_
+    - :977 `toContainText` expected `'meet at the docks'` _(literal)_
+    - :978 `toHaveText` expected `firstId` _(expression)_
+    - :979 `toBeVisible` expected _no expected value_ _(none)_
+    - :980 `toHaveText` expected `'Hop 3 / 3: Mix C delivered the sample. The identifier and 17 message bytes match.'` _(literal)_
+    - :981 `toContainText` expected `'END is a routing instruction.'` _(literal)_
+    - :982 `toContainText` expected `'1024 bytes, a 16-byte zero prefix, and a declared message length of at most 1006 bytes'` _(literal)_
+    - :983 `toContainText` expected `'They do not authenticate the message.'` _(literal)_
+    - :986 `toEqual` expected `[]` _(expression)_
+    - :988 `toHaveText` expected `'At the sender — no hop taken yet'` _(literal)_
+    - :989 `toContainText` expected `'Recovered message'` _(literal)_
+    - :990 `toContainText` expected `'message bytes match this sample'` _(literal)_
+    - :991 `toHaveText` expected `firstId` _(expression)_
+    - :993 `expect` expected _no expected value_ _(none)_
+    - :994 `toContainText` expected `'keeps the relay keys for this page session'` _(literal)_
+- `timing actions retain keyboard focus while a run is busy` — e2e/claims.spec.ts:997
+    - :1005 `toBeEnabled` expected _no expected value_ _(none)_
+    - :1012 `toContainText` expected `'Building real Sphinx packets'` _(literal)_
+    - :1013 `expect` expected _no expected value_ _(none)_
+    - :1014 `toBeDisabled` expected _no expected value_ _(none)_
+    - :1018 `expect` expected _no expected value_ _(none)_
+    - :1019 `toBeDisabled` expected _no expected value_ _(none)_
+    - :1021 `toHaveValue` expected `'1'` _(literal)_
+    - :1022 `toHaveValue` expected `'2'` _(literal)_
+    - :1023 `toHaveValue` expected `'8'` _(literal)_
+    - :1024 `toHaveCount` expected `0` _(literal)_
+    - :1026 `toBeVisible` expected _no expected value_ _(none)_
+    - :1027 `expect` expected _no expected value_ _(none)_
+    - :1028 `toBeEnabled` expected _no expected value_ _(none)_
+    - :1029 `toBeEnabled` expected _no expected value_ _(none)_
+    - :1032 `toEqual` expected `[]` _(expression)_
+- `timing results retire on edit and empty delivery has no entropy verdict` — e2e/claims.spec.ts:1035
+    - :1041 `toBeVisible` expected _no expected value_ _(none)_
+    - :1042 `toContainText` expected `'SENDER CERTAIN FOR EVERY DELIVERY'` _(literal)_
+    - :1044 `toContainText` expected `'2 of 2 packets'` _(literal)_
+    - :1048 `toHaveCount` expected `0` _(literal)_
+    - :1049 `toContainText` expected `'Settings changed'` _(literal)_
+    - :1051 `toContainText` expected `'No packets delivered'` _(literal)_
+    - :1052 `toContainText` expected `'0 of 2 packets'` _(literal)_
+    - :1053 `toContainText` expected `'No delivered packet was available for an entropy calculation'` _(literal)_
+    - :1054 `toHaveCount` expected `0` _(literal)_
+    - :1057 `toEqual` expected `[]` _(expression)_
+    - :1061 `toBeVisible` expected _no expected value_ _(none)_
+    - :1062 `toContainText` expected `'2 of 2 packets'` _(literal)_
+    - :1063 `toContainText` expected `'Effective size (2^H)'` _(literal)_
+- `timing evidence separates simulator labels from modeled uncertainty and missing deliveries` — e2e/claims.spec.ts:1066
+    - :1072 `toBeVisible` expected _no expected value_ _(none)_
+    - :1073 `toHaveText` expected _no expected value_ _(none)_
+    - :1076 `toContainText` expected `'simulator annotation'` _(literal)_
+    - :1077 `toContainText` expected `'summarize the modeled observer’s uncertainty'` _(literal)_
+    - :1079 `toBe` expected `2` _(literal)_
+    - :1080 `toHaveCount` expected `packets` _(expression)_
+    - :1083 `toBe` expected `0` _(literal)_
+    - :1084 `toBe` expected `1` _(literal)_
+    - :1088 `toEqual` expected `[]` _(expression)_
+    - :1091 `toHaveCount` expected `0` _(literal)_
+    - :1093 `toBeVisible` expected _no expected value_ _(none)_
+    - :1094 `toContainText` expected `'0 of 2 packets'` _(literal)_
+    - :1095 `toHaveText` expected _no expected value_ _(none)_
+    - :1098 `toHaveCount` expected `0` _(literal)_
+    - :1103 `toContainText` expected `'6 of 6 packets'` _(literal)_
+    - :1104 `toHaveCount` expected `4` _(literal)_
+    - :1105 `toContainText` expected `'SENDER CERTAIN FOR EVERY DELIVERY'` _(literal)_
+    - :1106 `toContainText` expected `'leaves open which of that person’s messages'` _(literal)_
 
 **Mutation records** (3 file(s)):
 
@@ -3439,7 +3443,7 @@ packet would be dropped behind it as a replay. That is a o
 - `scripts/challenge-mutations.mjs` (1567 bytes)
 - `scripts/check-challenge-mutations.mjs` (7353 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 33776 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 33791 bytes):
 
 ```markdown
 **Mix-network packet format · Danezis & Goldberg, IEEE S&P 2009**

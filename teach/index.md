@@ -72,7 +72,7 @@ Guess a hidden bit using the game’s permitted oracle queries.
 - [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/#challenge) Advanced
 - [ORAM Vault](https://systemslibrarian.github.io/crypto-lab-oram-vault/#challenge) Advanced
 - [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/#challenge) Advanced
-- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/#challenge) Beginner
+- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/#challenge) Intermediate
 - [Patron Shield](https://systemslibrarian.github.io/crypto-lab-patron-shield/#challenge) Advanced
 - [Privacy Pass](https://systemslibrarian.github.io/crypto-lab-privacy-pass/#challenge) Advanced
 - [Pseudorandom Code](https://systemslibrarian.github.io/crypto-lab-pseudorandom-code/#challenge) Advanced
@@ -109,14 +109,14 @@ Create a fresh forgery accepted by the game.
 - [SM9 Forge](https://systemslibrarian.github.io/crypto-lab-sm9-forge/#challenge) Advanced
 - [SPHINCS+ Ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/#challenge) Advanced
 - [STARK Tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/#challenge) Advanced
-- [Stream Ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/#challenge) Beginner
+- [Stream Ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/#challenge) Intermediate
 - [TESLA Broadcast](https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/#challenge) Intermediate
 - [WEP Crack](https://systemslibrarian.github.io/crypto-lab-wep-crack/#challenge) Intermediate
 - [AEGIS Gate](https://systemslibrarian.github.io/crypto-lab-aegis-gate/#challenge) Advanced
 - [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/#challenge) Beginner
 - [Fold Gate](https://systemslibrarian.github.io/crypto-lab-fold-gate/#challenge) Advanced
 - [Frozen Heart](https://systemslibrarian.github.io/crypto-lab-frozen-heart/#challenge) Advanced
-- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/#challenge) Beginner
+- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/#challenge) Intermediate
 - [Polynomial Forge](https://systemslibrarian.github.io/crypto-lab-polynomial-forge/#challenge) Advanced
 - [SAML Binding](https://systemslibrarian.github.io/crypto-lab-saml-binding/#challenge) Advanced
 - [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/#challenge) Advanced
@@ -129,7 +129,7 @@ Recover the key, plaintext or secret named in the task.
 - [AES Anatomy](https://systemslibrarian.github.io/crypto-lab-aes-anatomy/#challenge) Intermediate
 - [Air Stream](https://systemslibrarian.github.io/crypto-lab-air-stream/#challenge) Intermediate
 - [Ascon](https://systemslibrarian.github.io/crypto-lab-ascon/#challenge) Advanced
-- [Bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/#challenge) Beginner
+- [Bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/#challenge) Intermediate
 - [Biham Lens](https://systemslibrarian.github.io/crypto-lab-biham-lens/#challenge) Advanced
 - [Broken Trust](https://systemslibrarian.github.io/crypto-lab-broken-trust/#challenge) Advanced
 - [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/#challenge) Intermediate
@@ -139,14 +139,14 @@ Recover the key, plaintext or secret named in the task.
 - [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/#challenge) Beginner
 - [Dedup Vault](https://systemslibrarian.github.io/crypto-lab-dedup-vault/#challenge) Advanced
 - [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/#challenge) Intermediate
-- [DNSSEC Chain](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/#challenge) Beginner
+- [DNSSEC Chain](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/#challenge) Intermediate
 - [Drift Key](https://systemslibrarian.github.io/crypto-lab-drift-key/#challenge) Advanced
 - [DVD Scramble](https://systemslibrarian.github.io/crypto-lab-dvd-scramble/#challenge) Intermediate
 - [Enigma Forge](https://systemslibrarian.github.io/crypto-lab-enigma-forge/#challenge) Beginner
 - [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/#challenge) Intermediate
 - [Export Grade](https://systemslibrarian.github.io/crypto-lab-export-grade/#challenge) Intermediate
 - [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/#challenge) Intermediate
-- [Feistel Forge](https://systemslibrarian.github.io/crypto-lab-feistel-forge/#challenge) Beginner
+- [Feistel Forge](https://systemslibrarian.github.io/crypto-lab-feistel-forge/#challenge) Intermediate
 - [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/#challenge) Advanced
 - [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/#challenge) Advanced
 - [Function Key](https://systemslibrarian.github.io/crypto-lab-function-key/#challenge) Advanced
@@ -227,17 +227,17 @@ Construct an input that meets the task’s stated condition.
 
 - [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/#challenge) Advanced
 - [Bitcoin Wallet](https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/#challenge) Intermediate
-- [Downgrade Wire](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/#challenge) Beginner
+- [Downgrade Wire](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/#challenge) Intermediate
 - [Traitor Trace](https://systemslibrarian.github.io/crypto-lab-traitor-trace/#challenge) Advanced
 - [VRF Gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/#challenge) Advanced
-- [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/#challenge) Beginner
-- [Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/#challenge) Beginner
+- [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/#challenge) Intermediate
+- [Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/#challenge) Intermediate
 - [LtHash](https://systemslibrarian.github.io/crypto-lab-lthash/#challenge) Advanced
 - [Merkle Proofs](https://systemslibrarian.github.io/crypto-lab-merkle-proofs/#challenge) Intermediate
 - [Prime Witness](https://systemslibrarian.github.io/crypto-lab-prime-witness/#challenge) Intermediate
 - [Protocol Checker](https://systemslibrarian.github.io/crypto-lab-protocol-checker/#challenge) Advanced
 - [Salamander](https://systemslibrarian.github.io/crypto-lab-salamander/#challenge) Advanced
-- [Signed Bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/#challenge) Beginner
+- [Signed Bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/#challenge) Intermediate
 - [SNARK Arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/#challenge) Advanced
 - [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/#challenge) Advanced
 

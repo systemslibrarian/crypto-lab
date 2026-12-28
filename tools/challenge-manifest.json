@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 274,
-    "mapBlob": "9ae08b343494da0e1122a7139071e04669bd7cc3",
+    "mapBlob": "54d1b8241fd39cb3560e6b6cf43d494c901c0d48",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -2055,7 +2055,7 @@
       "mapKind": "GAME-DISTINGUISH",
       "ownership": "own",
       "uiKind": "Distinguish",
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
@@ -2130,23 +2130,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "64f4e5e8bbe9419beb1209e7f87ee23159dbe4ca",
+        "commit": "77aa230249093107963c8af7382ffa9cf4421f7b",
         "assets": [
           {
-            "path": "assets/index-BQ6pmZMq.js",
-            "sha256": "5738be6d6cd51ebdcb84d31197479078ee7a39fb8a016d4144a6f5d20285ea50"
+            "path": "assets/index-HSQcigwd.js",
+            "sha256": "dcdfb2bbb961ad4ba06e2cc5d732ee0798ba1d02347a2d28c234f5c5e21850b4"
           },
           {
             "path": "assets/index-adbZYQ1S.css",
             "sha256": "27620e9091787d167bb38d390e7d131f24db87ced5f87bc071a8fdb5ae91354c"
           },
           {
-            "path": "assets/runtime-BKesDvOg.js",
-            "sha256": "78fa2a9c8ec4c989d030d580a4bf3608da922f74e41e5ce5d122d0b0fe5bc688"
+            "path": "assets/runtime-Dt1dcPyx.js",
+            "sha256": "a1f024c0bb0af8e4594f7ecf3591f571b9a386a89fbd0ce4768f445341e181d9"
           },
           {
             "path": "index.html",
-            "sha256": "2ca02c7b8850c8973b7618d7acd781626545804857007e4340f09d04d59c457d"
+            "sha256": "92cbc9032d4b86a152fc710a06c0e4ef9184cbaa2b5bbe43e910e1a62f9d2f25"
           },
           {
             "path": "otp-vault-python-kit.zip",
@@ -4486,7 +4486,7 @@
       "mapKind": "GAME-SEARCH",
       "ownership": "own",
       "uiKind": "Recover",
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
@@ -4568,7 +4568,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "79c29e0fcf43475011d133123fd149c43ca3eac7",
+        "commit": "61d38bcc9407912cfb2bff94b3aa68de345aba7f",
         "assets": [
           {
             "path": "assets/crypto-worker-C7ZUYsA_.js",
@@ -4583,20 +4583,20 @@
             "sha256": "f447335448828afd12ac0ca8955c02cfa43efbc8b4f66393219ce88db6c4e547"
           },
           {
-            "path": "assets/index-Djm3PArR.js",
-            "sha256": "bf29ba929378b2dfa2db2e79f6a6d37e7f559705923c175fa16e5327b424277b"
+            "path": "assets/index-Bk3ZIPBz.js",
+            "sha256": "580698137a8c7a2d027ee0c5da4024f407e97470bdbe4edee64b8b44d0d38113"
           },
           {
-            "path": "assets/index-Djm3PArR.js.map",
-            "sha256": "d1653f458fa1607aafa2b30a03f224fa886afe9de00f4508fee73e1da9bdd943"
+            "path": "assets/index-Bk3ZIPBz.js.map",
+            "sha256": "899eefe9b57eefa572f70d2691844fc6b4b9ab87ede0c46854fdf0054737e913"
           },
           {
-            "path": "assets/runtime-BGpGF4dm.js",
-            "sha256": "000d93f43a3cddcaac8411ccc6625ea8a40d351cd8ee7e38108a50f2ced45947"
+            "path": "assets/runtime-BSZXQeY2.js",
+            "sha256": "8abbf3d29e2ebda588a2494de3582bd87f84b5a4608bcec114da1ab54e3d9ffe"
           },
           {
-            "path": "assets/runtime-BGpGF4dm.js.map",
-            "sha256": "39028125ac0eb3f549b4e9975dd78d36b308bde8b73838f61c87ec8bc3d9124f"
+            "path": "assets/runtime-BSZXQeY2.js.map",
+            "sha256": "aa3ed08be32f3abb184f1a8261df454379824e5d3c9a49b7f9cb88ed8597baa4"
           },
           {
             "path": "bcrypt-forge-python-kit.zip",
@@ -4608,7 +4608,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "d86e8e64f8107bd368b2d3ab227a3953ab760178204166756e90d8be37eaca53"
+            "sha256": "f79f36d5170805a7b5e93d73389ff43170423729b7e01755c529777a4cd64229"
           },
           {
             "path": "og-image.svg",
@@ -6476,7 +6476,7 @@
       "mapKind": "GAME-SEARCH",
       "ownership": "own",
       "uiKind": "Recover",
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
@@ -6499,23 +6499,23 @@
         "blocker": "The five-source cap excludes RFC 4035, which exact catalog searches did not locate and which is needed for the DS-direction correction; add/substitute it or defer that repair."
       },
       "verifiedBuild": {
-        "commit": "ddf260483b83a55f2a266d2ae8fc4b5095bece7e",
+        "commit": "22020f9508cd1c1b5539043f521ac969c74bfabd",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "a1f5e1b9f5c966972523a7505534e78852498a643b7f6877f392f55f5fc57208"
+            "sha256": "19970416cc672aa76aa31d2fba2cdb6d067f02037b56d687e92f25d21dce72a6"
           },
           {
-            "path": "assets/index-DoJoThEO.js",
-            "sha256": "6e3a6de862d2ec04bec1f461d20d9b70118ff0b7ece86ee153488cb18969cf48"
+            "path": "assets/index-xnKjycb5.js",
+            "sha256": "0cab9fa7841e1729efffcac8e7d842b53547f12139aefb640a3418a5923ea558"
           },
           {
             "path": "assets/index-MW1wA1tu.css",
             "sha256": "8cbba48281c4966ed006b184f4596bdb6e53fb8092b2b30b5b1e457cf86c4a93"
           },
           {
-            "path": "assets/runtime-tbynqrc5.js",
-            "sha256": "0449066184aa262c7dc5d0f09fb93b67662cad80c2f3bc9d3eb48807dd28e6b2"
+            "path": "assets/runtime-CX5lhfhs.js",
+            "sha256": "eeae605be72a5a39261c385c0e30ff5853d7e22be4f2d313761aae65c148083e"
           },
           {
             "path": "dnssec-chain-python-kit.zip",
@@ -6562,7 +6562,7 @@
       "mapKind": "GAME-SEARCH",
       "ownership": "own",
       "uiKind": "Build",
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
@@ -6585,23 +6585,23 @@
         "blocker": "The five-source cap does not contain the live RFC 9846, Bluetooth or DSTC claim sources; substitute their governing sources or remove those claim families from this pass."
       },
       "verifiedBuild": {
-        "commit": "5bb36a3626b4f8bcbb581335072fb88dc6754a69",
+        "commit": "1a102287d3f097c4aaecfabd82396e929b37538c",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "6ff196b30b3e284c0f1f44d38c53e5d8e10facf58441decaa87f6284700c5fa5"
+            "sha256": "55b25af7e7b117f7735881d7b38100df8001997a1584fe8aeaa5a38be28d553d"
           },
           {
             "path": "assets/index-By_MwLfZ.css",
             "sha256": "ff5b9ceecd0bdd70b0efd60da83ae05f5b04edbd5395bc7ad4fe5050a74f5db2"
           },
           {
-            "path": "assets/index-CqtG1wAB.js",
-            "sha256": "fe80a1232808e754c7ab32ae4d7adf013af59943153ad6e6f807380ec2e67d5c"
+            "path": "assets/index-DHjTGvcE.js",
+            "sha256": "2bdc79e31b33f2ada4e8805e919dc9494ec6a48b7cb4667c17423eff833fe614"
           },
           {
-            "path": "assets/runtime-dw-ilXa2.js",
-            "sha256": "a52a12fc981aac737eea1ba1611c032a30f0ef46377c01666ced9794e0d0dcd3"
+            "path": "assets/runtime-DTEWBdNS.js",
+            "sha256": "6cdf747ca65f6395388531f658ac8fbda6ecef5be8a4226c631ae83b3f0fdc6e"
           },
           {
             "path": "downgrade-wire-python-kit.zip",
@@ -7817,7 +7817,7 @@
       "mapKind": "GAME-SEARCH",
       "ownership": "own",
       "uiKind": "Recover",
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
@@ -7899,27 +7899,27 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "3253e42093a41b67b1142ec62cb19ade8e3e6979",
+        "commit": "94e7095ee951b5d74a4232ddc67b3a782bf6184b",
         "assets": [
           {
-            "path": "assets/index-B4NuHvS7.js",
-            "sha256": "b48896363d55f599c2d8a859c89b164213e6dc2b9609a0c2876fa2e3c09fd100"
+            "path": "assets/index-Cgp4f9KM.js",
+            "sha256": "acdee36b003f3b1e36667fdb4a6de6e6fa002557b40a5bad6141118e14add898"
           },
           {
-            "path": "assets/index-B4NuHvS7.js.map",
-            "sha256": "d00df2babb760d22a8d324d74a06e9b86a2b32c660b5db61a4ccab046bcd9055"
+            "path": "assets/index-Cgp4f9KM.js.map",
+            "sha256": "a970980e67775a87b274379e88ce9c708d59a1818661591a3e3c08797b7b9c5a"
           },
           {
             "path": "assets/index-Da5rihKR.css",
             "sha256": "6f04b444094e5310496b157521f18756ff9deb95796c97d532d4d4e113f29503"
           },
           {
-            "path": "assets/runtime-CDdiGUb1.js",
-            "sha256": "c271a1971a3d8d1bacbf0427b2e0b2a7386771c4b87cb959e509f475cf14e694"
+            "path": "assets/runtime-Dnl5Hzwv.js",
+            "sha256": "39516379a8c8cdff5d089b8b7999dc0740675ce057525f1cddd19ff10abf2e20"
           },
           {
-            "path": "assets/runtime-CDdiGUb1.js.map",
-            "sha256": "afaa257da864460fbffdbc866014ca7ed31e8040f69a2b3b3bdec78a2e41b96a"
+            "path": "assets/runtime-Dnl5Hzwv.js.map",
+            "sha256": "e5696d1ac26f687da624f2fc8ddda4c3b9163ed96189d20d5ffbabafe40c97ce"
           },
           {
             "path": "feistel-forge-python-kit.zip",
@@ -7927,7 +7927,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "41a2910f135967f2852cff23a8b331c60e9dbfb810030e5141a9d2e69e014b19"
+            "sha256": "f564d35a6410a4ded541d1f108368b6c5862a4d41e6be24d45feda1474464c5f"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -10229,7 +10229,7 @@
       "mapKind": "GAME-SEARCH",
       "ownership": "pending-review",
       "uiKind": null,
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "A",
       "tierBasis": "forgery / integrity attack",
       "challenge": {
@@ -15646,7 +15646,7 @@
       "mapKind": "GAME-SEARCH",
       "ownership": "own",
       "uiKind": "Forge",
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "A",
       "tierBasis": "forgery / integrity attack",
       "challenge": {
@@ -15669,23 +15669,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "87ce733f948bca433e6ce1d38036cad8ed75d3af",
+        "commit": "4ee4b1a95f6134b9cb658e10e71f4d53080f7774",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "22ef489780fd72c4c8fe3f540e62ed88bd997d19a2add86b10f0d826f400c14e"
+            "sha256": "4728d58c9c5a80891321092742aa3c58288ca7a91494547361b1a253a164d1ff"
           },
           {
             "path": "assets/index-CJO2Rowd.css",
             "sha256": "61ac736b8a4ca0a3ef2747cf9aff77016d61f90366dd5f3b8604d5920f868361"
           },
           {
-            "path": "assets/index-CTHsByRl.js",
-            "sha256": "fb690144fdf25cb43b5dc2d68c32ad9e0ac3cbc95371a71c5302f670234e8211"
+            "path": "assets/index-Bj3S0jyX.js",
+            "sha256": "cb91760c05fa48bbdaaed305eb67279e4c099926b118d414ef67256e3bffd776"
           },
           {
-            "path": "assets/runtime-EzeAWlYT.js",
-            "sha256": "751813ae24732f617e837fbbc38296f39bb0a634ba3867587c010569f6217580"
+            "path": "assets/runtime-n3iMYBCh.js",
+            "sha256": "1f43088801e345fc2025470409d0c70a968b5191d353ca673e49feaad6f50afd"
           },
           {
             "path": "stream-ward-python-kit.zip",
@@ -16790,7 +16790,7 @@
       "mapKind": "GAME-SEARCH",
       "ownership": "own",
       "uiKind": "Build",
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "A",
       "tierBasis": "collision / preimage attack",
       "challenge": {
@@ -16813,23 +16813,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "0033d7f189bb969d867c66fd11263e8988df5aa3",
+        "commit": "7e66b2f6bc88db626563f42e09089b909a3cfc4b",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "d4c7c1cf88c09f33b4fb5487e171d80992eee60d4db036a8b21527839cb4ac3d"
+            "sha256": "56ff7010a0156c3fd9fb2e6a7d0d882ecbb0c502cd6afde5d9935a8e1a4ce835"
           },
           {
             "path": "assets/index-BTvW4U5W.css",
             "sha256": "8dd4e78d2ebd5ba283d6c1d79578da552e4835e769da085762a26907d2675f99"
           },
           {
-            "path": "assets/index-DmNDos2z.js",
-            "sha256": "8632c84fcb5f10dbc771cd820d4da8e184525da45c81a616fb840b32373b851f"
+            "path": "assets/index-DSZTF6_y.js",
+            "sha256": "b495e20b91cfadb062b837c8476fb49e91c1b469101ff0f04e9cd5ef95c02540"
           },
           {
-            "path": "assets/runtime-C7P3F0o4.js",
-            "sha256": "2ec84fb17910ff8e6dd728b180689420ed99a9629154a16b6c600719f5e94849"
+            "path": "assets/runtime-4vJCUSHf.js",
+            "sha256": "7379994423e6b6fd9547241a2d7258cd27ea0cd09e7f929a3b2a6deb4120e8c2"
           },
           {
             "path": "world-hashes-python-kit.zip",
@@ -17166,7 +17166,7 @@
       "mapKind": "CONSTRUCT",
       "ownership": "own",
       "uiKind": "Build",
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
@@ -17189,23 +17189,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "bcea4beb91a26d65a1188f6b54c32b2473aa0ec2",
+        "commit": "c23b7fd8965443c83e76281c129495fd763ba19b",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "9eb97711737dde972b253ebac9305f0b652e968f924cef6a5007d73d8da580c6"
+            "sha256": "677e97429ab19085a06798c98bb2bb4d61a25b145fb4dc4bc7792b1216428c2d"
           },
           {
-            "path": "assets/index-Bsj0qUug.js",
-            "sha256": "45e5e559143eec18ed74450622e50a2c557ba3aacf785564bc4b532d942be41a"
+            "path": "assets/index-GTSGmKBF.js",
+            "sha256": "98eeef6310b615dd2ac142e22bf72c14c28435c6c630fc67877f01204458cbac"
           },
           {
             "path": "assets/index-CuWWaC-D.css",
             "sha256": "eab2ec0131be37f1ae79a7993f7f4bc563e840865ff5cfe6692d7498438d9ccf"
           },
           {
-            "path": "assets/runtime-C1mnZ3MZ.js",
-            "sha256": "ff1fc698cd3d38593e4c8611f1bc21b149f510cd1bc4d0dddd9ae56e18d8dfff"
+            "path": "assets/runtime-BoNCNgNZ.js",
+            "sha256": "62e55b558f6680e2c661a30e2d00d2f9d7ea56fac0c5d0a5c3b1de2868022541"
           },
           {
             "path": "chain-of-trust-python-kit.zip",
@@ -17726,7 +17726,7 @@
       "mapKind": "CONSTRUCT",
       "ownership": "own",
       "uiKind": "Forge",
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "A",
       "tierBasis": "collision / preimage attack",
       "challenge": {
@@ -17749,23 +17749,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "57d4c3b51b86464c0d22ee36ee97f9e416189ed7",
+        "commit": "41367cdd0793bab72f3330bc8077bbe5dae4e91a",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "9b55841b03c305d707dee232cd47546292dd0564aaaf7ef6f08c4662d8fee189"
+            "sha256": "16b6357fbd94e7439333d8dd739f38109511e5999b03644aa74813202e3723f3"
           },
           {
             "path": "assets/index-BjVXeMI3.css",
             "sha256": "89bec986698ab61b365d428fd9e808d1308b537608cdb4b139ed752d3e79096c"
           },
           {
-            "path": "assets/index-MeDfM54f.js",
-            "sha256": "824d10c9e3ce57e847b53329be1effaf4c38098553d566197f1ccd0faa52804d"
+            "path": "assets/index-CT7VXc-x.js",
+            "sha256": "196f2146a52536c58aba8e7b7841bcffd2e1edf069f32c24af04533f01099f86"
           },
           {
-            "path": "assets/runtime-B36n_lP3.js",
-            "sha256": "a770367c7bcc3167065df2f58c780ab5ec6313dbcf33fd536237f3d3fdcd8550"
+            "path": "assets/runtime-DvMfk52R.js",
+            "sha256": "cd5e6833d6543da51a6c3495f9133afff76a143f88d2eb655587c75a31d7054f"
           },
           {
             "path": "merkle-vault-python-kit.zip",
@@ -18525,7 +18525,7 @@
       "mapKind": "CONSTRUCT",
       "ownership": "own",
       "uiKind": "Build",
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
@@ -18548,23 +18548,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "046b523da524c279e2bbd5864bf15177efc9031a",
+        "commit": "1079c1a2d486f46ea88fb5b8d18b261211273cc0",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "1a5de21c6af761726735d1cf35b219fc04b945fc7f52875059c0b52f2c2efb86"
+            "sha256": "e028a26ffcef6753201046a22e4661ab5a16f7a54ffd5a2a07fc4ab7f9e79af2"
           },
           {
-            "path": "assets/index-D62FuFEk.js",
-            "sha256": "e6f5244dcc27632259f529f67ea218dade22d8570bf2d6df35b31436aa542aa5"
+            "path": "assets/index-DuFEDfev.js",
+            "sha256": "ece2731d0eee55be25299e22df66dfda87a37b71704b035f920a7efe830a2e0c"
           },
           {
             "path": "assets/index-DT4QnFlK.css",
             "sha256": "6ae0b1c13c5fcc50944570ae7ff12e90b6f309558a9ae4572b211ce008742422"
           },
           {
-            "path": "assets/runtime-DKyFsH2C.js",
-            "sha256": "fcfec61cbe49882df357a6e54b394587e8bdb4e2e42a9cce35708eabaa92a836"
+            "path": "assets/runtime-DRiRQ95E.js",
+            "sha256": "dcc368ddfbd52abdbebe33494ea4fbd0a75f7358281a386abbe6633b61aa767d"
           },
           {
             "path": "signed-bytes-python-kit.zip",
@@ -19339,7 +19339,7 @@
       "mapKind": "SCENARIO",
       "ownership": "pending-review",
       "uiKind": null,
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
@@ -19467,7 +19467,7 @@
       "mapKind": "SCENARIO",
       "ownership": "pending-review",
       "uiKind": null,
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
@@ -19723,7 +19723,7 @@
       "mapKind": "SCENARIO",
       "ownership": "pending-review",
       "uiKind": null,
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
@@ -20203,7 +20203,7 @@
       "mapKind": "SCENARIO",
       "ownership": "pending-review",
       "uiKind": null,
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
@@ -20363,7 +20363,7 @@
       "mapKind": "SCENARIO",
       "ownership": "pending-review",
       "uiKind": null,
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
@@ -20491,7 +20491,7 @@
       "mapKind": "NONE",
       "ownership": "none",
       "uiKind": null,
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "C",
       "tierBasis": "no Challenge",
       "challenge": {
@@ -20683,7 +20683,7 @@
       "mapKind": "NONE",
       "ownership": "none",
       "uiKind": null,
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "C",
       "tierBasis": "no Challenge",
       "challenge": {
@@ -21227,7 +21227,7 @@
       "mapKind": "NONE",
       "ownership": "none",
       "uiKind": null,
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "C",
       "tierBasis": "no Challenge",
       "challenge": {
@@ -22187,7 +22187,7 @@
       "mapKind": "NONE",
       "ownership": "none",
       "uiKind": null,
-      "level": "Beginner",
+      "level": "Intermediate",
       "tier": "C",
       "tierBasis": "no Challenge",
       "challenge": {

@@ -78,7 +78,7 @@ Three buttons, each a real check by the bank:
   shows how, and it is a harder lab."
 
 ### What this does not promise *(always visible)*
-- A code does not prove that the page in front of you is the real one.
+- A code does not prove that the page in front of you is the real one. A fake page can look and work exactly like it.
 - Anyone who copies the secret, from your phone or from the site, can make your codes.
 - These are invented sites with a secret made in your browser. **Never enter a real setup key or code here.** There is
   nowhere on the page to do so.
@@ -200,18 +200,27 @@ These rules exist because earlier labs passed their own tests while being wrong.
 | — | RFC 6238, *TOTP: Time-Based One-Time Password Algorithm* | https://www.rfc-editor.org/rfc/rfc6238 | Steps 1-3 |
 | CL28135 | Dmitrienko et al., *On the (In)Security of Mobile Two-Factor Authentication*, 2014 | doi:10.1007/978-3-662-45472-5_24 | the limits |
 | CL18477 | Bonneau et al., *The Quest to Replace Passwords*, IEEE S&P 2012 | doi:10.1109/SP.2012.44 | how schemes compare |
-| not found | Kondracki et al., *Catching Transparent Phish*, ACM CCS 2021 | doi:10.1145/3460120.3484765 | **Step 4: this attack in the wild** |
+| supplied 2026-12-28 | Kondracki et al., *Catching Transparent Phish*, ACM CCS 2021, pp. 36-50 | doi:10.1145/3460120.3484765 | **Step 4: this attack in the wild** |
 | — | NIST SP 800-63B-4, sections on one-time passwords and phishing resistance | https://pages.nist.gov/800-63-4/sp800-63b.html | Step 4 |
 
-*Catching Transparent Phish* is the paper Step 4 most needs. A title search of the Drive library on 2026-12-28 did not find
-it. That is one search, not proof that it is missing: run the three searches in the catalog's `CLAUDE.md` first, then add the
-paper through the normal intake.
+### One paper read for this brief
+*Catching Transparent Phish* is the paper Step 4 rests on. The owner supplied the PDF on 2026-12-28. Its full text was read,
+but not its figures. It has no Paper ID until it goes through the normal intake.
+
+- It describes this exact attack: the fake site passes the victim's code on to the real one while the sign-in is happening
+  (section 2.2). Over a year the authors confirmed 1,220 such sites (section 4.2).
+- **What Step 4 simplifies, and "Show the working" must say:** the real tools sit between the victim and the real site the
+  whole time and keep the signed-in session, not just the code. The victim may carry on browsing and notice nothing.
+- **Passkeys:** the paper says keys made with U2F, an earlier security-key standard, are tied to the site's address and so fail
+  on a fake one (section 6.1). It does not discuss passkeys by name. Cite the WebAuthn specification for that sentence.
+- *Limits:* the count covers 22 monitored brands and one collection method, from March 2020 to March 2021. It is not the
+  number of such sites in the world, and it is not current.
 
 NIST's current text states that one-time-password authentication is not phishing-resistant, and that a verifier must accept a
 given code only once while it is valid. Re-read both on the day of building.
 
-**These are candidates, not finished citations.** Their titles and, where given, DOIs were confirmed on
-2026-12-28; the papers were **not** read for this brief. Read the relevant sections of the library copy before
+**The other rows are candidates, not finished citations.** Their titles and, where given, DOIs were confirmed on
+2026-12-28; those papers were **not** read for this brief. Read the relevant sections of the library copy before
 citing one, correct this brief if a paper disagrees with it, and drop any that the lab does not actually use.
 Quote no paper beyond a short phrase. A figure's idea may be redrawn from the lab's own computed data in the
 lab's own design; never trace or copy a layout. Standards go on the same list, with their official links.

@@ -94,6 +94,7 @@ by you"); passphrase ("a password made of several words").
 ### What this number does not cover *(end of `<main>`, always visible)*
 - It holds only if **the dice** chose the words. Words you pick because you like them are a different, shorter list.
 - It does not help if you use the same password on two sites and one leaks, or if you type it into a fake page.
+- It says nothing about remembering it. In one study, most people given random words wrote them down or saved them.
 - If a password is already on a leaked list, it falls almost at once, whatever its recipe.
 
 ### Three questions
@@ -207,6 +208,8 @@ These rules exist because earlier labs passed their own tests while being wrong.
 | CL23662 | Kelley et al., *Guess Again (and Again and Again)*, IEEE S&P 2012 | doi:10.1109/SP.2012.38 | Step 2 |
 | CL12528 | Golla and Dürmuth, *On the Accuracy of Password Strength Meters*, ACM CCS 2018 | doi:10.1145/3243734.3243769 | why there is no meter |
 | CL14346 | *zxcvbn: Low-Budget Password Strength Estimation* | find the official USENIX page | what a meter estimates |
+| supplied 2026-12-28 | Bonneau and Shutova, *Linguistic Properties of Multi-word Passphrases*, FC 2012 workshops, pp. 1-12 | doi:10.1007/978-3-642-34638-5_1 | **Step 3: why dice must choose the words** |
+| supplied 2026-12-28 | Shay et al., *Correct Horse Battery Staple*, SOUPS 2012, pp. 1-20 | doi:10.1145/2335356.2335366 | the limit on remembering |
 | EP2016-0246 | *Linguistic Cracking of Passphrases Using Markov Chains* | ePrint 2016/246 | why dice must choose the words |
 | — | NIST SP 800-63B-4, section on password verifiers | https://pages.nist.gov/800-63-4/sp800-63b.html | the rule below |
 
@@ -214,8 +217,21 @@ NIST's current text says verifiers must not impose composition rules such as mix
 require periodic changes, and must compare a new password against a blocklist. If the page mentions this, use one
 plain sentence, linked. Re-read it on the day of building.
 
-**These are candidates, not finished citations.** Their titles and, where given, DOIs were confirmed on
-2026-12-28; the papers were **not** read for this brief. Read the relevant sections of the library copy before
+### Two papers read for this brief
+The owner supplied both PDFs on 2026-12-28. Their full text was read, but not their figures. They have no Paper ID until
+they go through the normal intake.
+
+- **Bonneau and Shutova** tested phrases against Amazon's PayPhrase sign-up page, where people chose their own. A list of
+  20,656 phrases (films, books, places, idioms) covered an estimated 1.13% of users (section 3.1). People leaned towards
+  ordinary two-word phrases (section 4), and the authors suggest random multi-word phrases as worth exploring (section 5).
+  *Limits:* one shopping site, mostly two-word phrases, and a system that also asked for a PIN. Do **not** use it to say
+  self-chosen phrases are worse than ordinary passwords: against a small list it found them stronger (section 3.1).
+- **Shay et al.** gave 1,476 people random passwords or random word phrases. 72% stored theirs (section 4.7), and they found no
+  significant difference in recall between the two kinds (section 4.6). *Limits:* its word lists had 181 to 1,024 words, not
+  this lab's 7,776, and the passwords were random too. Do **not** say dice words are easier to remember.
+
+**The other rows are candidates, not finished citations.** Their titles and, where given, DOIs were confirmed on
+2026-12-28; those papers were **not** read for this brief. Read the relevant sections of the library copy before
 citing one, correct this brief if a paper disagrees with it, and drop any that the lab does not actually use.
 Quote no paper beyond a short phrase. A figure's idea may be redrawn from the lab's own computed data in the
 lab's own design; never trace or copy a layout. Standards go on the same list, with their official links.

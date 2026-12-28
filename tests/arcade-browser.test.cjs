@@ -71,6 +71,22 @@ test('coin flip resolves all six missions with real SHA-256 and correct fairness
   assert.deepEqual(errors,[]);
  }finally{await page.close();}
 });
+test('coin flip never scrolls sideways on a phone, even while it shows a 64-character hash',async()=>{
+ for(const width of [320,390]){
+  const {page,errors}=await open('coin-flip-challenge',width);
+  const fits=async label=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${label} overflows at ${width}`);
+  /* Move the pointer off after each click. Left on a button's bottom edge, the hover
+     lift raises the button away from it and drops it back on every frame. */
+  const press=async id=>{await page.locator(id).click();await page.mouse.move(0,0);};
+  try{
+   await page.locator('#bits button').first().click();await press('#lock');
+   assert.match(await page.locator('#open-info').textContent(),/[0-9a-f]{64}/);await fits('locked');
+   await press('#reveal');await fits('revealed');
+   await press('#check');await page.locator('#verdicts button').first().waitFor();await fits('checked');
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ }
+});
 test('trade escrow delivers an authentic item, refunds counterfeit and times out a vanishing trader',async()=>{
  const {page,errors}=await open('the-digital-trade',390);
  const act=async name=>page.getByRole('button',{name:new RegExp('^'+name)}).click();

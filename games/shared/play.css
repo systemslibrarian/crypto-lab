@@ -20,3 +20,6 @@
 .mission-summary li+li{margin-top:4px}
 .mission-summary p{font-size:13px;color:var(--mint)}
 .trade-contrast{margin:12px 0;padding:12px 15px;border-left:3px solid var(--mint);background:#112a3d;color:var(--ink);font-size:13px;line-height:1.6}
+
+/* Coin Flip Challenge prints a 64-character hash here, which has no break point. */
+#open-info{overflow-wrap:anywhere}

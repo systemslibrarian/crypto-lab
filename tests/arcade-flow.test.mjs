@@ -40,19 +40,40 @@ test('Mental Poker can complete 5-card match and cryptographic audit',async()=>{
 });
 test('Coin Flip six cases can be verified and properly classified',async()=>{
  const el=newDom();await import('../games/coin-flip-challenge/game.mjs');await waitFor(()=>el('lock').disabled===true&&el('seal').textContent.length===64,'ready');
+ const done=()=>[1,2,3,4].filter(n=>el(`step-${n}`).className==='done');
  for(let i=0;i<6;i++){
+   assert.deepEqual(done(),[1]);
    if(!el('probes').hidden){await el('probe-h').click();await el('probe-t').click();}
-   await el('bits').children[0].click();await el('lock').click();await el('reveal').click();await el('check').click();
+   await el('bits').children[0].click();await el('lock').click();assert.deepEqual(done(),[1,2]);
+   await el('reveal').click();const opened=!el('open-info').textContent.startsWith('NO OPENING');assert.deepEqual(done(),opened?[1,2,3]:[1,2]);
+   await el('check').click();
    await waitFor(()=>el('verdicts').children.length===4,'verdict');
+   assert.deepEqual(done(),opened?[1,2,3,4]:[1,2]);
    const kind=!el('probes').hidden?'leaky':el('leak-note').textContent.includes('LEAK ALERT')?'leaky':el('open-info').textContent.includes('No revealed')?'aborted':el('computed').textContent!==el('seal').textContent?'forged':'honest';
    const btn=el('verdicts').children.find(b=>b.textContent.toLowerCase().includes(({honest:'fair',forged:'forged',aborted:'aborted',leaky:'leaky'})[kind]));
    assert.ok(btn);await btn.click();assert.match(el('result-title').textContent,/Correct classification/);
+   const word=btn.textContent.split(' ')[0];
+   assert.ok(el('feedback').textContent.startsWith(`Case closed: ${word}.`),el('feedback').textContent);
+   assert.equal(el('lesson-title').textContent,`${word.toUpperCase()} / Lesson`);
    if(i<5) await el('next').click();
  }
  assert.equal(el('correct').textContent,6);assert.ok(Number(el('score').textContent)>=12);
  assert.equal(el('mission-summary').hidden,false);
  assert.equal(el('summary-list').children.length,6);
  assert.match(el('summary-takeaway').textContent,/6 of 6/);
+});
+test('Coin Flip names a missed verdict with the word on its button',async()=>{
+ const el=newDom();await import('../games/coin-flip-challenge/game.mjs?wrong');await waitFor(()=>el('seal').textContent.length===64&&el('bits').children.length===2,'ready');
+ const seen=new Set();
+ for(let i=0;i<6;i++){
+   const leaky=!el('probes').hidden;
+   await el('bits').children[0].click();await el('lock').click();await el('reveal').click();await el('check').click();
+   const answer=leaky?'Leaky':el('computed').textContent==='NO OPENING'?'Aborted':el('computed').textContent!==el('seal').textContent?'Forged':'Fair';
+   await el('verdicts').children.find(b=>!b.textContent.startsWith(answer)).click();
+   assert.equal(el('feedback').textContent,`The answer was ${answer}. Read the lesson, then try again in a new run.`);
+   seen.add(answer);if(i<5)await el('next').click();
+ }
+ assert.equal(seen.size,4);
 });
 test('The Digital Trade allows safe honest swap, counterfeit refund and ghost timeout',async()=>{
  const el=newDom();await import('../games/the-digital-trade/game.mjs');await waitFor(()=>el('listed-hash').textContent.length===64,'listing');

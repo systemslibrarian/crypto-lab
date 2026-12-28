@@ -1070,3 +1070,43 @@ Recorded the same way as batch 1: each lab's Challenge was built and independent
 - **RSA Small Roots**: Recover, accepted at `570a147e28cc08a68b0a18eeb8b5f3113964ede9`; built and independently reviewed with verdict publish on 2026-12-22.
 
 No other row changed.
+
+### 2026-12-28 — Challenge records, batch 3 of 3 (31 labs)
+
+Recorded the same way as batches 1 and 2. The live check ran on all 161 claimed-complete labs with 0 required failures.
+
+- **SAML Binding**: Forge, accepted at `42098d4c008c3ea0ec0914fae2468ca7e05060d6`; built and independently reviewed with verdict publish on 2026-12-22.
+- **SAT Break**: Recover, accepted at `691cff14bce6538e63e43406b2812a558f3b7098`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Schnorr Forge**: Recover, accepted at `92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Search Vault**: Recover, accepted at `d671b0fe1aab726522236cd87eed63dda82b1fdd`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Shamir Gate**: Forge, accepted at `c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Shor**: Recover, accepted at `ce730d8d3575a16823176792464e438ca797cf1d`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Signed Bytes**: Build, accepted at `046b523da524c279e2bbd5864bf15177efc9031a`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Silent Tally**: Recover, accepted at `2ea18a9f146393444fbadc99692d1ba974ad3c16`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Simon's Period**: Recover, accepted at `00ee59ee4542937b65c39b45ef1605df09b6c605`; built and independently reviewed with verdict publish on 2026-12-22.
+- **SM2 Forge**: Recover, accepted at `bc0a010cbbe81f1449d27702d9ae21027eba31ff`; built and independently reviewed with verdict publish on 2026-12-22.
+- **SM9 Forge**: Forge, accepted at `0efdc5f9f734fbefd72986996116a9b5f8b72837`; built and independently reviewed with verdict publish on 2026-12-22.
+- **SNARK Arena**: Build, accepted at `34234ffe29fc5c152be54e1fcb16e51fb76bdece`; built and independently reviewed with verdict publish on 2026-12-22.
+- **SPAKE Gate**: Recover, accepted at `0e48982ebb5fb4cbf41513e85ddc97a85aa55a18`; built and independently reviewed with verdict publish on 2026-12-22.
+- **SPDZ Forge**: Distinguish, accepted at `3b141c2ac545777ebf9d9c4814d2ccdbed9e85f2`; built and independently reviewed with verdict publish on 2026-12-22.
+- **SPHINCS+ Ledger**: Forge, accepted at `a7587f85938845f7004dca140bf28827face6dc9`; built and independently reviewed with verdict publish on 2026-12-22.
+- **STARK Tower**: Forge, accepted at `f825c5b36ba55b852aa4d780bbf1b8bb5d7e4380`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Stream Ward**: Forge, accepted at `87ce733f948bca433e6ce1d38036cad8ed75d3af`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Syndrome Hints**: Recover, accepted at `b88e319765b159b85f38f9ed613bad35378a9193`; built and independently reviewed with verdict publish on 2026-12-22.
+- **TESLA Broadcast**: Forge, accepted at `0128e393ef18e95e4cd8ad870ebd03bed308b9bb`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Timing Oracle**: Recover, accepted at `b929fe8e8266d9bc66cf2526bcf7b8935a6ca4cf`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Timing Side-Channel**: Recover, accepted at `c829b010ca540e63ccf545283f04ce1d1d1c271b`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Traitor Trace**: Build, accepted at `7b46533b30263775344fbceccf1e75bb2e02e8f7`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Tropical Exchange**: Recover, accepted at `fec0b97e5f5452a54f52aed6fe1381c809bb2085`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Twist Trap**: Recover, accepted at `eca727f433e1d89b2915c4bf1d151b523478c61b`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Vector Gate**: Forge, accepted at `7147bb9c6a8520e59ab49a37fa0bd39171ac87f2`; built and independently reviewed with verdict publish on 2026-12-22.
+- **VRF Gate**: Build, accepted at `276f798d9442faa13f3bf0f305d26e9e8f1d7017`; built and independently reviewed with verdict publish on 2026-12-22.
+- **VSS Gate**: Predict, accepted at `6d79c271a62b7b4e6c4da330d6c638ec7d441f85`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Weak Curves**: Recover, accepted at `231933f4900bf55143912a97116346afc78e71ff`; built and independently reviewed with verdict publish on 2026-12-22.
+- **WEP Crack**: Forge, accepted at `836638531867c215fe179260c08a2863556ccf0b`; built and independently reviewed with verdict publish on 2026-12-21.
+- **World Hashes**: Build, accepted at `0033d7f189bb969d867c66fd11263e8988df5aa3`; built and independently reviewed with verdict publish on 2026-12-22.
+- **X3DH Wire**: Recover, accepted at `aa0ba1fec30d1e9bfdb660346a5a3f0cb89c458f`; built and independently reviewed with verdict publish on 2026-12-22.
+
+**Left as planned:** ZK Proof Lab (`crypto-lab-zk-proof-lab`). Its first run failed validation with ENTRY-CHUNK, "The reviewed live owner must retain an index-<hash>.js entry": the lab's Vite build has several entries named `main-*.js` and no `index-<hash>.js`. The rule was not changed; the lab needs a single `index` entry, or the owner decides otherwise.
+
+Silent Tally's build needs a Rust-to-WebAssembly step that this machine does not have, so its pins are the live files of `2ea18a9`, checked against the file names in GitHub's own build log (run `51673519664`), as for Frost Threshold. No other row changed.

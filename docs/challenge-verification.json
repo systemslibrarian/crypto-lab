@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-28T14:05:02.958Z",
+  "recordedAt": "2026-12-28T14:27:27.820Z",
   "proxyConfigured": true,
-  "mapBlob": "44aa9600e15c9aeca728a9d7e4cff0c5aad23b2c",
-  "manifestSha256": "0f2f950bf28fb0e4feeeb1df57a36ca9c84e084391a399e8554fe50ee687df8a",
+  "mapBlob": "2fb28c81d5e6fc2287f74a30e9e3f2eecc79d260",
+  "manifestSha256": "441de784c9f465e2886a8022d34c099ee505512db290c867e06e173bc1fcc2a0",
   "checkerSha256": "930b1666fa6432d23c0e251ac9828e2c396e4f30dbc8a5cbdc452768399c7a1b",
   "scope": 271,
   "tiers": {
@@ -14,11 +14,11 @@
     "challenge": {
       "denominator": 271,
       "states": {
-        "planned": 80,
+        "planned": 49,
         "legacy-awaiting-migration": 3,
         "in-progress": 0,
         "blocked": 0,
-        "completed": 130,
+        "completed": 161,
         "not-applicable": 58
       },
       "outstanding": [
@@ -48,167 +48,12 @@
           "blocker": null
         },
         {
-          "id": "sat-break",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "schnorr-forge",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "search-vault",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "silent-tally",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "sm2-forge",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "sm9-forge",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "spake-gate",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "spdz-forge",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "sphincs-ledger",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "stark-tower",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "stream-ward",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "syndrome-hints",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "tesla-broadcast",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "timing-oracle",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "timing-sidechannel",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "traitor-trace",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "tropical-exchange",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "twist-trap",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "vrf-gate",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "weak-curves",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "wep-crack",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "world-hashes",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "x3dh-wire",
-          "state": "planned",
-          "blocker": null
-        },
-        {
           "id": "zk-proof-lab",
           "state": "planned",
           "blocker": null
         },
         {
           "id": "lattice-gentle",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "saml-binding",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "shamir-gate",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "shor",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "signed-bytes",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "simon-period",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "snark-arena",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "vector-gate",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "vss-gate",
           "state": "planned",
           "blocker": null
         },
@@ -16798,7 +16643,7 @@
         {
           "track": "challenge",
           "ownership": "own",
-          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-matsui-line/?sbox=heys&rounds=3&half=high&n=1024&approx=auto&k=31430&dl=aligned&dlb=96#challenge",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-matsui-line/?sbox=heys&rounds=3&half=high&n=1024&approx=auto&k=8954&dl=aligned&dlb=96#challenge",
           "release": "2026.12.10.1"
         },
         {
@@ -19848,6 +19693,1380 @@
       ]
     },
     {
+      "id": "sat-break",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-sat-break/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sat-break/index.html",
+          "sha256": "985141c7ae2daa86ae6003542c35a83d50f4ff7c4639313ea5f1a343a8a3f22a",
+          "commit": "691cff14bce6538e63e43406b2812a558f3b7098"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sat-break/assets/exhaustive-Dc-K6lDV.js",
+          "sha256": "9540de01445287286bda3e6d01659ef6cdc2bc890dbac283eca9110f159c9fc1",
+          "commit": "691cff14bce6538e63e43406b2812a558f3b7098"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sat-break/assets/index-DUNMsj-T.css",
+          "sha256": "e179c1e797255d072bbe8da559e78bac8b5a91df72f3e0ca4467465ec24ce6f4",
+          "commit": "691cff14bce6538e63e43406b2812a558f3b7098"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sat-break/assets/index-DvE_rsAu.js",
+          "sha256": "fcfee09d7e9ca98bd129ebaf444dc8f33604ac0cb6c3ecd35eecfaba0231b8e0",
+          "commit": "691cff14bce6538e63e43406b2812a558f3b7098"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sat-break/assets/runtime-JZpCnLFj.js",
+          "sha256": "b25377b7abf9ab76616d3c9476405b8dce2f1b63a15c1fafdc59915a922e2540",
+          "commit": "691cff14bce6538e63e43406b2812a558f3b7098"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sat-break/assets/solve-YRxmb9AT.js",
+          "sha256": "8d086cec87f0c6aac1daa003fd8e3ae5b234b3eb6b5bff0c44c5ccc8c5216024",
+          "commit": "691cff14bce6538e63e43406b2812a558f3b7098"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sat-break/sat-break-python-kit.zip",
+          "sha256": "a8b913b68a2c1548bcff40cb4a985f0f574f6f39ac3885f3bb9f78aaac27ad62",
+          "commit": "691cff14bce6538e63e43406b2812a558f3b7098"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sat-break/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "691cff14bce6538e63e43406b2812a558f3b7098"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sat-break/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "691cff14bce6538e63e43406b2812a558f3b7098"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sat-break/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "691cff14bce6538e63e43406b2812a558f3b7098"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sat-break/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "691cff14bce6538e63e43406b2812a558f3b7098"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sat-break/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "691cff14bce6538e63e43406b2812a558f3b7098"
+        }
+      ]
+    },
+    {
+      "id": "schnorr-forge",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/index.html",
+          "sha256": "40cbb1694f7ef9154fa6b7b9b0d99675b5ed27288b66f8a365e01227c0c64500",
+          "commit": "92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/assets/index-CVY7z7gE.js",
+          "sha256": "e30b22d8c801dbac53cc8c17d679c1c428be349d8fc7262571ff5ff852838adf",
+          "commit": "92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/assets/index-g1nB_8aY.css",
+          "sha256": "978081c691d461afb734c04cb3b155b6d336130e33882b3ebd9e50a62e11ac24",
+          "commit": "92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/assets/runtime-DpgpYt-z.js",
+          "sha256": "dedc5973f6561ae58e9406d98ed2d88dbb1d19276557df69e425fc2cc5144a0c",
+          "commit": "92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/assets/student-challenge-E_By3Xhr.js",
+          "sha256": "574bd1703d372dccff1527e4f7fa07f94e174511f493f99125374ff26d897eb6",
+          "commit": "92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/assets/student-challenge-NOx6E4nN.css",
+          "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66",
+          "commit": "92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/schnorr-forge-python-kit.zip",
+          "sha256": "287c1d2d790d7ea9e144c460df201c28be97302b83bc1f49238efda31ebe2af1",
+          "commit": "92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f"
+        }
+      ]
+    },
+    {
+      "id": "search-vault",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-search-vault/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/index.html",
+          "sha256": "78cdf3320e4e37258b5dcd537b45f91ce778f86a2f6e3ed7afdd5c01ad559fdb",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/assets/bls12-381-CYHO_r58.js",
+          "sha256": "31b7465ba93bc7dfe0bf3da8708a55eeb7b31999e05ca35a6a7b1564b3b268bb",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/assets/core-Df7TIloL.js",
+          "sha256": "a7ad0870df94523e0370879613c73473cb6a814850c750a3f7194b34561d01e9",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/assets/dictionary-MAhcBemr.js",
+          "sha256": "360480fec1a0b8b7ba7debaf4c34ff80c60ceb024b1c80cb4a2b60ea8ac19792",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/assets/index-DcV5uK0S.css",
+          "sha256": "126103e6c5995424d761dc64d4944031ee5bfe4f4f3db961cd173aec66000ef4",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/assets/index-DfsigKt5.js",
+          "sha256": "a4c733e8726bf8d926246b55073b4dee270ef33c2c69510af1706633568d64b5",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/assets/lesson-Tpy67-0R.js",
+          "sha256": "d02d28a1cf33df78ff24878ffabf07113f7f55b1e317d2de955d26477b8d5d9c",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/assets/runtime-DP4HIItZ.js",
+          "sha256": "cd8a1e678e8d9a31f05bc37a3520cfa5bd68b04993472ade8a2660c7d742b3da",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/assets/server-CO0tLesy.js",
+          "sha256": "a87c5f1bf1c332e3b83b81794469a2e3e5ce62ccfe46d86dcbf7a3fa4214fa94",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/search-vault-python-kit.zip",
+          "sha256": "ddbd73e36b3dd43e5444a6f4a0bcb44ac07b1ba61fe91998bb897573deef8058",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd"
+        }
+      ]
+    },
+    {
+      "id": "silent-tally",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-silent-tally/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/assets/index-CJtSpXvI.css",
+          "sha256": "1ddfb520e4dd3b66de4ef1d5c60168a4918522cf5b4691775f84f71092479f4e",
+          "commit": "2ea18a9f146393444fbadc99692d1ba974ad3c16"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/assets/index-DYdiezw3.js",
+          "sha256": "44198bc64a56320dae0755928e8710221f1abe09816799551ad6357b2d13c99c",
+          "commit": "2ea18a9f146393444fbadc99692d1ba974ad3c16"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/assets/runtime-CfP9cd1E.js",
+          "sha256": "cd862edd3fd3626c0129fdfb503ea9583a8745c8fd3c30cad9e802e10f883b6b",
+          "commit": "2ea18a9f146393444fbadc99692d1ba974ad3c16"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/assets/silent_tally_bg-D3pr0r_N.wasm",
+          "sha256": "01fd9b275d67d0879776747be6a1a3b8a1700b684901d74a621cb76f43e855ee",
+          "commit": "2ea18a9f146393444fbadc99692d1ba974ad3c16"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/index.html",
+          "sha256": "790fa7a96517c38ee4c1b76f061c05390111b5ce10cb6168aec7184405f0d69e",
+          "commit": "2ea18a9f146393444fbadc99692d1ba974ad3c16"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "2ea18a9f146393444fbadc99692d1ba974ad3c16"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "2ea18a9f146393444fbadc99692d1ba974ad3c16"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "2ea18a9f146393444fbadc99692d1ba974ad3c16"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "2ea18a9f146393444fbadc99692d1ba974ad3c16"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "2ea18a9f146393444fbadc99692d1ba974ad3c16"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/silent-tally-python-kit.zip",
+          "sha256": "1022ab187a2f26b9e5c128d8d86d1834623923c542972f6280487966744810fa",
+          "commit": "2ea18a9f146393444fbadc99692d1ba974ad3c16"
+        }
+      ]
+    },
+    {
+      "id": "sm2-forge",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-sm2-forge/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm2-forge/index.html",
+          "sha256": "2b9924c8695c937d0b1edd9b0c777dce6d1047a70635c3fa1d281d3b8f9eb536",
+          "commit": "bc0a010cbbe81f1449d27702d9ae21027eba31ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm2-forge/assets/index-CITutNMI.css",
+          "sha256": "870312afd8353ce1bbce3bf517a302d100ed0a5f9855eb071a5ee2560ffd9237",
+          "commit": "bc0a010cbbe81f1449d27702d9ae21027eba31ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm2-forge/assets/index-hA0vodC5.js",
+          "sha256": "8e5ce155d7857d44ef28023abbc2a4e964070158726171625bcaf7334a641259",
+          "commit": "bc0a010cbbe81f1449d27702d9ae21027eba31ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm2-forge/assets/runtime-9ZQbTx8z.js",
+          "sha256": "0896d34da05293192e0472b3b7b23578c51297ebbf73dfd9c9742eba7b849d0e",
+          "commit": "bc0a010cbbe81f1449d27702d9ae21027eba31ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm2-forge/sm2-forge-python-kit.zip",
+          "sha256": "262e73f60486f0b4667dbfb11a4d0d3481b84b39ed8e4ac1f9c5fbbf393c0538",
+          "commit": "bc0a010cbbe81f1449d27702d9ae21027eba31ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm2-forge/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "bc0a010cbbe81f1449d27702d9ae21027eba31ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm2-forge/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "bc0a010cbbe81f1449d27702d9ae21027eba31ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm2-forge/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "bc0a010cbbe81f1449d27702d9ae21027eba31ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm2-forge/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "bc0a010cbbe81f1449d27702d9ae21027eba31ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm2-forge/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "bc0a010cbbe81f1449d27702d9ae21027eba31ff"
+        }
+      ]
+    },
+    {
+      "id": "sm9-forge",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-sm9-forge/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm9-forge/index.html",
+          "sha256": "2aac86bb9c4754a0e5d81ec65ac95ed7009b5e891d0feb44c24e0d864451e360",
+          "commit": "0efdc5f9f734fbefd72986996116a9b5f8b72837"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm9-forge/assets/index-BVtqFUbo.css",
+          "sha256": "889becfdbca17eba7e53d13c591b832e35f24736e225cea425207b5d4b3a24be",
+          "commit": "0efdc5f9f734fbefd72986996116a9b5f8b72837"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm9-forge/assets/index-CJp8qD9R.js",
+          "sha256": "0cd370188741ef32c01f75ea64f36c4a3f9e626db46ccff1bad90089c27acad7",
+          "commit": "0efdc5f9f734fbefd72986996116a9b5f8b72837"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm9-forge/assets/runtime-Cc4dBPMv.js",
+          "sha256": "8dd654144e51205c8ce262f9eca6a4c701afa7dd0e02071584bcf4727a708950",
+          "commit": "0efdc5f9f734fbefd72986996116a9b5f8b72837"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm9-forge/sm9-forge-python-kit.zip",
+          "sha256": "58bed097db43919181cf8df47e5c9a609384eed7a5bd2cf74113244ae25bcce4",
+          "commit": "0efdc5f9f734fbefd72986996116a9b5f8b72837"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm9-forge/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "0efdc5f9f734fbefd72986996116a9b5f8b72837"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm9-forge/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "0efdc5f9f734fbefd72986996116a9b5f8b72837"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm9-forge/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "0efdc5f9f734fbefd72986996116a9b5f8b72837"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm9-forge/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "0efdc5f9f734fbefd72986996116a9b5f8b72837"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sm9-forge/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "0efdc5f9f734fbefd72986996116a9b5f8b72837"
+        }
+      ]
+    },
+    {
+      "id": "spake-gate",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-spake-gate/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/index.html",
+          "sha256": "d83c4d91d3941333109ff45e8407b7938ec6b449e053281cc7b50bc72bcc94c9",
+          "commit": "0e48982ebb5fb4cbf41513e85ddc97a85aa55a18"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/assets/index-CL41XMWo.js",
+          "sha256": "60542ffc688ed41cb6f7a9652c41e3afbdde4cefa51b432090e41f4ce118d7d8",
+          "commit": "0e48982ebb5fb4cbf41513e85ddc97a85aa55a18"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/assets/index-CNsJevDE.css",
+          "sha256": "6e7a1782928f9d6e3c793c2a7ccb1a02e4fe510f98acc17256f45b7e257cf1bf",
+          "commit": "0e48982ebb5fb4cbf41513e85ddc97a85aa55a18"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/assets/runtime-GcgQeWNb.js",
+          "sha256": "2882e446373f9af617cb27ba602192e022c4091e1263a9cd9cc7980c4d3ebbe0",
+          "commit": "0e48982ebb5fb4cbf41513e85ddc97a85aa55a18"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/spake-gate-python-kit.zip",
+          "sha256": "dca9b37bab439e77c172169b81b724d5b1b1af0d691104b7aadbfe95fc86a15e",
+          "commit": "0e48982ebb5fb4cbf41513e85ddc97a85aa55a18"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "0e48982ebb5fb4cbf41513e85ddc97a85aa55a18"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "0e48982ebb5fb4cbf41513e85ddc97a85aa55a18"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "0e48982ebb5fb4cbf41513e85ddc97a85aa55a18"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "0e48982ebb5fb4cbf41513e85ddc97a85aa55a18"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "0e48982ebb5fb4cbf41513e85ddc97a85aa55a18"
+        }
+      ]
+    },
+    {
+      "id": "spdz-forge",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/index.html",
+          "sha256": "f718d1ec0c6dfb0fdf12ec75959242312a8dae1a81817a96b628a2f4af4f3fee",
+          "commit": "3b141c2ac545777ebf9d9c4814d2ccdbed9e85f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/assets/index-B8xc2q-5.js",
+          "sha256": "a6040bd97a8169f1f21088790e3accb157dcf8277ea3047e5c745e2da5859c06",
+          "commit": "3b141c2ac545777ebf9d9c4814d2ccdbed9e85f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/assets/index-DNWKFNY0.css",
+          "sha256": "6ffe6b958e456639f74be686ca5daeb8b4c2fa808d90b00c1e90c3b1328b6d76",
+          "commit": "3b141c2ac545777ebf9d9c4814d2ccdbed9e85f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/assets/runtime-BrBRxQwO.js",
+          "sha256": "565112b14c4585112287ad96238bf09a412dfc5f35e41e775923f7c37e08a2b3",
+          "commit": "3b141c2ac545777ebf9d9c4814d2ccdbed9e85f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/spdz-forge-python-kit.zip",
+          "sha256": "b42705f1f9e28254d2d6b7de1dee4fd3fb0c12e54b0c0153c283e903ff41a748",
+          "commit": "3b141c2ac545777ebf9d9c4814d2ccdbed9e85f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "3b141c2ac545777ebf9d9c4814d2ccdbed9e85f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "3b141c2ac545777ebf9d9c4814d2ccdbed9e85f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "3b141c2ac545777ebf9d9c4814d2ccdbed9e85f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "3b141c2ac545777ebf9d9c4814d2ccdbed9e85f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "3b141c2ac545777ebf9d9c4814d2ccdbed9e85f2"
+        }
+      ]
+    },
+    {
+      "id": "sphincs-ledger",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/index.html",
+          "sha256": "b46caafa86febcb6ea6fb27f03f6efbe2d2cc1deafb9d76a97080365b6999b9a",
+          "commit": "a7587f85938845f7004dca140bf28827face6dc9"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/assets/index-BxarHdlU.css",
+          "sha256": "a2701be38cfdda0a86825315e3da19efb0c583c8aaa30b3f37a398f9df96e9d5",
+          "commit": "a7587f85938845f7004dca140bf28827face6dc9"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/assets/index-Cusb_UwW.js",
+          "sha256": "464b57227d9fd853e650656fa0ddd81fd798bc1c9666161779a039cb6b6e1d90",
+          "commit": "a7587f85938845f7004dca140bf28827face6dc9"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/assets/runtime-DOTnIsZR.js",
+          "sha256": "b98eacaca8509f94b17c9bdf336ae2b9582e0775823e063f61b70d5dc327a8f2",
+          "commit": "a7587f85938845f7004dca140bf28827face6dc9"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/sphincs-ledger-python-kit.zip",
+          "sha256": "bfafc40cfbec3d1d428b70b1bc3f4e7d8eb8c0d500e3cc4a8720504797e5bef5",
+          "commit": "a7587f85938845f7004dca140bf28827face6dc9"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "a7587f85938845f7004dca140bf28827face6dc9"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "a7587f85938845f7004dca140bf28827face6dc9"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "a7587f85938845f7004dca140bf28827face6dc9"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "a7587f85938845f7004dca140bf28827face6dc9"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "a7587f85938845f7004dca140bf28827face6dc9"
+        }
+      ]
+    },
+    {
+      "id": "stark-tower",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-stark-tower/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/index.html",
+          "sha256": "e54d6a78ade26f9e00a267d497d3c9691e02c7384c80019fd2f7283a914a0bc0",
+          "commit": "f825c5b36ba55b852aa4d780bbf1b8bb5d7e4380"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/assets/index-DJ0OrhCK.css",
+          "sha256": "8223f04384ad00af03fcdeb30800764638ac9ae74a7ffc07ef5ea8b676c03798",
+          "commit": "f825c5b36ba55b852aa4d780bbf1b8bb5d7e4380"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/assets/index-qcgRGOsy.js",
+          "sha256": "ce93b20f616f4c6f58520889d53e4ebbbdaa47d3b2ecd91b546d6e1eb11cafa1",
+          "commit": "f825c5b36ba55b852aa4d780bbf1b8bb5d7e4380"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/assets/runtime-G3iUHVb9.js",
+          "sha256": "bef3cf312a2c42a000f1569436f3ee902c264fcbf92e71c32597768ce2e60601",
+          "commit": "f825c5b36ba55b852aa4d780bbf1b8bb5d7e4380"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/stark-tower-python-kit.zip",
+          "sha256": "f75db8336dc0fe540b586853bd00437107d5ea6a037eeefd69cb16df2f77b052",
+          "commit": "f825c5b36ba55b852aa4d780bbf1b8bb5d7e4380"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "f825c5b36ba55b852aa4d780bbf1b8bb5d7e4380"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "f825c5b36ba55b852aa4d780bbf1b8bb5d7e4380"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "f825c5b36ba55b852aa4d780bbf1b8bb5d7e4380"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "f825c5b36ba55b852aa4d780bbf1b8bb5d7e4380"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "f825c5b36ba55b852aa4d780bbf1b8bb5d7e4380"
+        }
+      ]
+    },
+    {
+      "id": "stream-ward",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-stream-ward/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stream-ward/index.html",
+          "sha256": "22ef489780fd72c4c8fe3f540e62ed88bd997d19a2add86b10f0d826f400c14e",
+          "commit": "87ce733f948bca433e6ce1d38036cad8ed75d3af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stream-ward/assets/index-CJO2Rowd.css",
+          "sha256": "61ac736b8a4ca0a3ef2747cf9aff77016d61f90366dd5f3b8604d5920f868361",
+          "commit": "87ce733f948bca433e6ce1d38036cad8ed75d3af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stream-ward/assets/index-CTHsByRl.js",
+          "sha256": "fb690144fdf25cb43b5dc2d68c32ad9e0ac3cbc95371a71c5302f670234e8211",
+          "commit": "87ce733f948bca433e6ce1d38036cad8ed75d3af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stream-ward/assets/runtime-EzeAWlYT.js",
+          "sha256": "751813ae24732f617e837fbbc38296f39bb0a634ba3867587c010569f6217580",
+          "commit": "87ce733f948bca433e6ce1d38036cad8ed75d3af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stream-ward/stream-ward-python-kit.zip",
+          "sha256": "d901712ea01ec338f9c973ac5f482e26e4ef4eb8b62775ac6e8f015e461f0f49",
+          "commit": "87ce733f948bca433e6ce1d38036cad8ed75d3af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stream-ward/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "87ce733f948bca433e6ce1d38036cad8ed75d3af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stream-ward/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "87ce733f948bca433e6ce1d38036cad8ed75d3af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stream-ward/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "87ce733f948bca433e6ce1d38036cad8ed75d3af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stream-ward/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "87ce733f948bca433e6ce1d38036cad8ed75d3af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-stream-ward/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "87ce733f948bca433e6ce1d38036cad8ed75d3af"
+        }
+      ]
+    },
+    {
+      "id": "syndrome-hints",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-syndrome-hints/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-syndrome-hints/index.html",
+          "sha256": "56afd83817ece8c6f701999fe7964973a275796202065dacc64ea79b2e48f314",
+          "commit": "b88e319765b159b85f38f9ed613bad35378a9193"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-syndrome-hints/assets/index-DOLGFzQH.css",
+          "sha256": "ede0d330065afea66d6bc2a9ef9075d2c9aee4a797f014454affc4b13dedf0c2",
+          "commit": "b88e319765b159b85f38f9ed613bad35378a9193"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-syndrome-hints/assets/index-loqZ98Di.js",
+          "sha256": "9beb94fee935d38b497c5e63aff21c232c043a26a4f64d3f4775084c6d541f9e",
+          "commit": "b88e319765b159b85f38f9ed613bad35378a9193"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-syndrome-hints/assets/runtime-Bgfw_R_q.js",
+          "sha256": "a45925be9c964af144c4f1882caff0296f58b754afb9f7d4cb6c867b527e904e",
+          "commit": "b88e319765b159b85f38f9ed613bad35378a9193"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-syndrome-hints/syndrome-hints-python-kit.zip",
+          "sha256": "4c4a4679415463f481953e00ed00b801dda38a6aba25ed6afb642bb2f4ec10fa",
+          "commit": "b88e319765b159b85f38f9ed613bad35378a9193"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-syndrome-hints/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "b88e319765b159b85f38f9ed613bad35378a9193"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-syndrome-hints/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "b88e319765b159b85f38f9ed613bad35378a9193"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-syndrome-hints/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "b88e319765b159b85f38f9ed613bad35378a9193"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-syndrome-hints/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "b88e319765b159b85f38f9ed613bad35378a9193"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-syndrome-hints/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "b88e319765b159b85f38f9ed613bad35378a9193"
+        }
+      ]
+    },
+    {
+      "id": "tesla-broadcast",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/index.html",
+          "sha256": "d4949890ebd1d1dde1dd9db9e829616e2edadbf76c985744f1d02b1c6ceaadfc",
+          "commit": "0128e393ef18e95e4cd8ad870ebd03bed308b9bb"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/assets/index-B5Y0sytT.css",
+          "sha256": "7ad10e5f49c580a96bf21d3cfb49ff712c781147f1a051a83c7f5e297e541374",
+          "commit": "0128e393ef18e95e4cd8ad870ebd03bed308b9bb"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/assets/index-C8HGrEAe.js",
+          "sha256": "ad08dc45cb94abe9ea97cdfa7980ba507eaaedcdd54211d8a936e95a55d20da8",
+          "commit": "0128e393ef18e95e4cd8ad870ebd03bed308b9bb"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/assets/runtime-LxDqePai.js",
+          "sha256": "438e7d454e4a0ff22dd3b7f3612429679f835671b0e1f22b3142c8e542d79a42",
+          "commit": "0128e393ef18e95e4cd8ad870ebd03bed308b9bb"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/tesla-broadcast-python-kit.zip",
+          "sha256": "a71749b38bc11e117c5ec9d71183a92bc8432f17d6d5123906e192c20495ba08",
+          "commit": "0128e393ef18e95e4cd8ad870ebd03bed308b9bb"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "0128e393ef18e95e4cd8ad870ebd03bed308b9bb"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "0128e393ef18e95e4cd8ad870ebd03bed308b9bb"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "0128e393ef18e95e4cd8ad870ebd03bed308b9bb"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "0128e393ef18e95e4cd8ad870ebd03bed308b9bb"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "0128e393ef18e95e4cd8ad870ebd03bed308b9bb"
+        }
+      ]
+    },
+    {
+      "id": "timing-oracle",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/index.html",
+          "sha256": "f8991c383b6e1684fd9a0c2d444fb77b4a5f28f0112b74980037e84b55283184",
+          "commit": "b929fe8e8266d9bc66cf2526bcf7b8935a6ca4cf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/assets/index-CuG4P8RY.js",
+          "sha256": "7f7b9d5cacdbb828b49f94505e34cefe00b80d4a7f024ae849b46332e167fd58",
+          "commit": "b929fe8e8266d9bc66cf2526bcf7b8935a6ca4cf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/assets/index-DA9nkDdQ.css",
+          "sha256": "b115f6731d6ef223e98ddb3a322280eb01b1ce2027854ef8baff0ad7f16f00e5",
+          "commit": "b929fe8e8266d9bc66cf2526bcf7b8935a6ca4cf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/assets/runtime-eC15Ofxc.js",
+          "sha256": "a65173c89a589fb2891d42005e53b154b42acb4fdeffa5cc41f15dbc825ed751",
+          "commit": "b929fe8e8266d9bc66cf2526bcf7b8935a6ca4cf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/timing-oracle-python-kit.zip",
+          "sha256": "0189fca5675ff10fb13d5601ba1efafc994efb8b59fd5043cdeec6b941c9813b",
+          "commit": "b929fe8e8266d9bc66cf2526bcf7b8935a6ca4cf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "b929fe8e8266d9bc66cf2526bcf7b8935a6ca4cf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "b929fe8e8266d9bc66cf2526bcf7b8935a6ca4cf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "b929fe8e8266d9bc66cf2526bcf7b8935a6ca4cf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "b929fe8e8266d9bc66cf2526bcf7b8935a6ca4cf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "b929fe8e8266d9bc66cf2526bcf7b8935a6ca4cf"
+        }
+      ]
+    },
+    {
+      "id": "timing-sidechannel",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/index.html",
+          "sha256": "c77aa18cf586bfd3a2d8abc047702a51dffdc094a7ec362f7753dd6bc9d526b1",
+          "commit": "c829b010ca540e63ccf545283f04ce1d1d1c271b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/assets/index-BYJrfhwG.js",
+          "sha256": "d2a498b752e3599fcc0c1b6db5a20721f9318240930d6a970ef54938a3f01311",
+          "commit": "c829b010ca540e63ccf545283f04ce1d1d1c271b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/assets/index-DhjtcWlW.css",
+          "sha256": "d858a5eaad1fa2894f046f38b9057f3bed4814bf6f851adec31ccc4ce897c2fc",
+          "commit": "c829b010ca540e63ccf545283f04ce1d1d1c271b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/assets/runtime-BbApv4a5.js",
+          "sha256": "09282e2001a4b0a13ac34719a6da937392d057f509e2fc328f0eb79818358b4d",
+          "commit": "c829b010ca540e63ccf545283f04ce1d1d1c271b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/timing-sidechannel-python-kit.zip",
+          "sha256": "5785e8a4bbb162960e4ea49a357f042c1bcef1e55303816332ca3200aca39aa7",
+          "commit": "c829b010ca540e63ccf545283f04ce1d1d1c271b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "c829b010ca540e63ccf545283f04ce1d1d1c271b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "c829b010ca540e63ccf545283f04ce1d1d1c271b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "c829b010ca540e63ccf545283f04ce1d1d1c271b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "c829b010ca540e63ccf545283f04ce1d1d1c271b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "c829b010ca540e63ccf545283f04ce1d1d1c271b"
+        }
+      ]
+    },
+    {
+      "id": "traitor-trace",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/index.html",
+          "sha256": "41a9beab706501d7912d41d650df21a26cfaa88ecc7324c4434c25b4afd7c568",
+          "commit": "7b46533b30263775344fbceccf1e75bb2e02e8f7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/assets/index-1kcC0FDA.css",
+          "sha256": "fe1380b7b90a3ec68200aa1944736a7ced5c457b10b8db7e948a501f2128b6b3",
+          "commit": "7b46533b30263775344fbceccf1e75bb2e02e8f7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/assets/index-FOquh3cj.js",
+          "sha256": "9a160bfe7458c3c64ef6c7ba20b0795167c0e50d36913cf163b2a62f3af47b19",
+          "commit": "7b46533b30263775344fbceccf1e75bb2e02e8f7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/assets/runtime-Cl5teAPs.js",
+          "sha256": "353c2b6b5e18ddf960d7bd001bec1a05751b17448b03da5f599217ddb58c49c0",
+          "commit": "7b46533b30263775344fbceccf1e75bb2e02e8f7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/assets/student-challenge-C8gKBiiY.js",
+          "sha256": "9925d9d62cf4de3053f82e668a6ef1931bf17dc6b631441dc2736f7b4d581cf2",
+          "commit": "7b46533b30263775344fbceccf1e75bb2e02e8f7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/traitor-trace-python-kit.zip",
+          "sha256": "88a6e63d74eb9b2298f7564a789240f0b0a2a0eb77c4b817ff30daf30bc3465f",
+          "commit": "7b46533b30263775344fbceccf1e75bb2e02e8f7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "7b46533b30263775344fbceccf1e75bb2e02e8f7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "7b46533b30263775344fbceccf1e75bb2e02e8f7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "7b46533b30263775344fbceccf1e75bb2e02e8f7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "7b46533b30263775344fbceccf1e75bb2e02e8f7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "7b46533b30263775344fbceccf1e75bb2e02e8f7"
+        }
+      ]
+    },
+    {
+      "id": "tropical-exchange",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/index.html",
+          "sha256": "79a5bee910e7004c3b6fc4b3b1bafb6fd849716850cbd69476d0e8d64f09b7cf",
+          "commit": "fec0b97e5f5452a54f52aed6fe1381c809bb2085"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/assets/index-BAVLh05c.css",
+          "sha256": "22ddacadd8a496ed6ee1573acc2be60a6ca44b2c59e9c3c9e2e437ebaf3052ea",
+          "commit": "fec0b97e5f5452a54f52aed6fe1381c809bb2085"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/assets/index-LMIzubqT.js",
+          "sha256": "8770782654cfa76261b53abd9297880f361ea1371c2572ec1bafce3f6cdbf25d",
+          "commit": "fec0b97e5f5452a54f52aed6fe1381c809bb2085"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/assets/runtime-B5HuqgKV.js",
+          "sha256": "093bb0d9c32b79c0fecb8d5f107a971c6a653b768ef8f3e0601ac106c58456a7",
+          "commit": "fec0b97e5f5452a54f52aed6fe1381c809bb2085"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/assets/trials.worker-DPpIrYNi.js",
+          "sha256": "0f9580ee406bc12bb83169691fb18cb8b6e461608e7d23324893c4d397d8b853",
+          "commit": "fec0b97e5f5452a54f52aed6fe1381c809bb2085"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/tropical-exchange-python-kit.zip",
+          "sha256": "5f011018f994041b1a18b39a75ceaf7e06a1dac25cd342af5206f2c8f0aeee31",
+          "commit": "fec0b97e5f5452a54f52aed6fe1381c809bb2085"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "fec0b97e5f5452a54f52aed6fe1381c809bb2085"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "fec0b97e5f5452a54f52aed6fe1381c809bb2085"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "fec0b97e5f5452a54f52aed6fe1381c809bb2085"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "fec0b97e5f5452a54f52aed6fe1381c809bb2085"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "fec0b97e5f5452a54f52aed6fe1381c809bb2085"
+        }
+      ]
+    },
+    {
+      "id": "twist-trap",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-twist-trap/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-twist-trap/index.html",
+          "sha256": "81426fb83021eb7bf0c9e6c79f549ea8a4b2f7b415efefd9b288ce10075a5e27",
+          "commit": "eca727f433e1d89b2915c4bf1d151b523478c61b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-twist-trap/assets/attacks-DIBPRnw0.js",
+          "sha256": "1c560840257b45e73e07b47977cf90e79b18a52749e31686e39578030806cb06",
+          "commit": "eca727f433e1d89b2915c4bf1d151b523478c61b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-twist-trap/assets/index-BLKNg67V.css",
+          "sha256": "b67cd633f88a9cc9362d7bdb5d529525065fe5b2d0a37df2215253e6d67f3d80",
+          "commit": "eca727f433e1d89b2915c4bf1d151b523478c61b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-twist-trap/assets/index-DZ1i14qx.js",
+          "sha256": "54c02b9b93f77195204f5bc2d185749dfa94ec53de5539a005c41995a683965d",
+          "commit": "eca727f433e1d89b2915c4bf1d151b523478c61b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-twist-trap/assets/runtime-D4F1qL4e.js",
+          "sha256": "a665c7444aa9329f6eb0564f2fd21717608707688d4f01a8cd23aafb2f1d9e5b",
+          "commit": "eca727f433e1d89b2915c4bf1d151b523478c61b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-twist-trap/twist-trap-python-kit.zip",
+          "sha256": "0513ad1b8d6f1c96225121839864f109328b1182dde845515427a6205c4f88aa",
+          "commit": "eca727f433e1d89b2915c4bf1d151b523478c61b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-twist-trap/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "eca727f433e1d89b2915c4bf1d151b523478c61b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-twist-trap/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "eca727f433e1d89b2915c4bf1d151b523478c61b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-twist-trap/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "eca727f433e1d89b2915c4bf1d151b523478c61b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-twist-trap/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "eca727f433e1d89b2915c4bf1d151b523478c61b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-twist-trap/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "eca727f433e1d89b2915c4bf1d151b523478c61b"
+        }
+      ]
+    },
+    {
       "id": "vigenere-break",
       "ok": true,
       "observations": [
@@ -20063,6 +21282,396 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/vigenere-break-python-kit.zip",
           "sha256": "009ed5ab379d50fcc7018849d853f7e07c354d8135923c93afbca58db3927cac",
           "commit": "955b0c0ea029a0ca05bca741e3071ba59fc8e21d"
+        }
+      ]
+    },
+    {
+      "id": "vrf-gate",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/index.html",
+          "sha256": "d2f5d247e339af4ff98b061d7ca77e171432f83bdf88c4fd245cb3fca9cb25b8",
+          "commit": "276f798d9442faa13f3bf0f305d26e9e8f1d7017"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/assets/index-BAOUI_di.js",
+          "sha256": "e86aeb41c73acf81e368ff025bbe9adec7eb8b17a76a0e3f972a5e07ea03e75e",
+          "commit": "276f798d9442faa13f3bf0f305d26e9e8f1d7017"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/assets/index-DPPVk2Wk.css",
+          "sha256": "9c6de2c2475a7a10f985b84c09db919c699587986401c827b78190b66957e33e",
+          "commit": "276f798d9442faa13f3bf0f305d26e9e8f1d7017"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/assets/runtime-0Mm6blKN.js",
+          "sha256": "b417df69131d7b74252291ab5f0a90e38c3a0adcaa7848c401900988277c8756",
+          "commit": "276f798d9442faa13f3bf0f305d26e9e8f1d7017"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/assets/vdfWorker-CcHNBkHw.js",
+          "sha256": "74895858157eb6cc633392fc08411ce9dcf319d34b0677946217846670d260da",
+          "commit": "276f798d9442faa13f3bf0f305d26e9e8f1d7017"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/vrf-gate-python-kit.zip",
+          "sha256": "f44e3ef3331a7af2e30c4152b0e0d9b309d9647e2030440528e3205f032789c4",
+          "commit": "276f798d9442faa13f3bf0f305d26e9e8f1d7017"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "276f798d9442faa13f3bf0f305d26e9e8f1d7017"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "276f798d9442faa13f3bf0f305d26e9e8f1d7017"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "276f798d9442faa13f3bf0f305d26e9e8f1d7017"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "276f798d9442faa13f3bf0f305d26e9e8f1d7017"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "276f798d9442faa13f3bf0f305d26e9e8f1d7017"
+        }
+      ]
+    },
+    {
+      "id": "weak-curves",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-weak-curves/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/index.html",
+          "sha256": "a12142452d30bb0cc8b7d36a71ac133901b6b9213f7e1c77aaa6fe68e9430595",
+          "commit": "231933f4900bf55143912a97116346afc78e71ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/assets/index-8tugmvYv.js",
+          "sha256": "0974c269c9aed607bbf1f692acd8c637c59dd1326b834c4ad3b16780f301cc5d",
+          "commit": "231933f4900bf55143912a97116346afc78e71ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/assets/index-D-REbdIy.css",
+          "sha256": "efc601798340c0e6a4fcc7901e5505a6ef5e80ff743bde862cc52fd5d29e2dd0",
+          "commit": "231933f4900bf55143912a97116346afc78e71ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/assets/runtime-D4krq2az.js",
+          "sha256": "c30dd08ed6f1d37fb5d2acfe5a161044349de2cedc2e09b59a447c67a67b1cbd",
+          "commit": "231933f4900bf55143912a97116346afc78e71ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/assets/student-challenge-NOx6E4nN.css",
+          "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66",
+          "commit": "231933f4900bf55143912a97116346afc78e71ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/assets/student-challenge-lbE081pJ.js",
+          "sha256": "5c5ab98522e0f9788d1ce0f3918c1f75c8b8529477a78936aa0fc5c3fcdf4390",
+          "commit": "231933f4900bf55143912a97116346afc78e71ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/weak-curves-python-kit.zip",
+          "sha256": "5537b54a91ebf74e43eb50d184e3882ada3e1d362919a60a548cf368325c937d",
+          "commit": "231933f4900bf55143912a97116346afc78e71ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "231933f4900bf55143912a97116346afc78e71ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "231933f4900bf55143912a97116346afc78e71ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "231933f4900bf55143912a97116346afc78e71ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "231933f4900bf55143912a97116346afc78e71ff"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "231933f4900bf55143912a97116346afc78e71ff"
+        }
+      ]
+    },
+    {
+      "id": "wep-crack",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-wep-crack/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/index.html",
+          "sha256": "1269bfb29fcd7a91611f15bca69a82f4f40fd1da7a4edc5739fd1881e3f6423c",
+          "commit": "836638531867c215fe179260c08a2863556ccf0b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/assets/broadcast-worker-DnBKDRAL.js",
+          "sha256": "1e23b54b3ef8f97ddbd8fb0cd5f37b54446a348912cd05049e97a4471f6fefbf",
+          "commit": "836638531867c215fe179260c08a2863556ccf0b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/assets/index-nfnXOu0B.css",
+          "sha256": "093adedf4fa89e73c207ebc2e43bc5b1bc250c3be15cea35d4a517cc0287b70b",
+          "commit": "836638531867c215fe179260c08a2863556ccf0b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/assets/index-xe01yVcu.js",
+          "sha256": "209adf2cf5ba604becefa0d8e2886bdca787e508c58ed3c078a68b372e090541",
+          "commit": "836638531867c215fe179260c08a2863556ccf0b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/assets/runtime-tNXYPXHV.js",
+          "sha256": "309325c149e90867576bba58e1dad38cf900b130d6a09487aa766f5503399964",
+          "commit": "836638531867c215fe179260c08a2863556ccf0b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/assets/worker-Zymntgt3.js",
+          "sha256": "dd426c3deeeb61bb919d9051d173992ef51a0c65beaf3213b406369c5f8f7e8f",
+          "commit": "836638531867c215fe179260c08a2863556ccf0b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/wep-crack-python-kit.zip",
+          "sha256": "784f4f93166dbd191ed86bdb7991378153bb33e60d305fc4b57b18f674081357",
+          "commit": "836638531867c215fe179260c08a2863556ccf0b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "836638531867c215fe179260c08a2863556ccf0b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "836638531867c215fe179260c08a2863556ccf0b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "836638531867c215fe179260c08a2863556ccf0b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "836638531867c215fe179260c08a2863556ccf0b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "836638531867c215fe179260c08a2863556ccf0b"
+        }
+      ]
+    },
+    {
+      "id": "world-hashes",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-world-hashes/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/index.html",
+          "sha256": "d4c7c1cf88c09f33b4fb5487e171d80992eee60d4db036a8b21527839cb4ac3d",
+          "commit": "0033d7f189bb969d867c66fd11263e8988df5aa3"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/assets/index-BTvW4U5W.css",
+          "sha256": "8dd4e78d2ebd5ba283d6c1d79578da552e4835e769da085762a26907d2675f99",
+          "commit": "0033d7f189bb969d867c66fd11263e8988df5aa3"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/assets/index-DmNDos2z.js",
+          "sha256": "8632c84fcb5f10dbc771cd820d4da8e184525da45c81a616fb840b32373b851f",
+          "commit": "0033d7f189bb969d867c66fd11263e8988df5aa3"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/assets/runtime-C7P3F0o4.js",
+          "sha256": "2ec84fb17910ff8e6dd728b180689420ed99a9629154a16b6c600719f5e94849",
+          "commit": "0033d7f189bb969d867c66fd11263e8988df5aa3"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/world-hashes-python-kit.zip",
+          "sha256": "7db6fae4c1efee87c94ac1d502e602dd49f9d92ccfb43a810f6e9787f958cf3c",
+          "commit": "0033d7f189bb969d867c66fd11263e8988df5aa3"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "0033d7f189bb969d867c66fd11263e8988df5aa3"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "0033d7f189bb969d867c66fd11263e8988df5aa3"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "0033d7f189bb969d867c66fd11263e8988df5aa3"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "0033d7f189bb969d867c66fd11263e8988df5aa3"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "0033d7f189bb969d867c66fd11263e8988df5aa3"
+        }
+      ]
+    },
+    {
+      "id": "x3dh-wire",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/index.html",
+          "sha256": "99fcf0a44b4ffa0fd07b8c7f5ba98220d70aac07700967044c9197348c80e379",
+          "commit": "aa0ba1fec30d1e9bfdb660346a5a3f0cb89c458f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/assets/index-B9YZBJbk.js",
+          "sha256": "18457411a67b0c3735ce0d709626b11f7d0e0c1e9727b581697069bae99d22dd",
+          "commit": "aa0ba1fec30d1e9bfdb660346a5a3f0cb89c458f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/assets/index-C6AWx4qV.css",
+          "sha256": "d3c5856e33675a648965458a4e0d24f4ac2eab51fdfbda0d7e45cd20b4abfab4",
+          "commit": "aa0ba1fec30d1e9bfdb660346a5a3f0cb89c458f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/assets/runtime-B__Ox1wZ.js",
+          "sha256": "0f2742ec42812be953d2e3ec72b51ceb9872de2b274f421ea139c496bdad70d0",
+          "commit": "aa0ba1fec30d1e9bfdb660346a5a3f0cb89c458f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/x3dh-wire-python-kit.zip",
+          "sha256": "f27b668ec05d0d74e474bea50d733e47a9f62dd8045ba23f5aca8b44ccbe9b67",
+          "commit": "aa0ba1fec30d1e9bfdb660346a5a3f0cb89c458f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "aa0ba1fec30d1e9bfdb660346a5a3f0cb89c458f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "aa0ba1fec30d1e9bfdb660346a5a3f0cb89c458f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "aa0ba1fec30d1e9bfdb660346a5a3f0cb89c458f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "aa0ba1fec30d1e9bfdb660346a5a3f0cb89c458f"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "aa0ba1fec30d1e9bfdb660346a5a3f0cb89c458f"
         }
       ]
     },
@@ -21183,6 +22792,612 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-salamander/salamander-python-kit.zip",
           "sha256": "8b56b4a9c349b58a16980928396adc1b42560688f35873a7162d082a923ddc61",
           "commit": "f2bd22b0f7606ffe2b70261cd14dd7d8b8547f65"
+        }
+      ]
+    },
+    {
+      "id": "saml-binding",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-saml-binding/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/index.html",
+          "sha256": "b70a3401191209753535210e27a41cb769b5a8b01942640f9b8d71318449648a",
+          "commit": "42098d4c008c3ea0ec0914fae2468ca7e05060d6"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/assets/consumers-DBoQLWyb.js",
+          "sha256": "f417b6cb20035706bbbff4341b14aeff7206bee375f8d239b2f6e5bdb9642472",
+          "commit": "42098d4c008c3ea0ec0914fae2468ca7e05060d6"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/assets/index-DVfRGtiX.js",
+          "sha256": "408eb9a7bf00b256b30a5a1dbd08087f78980bcb2d5504f530c78071046a5b2e",
+          "commit": "42098d4c008c3ea0ec0914fae2468ca7e05060d6"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/assets/index-HHEgE0Sj.css",
+          "sha256": "b065e12d0feaa5b548e6b6f61847b7f61ecfce1f2cc8675b66f174cb9ff3bfdb",
+          "commit": "42098d4c008c3ea0ec0914fae2468ca7e05060d6"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/assets/lesson-C_1GmTA2.js",
+          "sha256": "f49b4c0db21fd80f8436a7cea46f752cf0d49fef183da55a4037329c0f08c38f",
+          "commit": "42098d4c008c3ea0ec0914fae2468ca7e05060d6"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/assets/runtime-DkMoZY3q.js",
+          "sha256": "ba700c3f15f4fafca96e9d9f9dc6a222f9cf1bb33a118ae5711b828cd1911cda",
+          "commit": "42098d4c008c3ea0ec0914fae2468ca7e05060d6"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/assets/saml-wrapping-6a6J17SJ.js",
+          "sha256": "a47e793dad6c7a68fa1f629481d130f13c898e62a9c27fbfff72a7f7b02cfd56",
+          "commit": "42098d4c008c3ea0ec0914fae2468ca7e05060d6"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/saml-binding-python-kit.zip",
+          "sha256": "4f708c27a216352a334c32d97f512141cc8455083237f65a6a8ca82a9d44a39a",
+          "commit": "42098d4c008c3ea0ec0914fae2468ca7e05060d6"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "42098d4c008c3ea0ec0914fae2468ca7e05060d6"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "42098d4c008c3ea0ec0914fae2468ca7e05060d6"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "42098d4c008c3ea0ec0914fae2468ca7e05060d6"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "42098d4c008c3ea0ec0914fae2468ca7e05060d6"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "42098d4c008c3ea0ec0914fae2468ca7e05060d6"
+        }
+      ]
+    },
+    {
+      "id": "shamir-gate",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/index.html",
+          "sha256": "e5b3f548e13028f33259ce8e3a43e53bec65e16ab473832bad5d8a03ac4d79e6",
+          "commit": "c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/assets/index-CzyRp-WM.css",
+          "sha256": "6c846eec25875dbbdb159fcc5993b3be58eda778650bd6cd51b6bf82625c75ba",
+          "commit": "c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/assets/index-D5CuShBt.js",
+          "sha256": "92536e439f38991ba6d41e2b25f99f34de2984ab2b4a5a6119b804a3af14f2ae",
+          "commit": "c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/assets/index-D5CuShBt.js.map",
+          "sha256": "0776d92dce6d1c10ccdcee4dc08e7a0fb18903680b32dec95e79eaef9c4224ee",
+          "commit": "c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/assets/runtime-DKbjmEfZ.js",
+          "sha256": "7c3ef97a0c2f8139324116a23cadc1c884d22dabe8194c9edfc7f9574b3eb935",
+          "commit": "c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/assets/runtime-DKbjmEfZ.js.map",
+          "sha256": "4ca71e850ce4eb2ae740e1b9ab9913f75dd25a5fa0530a9d083cff5f02f70928",
+          "commit": "c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/shamir-gate-python-kit.zip",
+          "sha256": "57e1d7bbede531929b247e9d917fed514ff4191c6739f030ac202c26b2ec5b35",
+          "commit": "c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b"
+        }
+      ]
+    },
+    {
+      "id": "shor",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-shor/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shor/index.html",
+          "sha256": "d86114c3a5012d6619bd6ac479e3cef0165d553d3c42c9995c4629b6ce8e30bb",
+          "commit": "ce730d8d3575a16823176792464e438ca797cf1d"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shor/assets/index-BhrKNd71.js",
+          "sha256": "15567b0331817a7fd212248aace7464e930a2b0eadeea1617b471a63119d877d",
+          "commit": "ce730d8d3575a16823176792464e438ca797cf1d"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shor/assets/index-Ds4SUrQt.css",
+          "sha256": "ef87522a28802817ae52655e1b300f9174e6424a895b2f13a741cc3a83e1e3bc",
+          "commit": "ce730d8d3575a16823176792464e438ca797cf1d"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shor/assets/runtime-BVrVUuyG.js",
+          "sha256": "4a57ee14c92784a91343a7500522af86e16d5f4156d233d0137894035f935625",
+          "commit": "ce730d8d3575a16823176792464e438ca797cf1d"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shor/shor-python-kit.zip",
+          "sha256": "6bb2934cf831f16111b757bfd7c8ba5830d547c2c63a1962c1e89dc7f1e483f4",
+          "commit": "ce730d8d3575a16823176792464e438ca797cf1d"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shor/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "ce730d8d3575a16823176792464e438ca797cf1d"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shor/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "ce730d8d3575a16823176792464e438ca797cf1d"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shor/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "ce730d8d3575a16823176792464e438ca797cf1d"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shor/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "ce730d8d3575a16823176792464e438ca797cf1d"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-shor/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "ce730d8d3575a16823176792464e438ca797cf1d"
+        }
+      ]
+    },
+    {
+      "id": "signed-bytes",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/index.html",
+          "sha256": "1a5de21c6af761726735d1cf35b219fc04b945fc7f52875059c0b52f2c2efb86",
+          "commit": "046b523da524c279e2bbd5864bf15177efc9031a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/assets/index-D62FuFEk.js",
+          "sha256": "e6f5244dcc27632259f529f67ea218dade22d8570bf2d6df35b31436aa542aa5",
+          "commit": "046b523da524c279e2bbd5864bf15177efc9031a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/assets/index-DT4QnFlK.css",
+          "sha256": "6ae0b1c13c5fcc50944570ae7ff12e90b6f309558a9ae4572b211ce008742422",
+          "commit": "046b523da524c279e2bbd5864bf15177efc9031a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/assets/runtime-DKyFsH2C.js",
+          "sha256": "fcfec61cbe49882df357a6e54b394587e8bdb4e2e42a9cce35708eabaa92a836",
+          "commit": "046b523da524c279e2bbd5864bf15177efc9031a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/signed-bytes-python-kit.zip",
+          "sha256": "c8b5d3e6b1ef79891d8a5db090fe7dab5255e19ea62c4a8f52c738beff9e595f",
+          "commit": "046b523da524c279e2bbd5864bf15177efc9031a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "046b523da524c279e2bbd5864bf15177efc9031a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "046b523da524c279e2bbd5864bf15177efc9031a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "046b523da524c279e2bbd5864bf15177efc9031a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "046b523da524c279e2bbd5864bf15177efc9031a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "046b523da524c279e2bbd5864bf15177efc9031a"
+        }
+      ]
+    },
+    {
+      "id": "simon-period",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-simon-period/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-simon-period/index.html",
+          "sha256": "489814ee9479b6a4a863490a03598c70e7f7170c19dd1e087ea4c19c4fd48563",
+          "commit": "00ee59ee4542937b65c39b45ef1605df09b6c605"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-simon-period/assets/index-5oT__-I7.css",
+          "sha256": "bc33473fa432ca47b2b0961846dc21cb48dac3f1dc506cc5b471b82056d3852e",
+          "commit": "00ee59ee4542937b65c39b45ef1605df09b6c605"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-simon-period/assets/index-CslLet-i.js",
+          "sha256": "f153064916daec4618cf3d53f902f8e7fef9ce2b018a3b0285e9c2ada87c74f7",
+          "commit": "00ee59ee4542937b65c39b45ef1605df09b6c605"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-simon-period/assets/runtime-QnwsShRk.js",
+          "sha256": "41650cea7396e23f07de66c92ab3a58266eb74ab0eab7490569d1f94ab6c24ed",
+          "commit": "00ee59ee4542937b65c39b45ef1605df09b6c605"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-simon-period/simon-period-python-kit.zip",
+          "sha256": "6e3bedf5302e1da0a5faaf5303cc8ccd2ee4b768df6df3135908b8edc4058aac",
+          "commit": "00ee59ee4542937b65c39b45ef1605df09b6c605"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-simon-period/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "00ee59ee4542937b65c39b45ef1605df09b6c605"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-simon-period/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "00ee59ee4542937b65c39b45ef1605df09b6c605"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-simon-period/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "00ee59ee4542937b65c39b45ef1605df09b6c605"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-simon-period/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "00ee59ee4542937b65c39b45ef1605df09b6c605"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-simon-period/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "00ee59ee4542937b65c39b45ef1605df09b6c605"
+        }
+      ]
+    },
+    {
+      "id": "snark-arena",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-snark-arena/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-snark-arena/index.html",
+          "sha256": "981fee28cfc964b3d8a12890d0ce2fa249483eb462829d76a1d1432510dd2ba8",
+          "commit": "34234ffe29fc5c152be54e1fcb16e51fb76bdece"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-snark-arena/assets/index-C3RYNSVX.js",
+          "sha256": "7f8d4de81db5ff2d1bb5b44fa8046e8a3de1254f87a475432246aaeb2fb4612e",
+          "commit": "34234ffe29fc5c152be54e1fcb16e51fb76bdece"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-snark-arena/assets/index-DR-4n_P1.css",
+          "sha256": "c1a0b0aef9839c1a33befe95482d88d9546d1078ae3cafc6d00335810b284c15",
+          "commit": "34234ffe29fc5c152be54e1fcb16e51fb76bdece"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-snark-arena/assets/runtime-bO0kpPLh.js",
+          "sha256": "7edc90d9396faacb7030c45dee0ce19b26b321876c7f67136bdf66fe72ef6cdb",
+          "commit": "34234ffe29fc5c152be54e1fcb16e51fb76bdece"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-snark-arena/snark-arena-python-kit.zip",
+          "sha256": "27e0b73a6d8d47a6493a59131f38b2ad60693704701756cf0f4c76785183ecd6",
+          "commit": "34234ffe29fc5c152be54e1fcb16e51fb76bdece"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-snark-arena/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "34234ffe29fc5c152be54e1fcb16e51fb76bdece"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-snark-arena/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "34234ffe29fc5c152be54e1fcb16e51fb76bdece"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-snark-arena/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "34234ffe29fc5c152be54e1fcb16e51fb76bdece"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-snark-arena/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "34234ffe29fc5c152be54e1fcb16e51fb76bdece"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-snark-arena/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "34234ffe29fc5c152be54e1fcb16e51fb76bdece"
+        }
+      ]
+    },
+    {
+      "id": "vector-gate",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-vector-gate/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vector-gate/index.html",
+          "sha256": "229fa7842aa5b0fe559db18fa711deb1f5a7593bfcc9aefc10ea31ee9e749d85",
+          "commit": "7147bb9c6a8520e59ab49a37fa0bd39171ac87f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vector-gate/assets/index-t1HB-MZw.css",
+          "sha256": "caa1e3cad181254e259940630f4b990a772f56c650228761b6adba34650db397",
+          "commit": "7147bb9c6a8520e59ab49a37fa0bd39171ac87f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vector-gate/assets/index-vk7bjt86.js",
+          "sha256": "b3f7d58232b44168963483379529ae1ea61066320f35709c86a06e889102eb1b",
+          "commit": "7147bb9c6a8520e59ab49a37fa0bd39171ac87f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vector-gate/assets/runtime-BLthC-1E.js",
+          "sha256": "e0e07f84af17a8c1ee413d7f4914d98b331c2d98ae62992bcb63056d6ffd4b80",
+          "commit": "7147bb9c6a8520e59ab49a37fa0bd39171ac87f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vector-gate/vector-gate-python-kit.zip",
+          "sha256": "8ba2b454aef3e848bb73e79f320fc70f28827328e645b4ab4757d94b9f538d65",
+          "commit": "7147bb9c6a8520e59ab49a37fa0bd39171ac87f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vector-gate/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "7147bb9c6a8520e59ab49a37fa0bd39171ac87f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vector-gate/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "7147bb9c6a8520e59ab49a37fa0bd39171ac87f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vector-gate/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "7147bb9c6a8520e59ab49a37fa0bd39171ac87f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vector-gate/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "7147bb9c6a8520e59ab49a37fa0bd39171ac87f2"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vector-gate/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "7147bb9c6a8520e59ab49a37fa0bd39171ac87f2"
+        }
+      ]
+    },
+    {
+      "id": "vss-gate",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-vss-gate/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vss-gate/index.html",
+          "sha256": "c4dcff76fee049088f494211b4b3fe491443d0348a04f36d0a8339170d480336",
+          "commit": "6d79c271a62b7b4e6c4da330d6c638ec7d441f85"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vss-gate/assets/index-BVEdvbVG.css",
+          "sha256": "cb704ee14a3ea7aa69fc26eb70c23debe82a9fdd2cab91be17878c2c6c1f3c93",
+          "commit": "6d79c271a62b7b4e6c4da330d6c638ec7d441f85"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vss-gate/assets/index-CNorNIU-.js",
+          "sha256": "9a74a9840a70f3cb007c7274f57e555ec036f0a06ce36e7d6d8b8b6c9bcd74ab",
+          "commit": "6d79c271a62b7b4e6c4da330d6c638ec7d441f85"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vss-gate/assets/runtime-DP1_9dhx.js",
+          "sha256": "5c643124e159ec1e19554bb4c9c22864216d747573004ddd009f56a9572c6d7f",
+          "commit": "6d79c271a62b7b4e6c4da330d6c638ec7d441f85"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vss-gate/vss-gate-python-kit.zip",
+          "sha256": "5630c3286d388b7c23ab64e3eaa487a3960acb89d01660360677381279c2dc58",
+          "commit": "6d79c271a62b7b4e6c4da330d6c638ec7d441f85"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vss-gate/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "6d79c271a62b7b4e6c4da330d6c638ec7d441f85"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vss-gate/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "6d79c271a62b7b4e6c4da330d6c638ec7d441f85"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vss-gate/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "6d79c271a62b7b4e6c4da330d6c638ec7d441f85"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vss-gate/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "6d79c271a62b7b4e6c4da330d6c638ec7d441f85"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vss-gate/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "6d79c271a62b7b4e6c4da330d6c638ec7d441f85"
         }
       ]
     },

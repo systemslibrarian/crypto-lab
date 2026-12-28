@@ -62,6 +62,7 @@ Guess a hidden bit using the game’s permitted oracle queries.
 - [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/#challenge) Intermediate
 - [Blind Relay](https://systemslibrarian.github.io/crypto-lab-blind-relay/#challenge) Advanced
 - [Card Trick](https://systemslibrarian.github.io/crypto-lab-card-trick/#challenge) Advanced
+- [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/#challenge) Advanced
 - [Covert Channel Studio](https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/#challenge) Advanced
 - [DC-net](https://systemslibrarian.github.io/crypto-lab-dc-net/#challenge) Intermediate
 - [Dilithium Reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/#challenge) Advanced
@@ -95,6 +96,7 @@ Create a fresh forgery accepted by the game.
 - [Hash Hunt](https://systemslibrarian.github.io/crypto-lab-hash-hunt/#challenge) Intermediate
 - [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/#challenge) Intermediate
 - [Jevil](https://systemslibrarian.github.io/crypto-lab-jevil/#challenge) Intermediate
+- [JWT Forge](https://systemslibrarian.github.io/crypto-lab-jwt-forge/#challenge) Intermediate
 - [LMS Ledger](https://systemslibrarian.github.io/crypto-lab-lms-ledger/#challenge) Intermediate
 - [LMS/XMSS](https://systemslibrarian.github.io/crypto-lab-lms-xmss/#challenge) Intermediate
 - [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/#challenge) Intermediate
@@ -112,6 +114,7 @@ Create a fresh forgery accepted by the game.
 - [Stream Ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/#challenge) Intermediate
 - [TESLA Broadcast](https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/#challenge) Intermediate
 - [WEP Crack](https://systemslibrarian.github.io/crypto-lab-wep-crack/#challenge) Intermediate
+- [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/#challenge) Advanced
 - [AEGIS Gate](https://systemslibrarian.github.io/crypto-lab-aegis-gate/#challenge) Advanced
 - [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/#challenge) Beginner
 - [Fold Gate](https://systemslibrarian.github.io/crypto-lab-fold-gate/#challenge) Advanced
@@ -136,12 +139,14 @@ Recover the key, plaintext or secret named in the task.
 - [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/#challenge) Advanced
 - [Cold Boot](https://systemslibrarian.github.io/crypto-lab-cold-boot/#challenge) Intermediate
 - [Compression Leak](https://systemslibrarian.github.io/crypto-lab-compression-leak/#challenge) Intermediate
+- [Curve Lens](https://systemslibrarian.github.io/crypto-lab-curve-lens/#challenge) Intermediate
 - [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/#challenge) Beginner
 - [Dedup Vault](https://systemslibrarian.github.io/crypto-lab-dedup-vault/#challenge) Advanced
 - [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/#challenge) Intermediate
 - [DNSSEC Chain](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/#challenge) Intermediate
 - [Drift Key](https://systemslibrarian.github.io/crypto-lab-drift-key/#challenge) Advanced
 - [DVD Scramble](https://systemslibrarian.github.io/crypto-lab-dvd-scramble/#challenge) Intermediate
+- [ECDSA Forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/#challenge) Intermediate
 - [Enigma Forge](https://systemslibrarian.github.io/crypto-lab-enigma-forge/#challenge) Beginner
 - [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/#challenge) Intermediate
 - [Export Grade](https://systemslibrarian.github.io/crypto-lab-export-grade/#challenge) Intermediate
@@ -205,6 +210,7 @@ Recover the key, plaintext or secret named in the task.
 - [Weak Curves](https://systemslibrarian.github.io/crypto-lab-weak-curves/#challenge) Advanced
 - [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/#challenge) Intermediate
 - [Adaptor Gate](https://systemslibrarian.github.io/crypto-lab-adaptor-gate/#challenge) Advanced
+- [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/#challenge) Advanced
 - [Shor](https://systemslibrarian.github.io/crypto-lab-shor/#challenge) Advanced
 - [Simon's Period](https://systemslibrarian.github.io/crypto-lab-simon-period/#challenge) Advanced
 - [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/#challenge) Advanced

@@ -1,108 +1,228 @@
 # Build brief — `crypto-lab-authenticator-app`
 
-**2026-10-04. Brief only; no repository exists yet.** Written against
-`audits/_MASTER-TEMPLATE.md` — §0 principles through §6 deploy apply unchanged.
-
-**Verdict: new repository.**
+**Revised 2026-12-28, replacing the 2026-10-04 brief of the same name.** Self-contained: copy this file into the
+new repository as `brief.md`, beside a copy of `audits/_MASTER-TEMPLATE.md`, which is binding.
 
 ```
 NEW DEMO BRIEF
 - Repo name:         crypto-lab-authenticator-app
 - Short name (H1):   Your Authenticator App
-- Subtitle:          TOTP - RFC 6238 - HOTP - RFC 4226
-- One-liner:         Derives the same six digits your phone shows, from the same shared secret
-                     and the same clock, and then relays one to a fake site to show what it
-                     does not protect.
-- Concept to teach:  The six digits are a short-lived fingerprint of (this site's secret + the
-                     current half-minute) - which is why they expire, why they are per-site,
-                     and why handing one to the wrong site still works for the attacker.
-- Primitives/spec:   RFC 6238 (TOTP), RFC 4226 (HOTP), HMAC-SHA-1 via WebCrypto
-- Accent (--accent): [central assignment]
-- Favicon emoji:     [central assignment]
-- Category:          [central assignment]
-- In scope:          real TOTP derivation; the 30-second step; per-site secrets; one-time use;
-                     a live phishing relay
-- Non-goals:         QR/otpauth URI parsing, HOTP counter drift, push-based 2FA, SMS codes,
-                     WebAuthn itself (linked, not rebuilt)
+- Subtitle:          Time-based codes · TOTP · RFC 6238
+- One-liner:         Makes the same six digits on a phone and a website, lets you watch them expire, then
+                     gives one to a fake page.
+- Concept to teach:  The code proves you have the phone right now. It cannot tell who you are giving it to.
+- Primitives/spec:   TOTP (RFC 6238), HOTP (RFC 4226), HMAC-SHA-1 via WebCrypto
+- Accent (--accent): #ff6b7f
+- Favicon emoji:     📱
+- Category:          PROTOCOLS | ATTACKS
+- Section:           key-exchange
+- Level:             beginner
+- In scope:          one shared secret, the clock, one use per code, and one fake sign-in page
+- Non-goals:         scanning real QR codes, text-message codes, push approvals, counter-based codes,
+                     backup codes, how passkeys work
 ```
 
-## Overlap check — what I read, and what I found
+The accent and favicon are assigned here for the three-lab batch so that they do not collide with each other.
+Before carding, check the accent against its neighbours in the live grid and change the **card's** accent if two
+touch.
 
-I opened **Time Trust** and read it through. Its third panel is *"TOTP acceptance window ·
-RFC 6238 · RFC 4226"* with a Phone (prover) and a Server (verifier), and it is real. But
-TOTP there is **evidence for a different argument**: Time Trust's subject, stated in its own
-hero, is that the clock is an unauthenticated input, and all six of its panels exist to show
-a valid signature attached to a wrong decision. It does not derive the digits, does not say
-where the secret came from, and does not touch phishing.
+## What changed from the October brief, and why
 
-Putting this content in front of Time Trust would make that lab open on something other than
-what it is about. So: a separate lab, which links to Time Trust for the clock-skew question
-it already answers better than a beginner lab should try to.
+- **An expiry rule was wrong.** The old brief had the website reject a code from the previous half-minute. RFC 6238
+  section 5.2 recommends allowing at most one step for delay, so real sites often accept it. This version accepts the
+  previous code and rejects anything older, and says so.
+- **The test values are now six digits.** RFC 6238 Appendix B prints eight-digit values, and this lab shows six. RFC 4226
+  Appendix D prints six-digit ones. Both are used, with the relationship stated.
+- **The clock is a control.** Nobody should have to wait 30 seconds to see the lesson.
+- "Different site" and "used twice" are now one step called *Try to cheat*, so the page has four steps.
 
-## Scope — four panels
+## The page
 
-1. **Where the six digits come from.** One shared secret, set up once when you scanned the QR
-   code, plus the current time. Press a button and watch the same six digits your phone shows
-   appear here. Plain language only: *"your phone and the site are both looking at a clock and
-   both know one secret; the code is what those two things make together."*
-2. **Why it expires.** A live 30-second countdown; at the boundary the digits roll over. The
-   previous code is shown going stale beside the new one.
-3. **Why a code from one site is useless at another.** Two sites, two secrets, same instant.
-   The codes differ, and feeding site A's code to site B is rejected. Also: feeding the same
-   code to the same site twice is rejected — RFC 6238 §5.2 requires exactly that.
-4. **What it does not protect against.** A fake login page relays the code to the real site
-   **while it is still valid**. Nothing is broken; the code was handed to the wrong party and
-   it worked. Ends by naming the thing that does fix it — a credential bound to the origin —
-   and links to **WebAuthn**.
+**Start here (the opening text of Step 1):** "A site asks for the six digits on your phone. Your phone may have no signal, so how can the site know what
+they are? And do they really prove it is you?"
 
-## Keeping it real with the maths hidden
+**Word list for G3:** authenticator app ("the app that shows the six digits"); shared secret ("a random value that your phone
+and the site both saved on the day you set this up"); code ("the six digits"); fake page ("a copy of a site, run by someone
+else").
+**Banned until a disclosure is opened:** TOTP, HOTP, HMAC, SHA-1, hash, counter, token, second factor, 2FA, MFA, relay,
+phishing, verifier, epoch.
 
-Everything is computed in-page with WebCrypto `HMAC` over `SHA-1`:
-**`HOTP(K,C) = Truncate(HMAC-SHA-1(K,C))`** (RFC 4226 §5.2), with **`TOTP = HOTP(K, T)`** and
-**`T = (Current Unix time − T0) / X`**, default **`X = 30` seconds, `T0 = 0`** (RFC 6238 §4.2).
-The final step is `D = Snum mod 10^Digit` (RFC 4226 §5.3) with `Digit = 6`.
+Two panels stay on screen: **Your phone** and **Maple Bank** (invented), with one clock between them. The clock starts at the
+real time and moves only when the reader presses a clock button, so nothing changes while they are reading.
 
-**None of that notation appears on the page.** No `mod`, no counter, no byte offset. The
-dynamic-truncation step is described as *"take a few bytes from the result and read them as a
-number"*, and a **"show the working"** disclosure carries the HMAC output, the chosen offset,
-and the truncation, closed by default (§0.3 progressive disclosure).
+### Step 1 — Two screens, one code *(two presses)*
+- **Set it up**: the bank makes a random secret and the phone saves a copy. Show the same small coloured pattern on both, to
+  say "same secret" without showing characters.
+- **Show the code**: both panels work it out separately and show the same six digits. "Nothing was sent just now. Both used
+  the same secret and the same time."
 
-RFC 6238 §1.2 and §5.1 make HMAC-SHA-1 the default construction, which is what deployed
-authenticator apps use; the lab says so in one sentence rather than silently choosing it.
+### Step 2 — It expires
+- **Move the clock 30 seconds**: both sides change to a new code.
+- The bank accepts the newest code, and also the one just before it, because people type slowly. **Move the clock again** and
+  the first code is refused. Explain it in that order.
 
-## Visual semantics
+### Step 3 — Try to cheat
+Three buttons, each a real check by the bank:
+- **Use an old code** → refused, too old.
+- **Use a code from another site** → refused, different secret. (River Library, also invented, has its own.)
+- **Use the same code twice** → accepted once, refused the second time.
+- "So far, so good. Every trick failed."
 
-Colour tracks system integrity. **Panel 4's relay must read as ALARM even though every check
-passed** — a correct TOTP verification is exactly what the attacker wanted, and showing it
-green would teach the opposite of the lesson. Icon plus text plus colour in every state;
-checked in grayscale and under deuteranopia.
+### Step 4 — Now the trick that works
+- A page appears that looks like the Maple Bank panel but is labelled, for the reader, **"Fake page, run by someone else"**.
+  The reader presses **Type my code here**.
+- The person running it sends the code straight to the real bank. **The bank accepts it, and the wrong person is signed in.**
+- "The bank did nothing wrong. The code was right. It cannot tell who typed it."
+- What to do, in two sentences: "Codes still stop someone who has only your password, so keep using them. Only type one after
+  opening the site yourself, not from a link." Then name what fixes it: "A passkey checks which site is asking. WebAuthn
+  shows how, and it is a harder lab."
 
-## Tests
+### What this does not promise *(always visible)*
+- A code does not prove that the page in front of you is the real one.
+- Anyone who copies the secret, from your phone or from the site, can make your codes.
+- These are invented sites with a secret made in your browser. **Never enter a real setup key or code here.** There is
+  nowhere on the page to do so.
 
-- **KATs from the specification.** RFC 6238 Appendix B publishes TOTP test values for a known
-  key across fixed timestamps; those are the ground truth, asserted in `src/**/*.test.ts`.
-  Whether a vector came from the RFC or was reproduced from an implementation travels with it.
-- Correct path: the right code at the right instant verifies; a code from the adjacent window,
-  a code from the other site, and a second use of an accepted code are each rejected.
-- `e2e/claims.spec.ts` (§4.1b) asserts every rendered verdict from the computed outcome, never
-  from a typed sentence.
-- §4.1c: one mutation per rendered verdict — a verifier that accepts any six digits, one that
-  accepts a stale window, one that ignores which site's secret was used, one that lets a code
-  be used twice, and a relay panel that reports failure when the relay in fact succeeded. Each
-  must turn a NAMED test red, with the unmutated baseline asserted passing and the built bundle
-  hash asserted to have moved first.
-- **§4.1d negative claim — the belief a beginner most likely leaves with wrongly:** *"the
-  six-digit code means only I can get in."* A passing test asserts the lab's own verifier
-  **accepts** the relayed code, so the page cannot claim a protection the mechanism does not
-  provide.
+### Three questions
+1. Your phone is in airplane mode. Does the app still work? *(yes, it needs only the secret and the time)*
+2. A caller from "your bank" asks you to read out your code. What can they do with it? *(sign in as you, right now)*
+3. Why did the River Library code fail at Maple Bank? *(each site has its own secret)*
 
-## Links out
+### Show the working *(closed)*
+The real names; the half-minute number; the 20-byte keyed-hash result with the four chosen bytes marked; the number they make;
+and the last six digits of it. State that RFC 6238 also allows other hash functions and other settings.
 
-**Time Trust** for what happens when the clock itself is the attacker's. **WebAuthn** for the
-origin-bound credential that does survive panel 4. **Hash Zoo** for what HMAC is built on.
+## How it really works
+- The code is RFC 4226's HOTP with RFC 6238's time step: number of whole 30-second steps since 1970, as an 8-byte big-endian
+  value, through HMAC-SHA-1 with the secret, then RFC 4226 section 5.3's truncation, and the last six digits **with leading
+  zeros kept**.
+- The secret is 20 random bytes from `crypto.getRandomValues`: RFC 4226 requires at least 128 bits and recommends 160.
+- The bank tries the current step and the one before it. It remembers the newest step it has accepted and refuses that step
+  and every earlier one. RFC 6238 section 5.2 says a second use must not be accepted.
+- The phone, the bank, the library and the fake page are separate objects. The fake page holds **only** what the reader gave
+  it, and it calls the same `bank.signIn(code)` as everyone else.
 
-## Start Here placement
+## Rules the code must keep
+1. Phone and bank compute the code separately. Neither reads the other's answer.
+2. The fake page never holds the secret and has no special way in.
+3. The bank's check does not know who is calling. That is the point of Step 4.
+4. No input accepts text. No QR code is shown or read. No real company is named, and the fake page copies only this lab's own
+   invented bank.
+5. No network request after load; nothing stored.
+6. The clock is a value passed in. `Date.now()` is read once, at load.
 
-After the padlock and end-to-end encryption, where the reader has moved from "how does the web
-protect this" to "how do I protect my account". It pairs naturally with the password lab that
-follows it.
+## Colour and state
+**Step 4 ends in the alarm state even though every check passed.** Showing that acceptance in green would teach the opposite
+of the lesson. In Step 3, "refused" is the system working. Say every state in words and with an icon as well.
+
+## Beginner gate — every line is a required test
+
+This lab exists to be a true Beginner lab. The catalog's rule since 2026-12-28 is: **no background needed,
+no maths beyond arithmetic, and a newcomer can finish the first activity using only what the page has
+explained.** Put these in `e2e/beginner.spec.ts`. The expected values come from this brief, never from the
+running page.
+
+- **G1 One idea.** The page has exactly the numbered steps listed here and no others. Anything extra is cut
+  or goes in "Show the working".
+- **G2 The first activity needs no typing.** From a fresh load, Step 1 is finished by pressing buttons only,
+  in the number of presses this brief states.
+- **G3 No undefined word.** Every term in this brief's word list is explained in the page's visible text
+  before, or in the same sentence as, its first use. The test walks visible text in reading order and fails
+  on a term that appears before its explanation. The hero subtitle is the one exception: it is a spec label.
+- **G4 No symbols on arrival.** With every disclosure closed, the exhibits show no hexadecimal, no formula,
+  no Greek letter, no RFC number and none of the banned words listed above.
+- **G5 Short.** At most 60 words of prose before Step 1's first button, and at most 45 words of instruction
+  in any step. Count them in the test.
+- **G6 Reachable.** Step 1's button is fully visible without scrolling at 1280x900. At 390x844 nothing
+  scrolls sideways and every control is at least 44 px tall.
+- **G7 Every result says what happened** in one plain sentence, in a `role="status"` region, before any
+  detail is offered.
+- **G8 Three questions at the end**, each answered by something the reader just did. No score is stored.
+
+**Page order.** The template's section 3.1a fixes it: top bar, hero, exhibit strip, exhibits, Further reading,
+Related demos, footer, with nothing in between. The four steps are the four exhibits. The "Start here" text and
+the first button both sit inside Step 1. G3 to G5 cover the exhibits, not the hero or the strip, but the strip's
+labels must also avoid the banned words.
+
+**No Challenge panel.** Writing Python is not a beginner step, and the standard has a tier for this (section 2.1,
+Tier C). Leave out the callout, the panel and the Python runtime. When the lab is carded, its coverage-map row is
+`NONE`, Tier C, with that reason. Every other part of `audits/_MASTER-TEMPLATE.md` applies unchanged.
+
+## Acceptance — how the tests must be written
+
+These rules exist because earlier labs passed their own tests while being wrong.
+
+1. **Expected outcomes come from this brief or the cited specification**, typed in as literals. A test that
+   gets its expected value from the code it is testing does not count.
+2. **A mutation breaks the mechanism, not the label.** Each one listed below changes the code that decides
+   the outcome. Flipping the displayed pass/fail flag is not a mutation.
+3. For each mutation, first confirm that the clean run passes, the source diff is not empty and the built
+   bundle hash moved. Then the **named** test must go red. Restore it before the next one.
+4. **Every fail-closed path listed has its own named test.**
+5. A green run counts only if its output shows how many tests ran. Quote that line in the handoff.
+
+### Named tests
+- `rfc 4226 appendix d`: secret `12345678901234567890` as ASCII, counts 0 to 9: 755224, 287082, 359152, 969429, 338314,
+  254676, 287922, 162583, 399871, 520489.
+- `rfc 6238 appendix b`: the same secret, SHA-1, eight digits, 30-second steps. Seconds 59, 1111111109, 1111111111,
+  1234567890, 2000000000, 20000000000 give 94287082, 07081804, 14050471, 89005924, 69279037, 65353130.
+- `six digits are the last six of eight`: the same times give 287082, 081804, 050471, 005924, 279037, 353130. Three of these
+  start with zero, so this also catches a dropped leading zero.
+- `boundary`: seconds 29 and 30 fall in different steps; 30 and 59 fall in the same one.
+- `accepts current and previous only`: current yes, previous yes, two steps old no, **next** step no.
+- `one use`: the same code is refused the second time. After the current code is accepted, the previous one is refused too.
+- `other site`: with two **fixed** secrets whose codes differ at a fixed time, the library's code is refused. Do not use random
+  secrets here: about once in 500,000 runs the code would match by chance.
+- `fake page holds only the code`: after Step 4, that object contains the six digits and nothing else.
+- **Negative claim (§4.1d):** *"the six digits mean only I can get in."* Assert that the real, unmodified `bank.signIn`
+  **accepts** the code when the fake page submits it, and that the page then shows the alarm state.
+
+### Fail-closed paths
+- WebCrypto unavailable: the steps are disabled with a plain message.
+- The clock moves backwards: codes already used stay refused.
+- A code that is not exactly six digits is refused before any calculation.
+
+### Mutations
+| Break this | Test that must go red |
+|---|---|
+| the bank accepts any six digits | `other site` |
+| the bank accepts codes two steps old | `accepts current and previous only` |
+| the bank also accepts the next step | `accepts current and previous only` |
+| the bank forgets which step was used | `one use` |
+| leading zeros are dropped | `six digits are the last six of eight` |
+| the truncation always uses the first four bytes | `rfc 4226 appendix d` |
+| the bank refuses a code because the fake page sent it | the negative-claim test |
+
+## Further reading candidates
+| Paper ID | Work | Link | Use for |
+|---|---|---|---|
+| CL37884 | RFC 4226, *HOTP: An HMAC-Based One-Time Password Algorithm* | https://www.rfc-editor.org/rfc/rfc4226 | Steps 1-2 |
+| — | RFC 6238, *TOTP: Time-Based One-Time Password Algorithm* | https://www.rfc-editor.org/rfc/rfc6238 | Steps 1-3 |
+| CL28135 | Dmitrienko et al., *On the (In)Security of Mobile Two-Factor Authentication*, 2014 | doi:10.1007/978-3-662-45472-5_24 | the limits |
+| CL18477 | Bonneau et al., *The Quest to Replace Passwords*, IEEE S&P 2012 | doi:10.1109/SP.2012.44 | how schemes compare |
+| not found | Kondracki et al., *Catching Transparent Phish*, ACM CCS 2021 | doi:10.1145/3460120.3484765 | **Step 4: this attack in the wild** |
+| — | NIST SP 800-63B-4, sections on one-time passwords and phishing resistance | https://pages.nist.gov/800-63-4/sp800-63b.html | Step 4 |
+
+*Catching Transparent Phish* is the paper Step 4 most needs. A title search of the Drive library on 2026-12-28 did not find
+it. That is one search, not proof that it is missing: run the three searches in the catalog's `CLAUDE.md` first, then add the
+paper through the normal intake.
+
+NIST's current text states that one-time-password authentication is not phishing-resistant, and that a verifier must accept a
+given code only once while it is valid. Re-read both on the day of building.
+
+**These are candidates, not finished citations.** Their titles and, where given, DOIs were confirmed on
+2026-12-28; the papers were **not** read for this brief. Read the relevant sections of the library copy before
+citing one, correct this brief if a paper disagrees with it, and drop any that the lab does not actually use.
+Quote no paper beyond a short phrase. A figure's idea may be redrawn from the lab's own computed data in the
+lab's own design; never trace or copy a layout. Standards go on the same list, with their official links.
+
+## Where it sits
+Related demos: `webauthn`, `time-trust`, `https-padlock`, `password-strength` (once it is live). When it is carded: add it to
+**Start Here** straight after How Strong Is a Password, and update the blurb's step count and the `start-here` test in
+`tests/path-level.test.cjs` in the same commit.
+
+## Handoff
+
+Use `audits/kickoff.md`'s catalog handoff block. Also quote: the test-count lines, the mutation table (mutation,
+named test, red yes/no), the served-bytes check on the live page, and the word counts from G5. Do not edit the
+catalog from the lab session.

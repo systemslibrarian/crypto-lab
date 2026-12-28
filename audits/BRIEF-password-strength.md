@@ -1,119 +1,232 @@
 # Build brief — `crypto-lab-password-strength`
 
-**2026-10-04. Brief only; no repository exists yet.** Written against
-`audits/_MASTER-TEMPLATE.md` — §0 principles through §6 deploy apply unchanged.
-
-**Verdict: new repository.**
+**Revised 2026-12-28, replacing the 2026-10-04 brief of the same name.** Self-contained: copy this file into the
+new repository as `brief.md`, beside a copy of `audits/_MASTER-TEMPLATE.md`, which is binding.
 
 ```
 NEW DEMO BRIEF
 - Repo name:         crypto-lab-password-strength
-- Short name (H1):   How Strong Is My Password
-- Subtitle:          Guessing cost - passphrases - NIST SP 800-63B
-- One-liner:         Counts how many guesses a password costs an attacker who knows exactly how
-                     you built it, and rolls a real dice passphrase to compare.
-- Concept to teach:  Strength is how many guesses it takes, not how complicated it looks - so
-                     length beats symbols, and a pattern you chose is a pattern an attacker
-                     assumes.
-- Primitives/spec:   crypto.getRandomValues for generation; the EFF large wordlist (7,776
-                     words); NIST SP 800-63B Rev. 4 for the guidance
-- Accent (--accent): [central assignment]
-- Favicon emoji:     [central assignment]
-- Category:          [central assignment]
-- In scope:          guess-count from the actual search space; length vs symbols, compared
-                     head to head; a real generated passphrase; what the figures assume
-- Non-goals:         password storage and hashing (Bcrypt Forge owns it), breach-corpus
-                     lookup, password managers, credential stuffing, any network request
+- Short name (H1):   How Strong Is a Password
+- Subtitle:          Guessing cost · dice passphrases · NIST SP 800-63B-4
+- One-liner:         Guesses a PIN and a clever-looking password for real, then builds one from dice
+                     that there are too many of to try.
+- Concept to teach:  A password is as strong as the number of guesses its RECIPE allows. How
+                     complicated the result looks does not matter.
+- Primitives/spec:   crypto.getRandomValues; the EFF large wordlist (7,776 words); NIST SP 800-63B-4
+- Accent (--accent): #9f88ff
+- Favicon emoji:     🎲
+- Category:          FOUNDATIONS_TITLES, plus data-category HASHING & KDFS | RANDOMNESS
+- Section:           foundations
+- Level:             beginner
+- In scope:          counting guesses by multiplying; two real searches; one dice passphrase; what the
+                     count leaves out
+- Non-goals:         typing in your own password, strength meters, password storage and hashing, breach
+                     lookups, password managers, any network request
 ```
 
-## The hard constraint
+The accent and favicon are assigned here for the three-lab batch so that they do not collide with each other.
+Before carding, check the accent against its neighbours in the live grid and change the **card's** accent if two
+touch.
 
-**No password the reader types ever leaves the page — there is nowhere for it to go.** No
-backend, no analytics, no breach-corpus API, no autocomplete, no form submission, and the input
-is never written to `localStorage`, a URL, or the document title. A lab that asked people to
-type real passwords and then phoned home would be the single worst thing in this fleet. The
-page says this in its own words, above the input, and `e2e` asserts that typing into it
-produces **zero outbound requests**.
+## What changed from the October brief, and why
 
-## Overlap check — what I read, and what I found
+- **There is no password box.** The old brief let readers type a password and reported "how many guesses it costs
+  an attacker who knows exactly how you built it". That cannot be worked out from the finished password:
+  `Sunshine7!` might be a word plus a digit and a symbol, or ten random characters, and the two differ enormously.
+  This version starts from the **recipe**, so every number is exact. It also means nobody is ever asked to type a
+  real password into a teaching page.
+- **The first two answers are found, not calculated.** The page really runs the search.
+- **The title changed** from "How Strong Is My Password", which promises a check this page should not offer.
+- It is one idea in four steps. The composition-rules discussion became one sentence.
 
-I opened **Bcrypt Forge**. It is the other half of this subject and it is the **defender's**
-half: the anatomy of a stored `$2b$` string, the cost-factor benchmark, timing-safe comparison,
-a breach database, a rainbow-table lookup and a real dictionary attack. Its question is *how
-should a site store what you chose*.
+## The page
 
-This lab's question is *what should you choose, and why* — the user's side. The two meet at the
-dictionary attack, and that is the link, not a merger. Folding a strength meter into Bcrypt
-Forge would blur a lab that currently has one clear subject, and that lab is now a Beginner lab
-whose opening I would be displacing.
+**Start here (the opening text of Step 1, about this long):** "Someone who wants your password does not stare at it. They have a
+computer try one guess after another. So the question is: how many guesses would it take?"
 
-## Scope — four panels
+**Word list for G3:** guess; recipe ("the steps you followed to make the password"); random ("picked by chance, not
+by you"); passphrase ("a password made of several words").
+**Banned until a disclosure is opened:** entropy, bits, brute force, dictionary attack, keyspace, hash, offline.
 
-1. **Guesses, not stars.** Type something; the page reports **how many guesses it costs an
-   attacker who knows exactly how you built it** — which character sets, which pattern, which
-   substitutions. No five-star meter. The number is the output, expressed as a count and then
-   as a time at a stated guessing rate, with the rate **named on screen** because a guessing
-   time without an assumed rate is not a measurement.
-2. **Length against symbols.** Two passwords side by side: a short one with substitutions and
-   punctuation, and a longer plain one. The counts are computed, not asserted, and the longer
-   plain one wins by a distance the reader can see. This is where NIST SP 800-63B Rev. 4 §3.1.1.2
-   is quoted directly: verifiers *"SHALL NOT impose other composition rules (e.g., requiring
-   mixtures of different character types)"*, and they **SHALL NOT** require periodic rotation.
-3. **Roll one.** A real passphrase from the **EFF large wordlist** — 7,776 words, five dice per
-   word — drawn with `crypto.getRandomValues`, with the dice shown rolling. EFF puts this at
-   about **12.9 bits per word** and recommends **six words, about 77 bits**. The same guess-count
-   from panel 1 is applied to it, so the comparison is like for like.
-4. **What these numbers assume.** The honest panel. The figures assume the attacker is guessing
-   offline against a stolen hash, knows the construction, and guesses at the stated rate. Change
-   any of those and the number moves. A password that appears in a breach corpus costs **one**
-   guess whatever its shape — which is why SP 800-63B §3.1.1.2 requires verifiers to screen
-   against a blocklist, and why this panel exists rather than a reassuring badge.
+### Step 1 — Guess a PIN *(two presses)*
+- **Pick a PIN for me** draws four random digits and hides them.
+- **Guess it** tries 0000, 0001, 0002 and so on, for real, until it matches. Show the running count and then:
+  "Found it on guess 4,218. There are only 10,000 PINs, so it was never going to take more than that."
+- Show why with one line of arithmetic: 10 × 10 × 10 × 10 = 10,000.
 
-## Keeping it real with the maths hidden
+### Step 2 — Guess a password that looks clever *(two presses)*
+- The recipe is on screen as three tiles: **an everyday word** (capital first letter) + **one digit** + **one
+  symbol**. **Make one** produces something like `Sunshine7!`.
+- Ask first: "Will this take more guesses than the PIN, or fewer?" (optional, no score)
+- **Guess it** runs the real search over the same recipe and finds it.
+- Arithmetic: 1,000 words × 10 digits × 10 symbols = 100,000. "It looks far harder than a PIN. It is ten times
+  harder." The capital letter adds nothing, because it is always first; say so.
+- The 1,000-word list is this lab's own, written for it and vendored. Say on the page that a real attacker's lists
+  are longer and tried in a better order, so the real situation is worse than this one.
 
-The generation is real: `crypto.getRandomValues` indexing a vendored copy of the EFF large
-wordlist, with the modulo bias rejected rather than ignored. **No entropy formula on screen** —
-the page says "how many guesses", and the `log2` figure lives in a `<details>` for readers who
-want it. Dice are drawn because five dice per word is the honest picture of where the
-unguessability comes from, and it connects straight back to **Good Randomness**.
+### Step 3 — Roll one instead
+- **Roll five dice** picks one word from the 7,776-word list: five dice name exactly one word. Show the dice, the
+  number they make (for example 4-3-1-6-2) and the word.
+- The reader rolls four words. After each, the count multiplies by 7,776:
 
-## Visual semantics
+| Words | Passphrases the recipe allows |
+|---|---|
+| 1 | 7,776 |
+| 2 | 60,466,176 |
+| 3 | 470,184,984,576 |
+| 4 | 3,656,158,440,062,976 |
+| 5 | 28,430,288,029,929,701,376 |
+| 6 | 221,073,919,720,733,357,899,776 |
 
-**No five-star meter, no green "Strong!" badge.** Colour tracks the guess count against a stated
-threshold with the threshold visible, and the verdict is always a number plus a sentence. A
-password that scores well but is in a common-password list must read as **ALARM** despite its
-count — the count is correct and the conclusion a reader would draw from it is wrong, which is
-exactly the case the fleet's colour rule exists for.
+- Offer **Add a word** up to six. Do **not** offer "Guess it" here. Say: "This page will not search these. There are
+  too many, and that is the point."
 
-## Tests
+### Step 4 — Put them side by side
+- One table: PIN, clever-looking, your dice words. The columns are the recipe, the number of possible passwords, and
+  "longest it could take at one billion guesses every second".
+- That speed is a **stated assumption**, shown beside the table with a control for one thousand, one million or one
+  billion a second. Never call it a measurement of any real attacker.
+- At one billion: a PIN takes far less than a second, and so does the clever-looking one; four words take at most 42
+  days; five about 901 years; six about 7 million years.
+- The lesson, in one sentence: "Each extra dice word multiplies the work by 7,776; swapping a letter for a symbol
+  multiplies it by a handful."
 
-- The wordlist is asserted to be exactly 7,776 entries, deduplicated, matching the vendored
-  file's checksum — the lab's strength claims rest on that count.
-- Guess-count KATs: fixed inputs produce fixed counts, so a change to the model is visible in a
-  diff rather than hidden in a slider.
-- Generation: over many runs every word comes from the list, no word index is out of range, and
-  the rejection sampling leaves no bias detectable at the sample size the test uses (stated,
-  not implied).
-- **A test that typing into the password field produces zero network requests**, asserted by
-  intercepting every request in the page context. This is the lab's most important test.
-- `e2e/claims.spec.ts` (§4.1b) asserts every rendered verdict from the computed count.
-- §4.1c: one mutation per rendered verdict — a guess count hard-wired high, one hard-wired low,
-  a generator that draws from a truncated wordlist, a blocklist check that always passes, and
-  the removal of the no-network guard. Each must turn a NAMED test red, baseline-passed and
-  bundle-hash-moved asserted first.
-- **§4.1d negative claim — the belief a beginner most likely leaves with wrongly:** *"my
-  password scored well, so my account is safe."* A passing test asserts that a password with a
-  **high** guess count which also appears in the vendored common-password list is reported as
-  weak, and that the lab states plainly that reuse across sites, phishing and a breach at the
-  provider are all unaffected by anything on this page. Those are **Your Authenticator App**'s
-  and **End-to-End Encryption**'s territory, and they are linked rather than implied away.
+### What this number does not cover *(end of `<main>`, always visible)*
+- It holds only if **the dice** chose the words. Words you pick because you like them are a different, shorter list.
+- It does not help if you use the same password on two sites and one leaks, or if you type it into a fake page.
+- If a password is already on a leaked list, it falls almost at once, whatever its recipe.
 
-## Links out
+### Three questions
+1. Which is harder to guess, `Sunshine7!` made by the Step 2 recipe or four words picked by dice? *(four dice words)*
+2. You swap one dice word for your pet's name. Does the count from Step 3 still apply? *(no, you chose it)*
+3. Why could the page find the Step 2 password so quickly? *(it knew the recipe, and the recipe allows only 100,000)*
 
-**Bcrypt Forge** for what the site does with it. **Good Randomness** for why the dice are not a
-gimmick. **Your Authenticator App** for the second factor. **Hash Zoo** for what a stored hash
-is in the first place.
+### Show the working *(closed)*
+The multiplication for each recipe; the same figures as powers of two for readers who know them; how a random word is
+drawn without favouring any; the word list's name, source, licence and checksum.
 
-## Start Here placement
+## Rules the code must keep
+1. **Nothing typed.** The page has no text, password or search input at all.
+2. **No network request after load**, whatever the reader does.
+3. Every random choice uses `crypto.getRandomValues` with **rejection sampling**. `Math.random` appears nowhere.
+4. Search and generator use **one** recipe definition, so they cannot disagree about what is possible. The tests
+   check the totals against the literals in this brief, not against that definition.
+5. Counts are exact: use `BigInt`. The six-word count is larger than a JavaScript number can hold exactly.
+6. The search runs in a worker or in slices, so the page never freezes, and it stops when the reader leaves the step.
 
-Immediately before Bcrypt Forge — the user's side, then the server's side, read as one pair.
+## Word list
+Use the EFF large wordlist, `https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt`. Fetched on 2026-12-28 it has
+7,776 lines and SHA-256 `addd35536511597a02fa0a9ff1e5284677b8883b83e986e43f15a3db996b903e`. Vendor it; do not fetch it
+at run time. Before shipping, confirm the licence on EFF's site and put the attribution in the README and in "Show the
+working".
+
+## Colour and state
+There is no strength meter, no stars, and no green "Strong!". Steps 1 and 2 end in the **alarm** state, because a
+password was found. Step 3 is neutral. Say every state in words and with an icon as well as in colour.
+
+## Beginner gate — every line is a required test
+
+This lab exists to be a true Beginner lab. The catalog's rule since 2026-12-28 is: **no background needed,
+no maths beyond arithmetic, and a newcomer can finish the first activity using only what the page has
+explained.** Put these in `e2e/beginner.spec.ts`. The expected values come from this brief, never from the
+running page.
+
+- **G1 One idea.** The page has exactly the numbered steps listed here and no others. Anything extra is cut
+  or goes in "Show the working".
+- **G2 The first activity needs no typing.** From a fresh load, Step 1 is finished by pressing buttons only,
+  in the number of presses this brief states.
+- **G3 No undefined word.** Every term in this brief's word list is explained in the page's visible text
+  before, or in the same sentence as, its first use. The test walks visible text in reading order and fails
+  on a term that appears before its explanation. The hero subtitle is the one exception: it is a spec label.
+- **G4 No symbols on arrival.** With every disclosure closed, the exhibits show no hexadecimal, no formula,
+  no Greek letter, no RFC number and none of the banned words listed above.
+- **G5 Short.** At most 60 words of prose before Step 1's first button, and at most 45 words of instruction
+  in any step. Count them in the test.
+- **G6 Reachable.** Step 1's button is fully visible without scrolling at 1280x900. At 390x844 nothing
+  scrolls sideways and every control is at least 44 px tall.
+- **G7 Every result says what happened** in one plain sentence, in a `role="status"` region, before any
+  detail is offered.
+- **G8 Three questions at the end**, each answered by something the reader just did. No score is stored.
+
+**Page order.** The template's section 3.1a fixes it: top bar, hero, exhibit strip, exhibits, Further reading,
+Related demos, footer, with nothing in between. The four steps are the four exhibits. The "Start here" text and
+the first button both sit inside Step 1. G3 to G5 cover the exhibits, not the hero or the strip, but the strip's
+labels must also avoid the banned words.
+
+**No Challenge panel.** Writing Python is not a beginner step, and the standard has a tier for this (section 2.1,
+Tier C). Leave out the callout, the panel and the Python runtime. When the lab is carded, its coverage-map row is
+`NONE`, Tier C, with that reason. Every other part of `audits/_MASTER-TEMPLATE.md` applies unchanged.
+
+## Acceptance — how the tests must be written
+
+These rules exist because earlier labs passed their own tests while being wrong.
+
+1. **Expected outcomes come from this brief or the cited specification**, typed in as literals. A test that
+   gets its expected value from the code it is testing does not count.
+2. **A mutation breaks the mechanism, not the label.** Each one listed below changes the code that decides
+   the outcome. Flipping the displayed pass/fail flag is not a mutation.
+3. For each mutation, first confirm that the clean run passes, the source diff is not empty and the built
+   bundle hash moved. Then the **named** test must go red. Restore it before the next one.
+4. **Every fail-closed path listed has its own named test.**
+5. A green run counts only if its output shows how many tests ran. Quote that line in the handoff.
+
+### Named tests
+- `recipe totals`: 10,000; 100,000; and all six dice rows above, as literal strings.
+- `time table`: at one billion a second, four words is 42 days, five is 901 years and six is about 7 million years, each
+  within 1%, worked out separately in the test.
+- `pin search finds every pin`: all 10,000, each found on guess (value + 1).
+- `word search finds first, last and middle`, and reports the right guess number for each.
+- `everyday list`: exactly 1,000 entries, all unique, lower case, none also produced by another entry once capitalised.
+- `eff list`: 7,776 entries, all unique, matching the SHA-256 above; the dice numbers 11111 and 66666 map to the first
+  and last words.
+- `no bias`: feed the generator chosen random values, including one in the rejected range, and assert that it is thrown
+  away. Do not rely on a statistical test alone.
+- `no input exists` and `no request after load`: use every control, then assert zero inputs and zero requests.
+- **Negative claim (§4.1d):** *"it looks complicated, so it is strong."* Assert that the Step 2 password is found by the
+  real search and that its total is smaller than one single dice word multiplied by 13. (7,776 × 13 = 101,088.)
+
+### Fail-closed paths
+- Word list missing or its checksum wrong: Step 3 is disabled with a plain message. It never falls back to a short list.
+- `crypto.getRandomValues` unavailable: every generating button is disabled with a plain message.
+- Search ends without a match: say "Not found — this is a bug in the page", never "strong".
+
+### Mutations
+| Break this | Test that must go red |
+|---|---|
+| the generator picks from only the first 1,000 dice words | `no bias` (add an upper-range case) |
+| rejection sampling removed | `no bias` |
+| the search skips the last digit | `word search finds first, last and middle` |
+| the search compares only the word, ignoring digit and symbol | `word search finds first, last and middle` |
+| the recipe drops one symbol | `recipe totals` |
+| totals use ordinary numbers instead of `BigInt` | `recipe totals` (six words) |
+
+## Further reading candidates
+| Paper ID | Work | Link | Use for |
+|---|---|---|---|
+| CL18470 | Bonneau, *The Science of Guessing*, IEEE S&P 2012 | doi:10.1109/SP.2012.49 | Steps 1-2 |
+| CL23662 | Kelley et al., *Guess Again (and Again and Again)*, IEEE S&P 2012 | doi:10.1109/SP.2012.38 | Step 2 |
+| CL12528 | Golla and Dürmuth, *On the Accuracy of Password Strength Meters*, ACM CCS 2018 | doi:10.1145/3243734.3243769 | why there is no meter |
+| CL14346 | *zxcvbn: Low-Budget Password Strength Estimation* | find the official USENIX page | what a meter estimates |
+| EP2016-0246 | *Linguistic Cracking of Passphrases Using Markov Chains* | ePrint 2016/246 | why dice must choose the words |
+| — | NIST SP 800-63B-4, section on password verifiers | https://pages.nist.gov/800-63-4/sp800-63b.html | the rule below |
+
+NIST's current text says verifiers must not impose composition rules such as mixtures of character types, must not
+require periodic changes, and must compare a new password against a blocklist. If the page mentions this, use one
+plain sentence, linked. Re-read it on the day of building.
+
+**These are candidates, not finished citations.** Their titles and, where given, DOIs were confirmed on
+2026-12-28; the papers were **not** read for this brief. Read the relevant sections of the library copy before
+citing one, correct this brief if a paper disagrees with it, and drop any that the lab does not actually use.
+Quote no paper beyond a short phrase. A figure's idea may be redrawn from the lab's own computed data in the
+lab's own design; never trace or copy a layout. Standards go on the same list, with their official links.
+
+## Where it sits
+Related demos: `good-randomness`, `bcrypt-forge`, `hash-zoo`, `locks-and-keys`. When it is carded: add it to **Start Here**
+after Who Can Read This (or after HTTPS Padlock if that lab is not live yet), and update the blurb's step count and the
+`start-here` test in `tests/path-level.test.cjs` in the same commit.
+
+## Handoff
+
+Use `audits/kickoff.md`'s catalog handoff block. Also quote: the test-count lines, the mutation table (mutation,
+named test, red yes/no), the served-bytes check on the live page, and the word counts from G5. Do not edit the
+catalog from the lab session.

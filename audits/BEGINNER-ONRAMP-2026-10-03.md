@@ -323,6 +323,11 @@ Every citation in the six was checked against its primary source: RFC 6238 §4.2
 RFC 4226 §5.2 and §5.3, RFC 7748 §5.2 and §6.1, NIST SP 800-63B Rev. 4 §3.1.1.2, and the EFF
 large wordlist's published size and per-word figure.
 
+**Rewritten 2026-12-28:** `BRIEF-password-strength.md`, `BRIEF-end-to-end-explained.md` and
+`BRIEF-authenticator-app.md`. Each now carries a testable beginner gate and says at the top what
+changed from the October version and why. The password lab's title is now "How Strong Is a
+Password", and it goes before the authenticator lab in Start Here.
+
 ### The proposed Start Here spine
 
 Steps marked **(brief)** have a brief and no repository yet.

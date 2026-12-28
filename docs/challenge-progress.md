@@ -1129,3 +1129,16 @@ These scenario (Predict) Challenges were built on 2026-12-27 and 28 and independ
 - Ablation Wire: its Rust page has no `assets/index-<hash>.js` entry (ENTRY-CHUNK), and its Challenge callout appears after the load event, so the live assertion failed in 2 of 8 runs.
 
 Lattice Gentle (`1b017cb`, Challenge links now switch its Guided/Reference reading mode to Reference) is left to the session recording JWT Forge, ECDSA Forge, ZK Proof Lab, Commit Gate and Curve Lens. Frost Threshold's `main` is `8b57425`, a README-only commit pushed with `[skip ci]` and never deployed; its pin stays at the deployed `d15438a`. No other row changed.
+
+### 2026-12-28 — Challenge records, the remaining six reviewed labs
+
+The owner reported these six as reviewed and live and supplied each kind, commit and selector. This session did not repeat that review. It rebuilt each lab at the commit below, ran its unit tests, and pinned the build only after every served file matched its own build byte for byte. The live check ran on all 174 claimed-complete labs with 0 required failures. Only the Challenge track changed; Further reading and Accuracy were left as they were.
+
+- **JWT Forge**: Forge, accepted at `180e64315281274e3c5ee0bb13bcd17c7d32e42d`.
+- **Lattice Gentle**: Recover, accepted at `1b017cbf4be68b020e44fbc77476216f3fc10d55`.
+- **ECDSA Forge**: Recover, accepted at `38079c3f175237a655a3f43e6823e1474d02bdce`.
+- **ZK Proof Lab**: Forge, accepted at `f427bba4993ecd0a4da46d9d4051ca6cd32e9060`. The ENTRY-CHUNK problem that kept it out of batch 3 is fixed: `5736f71` renamed the lobby's build input, so its script is now published as `index-<hash>.js`. The checker rule was not changed.
+- **Commit Gate**: Distinguish, accepted at `96c74addf985beb94146ce650897a8218ca9bd81`. `221af5e` replaced its JavaScript Attack Challenge with the shared Python panel.
+- **Curve Lens**: Recover, accepted at `880c0a0dfb477e9967b53c1272af53ba0fa7dbc0`. `9f4fa63` moved its Challenge from JavaScript to the shared Python panel.
+
+**Badges corrected, not recorded here.** Envelope KMS (`061bfbb`), Harvest Timeline (`a14f189`), KDF Arena (`3314ccf`), Time Trust (`3b61271`) and WebAuthn (`d40564f`) still showed Beginner on their Challenge after the catalog moved them to Intermediate. All five now show Intermediate on the live page. Their map rows are unchanged.

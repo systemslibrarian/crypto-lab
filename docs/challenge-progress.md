@@ -1142,3 +1142,26 @@ The owner reported these six as reviewed and live and supplied each kind, commit
 - **Curve Lens**: Recover, accepted at `880c0a0dfb477e9967b53c1272af53ba0fa7dbc0`. `9f4fa63` moved its Challenge from JavaScript to the shared Python panel.
 
 **Badges corrected, not recorded here.** Envelope KMS (`061bfbb`), Harvest Timeline (`a14f189`), KDF Arena (`3314ccf`), Time Trust (`3b61271`) and WebAuthn (`d40564f`) still showed Beginner on their Challenge after the catalog moved them to Intermediate. All five now show Intermediate on the live page. Their map rows are unchanged.
+
+### 2026-12-28 — Challenge records, batch 5 (12 scenario labs)
+
+Eleven of these scenario (Predict) Challenges were independently reviewed on 2026-12-28 by a separate session that did not build them. Each passed after a text or number fix, published through the lab's standard deploy with full checks. On each live page the right program won 10 of 10 games and a wrong one won none, with no wrong game rule and no leaked answer. The reviewer saw the pages at 500 px wide; 380 and 320 px rest on each lab's own browser test, which passed. KDF Arena was cleared in the batch 4 review. Records were prepared from GitHub `main` and checked by a second agent with the checker's own page assertions; builds were pinned byte for byte against the live site. Only the Challenge track changes. The live check ran on all 186 claimed-complete labs with 0 required failures.
+
+- **KDF Arena**: Predict, accepted at `3314ccfa6bf7638c929c1cd35bd08fa5ac21ff49`; cleared in the batch 4 review at `4698f66` and held back while its Challenge was re-rated Intermediate (`3314ccf` changes only the level badge, its test and the README).
+- **Accumulator**: Predict, accepted at `c7bd9f9bd23b56d6285d5a0a91796cdbf06183ee` (standard deploy run `52333451698`).
+- **AKE Ladder**: Predict, accepted at `2112d488fb8badbae19f1c725787eb067696ce21` (standard deploy run `52333464767`).
+- **Attestation Gate**: Predict, accepted at `f121e44a87387b12ad76d2a150399d88660478f5` (standard deploy run `52333474083`).
+- **Beacon Lock**: Predict, accepted at `7296a7719c98d88b18ba65b9bc867542c23ac3c2` (standard deploy run `52333486712`).
+- **BIKE Vault**: Predict, accepted at `7f0a7f80e699545517fd115a8de72a13afb446b7` (standard deploy run `52333497911`).
+- **Blind Sign**: Predict, accepted at `34c18b482ea1e420d53343f05ba3f90fb3cd1f18` (standard deploy run `52333508499`).
+- **Consensus Arena**: Predict, accepted at `fab1fc87b706d6b9dc9e70a1c206e9701b45f8e7` (standard deploy run `52333520754`).
+- **E91**: Predict, accepted at `4082fdac4f0671c67c252edc73806092dca62076` (standard deploy run `52333530341`).
+- **Envelope KMS**: Predict, accepted at `061bfbbe9e3ed6ac2b7593d048f7c64a6b3b78ea`; reviewed at `bcfc12b` (standard deploy run `52333540903`), and `061bfbb` only re-rates the Challenge Intermediate.
+- **Exposure Notification**: Predict, accepted at `9138744d0a84ce818ab6a5cafcef33abdeb6e659` (standard deploy run `52333552207`).
+- **Grover**: Predict, accepted at `e5214a7c386db56933b9248930b2b6293911eb94` (standard deploy run `52333564174`).
+
+**Not recorded.**
+- Ablation Wire (`7e13934`): its new build publishes `assets/index-<hash>.js`, but its 'Console mode' switch (Guided lab / Explore) must be recorded as the Demo and Full-lab views, and opening the Challenge does not switch it to Explore, so the live assertion failed in 8 of 8 runs.
+- Verifiable Ballot (`e455b65`): its new Challenge's game logic checked out, but the independent review found that the student text claims every common half-right rule loses (other natural misconceptions win 38 to 78 per cent of games) and that a shared arrival check was narrowed beyond the Challenge tab; verdict do not publish until fixed.
+
+Frost Threshold's pin stays at the deployed `d15438a`. No other row changed.

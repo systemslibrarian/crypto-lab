@@ -226,10 +226,22 @@ Make a prediction, run the experiment and explain the result.
 - [Next Number](https://systemslibrarian.github.io/crypto-lab-next-number/#challenge) Advanced
 - [PUF Gate](https://systemslibrarian.github.io/crypto-lab-puf-gate/#challenge) Intermediate
 - [VSS Gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/#challenge) Advanced
+- [Accumulator](https://systemslibrarian.github.io/crypto-lab-accumulator/#challenge) Advanced
+- [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/#challenge) Advanced
+- [Attestation Gate](https://systemslibrarian.github.io/crypto-lab-attestation-gate/#challenge) Advanced
 - [BB84](https://systemslibrarian.github.io/crypto-lab-bb84/#challenge) Advanced
+- [Beacon Lock](https://systemslibrarian.github.io/crypto-lab-beacon-lock/#challenge) Advanced
+- [BIKE Vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/#challenge) Advanced
+- [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/#challenge) Advanced
+- [Consensus Arena](https://systemslibrarian.github.io/crypto-lab-consensus-arena/#challenge) Intermediate
 - [Distance Bounding](https://systemslibrarian.github.io/crypto-lab-distance-bounding/#challenge) Advanced
+- [E91](https://systemslibrarian.github.io/crypto-lab-e91/#challenge) Advanced
+- [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/#challenge) Intermediate
+- [Exposure Notification](https://systemslibrarian.github.io/crypto-lab-exposure-notification/#challenge) Intermediate
 - [FHE Arena](https://systemslibrarian.github.io/crypto-lab-fhe-arena/#challenge) Advanced
+- [Grover](https://systemslibrarian.github.io/crypto-lab-grover/#challenge) Advanced
 - [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/#challenge) Advanced
+- [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/#challenge) Intermediate
 - [MLS Group](https://systemslibrarian.github.io/crypto-lab-mls-group/#challenge) Advanced
 - [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/#challenge) Intermediate
 - [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/#challenge) Intermediate

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 274,
-    "mapBlob": "086c5f442574b5bab451d9f253dc03f3136dbd8a",
+    "mapBlob": "3dd024da1821bcf5c6028fa5d21f05818f88ff6e",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -19449,14 +19449,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-accumulator/",
       "order": 168,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -19470,9 +19473,60 @@
         "sectionKey": "accumulator",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "c7bd9f9bd23b56d6285d5a0a91796cdbf06183ee",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "08a6d7ec2e5971b6dfc9facb153c5c6213dcda15ef1b947275c1a5677d931439"
+          },
+          {
+            "path": "assets/index-1KIygtqI.css",
+            "sha256": "f514970ef7352e45ca5e467e2bf39dbd4da0ac68ac239c50fa44810960198614"
+          },
+          {
+            "path": "assets/index-BnImbAv_.js",
+            "sha256": "2be2070532799b99f0d4e4a35d61ce04dd5b609c0715dc62686decf4aa2cf634"
+          },
+          {
+            "path": "assets/runtime-D90JkBMu.js",
+            "sha256": "dde3714e23de15165446132b06564d85255d04a413017ae620c858b799461b71"
+          },
+          {
+            "path": "accumulator-python-kit.zip",
+            "sha256": "d3218071467ae6a7b84ea8e78f2db0693bdbddb0cbfa8a9c34a5ac43c21bcaa2"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "main > section, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "ake-ladder",
@@ -19481,14 +19535,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-ake-ladder/",
       "order": 169,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -19502,9 +19559,60 @@
         "sectionKey": "ake-ladder",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "2112d488fb8badbae19f1c725787eb067696ce21",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "5c00342f96ff201d9a3fce93755b39b104d53ec605beca165166fad9b4ceb704"
+          },
+          {
+            "path": "assets/index-DmOfZdC-.js",
+            "sha256": "9ce0cf6a4e30c89606821a51e9a6934545afe0037af32ebd12fcbbbb3bd2a5f0"
+          },
+          {
+            "path": "assets/index-PRLcAwp1.css",
+            "sha256": "1b10aca9f73792d45b838d226b17416d733f58c73e9dd084cb0cf012eb6dc34e"
+          },
+          {
+            "path": "assets/runtime-kjMC4Tt-.js",
+            "sha256": "c19219f4667f9fb453ec0abda18b035927794930b88d7f261b11bd305640ebdd"
+          },
+          {
+            "path": "ake-ladder-python-kit.zip",
+            "sha256": "9e680cad3d8d5e3e5a8034ac9020ba161524d21ecec9db2434e9dc759606a3e6"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#exhibit > section, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "attestation-gate",
@@ -19513,14 +19621,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-attestation-gate/",
       "order": 170,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -19534,9 +19645,60 @@
         "sectionKey": "attestation-gate",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "f121e44a87387b12ad76d2a150399d88660478f5",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "78631b83044db05209c66360a8b75bfd12647e7572f5bbbac152bbe2cad73621"
+          },
+          {
+            "path": "assets/index-Czom2PX_.js",
+            "sha256": "3f5bd3a3de7f4fb17fccae93fc8397d25acd4a851ccf0d65ffd419b15e0dde1c"
+          },
+          {
+            "path": "assets/index-Dt3Lo2XC.css",
+            "sha256": "e8a6bea5b05a2a5245cfc08728aad2b14b5bebd1d9d3df57f1996d3df51c60ba"
+          },
+          {
+            "path": "assets/runtime-DcoUy-1i.js",
+            "sha256": "023f6eb8aeea5a05fdaacb408b070d344ce44c2c7ca1c2c033e8952db2be69e6"
+          },
+          {
+            "path": "attestation-gate-python-kit.zip",
+            "sha256": "cd0cbb3776d3a18d17a34ead63925cd52d1a5d6296f99e8a2aa684ed5fa81a10"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "bb84",
@@ -19631,14 +19793,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-beacon-lock/",
       "order": 172,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -19652,9 +19817,60 @@
         "sectionKey": "beacon-lock",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "7296a7719c98d88b18ba65b9bc867542c23ac3c2",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "0c5ab14c8a1351b7640c02b026b062a4dbf9fd43acadb767c9628fe42d841f0b"
+          },
+          {
+            "path": "assets/index-BTyabQK4.css",
+            "sha256": "0f9d4f290c3f9fe0ae15fd3496ecab09b5bc4e80ce204caf8b26ffa2434b5f4f"
+          },
+          {
+            "path": "assets/index-bvzSTu1f.js",
+            "sha256": "96d73727f878fd7bf1a3a0a9b498c9b2d307f87722731c63c6140d01e2b0a5c3"
+          },
+          {
+            "path": "assets/runtime-CZlVy0j8.js",
+            "sha256": "016015158949724bdeb813b551d1bb8910c36b8225ba3ba62c18cfde8e6ad8e8"
+          },
+          {
+            "path": "beacon-lock-python-kit.zip",
+            "sha256": "b1648b0d57a530aeba8d5d6465674107c0dd16cf69d2964f163f5d4c502399d7"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "main > section, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "bike-vault",
@@ -19663,14 +19879,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-bike-vault/",
       "order": 173,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -19684,9 +19903,68 @@
         "sectionKey": "bike-vault",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "7f0a7f80e699545517fd115a8de72a13afb446b7",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "0eb67b9fe82c6d46bf2fe87778eece8400cb3dc204318a8a408dc6a6703d0519"
+          },
+          {
+            "path": "assets/index-9K-V-f-S.css",
+            "sha256": "102c3079ace7e4cddeefed77c1df7e9d08951d8766063e2a217c471eea81261b"
+          },
+          {
+            "path": "assets/index-ZPkVE6Lh.js",
+            "sha256": "8e4b49362a2c27d3260785a34e26403fb7d728bda0a977effe1b06e6b45693a4"
+          },
+          {
+            "path": "assets/index-ZPkVE6Lh.js.map",
+            "sha256": "9e011842f698e0fd0997201bd76ed18328295e4f09774919f7c1d13b992fb8e1"
+          },
+          {
+            "path": "assets/runtime-jK5Klhub.js",
+            "sha256": "a606cbf28d0373ae48199759ea4de43636c5d55766d2d9b29d5d3f881e8584c0"
+          },
+          {
+            "path": "assets/runtime-jK5Klhub.js.map",
+            "sha256": "8b7e80d59f683b4d8f4b78c69b2464f0eac50c022f73053e2c4cbf6f49094dba"
+          },
+          {
+            "path": "bike-vault-python-kit.zip",
+            "sha256": "29f6deb8208818460435573bd7b9a6ef11e5905bfb593b3a73cb1372661fce8c"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "blind-sign",
@@ -19695,14 +19973,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-blind-sign/",
       "order": 174,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -19716,9 +19997,60 @@
         "sectionKey": "blind-sign",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "34c18b482ea1e420d53343f05ba3f90fb3cd1f18",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "66d9cbcc1c40401d73f0006b2f2745339a909393a392c117968a96180168b2f2"
+          },
+          {
+            "path": "assets/index-Bb_FkZsd.css",
+            "sha256": "ad3a2c810c52b329d513f6a748fc842e3f51b11153c821cae60f4c436f05fdb1"
+          },
+          {
+            "path": "assets/index-Ck-_EtgM.js",
+            "sha256": "5407279b23a8e06bee0bd883291aecc5c6b3a8696ba3ba6235a8fece12f6fb4a"
+          },
+          {
+            "path": "assets/runtime-BClu5AP9.js",
+            "sha256": "0db70209fde8775c88d36011ae9d2f1419ef4b3238036bed46acaeb10bf40e31"
+          },
+          {
+            "path": "blind-sign-python-kit.zip",
+            "sha256": "a0a5fee95fb77096828e23128b12836525770bd1e5bae35cd16c7a5123ffda18"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "consensus-arena",
@@ -19727,14 +20059,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-consensus-arena/",
       "order": 175,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -19748,9 +20083,72 @@
         "sectionKey": "consensus-arena",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "fab1fc87b706d6b9dc9e70a1c206e9701b45f8e7",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "924fabaabe82933511b46391f04a2960e2337f00db24a9557cec49337af9f00c"
+          },
+          {
+            "path": "assets/index-B2hIYsKF.css",
+            "sha256": "bf9d58e35aeebdd0cd09198649ba33adb3aa45708b8a10786cc20fd14bf89c4b"
+          },
+          {
+            "path": "assets/index-BqgiWlD4.js",
+            "sha256": "80e9c2f3529a1b95cddd8032b5594c7d6da1d0020f67a26478ecc328cbe0987e"
+          },
+          {
+            "path": "assets/race.worker-DrjzpsMb.js",
+            "sha256": "eebaaa89f4c5195e4be0b50f4f5155d17361200065cbf0fe95cd3f9eef06e539"
+          },
+          {
+            "path": "assets/runtime-DiKuNpxr.js",
+            "sha256": "627971aa2353fa2001686ba86ac967f466a26aa6a43bca0dda3eb4cfe70c04bf"
+          },
+          {
+            "path": "assets/student-challenge-CrbdNxsJ.css",
+            "sha256": "2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901"
+          },
+          {
+            "path": "assets/student-challenge-KThbVkDX.js",
+            "sha256": "ec6075962df9e6a7cf4d3b9c37b76b65ab46d875d5e38eb2735220a768cbb22f"
+          },
+          {
+            "path": "consensus-arena-python-kit.zip",
+            "sha256": "1942e4c8525f1d7ee6b5d9cac190961dc5ee8d37b8c7fe137f983782cbddf4f5"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "context-ward",
@@ -19877,14 +20275,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-e91/",
       "order": 178,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -19898,9 +20299,60 @@
         "sectionKey": "e91",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "4082fdac4f0671c67c252edc73806092dca62076",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "5f12e8b8aa22e623d7d3ef1740dbe72b4bc1ffefc6a7d7dfcc4210f61aafdaba"
+          },
+          {
+            "path": "assets/index-CQquHKN2.css",
+            "sha256": "398c63cedc8f5d072c142077a53b7a6625e7af22661bb8a77d1c7cffd02e3ec7"
+          },
+          {
+            "path": "assets/index-DuTLfmS1.js",
+            "sha256": "502eedfe24eee8a0de9cf8569fb0767f1e02065246786aa61bf5eab37395f101"
+          },
+          {
+            "path": "assets/runtime-BPiGgJLs.js",
+            "sha256": "de603d180d7944cab9b35f4b08297feac173d0d16c7a01ad17d13ee32c074fec"
+          },
+          {
+            "path": "e91-python-kit.zip",
+            "sha256": "906692b98866f53af7d267f2f6280daccf6902db9cf3f59a427767916cd1b7f0"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "main > section.lab-section, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "envelope-kms",
@@ -19909,14 +20361,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-envelope-kms/",
       "order": 179,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -19930,9 +20385,64 @@
         "sectionKey": "envelope-kms",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "061bfbbe9e3ed6ac2b7593d048f7c64a6b3b78ea",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "3e5aa7115136355eb9bbaa4692e945cb50f5dc1cbdce31d8f1cc635a9858caf2"
+          },
+          {
+            "path": "assets/index-CvbCyMZl.css",
+            "sha256": "69cd5709079bf0a30269140e35cc136d400a1c26089b977a3e3373fc1a5952ad"
+          },
+          {
+            "path": "assets/index-HmFseMEm.js",
+            "sha256": "e3db5c7f41da0d75619d478cb8ad4b50c586ba8dd062da51d1aad52b525de076"
+          },
+          {
+            "path": "assets/runtime-DZzpSeMH.js",
+            "sha256": "90868a1c0047892d10569fe9dbfee93a81f28541ec41352d77da3f9fe837277d"
+          },
+          {
+            "path": "assets/wire-p_wSqfLh.js",
+            "sha256": "9aa5cd72e4da43905285bab027587a83c6699f0c5ce3b6551620f4d08fc713b1"
+          },
+          {
+            "path": "envelope-kms-python-kit.zip",
+            "sha256": "80a7af77dfe10a17e487399865700aa4fc45075b5bb852299433707a7a6b9b44"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#app > section, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "exposure-notification",
@@ -19941,14 +20451,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-exposure-notification/",
       "order": 180,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -19962,9 +20475,124 @@
         "sectionKey": "exposure-notification",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "9138744d0a84ce818ab6a5cafcef33abdeb6e659",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "9c2874c2e50ffca5de5dc45426e70b3619379fe33033ade4d7df18e5ab7a4775"
+          },
+          {
+            "path": "assets/dp3t-DtZ2r4x8.js",
+            "sha256": "aedbaf5ce7d1be3e790349ee72aa769e3ffcc2fa50ee8e30f4238094171d5464"
+          },
+          {
+            "path": "assets/exhibit1-schedule-Bv1vW6tp.js",
+            "sha256": "00138b1dd9243aa22c940a19fecf532a2356ed9b38294a337cdd7445daad1b22"
+          },
+          {
+            "path": "assets/exhibit2-chain-LlMpiHvD.js",
+            "sha256": "ea445ea55ca97eada4e8a542c0bb9bb912d346510f9c4a25f0e91fff2c6d5e96"
+          },
+          {
+            "path": "assets/exhibit3-matching-BXspHdoU.js",
+            "sha256": "893a1e3d2f95360ee7c68a801c9e1aa7c9308adfdf7fa133ff75b430edd9a2be"
+          },
+          {
+            "path": "assets/exhibit4-relay-BZhQPxbW.js",
+            "sha256": "8060ccadc0292ff058a58819b106769354e1dd261d139c41c44a08ca4477e975"
+          },
+          {
+            "path": "assets/exhibit5-linkage-C3BPyfzp.js",
+            "sha256": "0a25d1cb8e87c35781f02fcd46cb9c2209802e700358dddc546f14e5896a6a48"
+          },
+          {
+            "path": "assets/exhibit6-metadata-BzVOP6PN.js",
+            "sha256": "1726becf7f6a961a924d2e67e4fccfd6371fe1f7fa25799d7e680accb0cde2f5"
+          },
+          {
+            "path": "assets/gaen-CkVC32nA.js",
+            "sha256": "0a5847c40228819f647a450b5ba67529835559cc44990d06144ede47057a318b"
+          },
+          {
+            "path": "assets/index-CNlr6VFc.css",
+            "sha256": "460d269a258a635079bc9bdc5acb9bcf2d695620b7c36372b9dd7d97240af713"
+          },
+          {
+            "path": "assets/index-reTH7tpA.js",
+            "sha256": "ed595c63e345e13174c942f16625f893cc145581c2789bdc3e0f4618ae7c1dee"
+          },
+          {
+            "path": "assets/match-D4thwzWI.js",
+            "sha256": "3670f1c6d2d7c398208ad68744f70479d1937143ab6a5def35173f7e66976608"
+          },
+          {
+            "path": "assets/primitives-xpVUw564.js",
+            "sha256": "ec3585697b054f6e9cf82b7e7e6f45894921433d5b1a10dd4bd4665624b6db4d"
+          },
+          {
+            "path": "assets/random-K-2bC_Hb.js",
+            "sha256": "ef9f0add8c6d27fa4ca2feeb7bd80ee6486549b2d3df664a3da1c04b4fbe2b61"
+          },
+          {
+            "path": "assets/runtime-CQ9zRrgQ.js",
+            "sha256": "5b8e63b05cb1b52d942c14a9859c9741d6884eb109bf5c9b4f2766c6ce25df79"
+          },
+          {
+            "path": "assets/scenario-BG3uMoQT.js",
+            "sha256": "9227450d50154ba57c1bdac24556291a6c6aec6e7459663eec2d37a7b9a72e0d"
+          },
+          {
+            "path": "assets/student-challenge-CrbdNxsJ.css",
+            "sha256": "2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901"
+          },
+          {
+            "path": "assets/student-challenge-DgKjI_sE.js",
+            "sha256": "61f5b9445b4e2218fc28172098292ded58a6eafefc51508b8def50e85c280a36"
+          },
+          {
+            "path": "assets/vectors-CwOA_tLM.js",
+            "sha256": "ab1a80743bdbe0a09b11c1e67b28f02b99ef9d0169732bdc025805562f9ad14c"
+          },
+          {
+            "path": "assets/world-BnRtN71q.js",
+            "sha256": "bb2c464c60be52541338bebf1603879e0da3b71dbbfe8acf2f833b063551383a"
+          },
+          {
+            "path": "exposure-notification-python-kit.zip",
+            "sha256": "064f9a3fc8f885ce61c14fc94636d36c495794c9bacfd4652345709fd8b7e904"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "fhe-arena",
@@ -20059,14 +20687,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-grover/",
       "order": 182,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -20080,9 +20711,60 @@
         "sectionKey": "grover",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "e5214a7c386db56933b9248930b2b6293911eb94",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "2fdfc7c7f20f081e1c960471bbc9cecc171027acfdf436b54a4aaa7922de10c8"
+          },
+          {
+            "path": "assets/index-oSC7l-fh.css",
+            "sha256": "505ca79c8b6ee94d466b04228133d10ac871f169f27bd89f191d709c45cfdf26"
+          },
+          {
+            "path": "assets/index-rsej8Ltk.js",
+            "sha256": "d8935146a95dd839258dac64487ccb3c2e64623aadc04af710127d053f14f887"
+          },
+          {
+            "path": "assets/runtime-bV2mJsvJ.js",
+            "sha256": "8f154cc9fa8ad556b55f162ee9422a43d77f9baf3d0ba36e40501725ed8b6da0"
+          },
+          {
+            "path": "grover-python-kit.zip",
+            "sha256": "36a24077485ca4eff94e3595ea111f00cdce227a816eba29459f162cefe08c1d"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "main > section, main > .bottom-panels > section"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "harvest-timeline",
@@ -20401,14 +21083,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-kdf-arena/",
       "order": 191,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -20422,9 +21107,60 @@
         "sectionKey": "kdf-arena",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "3314ccfa6bf7638c929c1cd35bd08fa5ac21ff49",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "c61ca90668b21d793fde21bd0c31e692ebb4d8a7e744d05d25aa00a89bc8f941"
+          },
+          {
+            "path": "assets/index-BNtBwPRe.css",
+            "sha256": "f896035b9b0e5ecefebfb797610684f0d0b4c92fb6fbd522f25007708a033c78"
+          },
+          {
+            "path": "assets/index-SJzi5R_m.js",
+            "sha256": "00c069bce4720924625e506dcc7f405ef2c8710a4d79c305a68cfe77831adf7d"
+          },
+          {
+            "path": "assets/runtime-0XfMDi8Y.js",
+            "sha256": "578a8bdbc9bd4e57c22280223754b17cfb03aa9d90749fc5a903f2fecb4768b3"
+          },
+          {
+            "path": "kdf-arena-python-kit.zip",
+            "sha256": "84a38cb5151d45a97aab4b22c927477fdbba77e92570c1f044648609f5bfd616"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "main > section, main > form"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "key-lifecycle",

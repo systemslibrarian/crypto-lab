@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 271,
-    "mapBlob": "ce3c5f400451ed8be180c0fc081195f161676b31",
+    "mapBlob": "eeea8a11dd39b4ec9aa84fbd0e88be683f493a72",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -144,27 +144,27 @@
         "blocker": "Post-pass commit 126bc73 added quantum-AES guidance sourced to the NIST PQC FAQ after this lab had already exceeded the five-primary-source cap. Decision needed: remove that new claim from the rollout audit scope or authorize a source substitution/cap exception; the deployed wording is preserved."
       },
       "verifiedBuild": {
-        "commit": "dc626ebb52f7345fe96f34474c9b54aa4f172429",
+        "commit": "0411f9b7090f67ebdce7f01561dc3366c7891486",
         "assets": [
           {
             "path": "aes-modes-python-kit.zip",
             "sha256": "3a6564ba58b8752c4a4ce07a42b4f54e2e0b22c6dcf481fbc9298aeefce9a4f5"
           },
           {
-            "path": "assets/index--RuLmGMr.js",
-            "sha256": "659ddbcdd49bbca94b3a14f93afcf3d5ae7945e4ada2f4380e2eb5618fdb1df2"
+            "path": "assets/index-CewDcZ0K.js",
+            "sha256": "56f0f1970630f2db5b4881bde3efcad577f832f1add63a751493a9a0129ba2ce"
           },
           {
             "path": "assets/index-CyGD07ZT.css",
             "sha256": "be5615286dcaf3eed51ce0c821ed22d0aaca5aba55c8eeefa2291036a3e1a362"
           },
           {
-            "path": "assets/runtime-Cr4aEMcU.js",
-            "sha256": "b07c33b70344b031d6adeaeb47a4de8d20dcc1e9d22ad9ac7d223b6e61048d45"
+            "path": "assets/runtime-BW1MkQeV.js",
+            "sha256": "15528ee00c0c869faa6463af1e335d51a99e8f6027960370fece228bb85379ce"
           },
           {
             "path": "index.html",
-            "sha256": "9b70bcc12cc79813091b687816a155882f33e26f18b88cdac94f2de9a5dca939"
+            "sha256": "842885e3a9d79d29d2f650c645fe880fc35f1ff5c1c59315225711292eabb2d1"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -1253,7 +1253,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "1743c06c4693ab796352519a38313ef465422c22",
+        "commit": "ae6dca719ba49709be8e5f36bdc47f65d55e9e29",
         "assets": [
           {
             "path": "assets/index-CTm-1Kly.css",
@@ -1703,15 +1703,15 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "15034500684ec5be3af4812ae147f119d9054fe1",
+        "commit": "d844a065d2609672dac534ff579428585f948c66",
         "assets": [
           {
-            "path": "assets/index-DMdeedCo.js",
-            "sha256": "0449b95ca9ee73002800af5df8739408f26d37402316ccede2024df02398e8e1"
+            "path": "assets/index-DoDNt3DN.js",
+            "sha256": "3007019f50e2b8074e880ce4a956db4daef36f0e589c395432acb998bf4f0431"
           },
           {
-            "path": "assets/index-DMdeedCo.js.map",
-            "sha256": "0d62854844c8dbb2112396794849a24044d10ca437905ac5c95e38b83a65d208"
+            "path": "assets/index-DoDNt3DN.js.map",
+            "sha256": "1f2ede1656d8832431a94de34ca42ef3adfe5251119e08a2cc6b3550f7727163"
           },
           {
             "path": "assets/index-IRmVRo5j.css",
@@ -1726,16 +1726,16 @@
             "sha256": "27fe36d08414621a1df8d7aff55699083f6bc22e04bea71651434aecdf494775"
           },
           {
-            "path": "assets/runtime-DW3tJMoL.js",
-            "sha256": "2e9a4b440765661aeb895644398d9b491acedbe0164c1946b966f48609f28dbc"
+            "path": "assets/runtime-ChI_UMc9.js",
+            "sha256": "cbf0bdd89d3b4524d404fb2fb09225f9cff25ea0ba4819998dcad82e9bb3597c"
           },
           {
-            "path": "assets/runtime-DW3tJMoL.js.map",
-            "sha256": "3eb0f769b124d56cdbc25486fc22e55109dbc92c9a83962ebad8d3157ed7b9ed"
+            "path": "assets/runtime-ChI_UMc9.js.map",
+            "sha256": "d73928e6ad4abd56890caa7cb7d3c7e6f9b1a82d226a59a1a598c1ec7805aad0"
           },
           {
             "path": "index.html",
-            "sha256": "f1aab5877882a07913373bf1efabbec978eee5474454be23109c5fe5ff877140"
+            "sha256": "aa21a4eb24340dcd7f7fd95f5113eb632314902c23e8ac43d365612199dd107f"
           },
           {
             "path": "oram-vault-python-kit.zip",
@@ -1864,7 +1864,7 @@
         "blocker": "Post-pass commit 12c164a adds a BGW general-MPC claim after all five allowed sources were consumed; substitute BGW within the cap or defer that claim family."
       },
       "verifiedBuild": {
-        "commit": "0268b8ec4727592db7b0c41f9d99ce3e0f791723",
+        "commit": "f0417f6beb65564af0a1de78c1ccc692f41d94d1",
         "assets": [
           {
             "path": "assets/index-BO424QwX.css",
@@ -1892,7 +1892,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "17cb5ef9765ea1f7576cdb9f61a5b207e49cbe781b3626f46c9d774c0222d80e"
+            "sha256": "7ced8ed9224163bfc12dff22d4ba2e45710b05cd15bd45854d9d513bfd358c88"
           },
           {
             "path": "ot-gate-python-kit.zip",
@@ -6585,24 +6585,138 @@
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "blocked",
-        "legacyAnchors": null,
-        "blocker": "The canonical Frank Stevenson CSS cryptanalysis is absent from the Master Catalog; file and read it before approving the contract."
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
+        "blocker": null
       },
       "reading": {
-        "state": "blocked",
-        "sectionSelector": null,
-        "papers": [],
-        "blocker": "Exact-title, DeCSS, DVD and author searches found no relevant catalog paper; unrelated stream-cipher papers cannot pad the list."
+        "state": "completed",
+        "format": "page-standard",
+        "sectionSelector": "#further-reading",
+        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+        "papers": [
+          {
+            "paperId": "DOI:10.11485/itetr.21.31.0_15",
+            "label": "Original CSS system publication",
+            "doi": "10.11485/itetr.21.31.0_15",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-21"
+          },
+          {
+            "paperId": "URL:https://insecure.org/news/cryptanalysis_of_contents_scrambling_system.htm",
+            "label": "The 1999 cryptanalysis of CSS",
+            "doi": null,
+            "officialUrl": "https://insecure.org/news/cryptanalysis_of_contents_scrambling_system.htm",
+            "linkText": "Author's 1999 report (no DOI listed)"
+          },
+          {
+            "paperId": "CL17079",
+            "label": "Summation generator and correlation immunity",
+            "doi": "10.1007/3-540-39799-x_20",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CM537",
+            "label": "Divide-and-conquer attacks on combiners",
+            "doi": "10.1007/3-540-39799-x_21",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CL17491",
+            "label": "Correlations in combiners with memory",
+            "doi": "10.1007/bf00191322",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CL17537",
+            "label": "2-adic analysis of combiners with memory",
+            "doi": "10.1007/s001459900024",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CL26381",
+            "label": "Guess-and-determine attacks on LFSR ciphers",
+            "doi": "10.1109/tit.2009.2021316",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          }
+        ],
+        "blocker": null
       },
       "accuracy": {
-        "state": "blocked",
+        "state": "completed",
         "sectionKey": "dvd-scramble",
-        "blocker": "The required paper-based claim pass cannot proceed until the canonical Stevenson report is filed and read."
+        "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "beb20b21d2cf81240b366ed3e4d7d9b163defcb7",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "7f83d3660f4683cfde4d7f28bf5c8a73f7747ff77c33099175165c451a8cdb96"
+          },
+          {
+            "path": "assets/index-BJNppvz2.js",
+            "sha256": "24d230ec818efc2f96368ee3aef5fe096bcd41d19a9f68b168d199d12b0e6a97"
+          },
+          {
+            "path": "assets/index-BVOPman_.css",
+            "sha256": "b26755051798012370ec69067717b01eeee2c243544603c2c9058e247f6d2998"
+          },
+          {
+            "path": "assets/profile.worker-DEKbQEBW.js",
+            "sha256": "f912e02e24d65789139f6a6e8792500a7a81409719903bb93f8fc8a6426bfc81"
+          },
+          {
+            "path": "assets/runtime-BfFjlqLI.js",
+            "sha256": "71534aef2d86a05e600bafb7e1e2102875e462574d62be4abbb6c842e17710fc"
+          },
+          {
+            "path": "assets/search.worker-th2hbwBh.js",
+            "sha256": "ee81dfa6f5bbe08eb4186ef2b991b9637191f98cf84bedc72f987b9a39b50218"
+          },
+          {
+            "path": "dvd-scramble-python-kit.zip",
+            "sha256": "9a5298ec95391f709689a6790fd8bbf132adaf2b52d83f11cf1503af128132d1"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#exhibit > section, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "ecdsa-forge",
@@ -8652,27 +8766,27 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "15ef53625d20ea874a5055a1733a15912d474ccd",
+        "commit": "56e07d877c0fdc4fac1681bbf11c6e84044eb5af",
         "assets": [
           {
             "path": "assets/index-DmQtjaJU.css",
             "sha256": "476eb01b1c20bc9e688e0da08a325f11fe38cf5416e2de5a026ecdfef2bac571"
           },
           {
-            "path": "assets/index-aLbWUVzF.js",
-            "sha256": "b79745c8281afccdf109b8ae71a32afc856100f648d280812349bf3c22a4dfbf"
+            "path": "assets/index-G04xIVpR.js",
+            "sha256": "aec66d2ec548a295fe445d915c4432d786df031674cb7a1eb9ffd226ebe4d68f"
           },
           {
-            "path": "assets/index-aLbWUVzF.js.map",
-            "sha256": "bbb784a9ab3c04384d5cb40462282f669456eaf580aa0b21b39396fbf137ab1a"
+            "path": "assets/index-G04xIVpR.js.map",
+            "sha256": "6c35e2a5a4a962f3245607ba930d736f0b7a70d3997e2079b3499688cca4a614"
           },
           {
-            "path": "assets/runtime--Yo9s4S8.js",
-            "sha256": "d4ee801119bdcc979b2703e011acd9e23475b1c0a91083a4c942d81bb80d5cad"
+            "path": "assets/runtime--Vd_uskJ.js",
+            "sha256": "22a38617379254141e8750f4a225392c05fd915b975a36aa3714a762226c9cd7"
           },
           {
-            "path": "assets/runtime--Yo9s4S8.js.map",
-            "sha256": "c35fe41430cb8533dd9d2643beb03bcd74a3d524ce0335a7d1ca79c74c33135b"
+            "path": "assets/runtime--Vd_uskJ.js.map",
+            "sha256": "4f97a54ceb93241ec5e2b1af213ba22e5a7a2dba4301ae966d9bcc5c1340df86"
           },
           {
             "path": "good-randomness-python-kit.zip",
@@ -8680,7 +8794,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "0e44f5cbe672bcaf6e1c3fbc528818c2610afe0d4698bd923eb2207e7c834d46"
+            "sha256": "664a0c87bd0e76b9d80144c64421204695bd82f6aab8e84fbc2082d0c8af0165"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -8721,30 +8835,147 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-hash-hunt/",
       "order": 65,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Forge",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "collision / preimage attack",
       "challenge": {
-        "state": "blocked",
-        "legacyAnchors": null,
-        "blocker": "The canonical CL24817 Yuval library object is only a one-page publisher cover; replace it with the complete article before approving the collision contract."
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
+        "blocker": null
       },
       "reading": {
-        "state": "blocked",
-        "sectionSelector": null,
-        "papers": [],
-        "blocker": "The canonical CL24817 Yuval library object is only a one-page publisher cover; no unrelated paper may be substituted."
+        "state": "completed",
+        "format": "page-standard",
+        "sectionSelector": "#further-reading",
+        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+        "papers": [
+          {
+            "paperId": "CL18621",
+            "label": "SHA-256 construction",
+            "doi": "10.6028/NIST.FIPS.180-4",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-21"
+          },
+          {
+            "paperId": "CL20103",
+            "label": "HMAC construction",
+            "doi": "10.17487/RFC2104",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-21"
+          },
+          {
+            "paperId": "CL18694",
+            "label": "Parallel collision search",
+            "doi": "10.1007/pl00003816",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CL24817",
+            "label": "Meaningful-collision attack on signatures",
+            "doi": "10.1080/0161-117991854025",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CL18642",
+            "label": "Hellman's time-memory trade-off",
+            "doi": "10.1109/tit.1980.1056220",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CL16193",
+            "label": "Faster time-memory trade-off",
+            "doi": "10.1007/978-3-540-45146-4_36",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CL14314",
+            "label": "Multicollisions and cascaded hashes",
+            "doi": "10.1007/978-3-540-28628-8_19",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "EP2012-0351",
+            "label": "Keyed hashing for hash tables",
+            "doi": "10.1007/978-3-642-34931-7_28",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          }
+        ],
+        "blocker": null
       },
       "accuracy": {
-        "state": "blocked",
+        "state": "completed",
         "sectionKey": "hash-hunt",
-        "blocker": "The canonical birthday-collision attribution and probability claims cannot be checked until the complete CL24817 article replaces the one-page cover."
+        "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "a6d7e96b40845078c533e57ea4bbc42bf773466d",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "64fb57fc7408ac711fc5ff071a9199e408aef35a8b54cb530e4543304f4b5158"
+          },
+          {
+            "path": "assets/compute.worker-BLaf9WK8.js",
+            "sha256": "ccbba1760d508269e4a8b887e59d43e69d45d1f89d9f6488dd0e9fa4e7800143"
+          },
+          {
+            "path": "assets/index-Drhzvnd0.css",
+            "sha256": "2fd040983ad3303f8bbb5e150c313e219f84eda9bb12dc46a94328b98acec41d"
+          },
+          {
+            "path": "assets/index-TSNnKQBO.js",
+            "sha256": "4384abf5e486d0411e6aaf564c7d23aa3abd5799adfd298946c7546f1a5965cf"
+          },
+          {
+            "path": "assets/runtime-BKloky7S.js",
+            "sha256": "cee49e86a724a053c033789bdbc2676317677643ff8c9c2390432bb1bacc50ef"
+          },
+          {
+            "path": "hash-hunt-python-kit.zip",
+            "sha256": "2e0f2e6f732fa147ed18c3dbd35dd4b1decad490c5496afc0ba1a867aedba07a"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "hash-zoo",
@@ -8990,35 +9221,35 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "2650027ad0e08a99b862f718de67a47d9974be21",
+        "commit": "2ffdfd15f35cb42d36173a332872484cd259281f",
         "assets": [
           {
             "path": "assets/index-BxlLHZ2E.css",
             "sha256": "cc3efc424377b9c72ac231e0561b21099d72c65f29bdcf1363d48c5c4aea4153"
           },
           {
-            "path": "assets/index-DlR21nF0.js",
-            "sha256": "0dc7237299217fbe3127546be8b07df18183f52a3681c4601d017434038c2d8b"
+            "path": "assets/index-BSyKbN34.js",
+            "sha256": "2a432477b9ac8836ffca3f64fc86c790e348dcf37d99cea2a387998bc73b3e22"
           },
           {
-            "path": "assets/index-DlR21nF0.js.map",
-            "sha256": "81bf1ae8f2c79eb0d5213a572b867a82203574969c82e6a3316e2ed1245fb1c3"
+            "path": "assets/index-BSyKbN34.js.map",
+            "sha256": "15b2d2251707ab9bc24299ffeb3f48af35649167d0a3337770b1bfedf383b700"
           },
           {
-            "path": "assets/runtime-DtGRLghT.js",
-            "sha256": "0bcb06b19e2da0ba56c838365d030a2db2a1316b39a331da37259e9cd790d02d"
+            "path": "assets/runtime-AnMHl9U1.js",
+            "sha256": "218e58e39077d9c844fd56e683f280c7bafa69a6baa7b8117a8a92e81ec08488"
           },
           {
-            "path": "assets/runtime-DtGRLghT.js.map",
-            "sha256": "a82afb1cb2eb9883056a7b7fe0fb22b5bd448662e4b7b128e9fe8e1927e92f17"
+            "path": "assets/runtime-AnMHl9U1.js.map",
+            "sha256": "0c1b6bb70f1b881ce625528be66b5e5f03c6aada32ce0a9f2350386778fdb56d"
           },
           {
-            "path": "assets/trials.worker-CjzsYeUD.js",
-            "sha256": "e1c500c1fa58691e793cc62b3e895467e47bb3f66dc42f79fbbd576924e29ac5"
+            "path": "assets/trials.worker-BaQ397k0.js",
+            "sha256": "7d88340d94b385cfdd6dedc976a06893b75a292b98877ac90aca4bd6d5ff93ce"
           },
           {
-            "path": "assets/trials.worker-CjzsYeUD.js.map",
-            "sha256": "53149ae8c16b24b2b0e1f0d53b748c4131d0105a3049cbe4b778e4c2fa1a4deb"
+            "path": "assets/trials.worker-BaQ397k0.js.map",
+            "sha256": "be487cf307fa8b745bd38f6a11bca617196ae74ab3a4bdc7b0682498389d4c26"
           },
           {
             "path": "honey-encryption-python-kit.zip",
@@ -9026,7 +9257,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "9383e39d00ee270884b3479f78ed0d4621443675ffea6032d07d0b0d4edf8598"
+            "sha256": "4a79a05d5d1f7cfc6b80c6bce729f3fdb58004753a38bc84643ea8e975d25cea"
           },
           {
             "path": "pyodide/pyodide-lock.json",

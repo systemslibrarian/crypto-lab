@@ -983,3 +983,12 @@ The map listed these three as unfinished after their work was done. Each row now
 - **Predicate Gate** and **Circuit Gate** were built on the shared release on 2026-12-17. Their claims were read against the papers they cite; the corrections are at `3ef576489930c6088b94ee19ae5770f4f84cea88` and `2e4e407b35250ebaaf52baa22cd733f0a350685d`.
 
 No other row changed.
+
+### 2026-12-28 — Hash Hunt and DVD Scramble
+
+Both labs' Python Challenges were built, reviewed and published, and the map still listed them as blocked in all three tracks. Each row now records what is live:
+
+- **Hash Hunt** is owned, with the Forge Challenge “Make one tag cover two letters (Yuval’s swindle)” on shared release `2026.12.10.1` as the last tab of its exhibit strip, at `a6d7e96b40845078c533e57ea4bbc42bf773466d`. Further reading is its eight-entry page-standard list, and Accuracy is completed (HH-01 to HH-06). The blocker was mistaken: the library copy of CL24817 was the complete article all along. Its pages 2 to 6 are scanned images with no text layer, so a text extraction saw only the publisher's cover page.
+- **DVD Scramble** has the Recover Challenge “Recover the 40-bit key from eight keystream bytes” on the same release as its final exhibit section, at `7f84b3b3789f1afb30c07b3aed2f8f7965be07ba`. `91917ab7a57d7cfb44e9a08b83ede8b17f10ca3e`, which GitHub `main` held on 2026-12-28, attributes the deployed-CSS differences to Boneh and Shoup's textbook in the page section “What this does and does not show” and in the README (DVD-04). `beb20b21d2cf81240b366ed3e4d7d9b163defcb7` does the same for the Challenge's worked explanation, shown under “Show solution”, which had stated them as plain fact although Stevenson's report says there is no truncation (DVD-10), so Accuracy is completed (4 fixed, 6 no-change). Stevenson's Cryptanalysis of Contents Scrambling System (8 November 1999, a web report with no DOI) was filed in the library by the owner; it has no catalog ID yet, so the manifest records it by its address. Further reading is its seven-entry page-standard list. The map's Browser column no longer names the missing paper.
+
+Both labs route the older `#student-adversary` and `#attack-challenge` names to `#challenge`, and the manifest lists both for the live check. No other row changed. The map's count of rows flagged as overlapping another lab's challenge now reads 66, the number of table rows with an Overlaps entry; it read 65 before this entry, although the table already held 66, and neither row changed here touches its Overlaps column.

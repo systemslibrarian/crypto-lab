@@ -88,6 +88,7 @@ Guess a hidden bit using the game’s permitted oracle queries.
 Create a fresh forgery accepted by the game.
 
 - [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/#challenge) Intermediate
+- [Hash Hunt](https://systemslibrarian.github.io/crypto-lab-hash-hunt/#challenge) Intermediate
 - [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/#challenge) Intermediate
 - [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/#challenge) Intermediate
 
@@ -107,6 +108,7 @@ Recover the key, plaintext or secret named in the task.
 - [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/#challenge) Beginner
 - [Dedup Vault](https://systemslibrarian.github.io/crypto-lab-dedup-vault/#challenge) Advanced
 - [Drift Key](https://systemslibrarian.github.io/crypto-lab-drift-key/#challenge) Advanced
+- [DVD Scramble](https://systemslibrarian.github.io/crypto-lab-dvd-scramble/#challenge) Intermediate
 - [Enigma Forge](https://systemslibrarian.github.io/crypto-lab-enigma-forge/#challenge) Beginner
 - [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/#challenge) Intermediate
 - [Export Grade](https://systemslibrarian.github.io/crypto-lab-export-grade/#challenge) Intermediate

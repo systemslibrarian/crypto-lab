@@ -1,6 +1,6 @@
 {
-  "note": "Audience level per lab. HAND-JUDGED from each lab's own README and card copy, never from its name. Levels: beginner (no maths beyond arithmetic), intermediate (comfortable with algebra and basic modular arithmetic), advanced (expects the underlying maths: groups, fields, lattices). Renamed from school-14/school-18 on 2026-10-03; the ASSIGNMENTS did not change, only what they are called. On 2026-10-03 a second pass read the LIVE PAGE of all 76 intermediate labs -- intro and first exhibit, as a visitor sees them -- and moved 22 to beginner; the reading, the test applied and the 16 near misses that stayed are in audits/BEGINNER-ONRAMP-2026-10-03.md. Edit this file, then run `node tools/level-sync.js` to stamp the cards and regenerate LEVELS-REVIEW.md.",
-  "generated": "2026-10-03",
+  "note": "Audience level per lab. HAND-JUDGED from each lab's own README and card copy, never from its name. Levels: beginner (no background needed, and no maths beyond arithmetic), intermediate (expects the basics: hashes, keys, certificates and everyday computing terms, and at most algebra or basic modular arithmetic), advanced (expects the underlying maths: groups, fields, lattices). Renamed from school-14/school-18 on 2026-10-03; the ASSIGNMENTS did not change, only what they are called. On 2026-10-03 a second pass read the LIVE PAGE of all 76 intermediate labs -- intro and first exhibit, as a visitor sees them -- and moved 22 to beginner; the reading, the test applied and the 16 near misses that stayed are in audits/BEGINNER-ONRAMP-2026-10-03.md. On 2026-12-28 the beginner rule gained its missing half, BACKGROUND: the old test asked only about maths and a plain-language opening, so labs with no maths that assume git, TLS, DNS or JSON were rated Beginner. All 33 beginner labs were re-read live against \"can a newcomer finish the first activity using only what the page has explained?\" and 21 moved to intermediate. Edit this file, then run `node tools/level-sync.js` to stamp the cards and regenerate LEVELS-REVIEW.md.",
+  "generated": "2026-12-28",
   "levels": [
     "beginner",
     "intermediate",
@@ -203,9 +203,9 @@
     },
     "crypto-lab-world-ciphers": {
       "title": "World Ciphers",
-      "level": "beginner",
-      "why": "\"Start Here - The Vocabulary in One Panel\" defines every term in one sentence",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "defines its vocabulary first, then asks the reader to compare S-boxes, round structures and modes across seven ciphers",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-shamir-gate": {
       "title": "Shamir Gate",
@@ -239,9 +239,9 @@
     },
     "crypto-lab-downgrade-wire": {
       "title": "Downgrade Wire",
-      "level": "beginner",
-      "why": "negotiation stripping explained in plain words before anything is stripped",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "needs a reader who knows a TLS handshake has a negotiation, a transcript and a Finished message",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-babel-hash": {
       "title": "Babel Hash",
@@ -306,9 +306,9 @@
     },
     "crypto-lab-kdf-chain": {
       "title": "KDF Chain",
-      "level": "beginner",
-      "why": "\"Start Here - a Guided Path\" numbers six steps; parameters are powers of two",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "the guided path begins with extract-and-expand, input key material, salt and an info string",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-format-ward": {
       "title": "Format Ward",
@@ -378,15 +378,16 @@
     },
     "crypto-lab-world-hashes": {
       "title": "World Hashes",
-      "level": "beginner",
-      "why": "opens \"Start here - what is a cryptographic hash?\" and states four properties in plain sentences",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "opens by saying what a hash is, but the lab itself compares national standards by construction, block size and compliance regime; Hash Zoo is the first look at hashing",
+      "reviewed": "2026-12-28: live page, opening and first activity",
+      "uncertain": "the opening section alone is Beginner; the comparison that follows it is not"
     },
     "crypto-lab-kdf-arena": {
       "title": "KDF Arena",
-      "level": "beginner",
-      "why": "one benchmark, one control, a jargon glossary, and the tension stated in plain words",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "compares compute-hard with memory-hard functions and prices GPU guessing; expects the reader to know what a password hash is for",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-poly1305-mac": {
       "title": "Poly1305 MAC",
@@ -408,9 +409,9 @@
     },
     "crypto-lab-merkle-vault": {
       "title": "Merkle Vault",
-      "level": "beginner",
-      "why": "the structure half of the Merkle pair, by the two labs\u2019 own stated split",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "domain separation and second preimages come before the first tree is built; expects hashing to be familiar",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-nonce-guard": {
       "title": "Nonce Guard",
@@ -444,9 +445,9 @@
     },
     "crypto-lab-bcrypt-forge": {
       "title": "Bcrypt Forge",
-      "level": "beginner",
-      "why": "the cost factor is doubling; the rest is the anatomy of a stored hash string",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "opens on password_hash(), /etc/shadow and the Eksblowfish key schedule; written for someone who already knows what a salted password hash is for",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-blind-sign": {
       "title": "Blind Sign",
@@ -578,9 +579,9 @@
     },
     "crypto-lab-harvest-timeline": {
       "title": "Harvest Timeline",
-      "level": "beginner",
-      "why": "Mosca's X + Y > Z is adding two numbers of years and comparing to a third",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "the sum is addition, but the reader must already know what a CRQC, a key exchange and a migration are; What Is PQC covers record-now-read-later from scratch",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-hawk": {
       "title": "HAWK",
@@ -669,9 +670,9 @@
     },
     "crypto-lab-envelope-kms": {
       "title": "Envelope KMS",
-      "level": "beginner",
-      "why": "the paper-key-inside-a-safe analogy carries the entire lab",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "the safe analogy is a good opening, but the first activity is DEKs, KEKs, wrapped keys and authenticated context",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-bulletproofs": {
       "title": "Bulletproofs",
@@ -747,9 +748,9 @@
     },
     "crypto-lab-webauthn": {
       "title": "WebAuthn",
-      "level": "beginner",
-      "why": "\"the whole concept in one picture\"; the signature is used, never computed",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "one picture carries the idea, but it is labelled with origins, relying-party IDs, client data and assertions",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-ssh-handshake": {
       "title": "SSH Handshake",
@@ -778,21 +779,22 @@
     },
     "crypto-lab-otp-vault": {
       "title": "OTP Vault",
-      "level": "beginner",
-      "why": "XOR is introduced from scratch and crib-dragging is a word puzzle, not algebra",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "the first activity is written as C = P XOR K over hexadecimal bytes and XOR is not explained first; Dead Sea Cipher introduces the one-time pad for newcomers",
+      "reviewed": "2026-12-28: live page, opening and first activity",
+      "uncertain": "the crib-dragging idea is a word puzzle a newcomer would enjoy; a plain front section that explains XOR would make it Beginner"
     },
     "crypto-lab-collision-vault": {
       "title": "Collision Vault",
-      "level": "beginner",
-      "why": "two different files, one digest; the reader computes nothing",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "the first activity is a hex dump of two colliding files, beside identical-prefix and chosen-prefix collisions; expects the reader to know what a digest is",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-jwt-forge": {
       "title": "JWT Forge",
-      "level": "beginner",
-      "why": "90-second guided tour: decode, forge, compare a correct verifier with a broken one",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "the 90-second tour helps, but the page works in JSON headers, signing algorithms and verifier allowlists",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-e91": {
       "title": "E91",
@@ -898,9 +900,9 @@
     },
     "crypto-lab-chain-of-trust": {
       "title": "Chain of Trust",
-      "level": "beginner",
-      "why": "says outright that only a small part of the checklist is cryptography",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "the first activity is a cross-signed issuing CA with name constraints; HTTPS Padlock is the first look at certificates, this is the second",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-kem-trap": {
       "title": "KEM Trap",
@@ -910,9 +912,10 @@
     },
     "crypto-lab-time-trust": {
       "title": "Time Trust",
-      "level": "beginner",
-      "why": "one clock slider; the reader moves time and watches verdicts move",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "the clock slider is simple, but what it moves is certificates, JWTs, TOTP windows and signed URLs, which the page assumes",
+      "reviewed": "2026-12-28: live page, opening and first activity",
+      "uncertain": "the interaction is Beginner-simple and only the vocabulary is not; short definitions of certificate, token and one-time code would move it back"
     },
     "crypto-lab-nonce-collision": {
       "title": "Nonce Collision",
@@ -922,9 +925,9 @@
     },
     "crypto-lab-signed-bytes": {
       "title": "Signed Bytes",
-      "level": "beginner",
-      "why": "same meaning, different bytes - a parsing lesson, not a maths one",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "needs JSON, Unicode encodings and what a signature is before the point lands",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-hpke-envelope": {
       "title": "HPKE Envelope",
@@ -934,9 +937,9 @@
     },
     "crypto-lab-blind-hello": {
       "title": "Blind Hello",
-      "level": "beginner",
-      "why": "starts from \"when your browser opens a secure connection\" and stays there",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "explains the leaked site name plainly, then works in ClientHello, SNI and HPKE; the reader needs to know roughly how a secure connection starts",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-blind-relay": {
       "title": "Blind Relay",
@@ -1103,9 +1106,9 @@
     },
     "crypto-lab-stream-ward": {
       "title": "Stream Ward",
-      "level": "beginner",
-      "why": "truncate, reorder and drop chunks; the failure is visible without theory",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "opens on authentication tags, buffering and segment release; needs authenticated encryption first",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-kmac-gate": {
       "title": "KMAC Gate",
@@ -1140,9 +1143,9 @@
     },
     "crypto-lab-feistel-forge": {
       "title": "Feistel Forge",
-      "level": "beginner",
-      "why": "the whole trick is stated in four plain sentences before anything runs",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "the first activity steps a DES round on hexadecimal key and block values; assumes XOR, bits and what a block cipher is",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-rekey-relay": {
       "title": "Rekey Relay",
@@ -1158,9 +1161,9 @@
     },
     "crypto-lab-dnssec-chain": {
       "title": "DNSSEC Chain",
-      "level": "beginner",
-      "why": "its first section is titled \"What this is, in plain language\"",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "has a plain-language opening, but the first activity lists trust anchors, key tags and every signature check at each delegation; needs DNS and signatures first",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-masked-core": {
       "title": "Masked Core",
@@ -1255,9 +1258,9 @@
     },
     "crypto-lab-ghost-commit": {
       "title": "Ghost Commit",
-      "level": "beginner",
-      "why": "git objects and a leaked credential; there is no maths anywhere in it",
-      "reviewed": "hand"
+      "level": "intermediate",
+      "why": "no maths, but it assumes the reader uses git: commits, blobs, trees and parent chains",
+      "reviewed": "2026-12-28: live page, opening and first activity"
     },
     "crypto-lab-lattice-builder": {
       "title": "Lattice Builder",

@@ -212,7 +212,8 @@ window:
 - data-category, the TITLE_TO_SECTION section id, and whether it belongs in
   FOUNDATIONS_TITLES or REAL_WORLD_TITLES
 - level — beginner | intermediate | advanced — with the one-line reason, judged on
-  what the lab asks of a READER (beginner = no maths beyond arithmetic)
+  what the lab asks of a READER (beginner = no background needed AND no maths beyond arithmetic: a newcomer can
+  finish the first activity using only what the page has explained)
 - which numbered concept in ../crypto-lab/concept-coverage.md it files under
 - the Playwright port you pinned
 - a source-review note for tools/catalog-reviewed.json: which files you read, the

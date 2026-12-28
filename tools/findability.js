@@ -181,7 +181,7 @@ function catalogMd(cat) {
   out.push('> Hands-on labs that run in your browser and show how cryptography works — and how it breaks — from first principles to post-quantum. Every lab states what is real versus simulated and what it does not prove; each is a teaching demo, not production cryptography.', '');
   out.push(`This is the Markdown form of ${SITE}, generated from the same page by tools/findability.js. For every lab's algorithms and standards in one file, read ${SITE}llms-full.txt.`, '');
   out.push('## Where to start', '');
-  out.push(`- [Start here](${SITE}#path-band-start-here) — Beginner labs in order, with no maths beyond arithmetic.`);
+  out.push(`- [Start here](${SITE}#path-band-start-here) — Beginner labs in order, with no background needed and no maths beyond arithmetic.`);
   out.push(`- [Browse labs by topic](${SITE}#catalog) — eight sections, from foundations to cryptanalysis.`);
   out.push(`- [Reading companions](${SITE}learn/) — chapter-by-chapter guides that connect five cryptography textbooks to the labs.`);
   out.push(`- [Teach with Crypto Lab](${SITE}teach/) — course modules: learning outcomes, ordered labs, worksheets and instructor notes.`);

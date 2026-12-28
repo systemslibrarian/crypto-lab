@@ -17,6 +17,13 @@
 > briefs are `audits/BRIEF-https-padlock.md`, `audits/BRIEF-locks-and-keys.md` and
 > `audits/BRIEF-what-is-pqc.md`.
 
+> **Superseded in part, 2026-12-28.** The test in Part 1 asked about maths and a plain-language
+> opening and never about BACKGROUND, so it passed labs that need no maths but assume git, TLS, DNS
+> or JSON. Beginner now also requires that a newcomer can finish the first activity using only what
+> the page has explained. All 33 Beginner labs were re-read live against that and 21 moved back to
+> Intermediate, including every one of the 22 below except Hash Zoo. Start Here lost Chain of Trust, Bcrypt Forge and
+> Harvest Timeline and is ten steps. The reasons are per lab in `tools/lab-levels.json`.
+
 The catalog ships 219 cards at three levels: **3 Beginner, 76 Intermediate, 140 Advanced.**
 Three beginner labs is too few for a site meant to be usable by universities and by
 people arriving with no cryptography.

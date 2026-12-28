@@ -60,8 +60,8 @@ const LABELS = {
    level asks of a READER, which is what the assignment was judged on -- not a
    school year, which the old names implied and which does not travel. */
 const BLURBS = {
-  beginner: 'no maths beyond arithmetic',
-  intermediate: 'comfortable with algebra and basic modular arithmetic',
+  beginner: 'no background needed, and no maths beyond arithmetic',
+  intermediate: 'expects the basics (hashes, keys, certificates, everyday computing terms) and at most algebra or basic modular arithmetic',
   advanced: 'expects the underlying maths (groups, fields, lattices)',
 };
 

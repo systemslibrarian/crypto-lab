@@ -107,7 +107,7 @@ Compute HMAC, CMAC, PMAC, Poly1305 and GHASH, then exploit length extension, CBC
 ### KDF Chain
 
 - URL: https://systemslibrarian.github.io/crypto-lab-kdf-chain/
-- Level: Beginner
+- Level: Intermediate
 - Section: Foundations
 - Categories: HASHING & KDFS
 - Topic: Key Derivation
@@ -135,7 +135,7 @@ Look inside SHA-256, SHA3-256 and BLAKE3: watch one changed bit scramble each ou
 ### World Hashes
 
 - URL: https://systemslibrarian.github.io/crypto-lab-world-hashes/
-- Level: Beginner
+- Level: Intermediate
 - Section: Foundations
 - Categories: HASHING & KDFS
 - Topic: Hash Functions
@@ -149,7 +149,7 @@ SM3, Streebog, Kupyna, Bash and LSH, national hash functions from five countries
 ### KDF Arena
 
 - URL: https://systemslibrarian.github.io/crypto-lab-kdf-arena/
-- Level: Beginner
+- Level: Intermediate
 - Section: Foundations
 - Categories: HASHING & KDFS
 - Topic: KDF Benchmarks
@@ -177,7 +177,7 @@ Compute Poly1305 one-time authentication tags step by step, compare all 16 tag b
 ### Merkle Vault
 
 - URL: https://systemslibrarian.github.io/crypto-lab-merkle-vault/
-- Level: Beginner
+- Level: Intermediate
 - Section: Foundations
 - Categories: HASHING & KDFS
 - Topic: Merkle Trees
@@ -191,7 +191,7 @@ Build a Merkle tree of up to 16 leaves with real SHA-256, climb one proof level 
 ### Bcrypt Forge
 
 - URL: https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/
-- Level: Beginner
+- Level: Intermediate
 - Section: Foundations
 - Categories: HASHING & KDFS
 - Topic: Password Hashing
@@ -233,7 +233,7 @@ Make randomness anyone can verify: an ECVRF proof, a VDF built on repeated squar
 ### OTP Vault
 
 - URL: https://systemslibrarian.github.io/crypto-lab-otp-vault/
-- Level: Beginner
+- Level: Intermediate
 - Section: Foundations
 - Categories: ENCRYPTION, ATTACKS
 - Topic: Perfect Secrecy
@@ -246,7 +246,7 @@ The one-time pad: XOR with a key that must be uniform, secret and used only once
 ### Collision Vault
 
 - URL: https://systemslibrarian.github.io/crypto-lab-collision-vault/
-- Level: Beginner
+- Level: Intermediate
 - Section: Foundations
 - Categories: HASHING & KDFS, ATTACKS
 - Topic: Hash Collisions
@@ -554,7 +554,7 @@ Serpent, the AES finalist built with a wider safety margin. Watch the avalanche 
 ### World Ciphers
 
 - URL: https://systemslibrarian.github.io/crypto-lab-world-ciphers/
-- Level: Beginner
+- Level: Intermediate
 - Section: Symmetric Encryption
 - Categories: ENCRYPTION
 - Topic: Block Cipher
@@ -638,7 +638,7 @@ Encrypt and hash with Ascon's lightweight AEAD and hash, watch the avalanche, re
 ### Stream Ward
 
 - URL: https://systemslibrarian.github.io/crypto-lab-stream-ward/
-- Level: Beginner
+- Level: Intermediate
 - Section: Symmetric Encryption
 - Categories: ENCRYPTION
 - Topic: Streaming AEAD
@@ -652,7 +652,7 @@ Encrypting a large file in separately authenticated chunks saves memory but lose
 ### Feistel Forge
 
 - URL: https://systemslibrarian.github.io/crypto-lab-feistel-forge/
-- Level: Beginner
+- Level: Intermediate
 - Section: Symmetric Encryption
 - Categories: ENCRYPTION
 - Topic: Feistel Networks
@@ -1044,7 +1044,7 @@ Step a real Bitcoin P2PKH payment through the Script stack machine: valid, wrong
 ### Signed Bytes
 
 - URL: https://systemslibrarian.github.io/crypto-lab-signed-bytes/
-- Level: Beginner
+- Level: Intermediate
 - Section: Public-Key & Signatures
 - Categories: SIGNATURES, ATTACKS
 - Topic: Signature Canonicalization
@@ -1354,7 +1354,7 @@ Log in with a password the server never sees: OPAQUE (RFC 9807) with its blind-e
 ### Envelope KMS
 
 - URL: https://systemslibrarian.github.io/crypto-lab-envelope-kms/
-- Level: Beginner
+- Level: Intermediate
 - Section: Key Exchange & Protocols
 - Categories: ENCRYPTION, KEY EXCHANGE, PROTOCOLS
 - Topic: Envelope Encryption
@@ -1424,7 +1424,7 @@ Trust without a central authority: verify real certifications, set how far you t
 ### WebAuthn
 
 - URL: https://systemslibrarian.github.io/crypto-lab-webauthn/
-- Level: Beginner
+- Level: Intermediate
 - Section: Key Exchange & Protocols
 - Categories: PROTOCOLS, KEY EXCHANGE
 - Topic: Passkeys & Authentication
@@ -1494,7 +1494,7 @@ Step through the real X25519, Ed25519, HKDF and AES-GCM operations in a TLS teac
 ### Chain of Trust
 
 - URL: https://systemslibrarian.github.io/crypto-lab-chain-of-trust/
-- Level: Beginner
+- Level: Intermediate
 - Section: Key Exchange & Protocols
 - Categories: SIGNATURES, PROTOCOLS
 - Topic: PKI & Certificates
@@ -1522,7 +1522,7 @@ HPKE (RFC 9180) with every stage shown. Run a real key-compromise impersonation 
 ### Blind Hello
 
 - URL: https://systemslibrarian.github.io/crypto-lab-blind-hello/
-- Level: Beginner
+- Level: Intermediate
 - Section: Key Exchange & Protocols
 - Categories: PROTOCOLS, PRIVACY
 - Topic: TLS Privacy
@@ -1564,7 +1564,7 @@ Compare honest SPAKE2 and SPAKE2+ exchanges on the same password. Each profile d
 ### DNSSEC Chain
 
 - URL: https://systemslibrarian.github.io/crypto-lab-dnssec-chain/
-- Level: Beginner
+- Level: Intermediate
 - Section: Key Exchange & Protocols
 - Categories: PROTOCOLS
 - Topic: Authenticated Denial
@@ -1620,7 +1620,7 @@ Adding one ML-KEM secret to the X3DH transcript is what survives a future break 
 ### Ghost Commit
 
 - URL: https://systemslibrarian.github.io/crypto-lab-ghost-commit/
-- Level: Beginner
+- Level: Intermediate
 - Section: Key Exchange & Protocols
 - Categories: ATTACKS, HASHING & KDFS
 - Topic: Secret Leakage
@@ -2548,7 +2548,7 @@ Watch ML-DSA throw away and retry signatures that would leak information about t
 ### Harvest Timeline
 
 - URL: https://systemslibrarian.github.io/crypto-lab-harvest-timeline/
-- Level: Beginner
+- Level: Intermediate
 - Section: Post-Quantum
 - Categories: POST-QUANTUM, PRIVACY
 - Topic: Migration Planning
@@ -2936,7 +2936,7 @@ Learn differential cryptanalysis on a toy cipher: compare public estimates with 
 ### Downgrade Wire
 
 - URL: https://systemslibrarian.github.io/crypto-lab-downgrade-wire/
-- Level: Beginner
+- Level: Intermediate
 - Section: Cryptanalysis
 - Categories: POST-QUANTUM, KEY EXCHANGE, ATTACKS
 - Topic: Downgrade Attacks
@@ -3101,7 +3101,7 @@ A synthetic timing model inspired by HQC's historical BCH decoder, whose run tim
 ### JWT Forge
 
 - URL: https://systemslibrarian.github.io/crypto-lab-jwt-forge/
-- Level: Beginner
+- Level: Intermediate
 - Section: Cryptanalysis
 - Categories: ATTACKS, SIGNATURES
 - Topic: Token Forgery
@@ -3167,7 +3167,7 @@ Recover a hidden secret one byte at a time from an early-exit comparison, then w
 ### Time Trust
 
 - URL: https://systemslibrarian.github.io/crypto-lab-time-trust/
-- Level: Beginner
+- Level: Intermediate
 - Section: Cryptanalysis
 - Categories: ATTACKS, PROTOCOLS
 - Topic: Clock-Dependent Security

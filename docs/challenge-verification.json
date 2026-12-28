@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-28T22:33:53.248Z",
+  "recordedAt": "2026-12-28T23:41:34.057Z",
   "proxyConfigured": true,
-  "mapBlob": "fa6f23b50e8c35daff01eb1b7fad4f9df0c2c95b",
-  "manifestSha256": "07f0fef7e0b7ebe6e6acfaf66676216acb61f1575a21fa617c297016228deb36",
+  "mapBlob": "641b58554c2af43dbf84d621e543305478f9a198",
+  "manifestSha256": "44d41076b6d6643e07adda0c9e672fe048fc9924b56e4e3d460200b569b6b028",
   "checkerSha256": "b6260a94488f8b8d941763f92ebda6d9b80d92a179a8f4c8853ae0e2288a65f9",
   "scope": 278,
   "tiers": {
@@ -14,21 +14,16 @@
     "challenge": {
       "denominator": 278,
       "states": {
-        "planned": 3,
+        "planned": 2,
         "legacy-awaiting-migration": 0,
         "in-progress": 1,
         "blocked": 0,
-        "completed": 210,
+        "completed": 211,
         "not-applicable": 64
       },
       "outstanding": [
         {
           "id": "lwe-hints",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "context-ward",
           "state": "planned",
           "blocker": null
         },
@@ -16785,7 +16780,7 @@
         {
           "track": "challenge",
           "ownership": "own",
-          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-matsui-line/?sbox=heys&rounds=3&half=high&n=1024&approx=auto&k=63541&dl=aligned&dlb=96#challenge",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-matsui-line/?sbox=heys&rounds=3&half=high&n=1024&approx=auto&k=52676&dl=aligned&dlb=96#challenge",
           "release": "2026.12.10.1"
         },
         {
@@ -23886,50 +23881,50 @@
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ablation-wire/index.html",
-          "sha256": "7c56c18745c02fe5444301221cfcdf88b388264df1b8f5339064df395635612d",
-          "commit": "41a99c2fbe3ad07015c31a6469afc48e5c94884b"
+          "sha256": "fed8fa6826e92ade52dd291598a7008c92d5d1b9459f3e789cff4a9282bb18d9",
+          "commit": "1ae152c1bd261f72e61430101c39204cf1d9fd85"
         },
         {
           "track": "build",
-          "url": "https://systemslibrarian.github.io/crypto-lab-ablation-wire/assets/index-501afad038f3.js",
-          "sha256": "501afad038f34312bde40583416fd83e6b939ade627040de2d3d5569d7251230",
-          "commit": "41a99c2fbe3ad07015c31a6469afc48e5c94884b"
+          "url": "https://systemslibrarian.github.io/crypto-lab-ablation-wire/assets/index-afb6f8621553.js",
+          "sha256": "afb6f8621553143cf75d5e15c01f588ec2be522f8528c4b49d39eaabb9d67642",
+          "commit": "1ae152c1bd261f72e61430101c39204cf1d9fd85"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ablation-wire/ablation-wire-python-kit.zip",
           "sha256": "2090814b37962a5b9553900ffd5cdb1cfa97df7677377bfb09cae703ed4d15ca",
-          "commit": "41a99c2fbe3ad07015c31a6469afc48e5c94884b"
+          "commit": "1ae152c1bd261f72e61430101c39204cf1d9fd85"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ablation-wire/pyodide/pyodide-lock.json",
           "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
-          "commit": "41a99c2fbe3ad07015c31a6469afc48e5c94884b"
+          "commit": "1ae152c1bd261f72e61430101c39204cf1d9fd85"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ablation-wire/pyodide/pyodide.asm.mjs",
           "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
-          "commit": "41a99c2fbe3ad07015c31a6469afc48e5c94884b"
+          "commit": "1ae152c1bd261f72e61430101c39204cf1d9fd85"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ablation-wire/pyodide/pyodide.asm.wasm",
           "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
-          "commit": "41a99c2fbe3ad07015c31a6469afc48e5c94884b"
+          "commit": "1ae152c1bd261f72e61430101c39204cf1d9fd85"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ablation-wire/pyodide/pyodide.mjs",
           "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
-          "commit": "41a99c2fbe3ad07015c31a6469afc48e5c94884b"
+          "commit": "1ae152c1bd261f72e61430101c39204cf1d9fd85"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ablation-wire/pyodide/python_stdlib.zip",
           "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
-          "commit": "41a99c2fbe3ad07015c31a6469afc48e5c94884b"
+          "commit": "1ae152c1bd261f72e61430101c39204cf1d9fd85"
         }
       ]
     },
@@ -24536,6 +24531,78 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-consensus-arena/pyodide/python_stdlib.zip",
           "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
           "commit": "fab1fc87b706d6b9dc9e70a1c206e9701b45f8e7"
+        }
+      ]
+    },
+    {
+      "id": "context-ward",
+      "ok": true,
+      "observations": [
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-context-ward/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/index.html",
+          "sha256": "1d66027c96e6ec7dec71cf69e62ac78489593ba787af63a5e14d871d9f422812",
+          "commit": "3413852a2dd0efa7c41f6fd3d32836401d22c91e"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/assets/index-DohB5BXm.js",
+          "sha256": "2fa766052f0e7c15c669adbbd12caeba0fac4674522aa1d715bc4c600dc337d1",
+          "commit": "3413852a2dd0efa7c41f6fd3d32836401d22c91e"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/assets/index-tvsAmqZZ.css",
+          "sha256": "ecdd09018c1c2478852334ed92567dec9452daec36179bbdcb355c897e5dd987",
+          "commit": "3413852a2dd0efa7c41f6fd3d32836401d22c91e"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/assets/runtime-CrUz5HnD.js",
+          "sha256": "ce598fb7a0a6de4937dc62b21285d25d851d5fec4392d32973457b6a223a74ca",
+          "commit": "3413852a2dd0efa7c41f6fd3d32836401d22c91e"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/context-ward-python-kit.zip",
+          "sha256": "d8cd7e92e567f1ce97f36637aaee1fe13409d4a5862d9184335128e5970d53f9",
+          "commit": "3413852a2dd0efa7c41f6fd3d32836401d22c91e"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "3413852a2dd0efa7c41f6fd3d32836401d22c91e"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "3413852a2dd0efa7c41f6fd3d32836401d22c91e"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "3413852a2dd0efa7c41f6fd3d32836401d22c91e"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "3413852a2dd0efa7c41f6fd3d32836401d22c91e"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "3413852a2dd0efa7c41f6fd3d32836401d22c91e"
         }
       ]
     },

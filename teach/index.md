@@ -235,6 +235,7 @@ Make a prediction, run the experiment and explain the result.
 - [BIKE Vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/#challenge) Advanced
 - [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/#challenge) Advanced
 - [Consensus Arena](https://systemslibrarian.github.io/crypto-lab-consensus-arena/#challenge) Intermediate
+- [Context Ward](https://systemslibrarian.github.io/crypto-lab-context-ward/#challenge) Intermediate
 - [Distance Bounding](https://systemslibrarian.github.io/crypto-lab-distance-bounding/#challenge) Advanced
 - [E91](https://systemslibrarian.github.io/crypto-lab-e91/#challenge) Advanced
 - [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/#challenge) Intermediate

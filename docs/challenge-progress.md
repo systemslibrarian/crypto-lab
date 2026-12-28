@@ -1165,3 +1165,32 @@ Eleven of these scenario (Predict) Challenges were independently reviewed on 202
 - Verifiable Ballot (`e455b65`): its new Challenge's game logic checked out, but the independent review found that the student text claims every common half-right rule loses (other natural misconceptions win 38 to 78 per cent of games) and that a shared arrival check was narrowed beyond the Challenge tab; verdict do not publish until fixed.
 
 Frost Threshold's pin stays at the deployed `d15438a`. No other row changed.
+
+### 2026-12-28 — Challenge records, batch 6 (22 scenario labs)
+
+These scenario (Predict) Challenges were independently reviewed on 2026-12-28 by a separate session that did not build them. On each live page the right program won 10 of 10 games and a wrong one won none; fixes went through each lab's normal deploy. The reviewer saw the pages at 500 px wide; smaller sizes rest on each lab's own browser test, which passed. Records were prepared from GitHub `main`, which equals each reviewed commit, and checked by a second agent with the checker's own page assertions; builds were pinned byte for byte against the live site (Ratchet Wire's app is in its `ratchet-wire/` folder). Only the Challenge track changes. The live check ran on all 208 claimed-complete labs with 0 required failures.
+
+- **Harvest Timeline**: Predict, accepted at `a14f1892cd2591eb690de4f06da8d0fb1c0d7221` (standard deploy run `52348452771`).
+- **Harvest Vault**: Predict, accepted at `076e94961533286febbd471bc9dd2b8ce1486a7d` (standard deploy run `52341519140`).
+- **Hostile Paths**: Predict, accepted at `226fa046eaa9b096d43f91f5360bc02cc9f16428` (standard deploy run `52352247655`).
+- **Hybrid Sign**: Predict, accepted at `7473415df0965f2ad6eafb4737afd21dc3e1e74e` (standard deploy run `52341540022`).
+- **IBE Gate**: Predict, accepted at `9bd4123646f89209e4850d9e317277bb683c84ac` (standard deploy run `52341550060`).
+- **IPsec / IKE**: Predict, accepted at `fe0cb1aef02a5dddff59378b4ae3fcd13f75f492` (standard deploy run `52341560479`).
+- **Key Lifecycle**: Predict, accepted at `a7c9f80f1f0a21c58c62ada0312e9a9208c1017b` (standard deploy run `52341576383`).
+- **Key Mirror**: Predict, accepted at `9f231fc3898e7fc596bf55c0510a702b83e75ae2` (standard deploy run `52286287710`).
+- **PKI Chain**: Predict, accepted at `7e552cc6c53fe09d1c80f7f3bf4a2ad94ed81257` (standard deploy run `52341578909`).
+- **PQXDH Wire**: Predict, accepted at `b836549bbfa152b1262daa268bb3916589887aa0` (standard deploy run `52341589830`).
+- **Quantum Entropy**: Predict, accepted at `16d70f44788fc301f51ebeeed14c4ddc6954d950` (standard deploy run `52341600434`).
+- **Ratchet Wire**: Predict, accepted at `c43d0186ff744c3c6f64c41b198a37a00c25251b` (standard deploy run `52352247698`).
+- **Reshare Circle**: Predict, accepted at `7e3e640acf3aac7ef9b9ea793ae7e251c347031f` (standard deploy run `52192758113`).
+- **Sector Vault**: Predict, accepted at `b213abd85fd29ea473e734239a8a2d51942b0103` (standard deploy run `52352249821`).
+- **Sphinx Mix**: Predict, accepted at `a1cec8e4528bb1f5434e071c2f366fa56709770b` (standard deploy run `52352247705`).
+- **SSH Handshake**: Predict, accepted at `4006706ea37171081f98732a7e9b5e8fbda1ab82` (standard deploy run `52356639322`).
+- **Syndrome Drain**: Predict, accepted at `a04c3f3c9f113181b94296acc749bb338471e07d` (standard deploy run `52352248287`).
+- **Threshold Decrypt**: Predict, accepted at `846286a1dccaaf3de88e917623f638d7bc741812` (standard deploy run `52191910752`).
+- **Time-Lock Puzzle**: Predict, accepted at `e2a775f607a04266c98f6ea8fb23d8bf0431fbe6` (standard deploy run `52352247753`).
+- **Time Trust**: Predict, accepted at `d53aa6b51233572dfaf4a2d0b19fa3da9e22a304` (standard deploy run `52352248272`).
+- **Web of Trust**: Predict, accepted at `1ee1a10b3e53ea806e46a584c0e8b5f00c500432` (standard deploy run `52356663543`).
+- **WebAuthn**: Predict, accepted at `45f709fb91eb758310100fcc645eca1792c24966` (standard deploy run `52356652214`).
+
+**Not recorded in this batch.** Ablation Wire passed its re-check at `41a99c2` after this batch's live check had started and follows separately. Verifiable Ballot's fixed Challenge (`27eea7d`) is in its second independent review. Frost Threshold's pin stays at the deployed `d15438a`. No other row changed.

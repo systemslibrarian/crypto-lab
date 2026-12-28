@@ -240,11 +240,33 @@ Make a prediction, run the experiment and explain the result.
 - [Exposure Notification](https://systemslibrarian.github.io/crypto-lab-exposure-notification/#challenge) Intermediate
 - [FHE Arena](https://systemslibrarian.github.io/crypto-lab-fhe-arena/#challenge) Advanced
 - [Grover](https://systemslibrarian.github.io/crypto-lab-grover/#challenge) Advanced
+- [Harvest Timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/#challenge) Intermediate
+- [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/#challenge) Intermediate
+- [Hostile Paths](https://systemslibrarian.github.io/crypto-lab-hostile-paths/#challenge) Advanced
+- [Hybrid Sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/#challenge) Advanced
 - [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/#challenge) Advanced
+- [IBE Gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/#challenge) Advanced
+- [IPsec / IKE](https://systemslibrarian.github.io/crypto-lab-ipsec-ike/#challenge) Advanced
 - [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/#challenge) Intermediate
+- [Key Lifecycle](https://systemslibrarian.github.io/crypto-lab-key-lifecycle/#challenge) Intermediate
+- [Key Mirror](https://systemslibrarian.github.io/crypto-lab-key-mirror/#challenge) Intermediate
 - [MLS Group](https://systemslibrarian.github.io/crypto-lab-mls-group/#challenge) Advanced
 - [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/#challenge) Intermediate
+- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/#challenge) Advanced
+- [PQXDH Wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/#challenge) Advanced
+- [Quantum Entropy](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/#challenge) Advanced
+- [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/#challenge) Intermediate
+- [Reshare Circle](https://systemslibrarian.github.io/crypto-lab-reshare-circle/#challenge) Advanced
+- [Sector Vault](https://systemslibrarian.github.io/crypto-lab-sector-vault/#challenge) Advanced
+- [Sphinx Mix](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/#challenge) Advanced
+- [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/#challenge) Intermediate
+- [Syndrome Drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/#challenge) Advanced
+- [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/#challenge) Advanced
+- [Time Trust](https://systemslibrarian.github.io/crypto-lab-time-trust/#challenge) Intermediate
+- [Time-Lock Puzzle](https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/#challenge) Advanced
 - [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/#challenge) Intermediate
+- [Web of Trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/#challenge) Intermediate
+- [WebAuthn](https://systemslibrarian.github.io/crypto-lab-webauthn/#challenge) Intermediate
 
 ### Build
 

@@ -34806,6 +34806,11 @@
     "crypto-lab-return-path": {
       "commit": "edd9e9141624f5a71824624d1d97edac90d00551",
       "reviewed": "2026-11-24",
+      "anchorsUnchangedAt": {
+        "commit": "35771f56d7e57f1a8c721b2ae8275e454a8c2aee",
+        "checked": "2026-12-21",
+        "basis": "anchored-blobs-identical"
+      },
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -44130,6 +44135,11 @@
     "crypto-lab-vector-gate": {
       "commit": "7fe21af49395a4fe87416687d24b4e9da25dddc5",
       "reviewed": "2026-11-24",
+      "anchorsUnchangedAt": {
+        "commit": "d189bedde9c672b5441e8366c7949e450f6ab339",
+        "checked": "2026-12-21",
+        "basis": "anchored-blobs-identical"
+      },
       "reviewScope": "complete",
       "exhibits": [
         {

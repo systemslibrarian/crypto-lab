@@ -15,6 +15,27 @@
     <summary>Write a short Python program in your browser and test it against the lab's own task: recover a secret, forge a message, guess a hidden bit, predict a result or build an input. Each Challenge comes with a starter and a worked solution. The Has a Challenge filter in the catalog lists all 161.</summary>
   </entry>
   <entry>
+    <title>New lab: Random Planes</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-random-planes/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-27-random-planes</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Turn a cloud of RANDU's points until its hidden rule appears as 15 flat sheets, then predict the next number. Compare Java's generator and the browser's from the same angle.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Structured vs Unstructured Lattices</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-27-structured-vs-unstructured-lattices</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>Turn two 3D lattices by 120° and see which one lands back on itself. That extra symmetry separates ML-KEM's structured lattices from FrodoKEM's unstructured ones.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Quantum Link</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-quantum-link/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-26-quantum-link</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Follow simulated BB84 photons from measurement to a delivered message. Compare an eavesdropper with ordinary noise, correct the errors, and see how short the key must become before it is safe to use.</summary>
+  </entry>
+  <entry>
     <title>New lab: Circuit Gate</title>
     <link href="https://systemslibrarian.github.io/crypto-lab-circuit-gate/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-17-circuit-gate</id>

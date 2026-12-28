@@ -10,7 +10,7 @@ Three levels, as the hub filters on them:
 | `intermediate` | expects the basics (hashes, keys, certificates, everyday computing terms) and at most algebra or basic modular arithmetic | hashing, symmetric and asymmetric basics, simple attacks |
 | `advanced` | expects the underlying maths (groups, fields, lattices) | lattices, ZK, FHE, MPC, PQC internals, side channels, formal security games |
 
-**Counts:** Beginner — 12 · Intermediate — 97 · Advanced — 162. Total 271.
+**Counts:** Beginner — 12 · Intermediate — 100 · Advanced — 162. Total 274.
 
 Each level was read from that lab's own README and card copy, never from its name. Where a keyword rule and a reading disagreed, the reading won and the row says `hand`.
 
@@ -52,7 +52,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/) | rule | classical cipher work, arithmetic only: Caesar, Vigen, substitution cipher **(flagged)** |
 | [What Is PQC](https://systemslibrarian.github.io/crypto-lab-what-is-pqc/) | hand | two symmetrical panels and a size comparison; the words lattice, LWE and polynomial appear nowhere on the page |
 
-## Intermediate — `intermediate` (97)
+## Intermediate — `intermediate` (100)
 
 | Lab | Source | Reason |
 |---|---|---|
@@ -128,7 +128,9 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Prime Witness](https://systemslibrarian.github.io/crypto-lab-prime-witness/) | 2026-10-20: source and learner flow | Modular powers, probabilistic guarantees and generation error bounds require more than arithmetic. |
 | [Protocol Compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/) | rule | school-level primitives: SHA-256, HMAC, AES |
 | [PUF Gate](https://systemslibrarian.github.io/crypto-lab-puf-gate/) | 2026-11-24: README and exhibit scope | Compares measured response rates and a fitted model against a baseline. |
+| [Quantum Link](https://systemslibrarian.github.io/crypto-lab-quantum-link/) | 2026-12-28: README, exhibit scope, src/engine.ts and src/eve.ts | Needs probability and binary-string reasoning to follow basis matching, error rates and why the usable key is shorter than the raw one; the finite-key formula is computed for the reader. |
 | [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) | brief | needs specialist background: HKDF label derivation, AEAD, header protection |
+| [Random Planes](https://systemslibrarian.github.io/crypto-lab-random-planes/) | 2026-12-28: README, exhibit scope and src/generators | Uses modular recurrences and a 65,536-way state search, explained step by step beside the picture. |
 | [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) | rule | school-level primitives: HKDF, AES, symmetric |
 | [Residue Gate](https://systemslibrarian.github.io/crypto-lab-residue-gate/) | 2026-10-20: source and learner flow | The reader interprets modular roots, residue classes and a chosen-ciphertext reduction. |
 | [Ring Sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/) | rule | school-level primitives: ECDSA, Ed25519, signature |
@@ -141,6 +143,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [SM2 Forge](https://systemslibrarian.github.io/crypto-lab-sm2-forge/) | hand | sign/encrypt under a national standard plus a reused-nonce key recovery: asymmetric basics and a simple attack **(flagged)** |
 | [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) | rule | school-level primitives: SHA-256, public key, ECDSA |
 | [Stream Ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/) | 2026-12-28: live page, opening and first activity | opens on authentication tags, buffering and segment release; needs authenticated encryption first |
+| [Structured vs Unstructured Lattices](https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/) | 2026-12-28: README, index.html and src/math.js | Works with basis vectors and with polynomials reduced modulo x^4 + 1, at toy size and without asking for a proof. |
 | [Subverted Cipher](https://systemslibrarian.github.io/crypto-lab-subverted-cipher/) | 2026-11-15: README, source layout and card copy | Requires AES-CTR counter mechanics, XOR and the idea of ciphertext indistinguishability, but no group, field or lattice theory. |
 | [TESLA Broadcast](https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/) | 2026-10-21: README exhibits and src | MACs, a one-way hash chain and a signed anchor; the only arithmetic is a clock bound |
 | [Time Trust](https://systemslibrarian.github.io/crypto-lab-time-trust/) | 2026-12-28: live page, opening and first activity | the clock slider is simple, but what it moves is certificates, JWTs, TOTP windows and signed URLs, which the page assumes **(flagged)** |

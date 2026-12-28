@@ -1,4 +1,4 @@
-# Crypto Lab — every lab (270)
+# Crypto Lab — every lab (273)
 
 > Generated from https://crypto-lab.systemslibrarian.dev/ by tools/findability.js. One entry per interactive lab: where it lives, its level and section, what it teaches, the algorithms its own source implements (each anchored to a source line in the catalog's evidence), and the standards it cites. Labs are teaching demos, not production cryptography.
 
@@ -506,6 +506,19 @@ Step through exact BigInt arithmetic under RSA and finite-field Diffie–Hellman
 - Added: 2026-11-15
 
 LtHash, a set hash you can add to and remove from: watch the 2,048-byte digest follow word by word against Folly's own vector, then cancel the modulus bit by bit until a set hashes to all zeros.
+
+### Random Planes
+
+- URL: https://systemslibrarian.github.io/crypto-lab-random-planes/
+- Level: Intermediate
+- Section: Foundations
+- Categories: RANDOMNESS, ATTACKS
+- Topic: Predictable Generators
+- Tags: RANDU, java.util.Random, Web Crypto, 15 Planes
+- Implements: N/A
+- Added: 2026-12-27
+
+Turn a cloud of RANDU's points until its hidden rule appears as 15 flat sheets, then predict the next number. Compare Java's generator and the browser's from the same angle.
 
 ## Symmetric Encryption
 
@@ -2847,6 +2860,32 @@ Compare real ML-KEM-768 and X25519 exchanges and their key-agreement message siz
 - Added: 2026-10-27
 
 Turn GF(16)⁴ vectors into binary matrices, compare Hamming and rank weight, exhaust a [4,2,3] Gabidulin code, then run radius-one correction, refusal, miscorrection and every rank-two error.
+
+### Quantum Link
+
+- URL: https://systemslibrarian.github.io/crypto-lab-quantum-link/
+- Level: Intermediate
+- Section: Post-Quantum
+- Categories: POST-QUANTUM, KEY EXCHANGE
+- Topic: Quantum Key Distribution
+- Tags: BB84, Intercept-Resend, Cascade, Finite-Key Bound
+- Implements: BB84, One-time pad, Toeplitz extractor
+- Added: 2026-12-26
+
+Follow simulated BB84 photons from measurement to a delivered message. Compare an eavesdropper with ordinary noise, correct the errors, and see how short the key must become before it is safe to use.
+
+### Structured vs Unstructured Lattices
+
+- URL: https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/
+- Level: Intermediate
+- Section: Post-Quantum
+- Categories: POST-QUANTUM
+- Topic: Lattice Geometry
+- Tags: 3D Lattices, Polynomial Rings (Toy), vs. ML-KEM, vs. FrodoKEM
+- Implements: N/A
+- Added: 2026-12-27
+
+Turn two 3D lattices by 120° and see which one lands back on itself. That extra symmetry separates ML-KEM's structured lattices from FrodoKEM's unstructured ones.
 
 ## Cryptanalysis
 

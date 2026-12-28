@@ -1,25 +1,25 @@
 {
-  "recordedAt": "2026-12-28T14:27:27.820Z",
+  "recordedAt": "2026-12-28T16:26:38.216Z",
   "proxyConfigured": true,
-  "mapBlob": "2fb28c81d5e6fc2287f74a30e9e3f2eecc79d260",
-  "manifestSha256": "441de784c9f465e2886a8022d34c099ee505512db290c867e06e173bc1fcc2a0",
-  "checkerSha256": "930b1666fa6432d23c0e251ac9828e2c396e4f30dbc8a5cbdc452768399c7a1b",
-  "scope": 271,
+  "mapBlob": "9ae08b343494da0e1122a7139071e04669bd7cc3",
+  "manifestSha256": "6596783738f4a71dcfbba83e743a6747b2eddf781183bcf29dc694f8680db115",
+  "checkerSha256": "57df212394667199974558155756c3cdebe624e1bbadb73e02559c32657c2564",
+  "scope": 274,
   "tiers": {
-    "A": 153,
+    "A": 154,
     "B": 60,
-    "C": 58
+    "C": 60
   },
   "tracks": {
     "challenge": {
-      "denominator": 271,
+      "denominator": 274,
       "states": {
         "planned": 49,
         "legacy-awaiting-migration": 3,
-        "in-progress": 0,
+        "in-progress": 1,
         "blocked": 0,
         "completed": 161,
-        "not-applicable": 58
+        "not-applicable": 60
       },
       "outstanding": [
         {
@@ -281,15 +281,20 @@
           "id": "webauthn",
           "state": "planned",
           "blocker": null
+        },
+        {
+          "id": "quantum-link",
+          "state": "in-progress",
+          "blocker": null
         }
       ]
     },
     "reading": {
-      "denominator": 271,
+      "denominator": 274,
       "states": {
-        "planned": 200,
+        "planned": 201,
         "completed-pending-recheck": 0,
-        "in-progress": 5,
+        "in-progress": 7,
         "blocked": 1,
         "completed": 65
       },
@@ -1323,14 +1328,29 @@
           "id": "zk-arena",
           "state": "planned",
           "blocker": null
+        },
+        {
+          "id": "quantum-link",
+          "state": "in-progress",
+          "blocker": null
+        },
+        {
+          "id": "structured-vs-unstructured-lattices",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "random-planes",
+          "state": "in-progress",
+          "blocker": null
         }
       ]
     },
     "accuracy": {
-      "denominator": 271,
+      "denominator": 274,
       "states": {
-        "planned": 195,
-        "in-progress": 0,
+        "planned": 196,
+        "in-progress": 2,
         "blocked": 22,
         "completed": 54
       },
@@ -2418,6 +2438,21 @@
         {
           "id": "zk-arena",
           "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "quantum-link",
+          "state": "in-progress",
+          "blocker": null
+        },
+        {
+          "id": "structured-vs-unstructured-lattices",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "random-planes",
+          "state": "in-progress",
           "blocker": null
         }
       ]
@@ -16643,7 +16678,7 @@
         {
           "track": "challenge",
           "ownership": "own",
-          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-matsui-line/?sbox=heys&rounds=3&half=high&n=1024&approx=auto&k=8954&dl=aligned&dlb=96#challenge",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-matsui-line/?sbox=heys&rounds=3&half=high&n=1024&approx=auto&k=14884&dl=aligned&dlb=96#challenge",
           "release": "2026.12.10.1"
         },
         {

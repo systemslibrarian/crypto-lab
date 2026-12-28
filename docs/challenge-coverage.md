@@ -4,7 +4,7 @@ What kind of Challenge tab, if any, each Crypto Lab lab could carry. Planning do
 
 **Source.** Every row comes from the catalog's own data at hub commit `0cc6fb4dfcdf`: the cards in `index.html` (read with `tools/card-reader.js`) and each lab's exhibit map in `CATALOG.md` (visible sections and learner actions). Labs were not cloned or run. 19 labs have no learner actions in their catalog entry yet, so their rows rest on the card description alone; they are marked † below.
 
-**Scope.** 271 standalone labs, one row each: the 269 reconciled at the rollout baseline below, plus Predicate Gate and Circuit Gate, carded on 2026-12-17 after that baseline and appended as the last two rows so that no baseline row's order moves. The checker admits them only through its own `ADDITIONS` list; the baseline inventory stays immutable at 269. The hub-hosted interactive studies under `learn/` are outside the standalone-lab count and are not mapped.
+**Scope.** 274 standalone labs, one row each: the 269 reconciled at the rollout baseline below, plus five carded after that baseline (Predicate Gate and Circuit Gate on 2026-12-17; Quantum Link, Structured vs Unstructured Lattices and Random Planes on 2026-12-28) and appended as the last five rows so that no baseline row's order moves. The checker admits them only through its own `ADDITIONS` list; the baseline inventory stays immutable at 269. The hub-hosted interactive studies under `learn/` are outside the standalone-lab count and are not mapped.
 
 **Status is explicit per row.** Planned and legacy rows remain candidates until their source review, game contract, implementation, deployment and live gates pass. Completed rows have that lab-by-lab evidence recorded in the recovery checkpoint; blocked rows retain the exact unresolved decision instead of being treated as complete.
 
@@ -22,11 +22,11 @@ The tier changes repeated mutation depth only. Source review, the five-primary-s
 
 | Tier | Rows | Treatment |
 |---|---:|---|
-| A | 153 | The Challenge wins only when a cryptographic attack succeeds: distinguishing, forgery/integrity bypass, key or secret recovery, or collision/preimage. Run per-condition oracle mutations. |
+| A | 154 | The Challenge wins only when a cryptographic attack succeeds: distinguishing, forgery/integrity bypass, key or secret recovery, or collision/preimage. Run per-condition oracle mutations. |
 | B | 60 | Every other Challenge: unit, Python-kit and browser tests, one accessibility configuration, and one mutation of the oracle win/lose check. |
-| C | 58 | Exactly the no-Challenge rows: Further reading and Accuracy pass only. |
+| C | 60 | Exactly the no-Challenge rows: Further reading and Accuracy pass only. |
 
-Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, and five benign construction rows. Tier C is exactly the 58 `NONE` rows.
+Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, and five benign construction rows. Tier C is exactly the 60 `NONE` rows.
 
 ### Tier A IDs and win-condition reasons
 
@@ -183,6 +183,7 @@ Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, 
 - `snark-arena` — Forgery/integrity win: The weak circuit's Groth16 proof verifies for the violating assignment; the repaired circuit refuses it.
 - `vector-gate` — Forgery/integrity win: The flawed verifier accepts; the restored range check rejects.
 - `predicate-gate` — Recovery win: Returned value equals the encrypted value and is consistent with every answer given.
+- `quantum-link` — Recovery win: At least 800 of 1,000 returned guesses equal the hidden bits; the error rate the attack causes is reported separately.
 ## Kinds
 
 | Kind | Meaning | Scored by |
@@ -198,15 +199,15 @@ Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, 
 | Kind | Beginner | Intermediate | Advanced | Total |
 |---|---|---|---|---|
 | GAME-DISTINGUISH | 2 | 11 | 14 | 27 |
-| GAME-SEARCH | 12 | 40 | 66 | 118 |
+| GAME-SEARCH | 12 | 41 | 66 | 119 |
 | CONSTRUCT | 4 | 3 | 16 | 23 |
 | SCENARIO | 5 | 13 | 27 | 45 |
-| NONE | 9 | 10 | 39 | 58 |
-| **All** | 32 | 77 | 162 | 271 |
+| NONE | 9 | 12 | 39 | 60 |
+| **All** | 32 | 80 | 162 | 274 |
 
-- Labs with some challenge: 213 of 271. Game-shaped (the shared runner fits): 145.
-- Effort among non-NONE rows: S 112, M 95, L 6.
-- Rows flagged as overlapping another lab's challenge: 66 (22 of them marked NONE for that reason). Build the challenge once, in the lab named first, and link to it from the others.
+- Labs with some challenge: 214 of 274. Game-shaped (the shared runner fits): 146.
+- Effort among non-NONE rows: S 113, M 95, L 6.
+- Rows flagged as overlapping another lab's challenge: 67 (23 of them marked NONE for that reason). Build the challenge once, in the lab named first, and link to it from the others.
 - Rows with a browser-feasibility condition: 12. Two timing labs need a modelled timing oracle: real `performance.now()` inside a sandboxed worker is too coarse and noisy to grade.
 
 ## Status (2026-12-07)
@@ -520,6 +521,9 @@ Columns: **Kind**; **Task** (concrete, or why NONE); **Success check** (exact, e
 | [ZK Arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/) | Advanced | NONE | Comparison playground; its toy Pohlig–Hellman case repeats discrete-log labs. | — | n/a | OK | — |  | zk-arena | none | — | C | no Challenge | not-applicable | planned | planned |
 | [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) | Advanced | GAME-SEARCH | Write recover(oracle) that identifies a value from 1 to 32 encrypted under a fresh Wee17 master key, asking at most five authorised comparison keys for x ≤ a. | Returned value equals the encrypted value and is consistent with every answer given; a fixed guess wins 1 in 32. | real | OK | S | function-key | predicate-gate | own | Recover | A | key / secret recovery | completed | completed | completed |
 | [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) | Advanced | CONSTRUCT | Write build_input() returning a circuit, three bytes per gate, for odd parity of four attributes that still decrypts under the lab's toy BGG+14 parameters. | Under a fresh setup and a real key per trial, exactly the 8 odd-parity attribute vectors decrypt. | toy | OK | S |  | circuit-gate | own | Build | B | other Challenge | completed | completed | completed |
+| [Quantum Link](https://systemslibrarian.github.io/crypto-lab-quantum-link/) | Intermediate | GAME-SEARCH | Write recover(oracle) that measures and resends 1,000 fresh matching-basis photons and guesses each hidden bit. | At least 800 of 1,000 returned guesses equal the hidden bits; the error rate the attack causes is reported separately. | toy | OK | S |  | quantum-link | own; contract review pending | Recover | A | key / secret recovery | in-progress | in-progress | in-progress |
+| [Structured vs Unstructured Lattices](https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/) | Intermediate | NONE | Visual comparison of two lattice shapes; it has no secret to recover. | — | n/a | OK | — |  | structured-vs-unstructured-lattices | none | — | C | no Challenge | not-applicable | planned | planned |
+| [Random Planes](https://systemslibrarian.github.io/crypto-lab-random-planes/) | Intermediate | NONE | Predicting the next output repeats Next Number's Challenge. | — | n/a | OK | — | next-number | random-planes | none | — | C | no Challenge | not-applicable | in-progress | in-progress |
 
 † Classified from the card description only; the catalog entry has no learner actions yet.
 

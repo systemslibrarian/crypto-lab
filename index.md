@@ -1,4 +1,4 @@
-# Crypto Lab — learn cryptography with 270 interactive browser labs
+# Crypto Lab — learn cryptography with 273 interactive browser labs
 
 > Hands-on labs that run in your browser and show how cryptography works — and how it breaks — from first principles to post-quantum. Every lab states what is real versus simulated and what it does not prove; each is a teaching demo, not production cryptography.
 
@@ -139,7 +139,7 @@ How two parties agree on a secret — classical ECDH to hybrid post-quantum hand
 
 ## Labs by section
 
-### Foundations (36)
+### Foundations (37)
 
 Hashes, MACs, key derivation, randomness, elliptic-curve basics, commitments, secret sharing and password hashing.
 
@@ -179,6 +179,7 @@ Hashes, MACs, key derivation, randomness, elliptic-curve basics, commitments, se
 - [TESLA Broadcast](https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/) — Intermediate. Authenticate a broadcast with a one-way chain of HMAC keys disclosed later: forge a shared-key MAC, verify a later key after dropped packets, then spoof past a receiver whose clock bound is wrong.
 - [Clock Arithmetic](https://systemslibrarian.github.io/crypto-lab-clock-arithmetic/) — Intermediate. Step through exact BigInt arithmetic under RSA and finite-field Diffie–Hellman: inverses, Euler φ, orders, generators, subgroups and generalized CRT. Then encode, multiply and square through Montgomery REDC while exposing cancellation, radix shifts, final subtraction and bounded fixed-work timings.
 - [LtHash](https://systemslibrarian.github.io/crypto-lab-lthash/) — Advanced. LtHash, a set hash you can add to and remove from: watch the 2,048-byte digest follow word by word against Folly's own vector, then cancel the modulus bit by bit until a set hashes to all zeros.
+- [Random Planes](https://systemslibrarian.github.io/crypto-lab-random-planes/) — Intermediate. Turn a cloud of RANDU's points until its hidden rule appears as 15 flat sheets, then predict the next number. Compare Java's generator and the browser's from the same angle.
 
 ### Symmetric Encryption (18)
 
@@ -329,7 +330,7 @@ Zero-knowledge proofs, homomorphic encryption, multiparty computation, PIR, ORAM
 - [Exposure Notification](https://systemslibrarian.github.io/crypto-lab-exposure-notification/) — Intermediate. Exposure notification as deployed in 2020: the Apple/Google key schedule beside the DP-3T designs on real HKDF, HMAC-SHA-256 and AES, matching on the phone, and what the cryptography cannot stop: a relayed identifier and a linkable day.
 - [Verifiable Ballot](https://systemslibrarian.github.io/crypto-lab-verifiable-ballot/) — Advanced. Cast or audit an encrypted ballot, find its tracker on the public board, and verify the tally. Compare what each check tells a voter with what an independent observer can verify.
 
-### Post-Quantum (39)
+### Post-Quantum (41)
 
 Post-quantum KEMs and signatures, hybrids, migration planning, and the quantum algorithms behind the threat.
 
@@ -372,6 +373,8 @@ Post-quantum KEMs and signatures, hybrids, migration planning, and the quantum a
 - [PQ Chooser](https://systemslibrarian.github.io/crypto-lab-pq-chooser/) — Advanced. Set your constraints and get a shortlist of post-quantum schemes the browser can actually execute and measure; displayed sizes come from real runs. A separate note explains why the NIST-selected code-based KEM, HQC, is outside that measured shortlist.
 - [What Is PQC](https://systemslibrarian.github.io/crypto-lab-what-is-pqc/) — Beginner. Compare real ML-KEM-768 and X25519 exchanges and their key-agreement message sizes. Plain-language December 2026 guidance explains why governments and browsers are speeding up migration and why Chrome recommends old and new methods together.
 - [Rank Metric](https://systemslibrarian.github.io/crypto-lab-rank-metric/) — Advanced. Turn GF(16)⁴ vectors into binary matrices, compare Hamming and rank weight, exhaust a [4,2,3] Gabidulin code, then run radius-one correction, refusal, miscorrection and every rank-two error.
+- [Quantum Link](https://systemslibrarian.github.io/crypto-lab-quantum-link/) — Intermediate. Follow simulated BB84 photons from measurement to a delivered message. Compare an eavesdropper with ordinary noise, correct the errors, and see how short the key must become before it is safe to use.
+- [Structured vs Unstructured Lattices](https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/) — Intermediate. Turn two 3D lattices by 120° and see which one lands back on itself. That extra symmetry separates ML-KEM's structured lattices from FrodoKEM's unstructured ones.
 
 ### Cryptanalysis (59)
 

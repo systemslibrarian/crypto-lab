@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "scope": {
-    "denominator": 271,
-    "mapBlob": "2fb28c81d5e6fc2287f74a30e9e3f2eecc79d260",
+    "denominator": 274,
+    "mapBlob": "9ae08b343494da0e1122a7139071e04669bd7cc3",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -22541,6 +22541,102 @@
         "exhibitsSelector": "#exhibits > .exhibit, #challenge"
       },
       "componentRelease": "2026.12.10.1"
+    },
+    {
+      "id": "quantum-link",
+      "repo": "crypto-lab-quantum-link",
+      "title": "Quantum Link",
+      "url": "https://systemslibrarian.github.io/crypto-lab-quantum-link/",
+      "order": 272,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Recover",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "quantum-link",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "structured-vs-unstructured-lattices",
+      "repo": "crypto-lab-structured-vs-unstructured-lattices",
+      "title": "Structured vs Unstructured Lattices",
+      "url": "https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/",
+      "order": 273,
+      "mapKind": "NONE",
+      "ownership": "none",
+      "uiKind": null,
+      "level": "Intermediate",
+      "tier": "C",
+      "tierBasis": "no Challenge",
+      "challenge": {
+        "state": "not-applicable",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "planned",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "planned",
+        "sectionKey": "structured-vs-unstructured-lattices",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "random-planes",
+      "repo": "crypto-lab-random-planes",
+      "title": "Random Planes",
+      "url": "https://systemslibrarian.github.io/crypto-lab-random-planes/",
+      "order": 274,
+      "mapKind": "NONE",
+      "ownership": "none",
+      "uiKind": null,
+      "level": "Intermediate",
+      "tier": "C",
+      "tierBasis": "no Challenge",
+      "challenge": {
+        "state": "not-applicable",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "random-planes",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
     }
   ]
 }

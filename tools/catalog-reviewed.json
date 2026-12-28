@@ -2578,5 +2578,47 @@
     "implementation": "WebCrypto HKDF-SHA-256 and AES-256-GCM / local TypeScript BGG+14 key-policy ABE with Eval_pk and Eval_ct, MP12 gadget trapdoor and randomised preimage sampler, exact-integer toy LWE (n = 4, m = 112, q = 2^26), teaching implementation with no security level",
     "note": "Read the README, brief, accuracy notes, ABE, Eval, circuit, trapdoor, gadget, matrix, parameter, randomness, record, Challenge, reading and page source at 84278d3670bd30f63b604918c04d915c1a3938dd. src/abe/bgg.ts encrypts under attribute matrices exactly as BGG+14 section 4.4: c_in = A^T s + e0 at src/abe/bgg.ts:113, each attribute piece H_i^T s + S_i^T e0, and c_out = D^T s + e1 + ceil(q/2) mu; decryption returns bottom when f(x) != 0 before any arithmetic and otherwise rounds c_out - R_f^T (c_in | c_f). LWE is re-anchored from the scanner's import of ../lwe/gadget at src/abe/bgg.ts:22, a path match, to that ciphertext line, where an LWE sample is actually computed. src/abe/eval.ts implements Eval_pk and Eval_ct as separate functions checked against each other; src/lwe/trapdoor.ts implements MP12 TrapGen, the bit-by-bit SampleG for q = 2^k and SamplePre with a floating-point perturbation the README says is not verified to have the distribution the proofs need. HKDF-SHA-256 and AES-256-GCM are real WebCrypto calls in src/record.ts, the lab's own record wrapper with no CCA claim. Two references are removed: Gaussian mechanism names the differential-privacy mechanism, while this lab samples discrete Gaussians for LWE errors and trapdoor preimages; Boneh-Franklin IBE comes from the `(H)IBE` in Agrawal-Boneh-Boyen's lattice paper title in src/reading.ts and the Lattice IBE link, neither of which is Boneh-Franklin. Garbled circuits stays a reference: it is the BGG+14 title and a stated not-built item in src/main.ts. No attack credit: the depth exhibit measures noise failure of the lab's own parameters, and the collusion attempts are two tries, not a proof, as the page says. BGG+14, gadget trapdoors and key-policy ABE have no vocabulary terms, so they are carried by the implementation line.",
     "reviewedCommit": "84278d3670bd30f63b604918c04d915c1a3938dd"
+  },
+  "crypto-lab-quantum-link": {
+    "commit": "ef201a3e378e21e9dea5aa7887669bb4ed40bfcf",
+    "range": "ef201a3e378e21e9dea5aa7887669bb4ed40bfcf..ef201a3e378e21e9dea5aa7887669bb4ed40bfcf",
+    "reviewed": "2026-12-28",
+    "reason": "First catalog pin, at the deployed main commit ef201a3e378e21e9dea5aa7887669bb4ed40bfcf. Read at that exact commit: README, docs/HANDOFF.md, docs/accuracy-findings.md, docs/catalog-registration-status.md, engine.mjs, src/engine.ts, src/channel.ts, src/eve.ts and src/eve-comparison.ts. The lab was built in its own session and is read here by the hub session that cards it.",
+    "add": [
+      "BB84@src/engine.ts:149",
+      "One-time pad@engine.mjs:271"
+    ],
+    "removeReferences": [
+      "GGH",
+      "HQC",
+      "RSA",
+      "SHA-1",
+      "SHA-256",
+      "SNOW 2.0"
+    ],
+    "implementation": "local TypeScript and JavaScript classical simulation of BB84 with intercept-resend, Cascade, universal-hash confirmation, Toeplitz extraction, a finite-key bound and one-time-pad XOR; no quantum hardware and no real secrecy",
+    "note": "src/engine.ts simulateFinite acquires photons until both precommitted basis quotas are met and returns a bb84 run; src/channel.ts prepares and measures polarization states; src/eve.ts measures in a random basis and resends from her own result, never from Alice's bit. adaptiveCascade counts both announced parities and stops before exceeding the committed cap, and finiteKeyBudget evaluates Tomamichel et al. 2012 Eq. (2) with a clipped entropy. engine.mjs encryptOtp and decryptOtp are a real byte XOR that consumes pad bits once. BB84 is anchored on the run src/engine.ts returns and One-time pad on encryptOtp, because the scanner reads neither shape. The removed references come from build verification, Git object names and registration notes, not from the lesson. Cascade has no vocabulary term and is carried by the implementation line. No attack credit is added: intercept-resend has no term in the vocabulary, and the page says the model covers only that ideal attack. Every quantum step is a classical probability with a public or fresh replay seed, as the page and README state.",
+    "reviewedCommit": "ef201a3e378e21e9dea5aa7887669bb4ed40bfcf"
+  },
+  "crypto-lab-structured-vs-unstructured-lattices": {
+    "commit": "ac11cc64bfcd10d0de82192c6161aa38736a43d3",
+    "range": "ac11cc64bfcd10d0de82192c6161aa38736a43d3..ac11cc64bfcd10d0de82192c6161aa38736a43d3",
+    "reviewed": "2026-12-28",
+    "reason": "First catalog pin, at the deployed main commit ac11cc64bfcd10d0de82192c6161aa38736a43d3. Read at that exact commit: README, index.html, src/math.js, src/math.test.js, src/main.js and src/scene.js. The lab was built in its own session and is read here by the hub session that cards it.",
+    "state": "N/A",
+    "remove": [
+      "Factoring"
+    ],
+    "note": "src/math.js holds everything the page computes: two integer bases of determinant 26, the map (a,b,c) to (c,-a,-b) with exact membership in the infinite lattice by Cramer's rule, and the expansion of one polynomial in Z17[x]/(x^4+1) into its negacyclic matrix. N/A means no named algorithm in this index: there is no key generation, encapsulation, LWE sample or KEM on the page, and ML-KEM and FrodoKEM appear only as what the two shapes stand for, with their published sizes. Factoring is removed: the only hit is the note in src/main.js that x^3+1 factors, which describes the toy polynomial and attacks nothing. LWE, ML-KEM, FrodoKEM, AES and SHAKE stay references.",
+    "reviewedCommit": "ac11cc64bfcd10d0de82192c6161aa38736a43d3"
+  },
+  "crypto-lab-random-planes": {
+    "commit": "339f9fabdd2a1444cf574b9698b437585a81248c",
+    "range": "339f9fabdd2a1444cf574b9698b437585a81248c..339f9fabdd2a1444cf574b9698b437585a81248c",
+    "reviewed": "2026-12-28",
+    "reason": "First catalog pin, at the deployed main commit 339f9fabdd2a1444cf574b9698b437585a81248c. Read at that exact commit: README, docs/accuracy-findings.md, index.html, src/generators/randu.ts, src/generators/javaRandom.ts, src/generators/browserRandom.ts, src/generators/geometry.ts, src/generators/cloud.ts and the opening of src/scene.ts. The lab was built in its own session and is read here by the hub session that cards it.",
+    "state": "N/A",
+    "note": "src/generators/randu.ts runs the RANDU recurrence in BigInt, predicts the next output from two or from one, and labels each triple with its exact sheet index. src/generators/javaRandom.ts implements the Java SE 21 recurrence and recoverJavaCandidates tries all 65,536 low halves without stopping at the first match. Browser values come only from crypto.getRandomValues. N/A means no named algorithm in this index, not no computation: linear congruential generators have no term in the vocabulary. One-time pad stays a reference, from the closing link to the ShannonPad model. The page says a patternless picture is not evidence of security.",
+    "reviewedCommit": "339f9fabdd2a1444cf574b9698b437585a81248c"
   }
 }

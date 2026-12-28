@@ -602,12 +602,14 @@ Titles beginning P Padding Oracle · Paillier Gate · Pairing Gate · PAKE Gate 
 - Clark, P. A. _PUF Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-puf-gate/
 - Clark, P. A. _Pulse Chain_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-pulse-chain/
 
-Titles beginning Q Quantum Entropy · Quantum Vault KpqC · QUIC Packet
+Titles beginning Q Quantum Entropy · Quantum Link · Quantum Vault KpqC · QUIC Packet
 - Clark, P. A. _Quantum Entropy_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-quantum-entropy/
+- Clark, P. A. _Quantum Link_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-quantum-link/
 - Clark, P. A. _Quantum Vault KpqC_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/
 - Clark, P. A. _QUIC Packet_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-quic-packet/
 
-Titles beginning R Rank Metric · Ratchet Wire · Regex Veil — FTE · Rekey Relay · Reshare Circle · Residue Gate · Return Path · Ring Sign · RSA Forge · RSA Small Roots
+Titles beginning R Random Planes · Rank Metric · Ratchet Wire · Regex Veil — FTE · Rekey Relay · Reshare Circle · Residue Gate · Return Path · Ring Sign · RSA Forge · RSA Small Roots
+- Clark, P. A. _Random Planes_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-random-planes/
 - Clark, P. A. _Rank Metric_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-rank-metric/
 - Clark, P. A. _Ratchet Wire_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ratchet-wire/
 - Clark, P. A. _Regex Veil — FTE_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-fte/
@@ -619,7 +621,7 @@ Titles beginning R Rank Metric · Ratchet Wire · Regex Veil — FTE · Rekey Re
 - Clark, P. A. (2026). _RSA Forge_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-rsa-forge/
 - Clark, P. A. _RSA Small Roots_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-rsa-small-roots/
 
-Titles beginning S Salamander · SAML Binding · SAT Break · Schnorr Forge · Scloud+ Vault · Search Vault · Sector Vault · Shadow Vault · Shamir Gate · Shamir vs FROST · Shelf Oracle · Shor · Signature Gate · Signed Bytes · Silent Tally · Simon's Period · Sleeve Check · SM2 Forge · SM9 Forge · SNARK Arena · SPAKE Gate · SPDZ Forge · SPHINCS+ Ledger · Sphinx Mix · Split Point · SSH Handshake · STARK Tower · Stego Suite · Stream Ward · Subliminal Channels · Subverted Cipher · Syndrome Drain · Syndrome Hints
+Titles beginning S Salamander · SAML Binding · SAT Break · Schnorr Forge · Scloud+ Vault · Search Vault · Sector Vault · Shadow Vault · Shamir Gate · Shamir vs FROST · Shelf Oracle · Shor · Signature Gate · Signed Bytes · Silent Tally · Simon's Period · Sleeve Check · SM2 Forge · SM9 Forge · SNARK Arena · SPAKE Gate · SPDZ Forge · SPHINCS+ Ledger · Sphinx Mix · Split Point · SSH Handshake · STARK Tower · Stego Suite · Stream Ward · Structured vs Unstructured Lattices · Subliminal Channels · Subverted Cipher · Syndrome Drain · Syndrome Hints
 - Clark, P. A. _Salamander_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-salamander/
 - Clark, P. A. _SAML Binding_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-saml-binding/
 - Clark, P. A. _SAT Break_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-sat-break/
@@ -649,6 +651,7 @@ Titles beginning S Salamander · SAML Binding · SAT Break · Schnorr Forge · S
 - Clark, P. A. _STARK Tower_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-stark-tower/
 - Clark, P. A. _Stego Suite_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-stego-suite/
 - Clark, P. A. _Stream Ward_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-stream-ward/
+- Clark, P. A. _Structured vs Unstructured Lattices_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/
 - Clark, P. A. _Subliminal Channels_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-subliminal-channels/
 - Clark, P. A. _Subverted Cipher_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-subverted-cipher/
 - Clark, P. A. _Syndrome Drain_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-syndrome-drain/

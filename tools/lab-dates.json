@@ -2186,6 +2186,30 @@
    "addedFrom": "2026-12-17T12:06:17Z",
    "updatedFrom": "2026-12-21T10:21:30-05:00",
    "updatedCommit": "f63bbbf706469df8b349c9ac100344fa0cbc0cb3"
+  },
+  "crypto-lab-quantum-link": {
+   "added": "2026-12",
+   "addedOn": "2026-12-26",
+   "updated": "2026-12",
+   "addedFrom": "2026-12-26T23:52:17Z",
+   "updatedFrom": "2026-12-27T09:47:05-05:00",
+   "updatedCommit": "ef201a3e378e21e9dea5aa7887669bb4ed40bfcf"
+  },
+  "crypto-lab-structured-vs-unstructured-lattices": {
+   "added": "2026-12",
+   "addedOn": "2026-12-27",
+   "updated": "2026-12",
+   "addedFrom": "2026-12-27T13:05:56Z",
+   "updatedFrom": "2026-12-28T11:02:11-05:00",
+   "updatedCommit": "ac11cc64bfcd10d0de82192c6161aa38736a43d3"
+  },
+  "crypto-lab-random-planes": {
+   "added": "2026-12",
+   "addedOn": "2026-12-27",
+   "updated": "2026-12",
+   "addedFrom": "2026-12-27T13:45:22Z",
+   "updatedFrom": "2026-12-27T14:45:13-05:00",
+   "updatedCommit": "339f9fabdd2a1444cf574b9698b437585a81248c"
   }
  }
 }

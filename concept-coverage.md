@@ -681,6 +681,8 @@ status change; §27 was already `DEEP` and §11 already `COVERED`. Catalogued to
 
 *Version 80 — cards Predicate Gate and Circuit Gate, both live on GitHub Pages as of 2026-12-17, and clears the `(built, uncatalogued)` markers Version 79 filed them under. Predicate Gate (Wee 2017 inner-product predicate encryption over BLS12-381, deployed at `98ccf3192ade`) stays under §9 and §47; Circuit Gate (BGG+14 key-policy ABE for circuits from LWE at toy parameters, deployed at `84278d3670bd`) stays under §10 and §47. No citation is added or moved, so the four citations Version 79 counted are the same four now, read as cards rather than backlog. §9 and §10 stay `DEEP` and §47 stays `COVERED`. Catalogued total moves to 271.*
 
+*Version 81 — cards three labs live on GitHub Pages as of 2026-12-28: Random Planes under §2 (RANDU's 15 sheets, Java state recovery and Web Crypto from one camera, deployed at `339f9fabdd2a`), Structured vs Unstructured Lattices under §10 (the extra symmetry of a structured lattice in 3D, toy arithmetic only, deployed at `ac11cc64bfcd`) and Quantum Link under §34 (BB84 through Cascade and a finite-key bound to a delivered message, deployed at `ef201a3e378e`). No concept changes status: §2 and §10 stay `DEEP` and §34 stays `COVERED`. Catalogued total moves to 274.*
+
 **Purpose.** Crypto Lab is not trying to enumerate every cryptographic artifact — the
 artifact space is effectively unbounded (hundreds of standardized primitives, plus every
 named attack and variant). It is trying to cover the *concept* space: the finite set of
@@ -746,7 +748,7 @@ OTP Vault. Information-theoretic security plus the two-time-pad break that shows
 guarantee actually costs.
 
 **2. Randomness, entropy, and generator failure — `DEEP`**
-DRBG Arena · Corrupted Oracle · Entropy Collapse · Quantum Entropy · VRF Gate · Noise to Numbers · Pulse Chain · Good Randomness · Next Number · Residue Gate. Correct
+DRBG Arena · Corrupted Oracle · Entropy Collapse · Quantum Entropy · VRF Gate · Noise to Numbers · Pulse Chain · Good Randomness · Next Number · Residue Gate · Random Planes. Correct
 case, backdoored case, seed-provenance case, physical extraction, and output anyone can
 verify was not ground out to order.
 
@@ -764,6 +766,11 @@ Blum–Blum–Shub state, uses the resulting blocks in Blum–Goldwasser encrypt
 rewinds from the transmitted final state with the factors. Fresh-distribution,
 state-disclosure, seed-reuse, malleability, probable-prime and toy-cycle boundaries
 remain visible rather than being inferred from output that merely looks random.
+
+Random Planes makes the same point by eye. Triples of RANDU output look like a uniform cloud
+until the reader turns it and 15 flat sheets appear, and two outputs then give the third. Java's
+generator shows no sheets at that scale and still gives up its state, so a clean picture is shown
+to prove nothing. It opens the arc Next Number takes further by algebra.
 
 **3. One-way functions and hashing — `COVERED`**
 Babel Hash · Hash Zoo · World Hashes · Collision Vault · Hash Hunt · LtHash. Construction, comparison,
@@ -988,7 +995,7 @@ directory remains outside the construction.
 Kyber Vault · Frodo Vault · Scloud+ Vault · NTRU Classic · GGH Trapdoor · Dilithium Seal ·
 Dilithium Reject · Falcon Seal · HAWK · LLL Break · LWE Hints · Quantum Vault KpqC ·
 Lattice Gentle · Lattice Builder · KpqC Pair · RSA Small Roots · Lattice IBE · LtHash ·
-Circuit Gate.
+Circuit Gate · Structured vs Unstructured Lattices.
 Lattice Gentle is the entry point by hand — SVP/CVP and LLL worked through before any named
 scheme appears — and Lattice Builder is the entry point by eye, two dials straightening a
 scrambled field until the shortest vector is readable.
@@ -1048,6 +1055,12 @@ a claimed plaintext by inspection alone. The route recovers message bits rather 
 original or an equivalent trapdoor, and its reproducible bounded failures are a warning about
 the teaching attack's reach, not evidence that the broken construction is secure or that a
 toy density sweep locates a theorem threshold.
+
+Structured vs Unstructured Lattices isolates one word the other labs use in passing. Two
+three-dimensional lattices of equal density turn 120° about the same axis: every one of the 125
+points of the structured one lands on a lattice point, and 5 of 125 of the other's do. The same
+symmetry then appears as the repeated coefficients of a polynomial's matrix. It runs no KEM and
+says nothing about whether the structure can be attacked.
 
 *Optional depth, not a gap:* the NTT appears **inside** Lattice Fault, KyberSlash, and
 Ciphertext Mirror but never as the transform itself. It is an enabling computational
@@ -1930,7 +1943,12 @@ is stated in-page rather than buried, which is the honest posture Shor and Grove
 ship with.
 
 **34. Quantum protocols and physical randomness — `COVERED`**
-BB84 · E91 · Quantum Entropy.
+BB84 · E91 · Quantum Entropy · Quantum Link.
+
+Quantum Link carries BB84 past the error-rate check to the end of the job: Cascade corrects the
+errors in public, a finite-key bound decides how much of the string survives, and what is left
+encrypts one message. Its eavesdropper produces the same observations as ordinary noise, which is
+why the bound charges every error to her. All of it is a classical simulation.
 
 **35. Post-quantum migration — `DEEP`**
 PQ Families · Harvest Vault · Harvest Timeline · PQ Rotation · Hybrid Guide · Hybrid PQC ·
@@ -2111,7 +2129,7 @@ specific construction, composition and teaching depth beyond this coarse taxonom
 map retains the concept boundaries; the roadmap tracks the implementation work and does
 not count a first exercise as completion of its broader proposal.
 
-**Catalogued total: 271.**
+**Catalogued total: 274.**
 
 ---
 

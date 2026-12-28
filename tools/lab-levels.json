@@ -1646,6 +1646,24 @@
       "level": "advanced",
       "why": "Expects LWE, gadget matrices and trapdoor sampling, and reasons about noise growth through arithmetic circuits against a q/4 decryption margin.",
       "reviewed": "2026-12-17: README, exhibit scope and src/abe/bgg.ts"
+    },
+    "crypto-lab-quantum-link": {
+      "title": "Quantum Link",
+      "level": "intermediate",
+      "why": "Needs probability and binary-string reasoning to follow basis matching, error rates and why the usable key is shorter than the raw one; the finite-key formula is computed for the reader.",
+      "reviewed": "2026-12-28: README, exhibit scope, src/engine.ts and src/eve.ts"
+    },
+    "crypto-lab-structured-vs-unstructured-lattices": {
+      "title": "Structured vs Unstructured Lattices",
+      "level": "intermediate",
+      "why": "Works with basis vectors and with polynomials reduced modulo x^4 + 1, at toy size and without asking for a proof.",
+      "reviewed": "2026-12-28: README, index.html and src/math.js"
+    },
+    "crypto-lab-random-planes": {
+      "title": "Random Planes",
+      "level": "intermediate",
+      "why": "Uses modular recurrences and a 65,536-way state search, explained step by step beside the picture.",
+      "reviewed": "2026-12-28: README, exhibit scope and src/generators"
     }
   }
 }

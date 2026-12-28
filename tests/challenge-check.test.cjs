@@ -126,17 +126,17 @@ function valid(input) { const result = c.validate(input); assert.deepEqual(resul
 
 test('the complete initial denominator passes as PARTIAL without certifying the 19 legacy panels', () => {
   const input = fixture(); const result = valid(input); const summary = c.summarise(input.manifest, result);
-  assert.equal(summary.scope, 271); assert.equal(summary.status, 'PARTIAL');
-  assert.deepEqual(summary.tiers, { A: 153, B: 60, C: 58 });
+  assert.equal(summary.scope, 274); assert.equal(summary.status, 'PARTIAL');
+  assert.deepEqual(summary.tiers, { A: 154, B: 60, C: 60 });
   assert.equal(summary.tracks.challenge.states['legacy-awaiting-migration'], 19);
-  assert.equal(summary.tracks.challenge.outstanding.length, 213);
-  assert.equal(summary.tracks.reading.outstanding.length, 271); assert.equal(summary.tracks.accuracy.outstanding.length, 271);
+  assert.equal(summary.tracks.challenge.outstanding.length, 214);
+  assert.equal(summary.tracks.reading.outstanding.length, 274); assert.equal(summary.tracks.accuracy.outstanding.length, 274);
 });
 
 test('the tightened tier proposal accounts for every row and Tier C is exactly NONE', () => {
   const input = fixture();
-  assert.equal(input.manifest.labs.length, 271);
-  assert.equal(input.manifest.labs.filter((lab) => lab.tier === 'A').length, 153);
+  assert.equal(input.manifest.labs.length, 274);
+  assert.equal(input.manifest.labs.filter((lab) => lab.tier === 'A').length, 154);
   assert.equal(input.manifest.labs.filter((lab) => lab.tier === 'B').length, 60);
   assert(input.manifest.labs.filter((lab) => lab.mapKind === 'SCENARIO').every((lab) => lab.tier === 'B'));
   assert.deepEqual(input.manifest.labs.filter((lab) => lab.tier === 'B' && lab.mapKind === 'GAME-SEARCH').map((lab) => lab.id), [
@@ -175,7 +175,7 @@ for (const source of ['manifest', 'map', 'inventory', 'catalog']) test(`a missin
 });
 test('the denominator is the immutable 269-row baseline plus only the additions the checker itself names', () => {
   assert.equal(c.BASELINE_DENOMINATOR, 269);
-  assert.deepEqual([...c.ADDITIONS], ['predicate-gate', 'circuit-gate']);
+  assert.deepEqual([...c.ADDITIONS], ['predicate-gate', 'circuit-gate', 'quantum-link', 'structured-vs-unstructured-lattices', 'random-planes']);
   assert.equal(c.DENOMINATOR, c.BASELINE_DENOMINATOR + c.ADDITIONS.length);
   const input = fixture(); assert.equal(input.inventory.repositories.length, c.BASELINE_DENOMINATOR);
   for (const id of c.ADDITIONS) assert.ok(input.manifest.labs.some((lab) => lab.id === id), id);

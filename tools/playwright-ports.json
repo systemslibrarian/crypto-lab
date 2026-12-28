@@ -272,6 +272,10 @@
   "lab": "crypto-lab-covert-channel-studio"
  },
  {
+  "port": 4267,
+  "lab": "crypto-lab-random-planes"
+ },
+ {
   "port": 4270,
   "lab": "crypto-lab-pairing-gate"
  },
@@ -900,6 +904,10 @@
   "lab": "crypto-lab-shelf-oracle"
  },
  {
+  "port": 4692,
+  "lab": "crypto-lab-structure-lens"
+ },
+ {
   "port": 4693,
   "lab": "crypto-lab-pq-chooser"
  },
@@ -1078,5 +1086,9 @@
  {
   "port": 4758,
   "lab": "crypto-lab-enclave-breach"
+ },
+ {
+  "port": 4800,
+  "lab": "crypto-lab-quantum-link"
  }
 ]

@@ -56,7 +56,8 @@ async function playCard(card){
   // Report the chips that really moved: a loss never takes the last one.
   const change=Math.abs(state.chips-before);
   say('my-play',`${card.rank}${card.suit}`);say('rival-play',`${bot.rank}${bot.suit}`);
-  feedback(`${win?'You win!':'Rival wins!'} ${card.rank} vs ${bot.rank}. ${change?`${win?'+':'−'}${change} chip${change===1?'':'s'}.`:'You keep your last chip.'}`,win?'good':'bad');
+  const outcome=`${win?'You win!':'Rival wins!'} ${card.rank} vs ${bot.rank}. ${change?`${win?'+':'−'}${change} chip${change===1?'':'s'}.`:'You keep your last chip.'}`;
+  feedback(outcome,win?'good':'bad');
   state.round++;
   if(state.round===5){
     state.stage='audit';state.cheat=secureIndex(2)===1;
@@ -66,7 +67,7 @@ async function playCard(card){
     say('user-commit-audit',state.userSeal);say('user-reopened','Run the audit to compute');
     say('reopened-hash','Not computed yet');say('deck-check','A claimed seed and nonce are ready for verification.');
     el('verify').disabled=false;el('authentic').disabled=true;el('forged').disabled=true;
-    feedback('The hand is over! Earn a 5-chip audit bonus by verifying whether the rival altered their opening.');
+    feedback(`${outcome} The hand is over! Earn a 5-chip audit bonus by verifying whether the rival altered their opening.`,win?'good':'bad');
   } else {state.wager=Math.min(state.wager,Math.max(1,state.chips));}
   render();
 }
@@ -112,7 +113,7 @@ function verdict(accepted){
      deliberately does not grade them. */
   say('deck-check',`Rival seal ${state.openingValid?'matches':'FAILS'} · your seal ${state.userValid?'matches':'FAILS'} · reconstructed deck ${state.sameDeck?'matches':'DIFFERS'}.`);
   say('lesson',state.auditPass?'Both seeds matched their earlier commitments and the deck reconstructed identically. A valid opening certifies this simulator’s published shuffle record, not a private remote deal.':'A different opening changed the hash and the deterministic deck. A commitment lets you detect post-commit changes, not prevent someone from refusing to reveal.');
-  feedback(state.auditRight?`Great catch! ${state.auditPass?'Honest opening verified.':'Forged opening rejected.'} +5 detective chips.`:`That verdict did not match the hash audit. The rival ${state.auditPass?'opened correctly':'changed the committed seed'}. Try another match.`,state.auditRight?'good':'bad');
+  feedback(state.auditRight?`${state.auditPass?'Right call! Honest opening verified.':'Great catch! Forged opening rejected.'} +5 detective chips.`:`That verdict did not match the hash audit. The rival ${state.auditPass?'opened correctly':'changed the committed seed'}. Try another match.`,state.auditRight?'good':'bad');
   render();
 }
 el('seal').addEventListener('click',()=>guard(start));el('verify').addEventListener('click',()=>guard(audit));

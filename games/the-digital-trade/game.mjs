@@ -80,7 +80,7 @@ async function act(action){
    if(state.kind==='honest')finish(false,'Your asset returned, but the valid trade never completed.','For an available verified item, an on-time release would have completed the exchange.');
    else finish(true,'Your Fox returned; the suspicious exchange never released it.','A mismatch or timeout made refund eligible. This relies on the escrow policy, not the hash alone.');return;
  case 'direct':
-   if(state.locked){feedback('Your Fox is already locked in escrow, so you cannot also send it directly. Verify, release or claim a refund.','bad');break;}
+   if(state.locked){feedback('Your Fox is already locked in escrow, so you cannot also send it directly. Verify the deposit, or wait and claim a refund.','bad');break;}
    state.lost=true;
    finish(false,state.kind==='honest'?'Your honest partner sent the Crystal, but you bypassed the protection.':'You sent your Fox, and the adversary kept it.',
       'Sending first grants the counterparty the power to disappear. A lucky honest outcome is not a fair-exchange guarantee.');return;

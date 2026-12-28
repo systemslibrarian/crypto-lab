@@ -90,7 +90,7 @@ function renderHud() {
   $('progress').replaceChildren();
   if (mode === 'campaign') CAMPAIGN.forEach((m, i) => {
     const b = document.createElement('button'); b.textContent = String(i + 1);
-    b.setAttribute('aria-label', `Chapter ${i + 1}: ${m.title}${saved.scores[i] ? `, ${saved.scores[i]} seals earned` : ''}`);
+    b.setAttribute('aria-label', `Chapter ${i + 1}: ${m.title}${saved.scores[i] ? `, ${saved.scores[i]} seal${saved.scores[i] === 1 ? '' : 's'} earned` : ''}`);
     b.className = (i === chapter ? 'current ' : '') + (saved.scores[i] ? 'done' : '');
     if (i === chapter) b.setAttribute('aria-current', 'step');
     b.disabled = i > 0 && !saved.scores[i - 1];

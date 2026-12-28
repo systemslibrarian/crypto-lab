@@ -20,6 +20,7 @@ test('Mental Poker can complete 5-card match and cryptographic audit',async()=>{
   await el('hand').children[0].click();await waitFor(()=>el('hand').children.length===4-i||i===4,'cards played');
   if(i===3)assert.equal(el('rival-count').textContent,'1 card hidden');
  }
+ assert.match(el('feedback').textContent,/^(You win!|Rival wins!) .+ The hand is over!/,'the last duel still reports its own result');
  assert.equal(el('audit-panel').hidden,false);await el('verify').click();await waitFor(()=>!el('authentic').disabled,'audit');
  /* The verdict must NOT be readable before the decision. The page instructs the
     player to "check that the revealed values match the commitment" and pays a
@@ -37,7 +38,7 @@ test('Mental Poker can complete 5-card match and cryptographic audit',async()=>{
  const mineOk=el('user-reopened').textContent===el('user-commit-audit').textContent;
  assert.ok(mineOk,"the player's own seal must recompute to its published commitment");
  await el(rivalOk?'authentic':'forged').click();
- assert.equal(el('bonus').textContent,'+5'); assert.match(el('feedback').textContent,/Great catch/);
+ assert.equal(el('bonus').textContent,'+5'); assert.match(el('feedback').textContent,rivalOk?/^Right call! Honest opening verified\./:/^Great catch! Forged opening rejected\./);
  /* And it IS revealed once the judgement is on the record, naming all three parts. */
  assert.match(el('deck-check').textContent,/Rival seal (matches|FAILS) · your seal (matches|FAILS) · reconstructed deck (matches|DIFFERS)\./);
  /* A new game must not show the last game's evidence: the audit asks the player to

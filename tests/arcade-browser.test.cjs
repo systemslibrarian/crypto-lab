@@ -110,6 +110,7 @@ test('risky direct trade explains the escrow alternative and allows retry',async
  try{
   await page.getByRole('button',{name:/^Send directly/}).click();
   assert.match(await page.locator('#result-title').textContent(),/FAILED/);
+  assert.match(await page.locator('#feedback').textContent(),/only because this rival was honest/);
   assert.match(await page.locator('#trade-contrast').textContent(),/Deposit → Verify → Release or Refund/);
   await page.locator('#retry').click();
   assert.equal(await page.locator('#result').isVisible(),false);

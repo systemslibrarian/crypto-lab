@@ -129,11 +129,35 @@ test('Coin Flip names a missed verdict with the word on its button',async()=>{
 test('The Digital Trade allows safe honest swap, counterfeit refund and ghost timeout',async()=>{
  const el=newDom();await import('../games/the-digital-trade/game.mjs');await waitFor(()=>el('listed-hash').textContent.length===64,'listing');
  const run=async actions=>{for(const x of actions)await clickButtonByTitle(el('actions'),x);};
- await run(['Deposit in escrow','Verify deposit','Release swap']);assert.equal(el('wins').textContent,1);assert.match(el('result-title').textContent,/SECURED/);
- await el('next').click();await run(['Deposit in escrow','Verify deposit','Claim refund']);assert.equal(el('wins').textContent,2);
- await el('next').click();await run(['Deposit in escrow','Wait one tick','Wait one tick','Claim refund']);assert.equal(el('wins').textContent,3);
- await el('next').click();await clickButtonByTitle(el('actions'),'Deposit in escrow');
+ const status=()=>el('their-status').textContent;
+ await run(['Deposit in escrow']);assert.equal(status(),'Deposit received, not checked yet');assert.equal(el('escrow-status').textContent,'🔐 Holding both items');
+ /* Escrow means the depositor can no longer move the item. */
+ await run(['Send directly ⚠']);assert.equal(el('result').hidden,true);assert.match(el('feedback').textContent,/already locked/);
+ await run(['Verify deposit']);assert.equal(status(),'Deposit matches the listing');assert.match(el('feedback').textContent,/^MATCH! The deposited item has the listed fingerprint\./);
+ await run(['Release swap']);assert.equal(el('wins').textContent,1);assert.match(el('result-title').textContent,/SECURED/);
+ await el('next').click();await run(['Deposit in escrow','Verify deposit']);assert.equal(status(),'Deposit does not match the listing');
+ await run(['Claim refund']);assert.equal(el('wins').textContent,2);
+ /* The absent rival looks like every other rival until a deposit is due. Trade 4 hides
+    which rival it is, so a different status here would give the answer away. */
+ await el('next').click();assert.equal(status(),'Promised, not verified');
+ await run(['Deposit in escrow']);assert.equal(status(),'No deposit yet');assert.equal(el('escrow-status').textContent,'🔐 Holding your Fox');
+ await run(['Wait one tick','Wait one tick','Claim refund']);assert.equal(el('wins').textContent,3);
+ await el('next').click();assert.equal(status(),'Promised, not verified');
+ await clickButtonByTitle(el('actions'),'Deposit in escrow');
  if(el('their-status').textContent.includes('No deposit'))await run(['Wait one tick','Wait one tick','Claim refund']);
  else {await run(['Verify deposit']);if(el('match').textContent.startsWith('MATCH:'))await run(['Release swap']);else await run(['Claim refund']);}
  assert.equal(el('wins').textContent,4);
+});
+test('The Digital Trade says what the player ended up with after a failed trade',async()=>{
+ const el=newDom();await import('../games/the-digital-trade/game.mjs?failures');await waitFor(()=>el('listed-hash').textContent.length===64,'listing');
+ const run=async actions=>{for(const x of actions)await clickButtonByTitle(el('actions'),x);};
+ await run(['Deposit in escrow','Wait one tick','Wait one tick','Claim refund']);
+ assert.equal(el('feedback').textContent,'You got your Fox back, but missed a good trade. Try another path.');
+ await el('retry').click();await run(['Send directly ⚠']);
+ assert.equal(el('feedback').textContent,'You got the Crystal, but only because this rival was honest. Try a safer path.');
+ assert.equal(el('their-status').textContent,'Sent to you, by luck');
+ await el('retry').click();await run(['Deposit in escrow','Verify deposit','Release swap']);
+ await el('next').click();await run(['Send directly ⚠']);
+ assert.equal(el('feedback').textContent,'You lost your Fox. Try a safer path.');
+ assert.equal(el('their-status').textContent,'Never sent');
 });

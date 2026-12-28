@@ -14,8 +14,8 @@ function render(){
  say('round',`${state.index+1} / 4`);say('wins',state.wins);say('moves',state.steps);
  say('phase',`TRADE ${state.index+1} / 4`);say('mission',missions[state.index].title);say('story',missions[state.index].story);say('objective',missions[state.index].objective);
  say('your-status',state.lost?'Sent away directly':state.released?'Swapped for Crystal':state.refunded?'Returned to inventory':state.locked?'Locked in escrow':'In your inventory');
- say('their-status',state.released?'Crystal transferred to you':state.kind==='vanished'?'No deposit yet':state.locked?'Deposit received, authenticity unknown':'Promised, not verified');
- say('escrow-status',state.released?'✅ Released':state.refunded?'↩ Refunded':state.locked?'🔐 Holding Fox':'🔒 Empty');
+ say('their-status',state.released?'Crystal transferred to you':state.lost?(state.kind==='honest'?'Sent to you, by luck':'Never sent'):!state.locked?'Promised, not verified':!state.partnerDeposit?'No deposit yet':!state.proofChecked?'Deposit received, not checked yet':state.valid?'Deposit matches the listing':'Deposit does not match the listing');
+ say('escrow-status',state.released?'✅ Released':state.refunded?'↩ Refunded':state.locked?(state.partnerDeposit?'🔐 Holding both items':'🔐 Holding your Fox'):'🔒 Empty');
  say('timer',`Refund clock: ${state.ticks} / 2 ticks${state.ticks>=2?' · AVAILABLE':''}`);
  say('match',state.proofChecked?(state.valid?'MATCH: deposited item fingerprint is exactly the expected digest.':'MISMATCH: the deposited item differs from the promised digest.'):'A promised hash is not proof that the right item was deposited.');
  el('result').hidden=!state.finished;
@@ -43,7 +43,7 @@ function finish(won,reason,lesson){
  say('trade-contrast',comparison);
  say('lesson-title',won?'Why that worked':'What went wrong');say('lesson',lesson);
  el('next').hidden=!won;el('retry').hidden=won;
- feedback(won?'You handled the counterparty safely.':'A flawed exchange rule lost the trade. Test another path!',won?'good':'bad');render();
+ feedback(won?'You handled the counterparty safely.':state.refunded?'You got your Fox back, but missed a good trade. Try another path.':state.kind==='honest'?'You got the Crystal, but only because this rival was honest. Try a safer path.':'You lost your Fox. Try a safer path.',won?'good':'bad');render();
 }
 async function act(action){
  if(state.finished)return;state.steps++;
@@ -62,7 +62,7 @@ async function act(action){
    const digest=await hash('digital-trade-item-v1',actual);
    state.valid=digest===state.listedHash;
    say('actual-hash',digest);
-   feedback(state.valid?'REAL MATCH! The deposited item matches the authenticated listing digest. Release is now safe under the game escrow rules.':'COUNTERFEIT! The escrowed bytes fail the published SHA-256 fingerprint. Refund to protect your collectible.',state.valid?'good':'bad');
+   feedback(state.valid?'MATCH! The deposited item has the listed fingerprint. The escrow rules now allow release.':'COUNTERFEIT! The escrowed bytes fail the published SHA-256 fingerprint. Refund to protect your collectible.',state.valid?'good':'bad');
    break;
  case 'release':
    if(!state.locked){feedback('The escrow is empty; there is nothing to release.');break;}
@@ -80,6 +80,7 @@ async function act(action){
    if(state.kind==='honest')finish(false,'Your asset returned, but the valid trade never completed.','For an available verified item, an on-time release would have completed the exchange.');
    else finish(true,'Your Fox returned; the suspicious exchange never released it.','A mismatch or timeout made refund eligible. This relies on the escrow policy, not the hash alone.');return;
  case 'direct':
+   if(state.locked){feedback('Your Fox is already locked in escrow, so you cannot also send it directly. Verify, release or claim a refund.','bad');break;}
    state.lost=true;
    finish(false,state.kind==='honest'?'Your honest partner sent the Crystal, but you bypassed the protection.':'You sent your Fox, and the adversary kept it.',
       'Sending first grants the counterparty the power to disappear. A lucky honest outcome is not a fair-exchange guarantee.');return;

@@ -524,7 +524,7 @@ Titles beginning G Garbled Gate · GG20 Wallet · GGH Trapdoor · Ghost Commit �
 - Clark, P. A. _Good Randomness_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-good-randomness/
 - Clark, P. A. (2026). _Grover_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-grover/
 
-Titles beginning H Harvest Timeline · Harvest Vault · Hash Hunt · Hash Zoo · HAWK · Hidden Bit · Honey Encryption · Hostile Paths · HPKE Envelope · HQC Timing · HQC Timing Break · HQC Vault · HTTPS Padlock · Hybrid Guide · Hybrid PQC · Hybrid Sign · Hybrid Wire
+Titles beginning H Harvest Timeline · Harvest Vault · Hash Hunt · Hash Zoo · HAWK · Hidden Bit · Honey Encryption · Hostile Paths · How Strong Is a Password · HPKE Envelope · HQC Timing · HQC Timing Break · HQC Vault · HTTPS Padlock · Hybrid Guide · Hybrid PQC · Hybrid Sign · Hybrid Wire
 - Clark, P. A. _Harvest Timeline_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-harvest-timeline/
 - Clark, P. A. (2026). _Harvest Vault_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-harvest-vault/
 - Clark, P. A. _Hash Hunt_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-hash-hunt/
@@ -533,6 +533,7 @@ Titles beginning H Harvest Timeline · Harvest Vault · Hash Hunt · Hash Zoo ·
 - Clark, P. A. (2026). _Hidden Bit_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-hidden-bit/
 - Clark, P. A. _Honey Encryption_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-honey-encryption/
 - Clark, P. A. _Hostile Paths_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-hostile-paths/
+- Clark, P. A. _How Strong Is a Password_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-password-strength/
 - Clark, P. A. _HPKE Envelope_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-hpke-envelope/
 - Clark, P. A. _HQC Timing_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-hqc-timing/
 - Clark, P. A. _HQC Timing Break_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-hqc-timing-break/
@@ -728,17 +729,21 @@ Titles beginning V VDF · Vector Gate · Verifiable Ballot · Vigenère Break ·
 - Clark, P. A. _VRF Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-vrf-gate/
 - Clark, P. A. _VSS Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-vss-gate/
 
-Titles beginning W Weak Curves · Web of Trust · WebAuthn · WEP Crack · What Is PQC · World Ciphers · World Hashes
+Titles beginning W Weak Curves · Web of Trust · WebAuthn · WEP Crack · What Is PQC · Who Can Read This · World Ciphers · World Hashes
 - Clark, P. A. _Weak Curves_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-weak-curves/
 - Clark, P. A. _Web of Trust_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-web-of-trust/
 - Clark, P. A. _WebAuthn_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-webauthn/
 - Clark, P. A. _WEP Crack_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-wep-crack/
 - Clark, P. A. _What Is PQC_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-what-is-pqc/
+- Clark, P. A. _Who Can Read This_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/
 - Clark, P. A. _World Ciphers_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-world-ciphers/
 - Clark, P. A. _World Hashes_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-world-hashes/
 
 Titles beginning X X3DH Wire
 - Clark, P. A. _X3DH Wire_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-x3dh-wire/
+
+Titles beginning Y Your Authenticator App
+- Clark, P. A. _Your Authenticator App_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-authenticator-app/
 
 Titles beginning Z ZK Arena · ZK Proof Lab
 - Clark, P. A. _ZK Arena_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-zk-arena/

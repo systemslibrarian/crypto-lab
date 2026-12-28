@@ -685,6 +685,8 @@ status change; §27 was already `DEEP` and §11 already `COVERED`. Catalogued to
 
 *Version 82 — cards Structure Lens under §10, live on GitHub Pages since 2026-12-18 and missed until 2026-12-28 (four lattice families from one seed, the NTRU key's rotations and norm, and the Albrecht–Bai–Ducas subfield attack run on a toy overstretched key, deployed at `cb5c1adb5e55`). §10 stays `DEEP`. Catalogued total moves to 275.*
 
+*Version 83 — cards three Beginner labs built and deployed on 2026-12-28: Who Can Read This under §46 (one message locked for nobody, for the company and for the reader, pinned at `af28e8a9a1a8`), How Strong Is a Password under §2 (two real searches and a dice passphrase, pinned at `6798f23c9af4`) and Your Authenticator App under §26 (RFC 6238 codes, three failed cheats and a fake page, pinned at `79a2c027a0ff`). No concept changes status: §2 stays `DEEP`, §26 and §46 stay `COVERED`. Catalogued total moves to 278.*
+
 **Purpose.** Crypto Lab is not trying to enumerate every cryptographic artifact — the
 artifact space is effectively unbounded (hundreds of standardized primitives, plus every
 named attack and variant). It is trying to cover the *concept* space: the finite set of
@@ -750,9 +752,14 @@ OTP Vault. Information-theoretic security plus the two-time-pad break that shows
 guarantee actually costs.
 
 **2. Randomness, entropy, and generator failure — `DEEP`**
-DRBG Arena · Corrupted Oracle · Entropy Collapse · Quantum Entropy · VRF Gate · Noise to Numbers · Pulse Chain · Good Randomness · Next Number · Residue Gate · Random Planes. Correct
+DRBG Arena · Corrupted Oracle · Entropy Collapse · Quantum Entropy · VRF Gate · Noise to Numbers · Pulse Chain · Good Randomness · Next Number · Residue Gate · Random Planes · How Strong Is a Password. Correct
 case, backdoored case, seed-provenance case, physical extraction, and output anyone can
 verify was not ground out to order.
+
+How Strong Is a Password is the first-visit version of entropy, without the word. A recipe is a
+list of choices, its strength is the choices multiplied together, and the page proves the point by
+really searching a 10,000-PIN recipe and a 100,000-password one before rolling words from a list too
+long to search. It counts guesses and stores nothing, so §6 still owns making each guess slow.
 
 Good Randomness is where this concept starts for someone who has not yet accepted its premise.
 It puts two 32-byte keys side by side — one from the browser's own generator, one from a
@@ -1583,7 +1590,12 @@ whose failure it lets you perform.
 
 **26. Identity and authentication — `COVERED`**
 WebAuthn · Kerberos v5 · JWT Forge · Time Trust · Attestation Gate · Distance Bounding ·
-SAML Binding · Noisy Parity · Passport Key · PUF Gate.
+SAML Binding · Noisy Parity · Passport Key · PUF Gate · Your Authenticator App.
+
+Your Authenticator App is where a newcomer starts here. A phone and a website compute the same
+RFC 6238 code with nothing sent, three ways of cheating fail, and then a fake page passes a good code
+to the real site, which accepts it because the code never said who was typing. WebAuthn is the answer
+to that last step.
 
 The first four authenticate a *person* or a *claim*. Attestation Gate authenticates a
 *platform state* — measured boot into PCRs, a real TPMS_ATTEST quote, RATS roles and an EAT
@@ -1675,7 +1687,11 @@ not say. Blind Hello is the privacy edge of the handshake: Encrypted Client Hell
 one plaintext field that named the destination.
 
 **46. Secure messaging — `COVERED`**
-X3DH Wire · Ratchet Wire · PQXDH Wire · MLS Group · Encrochat.
+X3DH Wire · Ratchet Wire · PQXDH Wire · MLS Group · Encrochat · Who Can Read This.
+
+Who Can Read This comes before all of them, for someone who has not yet asked who the lock is for.
+One message goes out unlocked, locked for the message company, and locked for the reader, with the
+same X25519 and AES-256-GCM code each time; the last step shows what the company still learns.
 
 Messaging asks for something a channel does not: both parties are often offline, the
 conversation outlives any one session, and a key compromised today should not open last
@@ -2138,7 +2154,7 @@ specific construction, composition and teaching depth beyond this coarse taxonom
 map retains the concept boundaries; the roadmap tracks the implementation work and does
 not count a first exercise as completion of its broader proposal.
 
-**Catalogued total: 275.**
+**Catalogued total: 278.**
 
 ---
 

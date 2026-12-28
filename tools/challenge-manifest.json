@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "scope": {
-    "denominator": 275,
-    "mapBlob": "664ebf15f3f10d53d05d0555d20da6f23d13c520",
+    "denominator": 278,
+    "mapBlob": "8f8ad76a93612d270e9f7bb293b7f67d7450f25b",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -25486,6 +25486,102 @@
       "accuracy": {
         "state": "in-progress",
         "sectionKey": "structure-lens",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "end-to-end-explained",
+      "repo": "crypto-lab-end-to-end-explained",
+      "title": "Who Can Read This",
+      "url": "https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/",
+      "order": 276,
+      "mapKind": "NONE",
+      "ownership": "none",
+      "uiKind": null,
+      "level": "Beginner",
+      "tier": "C",
+      "tierBasis": "no Challenge",
+      "challenge": {
+        "state": "not-applicable",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "end-to-end-explained",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "password-strength",
+      "repo": "crypto-lab-password-strength",
+      "title": "How Strong Is a Password",
+      "url": "https://systemslibrarian.github.io/crypto-lab-password-strength/",
+      "order": 277,
+      "mapKind": "NONE",
+      "ownership": "none",
+      "uiKind": null,
+      "level": "Beginner",
+      "tier": "C",
+      "tierBasis": "no Challenge",
+      "challenge": {
+        "state": "not-applicable",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "password-strength",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "authenticator-app",
+      "repo": "crypto-lab-authenticator-app",
+      "title": "Your Authenticator App",
+      "url": "https://systemslibrarian.github.io/crypto-lab-authenticator-app/",
+      "order": 278,
+      "mapKind": "NONE",
+      "ownership": "none",
+      "uiKind": null,
+      "level": "Beginner",
+      "tier": "C",
+      "tierBasis": "no Challenge",
+      "challenge": {
+        "state": "not-applicable",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "authenticator-app",
         "blocker": null
       },
       "verifiedBuild": null,

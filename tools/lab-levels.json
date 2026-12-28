@@ -1670,6 +1670,24 @@
       "level": "advanced",
       "why": "Expects polynomial rings modulo x^n + 1, relative norms and lattice reduction, and reasons about when an overstretched modulus lets a subfield attack recover an NTRU key.",
       "reviewed": "2026-12-28: README, exhibit scope, docs/accuracy-findings.md and src/attack"
+    },
+    "crypto-lab-end-to-end-explained": {
+      "title": "Who Can Read This",
+      "level": "beginner",
+      "why": "No background needed: each of the four steps is a button press, every special word is explained before it is used, and the algorithm names stay behind a closed disclosure.",
+      "reviewed": "2026-12-28: built to the beginner gate (e2e/beginner.spec.ts) and used live at 1280 and 390 px"
+    },
+    "crypto-lab-password-strength": {
+      "title": "How Strong Is a Password",
+      "level": "beginner",
+      "why": "No background needed and no maths beyond multiplying: the page finds a PIN by counting up, and every special word is explained before it is used.",
+      "reviewed": "2026-12-28: built to the beginner gate (e2e/beginner.spec.ts) and used live at 1280 and 390 px"
+    },
+    "crypto-lab-authenticator-app": {
+      "title": "Your Authenticator App",
+      "level": "beginner",
+      "why": "No background needed: a phone and a website show the same six digits, every step is a button press, and the standard names stay behind a closed disclosure.",
+      "reviewed": "2026-12-28: built to the beginner gate (e2e/beginner.spec.ts) and used live at 1280 and 390 px"
     }
   }
 }

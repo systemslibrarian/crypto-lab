@@ -3,9 +3,9 @@
   "generated": "2026-12-28",
   "root": "..",
   "totals": {
-    "labs": 279,
-    "autoMergeJobs": 277,
-    "dispatchSites": 276
+    "labs": 282,
+    "autoMergeJobs": 280,
+    "dispatchSites": 279
   },
   "withDispatchSite": [
     "crypto-compare",
@@ -23,6 +23,7 @@
     "crypto-lab-ascon",
     "crypto-lab-attestation-gate",
     "crypto-lab-attribute-gate",
+    "crypto-lab-authenticator-app",
     "crypto-lab-babel-hash",
     "crypto-lab-bb84",
     "crypto-lab-bcrypt-forge",
@@ -77,6 +78,7 @@
     "crypto-lab-elgamal-plain",
     "crypto-lab-enclave-breach",
     "crypto-lab-encrochat",
+    "crypto-lab-end-to-end-explained",
     "crypto-lab-enigma-forge",
     "crypto-lab-entropy-collapse",
     "crypto-lab-envelope-kms",
@@ -184,6 +186,7 @@
     "crypto-lab-pairing-gate",
     "crypto-lab-pake-gate",
     "crypto-lab-passport-key",
+    "crypto-lab-password-strength",
     "crypto-lab-patron-shield",
     "crypto-lab-phantom-vault",
     "crypto-lab-pki-chain",

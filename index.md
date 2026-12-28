@@ -1,4 +1,4 @@
-# Crypto Lab — learn cryptography with 274 interactive browser labs
+# Crypto Lab — learn cryptography with 277 interactive browser labs
 
 > Hands-on labs that run in your browser and show how cryptography works — and how it breaks — from first principles to post-quantum. Every lab states what is real versus simulated and what it does not prove; each is a teaching demo, not production cryptography.
 
@@ -16,7 +16,7 @@ This is the Markdown form of https://crypto-lab.systemslibrarian.dev/, generated
 
 ### Start Here
 
-For a first visit, with no cryptography assumed: ciphers you can do on paper, then the fingerprint, where keys come from, public and private keys, agreeing on a secret in the open, the signature, the padlock and the move to post-quantum cryptography. Ten steps, every one a Beginner lab -- no background needed, and no maths beyond arithmetic. One more is planned, on who can read your messages, and will be added when that lab lands.
+For a first visit, with no cryptography assumed: ciphers you can do on paper, then the fingerprint, where keys come from, public and private keys, agreeing on a secret in the open, the signature, the padlock, who can read your messages, what makes a password strong, the codes on your phone and the move to post-quantum cryptography. Thirteen steps, every one a Beginner lab -- no background needed, and no maths beyond arithmetic.
 
 1. [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/)
 2. [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/)
@@ -27,7 +27,10 @@ For a first visit, with no cryptography assumed: ciphers you can do on paper, th
 7. [Agreeing in Public](https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/)
 8. [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/)
 9. [HTTPS Padlock](https://systemslibrarian.github.io/crypto-lab-https-padlock/)
-10. [What Is PQC](https://systemslibrarian.github.io/crypto-lab-what-is-pqc/)
+10. [Who Can Read This](https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/)
+11. [How Strong Is a Password](https://systemslibrarian.github.io/crypto-lab-password-strength/)
+12. [Your Authenticator App](https://systemslibrarian.github.io/crypto-lab-authenticator-app/)
+13. [What Is PQC](https://systemslibrarian.github.io/crypto-lab-what-is-pqc/)
 
 ### Intermediate
 
@@ -139,7 +142,7 @@ How two parties agree on a secret — classical ECDH to hybrid post-quantum hand
 
 ## Labs by section
 
-### Foundations (37)
+### Foundations (38)
 
 Hashes, MACs, key derivation, randomness, elliptic-curve basics, commitments, secret sharing and password hashing.
 
@@ -180,6 +183,7 @@ Hashes, MACs, key derivation, randomness, elliptic-curve basics, commitments, se
 - [Clock Arithmetic](https://systemslibrarian.github.io/crypto-lab-clock-arithmetic/) — Intermediate. Step through exact BigInt arithmetic under RSA and finite-field Diffie–Hellman: inverses, Euler φ, orders, generators, subgroups and generalized CRT. Then encode, multiply and square through Montgomery REDC while exposing cancellation, radix shifts, final subtraction and bounded fixed-work timings.
 - [LtHash](https://systemslibrarian.github.io/crypto-lab-lthash/) — Advanced. LtHash, a set hash you can add to and remove from: watch the 2,048-byte digest follow word by word against Folly's own vector, then cancel the modulus bit by bit until a set hashes to all zeros.
 - [Random Planes](https://systemslibrarian.github.io/crypto-lab-random-planes/) — Intermediate. Turn a cloud of RANDU's points until its hidden rule appears as 15 flat sheets, then predict the next number. Compare Java's generator and the browser's from the same angle.
+- [How Strong Is a Password](https://systemslibrarian.github.io/crypto-lab-password-strength/) — Beginner. Watch the page guess a PIN and a clever-looking password by really trying them in order. Then let dice pick your words, and see why it won’t search that one. There is nowhere to type your own.
 
 ### Symmetric Encryption (18)
 
@@ -243,7 +247,7 @@ RSA, ECDSA, Ed25519, BLS, identity-based encryption, hash-based, blind and ring 
 - [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) — Advanced. A key answers one yes-or-no question about an encrypted record without revealing its attributes: Wee's inner-product predicate encryption over BLS12-381, with equality, comparison and range tests, and a measured account of what a key holder still learns.
 - [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) — Advanced. A decryption key carries a whole circuit as its policy: BGG+14 key-policy ABE from LWE at toy parameters, where a ciphertext is re-keyed gate by gate and the lab measures how circuit depth turns into noise until decryption fails.
 
-### Key Exchange & Protocols (34)
+### Key Exchange & Protocols (36)
 
 Diffie–Hellman, X3DH, Noise, MLS, TLS, Kerberos, PKI, OPAQUE, WebAuthn and key management.
 
@@ -281,6 +285,8 @@ Diffie–Hellman, X3DH, Noise, MLS, TLS, Kerberos, PKI, OPAQUE, WebAuthn and key
 - [Passport Key](https://systemslibrarian.github.io/crypto-lab-passport-key/) — Intermediate. How an e-passport chip's Basic Access Control keys come from the printed machine-readable zone (ICAO Doc 9303), with SHA-1, two-key Triple-DES and the retail MAC built by hand, and one recorded session opened by an offline search.
 - [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) — Intermediate. Rebuild RFC 9001's four worked QUIC packets byte for byte: Initial keys from a published salt and the connection ID, AES-128-GCM beside ChaCha20-Poly1305, header protection applied and removed, and integrity without secrecy made plain.
 - [Consensus Arena](https://systemslibrarian.github.io/crypto-lab-consensus-arena/) — Intermediate. Mine a low-difficulty block, compare simulated double-spend races with their predicted probabilities, and count how many honest nodes two Byzantine quorums must share.
+- [Who Can Read This](https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/) — Beginner. Send one message with no lock, then locked for the message company, then locked for your friend. Try to open it as each person along the way. The lock is the same kind; only the key holder changes.
+- [Your Authenticator App](https://systemslibrarian.github.io/crypto-lab-authenticator-app/) — Beginner. Work out the same six digits on a phone and a website, watch them expire, and see three cheats fail. Then type a good code into a fake page and see who gets signed in.
 
 ### Privacy & Advanced (43)
 

@@ -112,7 +112,8 @@ drawn without favouring any; the word list's name, source, licence and checksum.
 3. Every random choice uses `crypto.getRandomValues` with **rejection sampling**. `Math.random` appears nowhere.
 4. Search and generator use **one** recipe definition, so they cannot disagree about what is possible. The tests
    check the totals against the literals in this brief, not against that definition.
-5. Counts are exact: use `BigInt`. The six-word count is larger than a JavaScript number can hold exactly.
+5. Counts are exact: use `BigInt`. (Corrected while building: up to six words an ordinary number happens to be exact too,
+   because 7,776 is made of 2s and 3s only. The test therefore also checks seven words, where it is not.)
 6. The search runs in a worker or in slices, so the page never freezes, and it stops when the reader leaves the step.
 
 ## Word list
@@ -172,7 +173,8 @@ These rules exist because earlier labs passed their own tests while being wrong.
 5. A green run counts only if its output shows how many tests ran. Quote that line in the handoff.
 
 ### Named tests
-- `recipe totals`: 10,000; 100,000; and all six dice rows above, as literal strings.
+- `recipe totals`: 10,000; 100,000; all six dice rows above; and seven words, 1,719,070,799,748,422,591,028,658,176, as
+  literal strings.
 - `time table`: at one billion a second, four words is 42 days, five is 901 years and six is about 7 million years, each
   within 1%, worked out separately in the test.
 - `pin search finds every pin`: all 10,000, each found on guess (value + 1).
@@ -199,7 +201,7 @@ These rules exist because earlier labs passed their own tests while being wrong.
 | the search skips the last digit | `word search finds first, last and middle` |
 | the search compares only the word, ignoring digit and symbol | `word search finds first, last and middle` |
 | the recipe drops one symbol | `recipe totals` |
-| totals use ordinary numbers instead of `BigInt` | `recipe totals` (six words) |
+| totals use ordinary numbers instead of `BigInt` | `recipe totals` (seven words) |
 
 ## Further reading candidates
 | Paper ID | Work | Link | Use for |

@@ -1092,6 +1092,18 @@
   "lab": "crypto-lab-enclave-breach"
  },
  {
+  "port": 4759,
+  "lab": "crypto-lab-end-to-end-explained"
+ },
+ {
+  "port": 4760,
+  "lab": "crypto-lab-password-strength"
+ },
+ {
+  "port": 4761,
+  "lab": "crypto-lab-authenticator-app"
+ },
+ {
   "port": 4800,
   "lab": "crypto-lab-quantum-link"
  }

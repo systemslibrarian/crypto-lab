@@ -85,7 +85,7 @@ test('next-steps is every-step intermediate, as the journey claims', () => {
 test('start-here is every-step beginner, as the journey claims', () => {
   const p = catalog.paths.find((x) => x.id === 'start-here');
   assert.ok(p, 'the start-here journey must exist');
-  assert.equal(p.steps.length, 10, 'the blurb says ten steps');
+  assert.equal(p.steps.length, 13, 'the blurb says thirteen steps');
   for (const s of p.steps) assert.equal(levelOf[s.title ?? s], 'beginner', String(s.title ?? s));
   assert.equal(p.level, 'Beginner');
 });

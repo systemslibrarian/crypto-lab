@@ -1,25 +1,25 @@
 {
-  "recordedAt": "2026-12-28T20:06:18.144Z",
+  "recordedAt": "2026-12-28T21:10:31.010Z",
   "proxyConfigured": true,
-  "mapBlob": "664ebf15f3f10d53d05d0555d20da6f23d13c520",
-  "manifestSha256": "a77d33e4b53751cef0091b1a4aa04f229895293b7aae6981507b1e047992a2f8",
-  "checkerSha256": "cd88755be87f025191e2f13b3f36583d73511aba3afa26cf2d07f5f7558b16a3",
-  "scope": 275,
+  "mapBlob": "8f8ad76a93612d270e9f7bb293b7f67d7450f25b",
+  "manifestSha256": "ce9b43ba5f844d1d6d2a7f1a8ddb4ea8099d17f5936c4d8d1f5ffe65d06c92c1",
+  "checkerSha256": "b6260a94488f8b8d941763f92ebda6d9b80d92a179a8f4c8853ae0e2288a65f9",
+  "scope": 278,
   "tiers": {
     "A": 154,
     "B": 60,
-    "C": 61
+    "C": 64
   },
   "tracks": {
     "challenge": {
-      "denominator": 275,
+      "denominator": 278,
       "states": {
         "planned": 5,
         "legacy-awaiting-migration": 0,
         "in-progress": 1,
         "blocked": 0,
         "completed": 208,
-        "not-applicable": 61
+        "not-applicable": 64
       },
       "outstanding": [
         {
@@ -55,11 +55,11 @@
       ]
     },
     "reading": {
-      "denominator": 275,
+      "denominator": 278,
       "states": {
         "planned": 200,
         "completed-pending-recheck": 0,
-        "in-progress": 9,
+        "in-progress": 12,
         "blocked": 1,
         "completed": 65
       },
@@ -1113,14 +1113,29 @@
           "id": "structure-lens",
           "state": "in-progress",
           "blocker": null
+        },
+        {
+          "id": "end-to-end-explained",
+          "state": "in-progress",
+          "blocker": null
+        },
+        {
+          "id": "password-strength",
+          "state": "in-progress",
+          "blocker": null
+        },
+        {
+          "id": "authenticator-app",
+          "state": "in-progress",
+          "blocker": null
         }
       ]
     },
     "accuracy": {
-      "denominator": 275,
+      "denominator": 278,
       "states": {
         "planned": 195,
-        "in-progress": 4,
+        "in-progress": 7,
         "blocked": 22,
         "completed": 54
       },
@@ -2227,6 +2242,21 @@
         },
         {
           "id": "structure-lens",
+          "state": "in-progress",
+          "blocker": null
+        },
+        {
+          "id": "end-to-end-explained",
+          "state": "in-progress",
+          "blocker": null
+        },
+        {
+          "id": "password-strength",
+          "state": "in-progress",
+          "blocker": null
+        },
+        {
+          "id": "authenticator-app",
           "state": "in-progress",
           "blocker": null
         }
@@ -16765,7 +16795,7 @@
         {
           "track": "challenge",
           "ownership": "own",
-          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-matsui-line/?sbox=heys&rounds=3&half=high&n=1024&approx=auto&k=54908&dl=aligned&dlb=96#challenge",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-matsui-line/?sbox=heys&rounds=3&half=high&n=1024&approx=auto&k=21889&dl=aligned&dlb=96#challenge",
           "release": "2026.12.10.1"
         },
         {

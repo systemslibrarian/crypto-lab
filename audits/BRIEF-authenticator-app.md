@@ -33,6 +33,9 @@ touch.
   previous code and rejects anything older, and says so.
 - **The test values are now six digits.** RFC 6238 Appendix B prints eight-digit values, and this lab shows six. RFC 4226
   Appendix D prints six-digit ones. Both are used, with the relationship stated.
+- **The invented names changed while building.** An earlier version of this brief used a bank name and a library name
+  without checking them, and the bank turned out to have been a real one. The lab uses "Pretend Bank" and "Pretend
+  Library", which nobody can take for a real sign-in page.
 - **The clock is a control.** Nobody should have to wait 30 seconds to see the lesson.
 - "Different site" and "used twice" are now one step called *Try to cheat*, so the page has four steps.
 
@@ -47,7 +50,7 @@ else").
 **Banned until a disclosure is opened:** TOTP, HOTP, HMAC, SHA-1, hash, counter, token, second factor, 2FA, MFA, relay,
 phishing, verifier, epoch.
 
-Two panels stay on screen: **Your phone** and **Maple Bank** (invented), with one clock between them. The clock starts at the
+Two panels stay on screen: **Your phone** and **Pretend Bank** (invented), with one clock between them. The clock starts at the
 real time and moves only when the reader presses a clock button, so nothing changes while they are reading.
 
 ### Step 1 — Two screens, one code *(two presses)*
@@ -64,12 +67,12 @@ real time and moves only when the reader presses a clock button, so nothing chan
 ### Step 3 — Try to cheat
 Three buttons, each a real check by the bank:
 - **Use an old code** → refused, too old.
-- **Use a code from another site** → refused, different secret. (River Library, also invented, has its own.)
+- **Use a code from another site** → refused, different secret. (Pretend Library, also invented, has its own.)
 - **Use the same code twice** → accepted once, refused the second time.
 - "So far, so good. Every trick failed."
 
 ### Step 4 — Now the trick that works
-- A page appears that looks like the Maple Bank panel but is labelled, for the reader, **"Fake page, run by someone else"**.
+- A page appears that looks like the Pretend Bank panel but is labelled, for the reader, **"Fake page, run by someone else"**.
   The reader presses **Type my code here**.
 - The person running it sends the code straight to the real bank. **The bank accepts it, and the wrong person is signed in.**
 - "The bank did nothing wrong. The code was right. It cannot tell who typed it."
@@ -86,7 +89,7 @@ Three buttons, each a real check by the bank:
 ### Three questions
 1. Your phone is in airplane mode. Does the app still work? *(yes, it needs only the secret and the time)*
 2. A caller from "your bank" asks you to read out your code. What can they do with it? *(sign in as you, right now)*
-3. Why did the River Library code fail at Maple Bank? *(each site has its own secret)*
+3. Why did the Pretend Library code fail at Pretend Bank? *(each site has its own secret)*
 
 ### Show the working *(closed)*
 The real names; the half-minute number; the 20-byte keyed-hash result with the four chosen bytes marked; the number they make;

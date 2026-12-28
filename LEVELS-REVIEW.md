@@ -10,7 +10,7 @@ Three levels, as the hub filters on them:
 | `intermediate` | expects the basics (hashes, keys, certificates, everyday computing terms) and at most algebra or basic modular arithmetic | hashing, symmetric and asymmetric basics, simple attacks |
 | `advanced` | expects the underlying maths (groups, fields, lattices) | lattices, ZK, FHE, MPC, PQC internals, side channels, formal security games |
 
-**Counts:** Beginner — 12 · Intermediate — 100 · Advanced — 163. Total 275.
+**Counts:** Beginner — 15 · Intermediate — 100 · Advanced — 163. Total 278.
 
 Each level was read from that lab's own README and card copy, never from its name. Where a keyword rule and a reading disagreed, the reading won and the row says `hand`.
 
@@ -35,7 +35,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Attestation Gate](https://systemslibrarian.github.io/crypto-lab-attestation-gate/) | `advanced` | systems security rather than cryptography; advanced on the trust reasoning |
 | [Vector Gate](https://systemslibrarian.github.io/crypto-lab-vector-gate/) | `intermediate` | The main rejection-rule lesson needs only modular arithmetic; the optional curve-equation trace and validation-program distinctions may suit an advanced audience. |
 
-## Beginner — `beginner` (12)
+## Beginner — `beginner` (15)
 
 | Lab | Source | Reason |
 |---|---|---|
@@ -45,12 +45,15 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Enigma Forge](https://systemslibrarian.github.io/crypto-lab-enigma-forge/) | rule | classical cipher work, arithmetic only: polyalphabetic, Enigma, rotor |
 | [Good Randomness](https://systemslibrarian.github.io/crypto-lab-good-randomness/) | hand | two keys that look alike, one of them rebuilt by counting to ten thousand; the arithmetic is a count of tries and nothing more |
 | [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) | hand | opens "Start here - What is a hash?" with three plain rules and a type-anything box |
+| [How Strong Is a Password](https://systemslibrarian.github.io/crypto-lab-password-strength/) | 2026-12-28: built to the beginner gate (e2e/beginner.spec.ts) and used live at 1280 and 390 px | No background needed and no maths beyond multiplying: the page finds a PIN by counting up, and every special word is explained before it is used. |
 | [HTTPS Padlock](https://systemslibrarian.github.io/crypto-lab-https-padlock/) | hand | a five-step lesson about what a padlock checks, with four plain verdicts and no notation; the certificate internals are one disclosure away |
 | [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) | hand | The opening spatial puzzle asks learners to adjust two dials and compare distances, with no lattice background required. Optional Advanced and Expert modes introduce Module-LWE, ML-KEM and basis mathematics; the catalog labels that progression explicitly. |
 | [Locks and Keys](https://systemslibrarian.github.io/crypto-lab-locks-and-keys/) | hand | one real key pair, four button presses: lock a note to the public half, open it with the private half, watch a different key fail, then run the same pair backwards to sign. No modulus or exponent on screen. |
 | [Stego Suite](https://systemslibrarian.github.io/crypto-lab-stego-suite/) | hand | opens with a five-button front-section -- hide a sentence in a picture, look, read it back, check both pictures, fill it up -- with no hex or statistics on screen, asserted by a test, and the hero now leads in the same plain language |
 | [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/) | rule | classical cipher work, arithmetic only: Caesar, Vigen, substitution cipher **(flagged)** |
 | [What Is PQC](https://systemslibrarian.github.io/crypto-lab-what-is-pqc/) | hand | two symmetrical panels and a size comparison; the words lattice, LWE and polynomial appear nowhere on the page |
+| [Who Can Read This](https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/) | 2026-12-28: built to the beginner gate (e2e/beginner.spec.ts) and used live at 1280 and 390 px | No background needed: each of the four steps is a button press, every special word is explained before it is used, and the algorithm names stay behind a closed disclosure. |
+| [Your Authenticator App](https://systemslibrarian.github.io/crypto-lab-authenticator-app/) | 2026-12-28: built to the beginner gate (e2e/beginner.spec.ts) and used live at 1280 and 390 px | No background needed: a phone and a website show the same six digits, every step is a button press, and the standard names stay behind a closed disclosure. |
 
 ## Intermediate — `intermediate` (100)
 

@@ -28,6 +28,7 @@ NEW DEMO BRIEF
 - One-liner:         [one sentence naming the primitive(s); no marketing language]
 - Concept to teach:  [the single "aha" a learner should walk away with]
 - Primitives/spec:   [RFC/FIPS/paper refs, or "classical cipher — n/a"]
+- Level:             [beginner | intermediate | advanced — beginner also means §2.4]
 - Accent (--accent): [hex]
 - Favicon emoji:     [one emoji]
 - In scope:          [the exact algorithms/attacks/variants to build]
@@ -329,6 +330,56 @@ accuracy ledgers and the crypto-counsel corpus once per batch. A batch report
 names its labs and tiers, discrepancies fixed/blocked/no-change, tests added and
 live URLs verified. These batching rules change cadence, not any lab's assigned
 acceptance criteria or the final fleet denominator.
+
+### 2.4 Beginner labs (only when the brief says `Level: beginner`)
+
+A Beginner lab is for somebody on a first visit. The catalog's rule: **no background needed, no maths beyond
+arithmetic, and a newcomer can finish the first activity using only what the page has explained.** Rate the
+background as well as the maths. A page with no maths that assumes git, TLS or JSON is Intermediate.
+
+Everything else in this file still applies. This section adds tests, moves the expert material, and leaves out the
+Challenge. Working examples: `crypto-lab-end-to-end-explained`, `crypto-lab-password-strength` and
+`crypto-lab-authenticator-app`. Copy `e2e/beginner.spec.ts` from one of them and fill in its `e2e/lab.ts`.
+
+**What the brief must add**, because the tests are written from it:
+
+- the numbered steps, usually four, and how many button presses finish Step 1;
+- a word list: each term the page needs, with the plain words that explain it;
+- the banned words, which may appear only after a disclosure is opened;
+- the three closing questions and their answers.
+
+**The gate, `e2e/beginner.spec.ts` (REQUIRED).** Type the expected values in from the brief. Never read them from the
+running page.
+
+| | Rule |
+|---|---|
+| G1 | The page has exactly the brief's steps, in order. Anything extra is cut or goes in "Show the working". |
+| G2 | Step 1 is finished with button presses alone, in the number the brief states. |
+| G3 | Every listed term is explained before, or in the same sentence as, its first use. Check this in every state, not only on arrival. |
+| G4 | With every disclosure closed: no hexadecimal, formula, Greek letter, RFC number or banned word. |
+| G5 | At most 60 words before the first button, and at most 45 words of instruction in a step. |
+| G6 | The first button needs no scrolling at 1280x900. At 390x844 nothing scrolls sideways and every control is at least 44 px tall. |
+| G7 | Every action reports what happened in one plain sentence, in a `role="status"` region. |
+| G8 | Three questions at the end, each answered by something the reader just did. No score, nothing stored. |
+
+The hero subtitle is the one place a spec label may appear unexplained.
+
+**The page.** Steps, then the three questions, then **What this does not promise** (always visible), then a closed
+**Show the working, with the real names**. The expert's material goes in that disclosure, in full and still correct:
+simplify the explanation, never the cryptography. Use system fonts, so that nothing is requested after load.
+
+**No Challenge.** Writing Python is not a beginner step. Leave out the callout, the panel and the runtime. The
+coverage-map row is `NONE`, Tier C, with that reason.
+
+**Lessons from the first three:**
+
+- **Never ask for a real secret.** No box for a password, code or key, even to "check" it. A test should assert that the
+  page has no input at all.
+- **Colour the outcome, not the return value.** When a site correctly accepts a code that a thief typed, that is an alarm.
+- **Let the reader see it fail and succeed.** Run the real check for every attempt, including the ones that must fail.
+- **Invented names must be checked.** A made-up bank can turn out to be a real one. Prefer a name nobody could mistake.
+- **Break your own claims.** §4.1c mutations here found a false sentence in a brief: the number it called too large to be
+  exact was exact. A mutation that survives may mean the claim is wrong and not the test.
 
 ---
 

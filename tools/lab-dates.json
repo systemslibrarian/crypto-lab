@@ -2218,6 +2218,30 @@
    "addedFrom": "2026-12-18T09:13:58Z",
    "updatedFrom": "2026-12-20T07:41:59-05:00",
    "updatedCommit": "7683c8fcedd453247b1fa13b9739876d2dae927b"
+  },
+  "crypto-lab-end-to-end-explained": {
+   "added": "2026-12",
+   "addedOn": "2026-12-28",
+   "updated": "2026-12",
+   "addedFrom": "2026-12-28T18:29:48Z",
+   "updatedFrom": "2026-12-28T14:20:26-05:00",
+   "updatedCommit": "a623213dd7857b6c1a3833f84879e738f14bdec9"
+  },
+  "crypto-lab-password-strength": {
+   "added": "2026-12",
+   "addedOn": "2026-12-28",
+   "updated": "2026-12",
+   "addedFrom": "2026-12-28T18:29:13Z",
+   "updatedFrom": "2026-12-28T14:28:03-05:00",
+   "updatedCommit": "6798f23c9af405a192f2840f04dd55a2e2122628"
+  },
+  "crypto-lab-authenticator-app": {
+   "added": "2026-12",
+   "addedOn": "2026-12-28",
+   "updated": "2026-12",
+   "addedFrom": "2026-12-28T18:28:42Z",
+   "updatedFrom": "2026-12-28T14:28:06-05:00",
+   "updatedCommit": "79a2c027a0ffafcd036c8c82e6568aa4135adc82"
   }
  }
 }

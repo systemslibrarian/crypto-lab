@@ -1,4 +1,4 @@
-# Crypto Lab — every lab (274)
+# Crypto Lab — every lab (277)
 
 > Generated from https://crypto-lab.systemslibrarian.dev/ by tools/findability.js. One entry per interactive lab: where it lives, its level and section, what it teaches, the algorithms its own source implements (each anchored to a source line in the catalog's evidence), and the standards it cites. Labs are teaching demos, not production cryptography.
 
@@ -519,6 +519,20 @@ LtHash, a set hash you can add to and remove from: watch the 2,048-byte digest f
 - Added: 2026-12-27
 
 Turn a cloud of RANDU's points until its hidden rule appears as 15 flat sheets, then predict the next number. Compare Java's generator and the browser's from the same angle.
+
+### How Strong Is a Password
+
+- URL: https://systemslibrarian.github.io/crypto-lab-password-strength/
+- Level: Beginner
+- Section: Foundations
+- Categories: HASHING & KDFS, RANDOMNESS
+- Topic: Password Basics
+- Tags: Guessing Cost, Dice Passphrases, EFF Word List, No Password Box
+- Implements: SHA-256
+- Standards bodies: NIST
+- Added: 2026-12-28
+
+Watch the page guess a PIN and a clever-looking password by really trying them in order. Then let dice pick your words, and see why it won’t search that one. There is nowhere to type your own.
 
 ## Symmetric Encryption
 
@@ -1727,6 +1741,34 @@ Rebuild RFC 9001's four worked QUIC packets byte for byte: Initial keys from a p
 - Added: 2026-11-23
 
 Mine a low-difficulty block, compare simulated double-spend races with their predicted probabilities, and count how many honest nodes two Byzantine quorums must share.
+
+### Who Can Read This
+
+- URL: https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/
+- Level: Beginner
+- Section: Key Exchange & Protocols
+- Categories: ENCRYPTION, PRIVACY
+- Topic: Encrypted Messages
+- Tags: X25519, AES-256-GCM, End-to-End Encryption, Who Holds the Key
+- Implements: AES, AES-GCM, HKDF, SHA-256, X25519
+- Standards bodies: IETF, NIST
+- Added: 2026-12-28
+
+Send one message with no lock, then locked for the message company, then locked for your friend. Try to open it as each person along the way. The lock is the same kind; only the key holder changes.
+
+### Your Authenticator App
+
+- URL: https://systemslibrarian.github.io/crypto-lab-authenticator-app/
+- Level: Beginner
+- Section: Key Exchange & Protocols
+- Categories: PROTOCOLS, ATTACKS
+- Topic: Sign-In Codes
+- Tags: TOTP, HOTP, HMAC-SHA-1, Fake Sign-In Page
+- Implements: HMAC, SHA-256, TOTP
+- Standards bodies: IETF, NIST
+- Added: 2026-12-28
+
+Work out the same six digits on a phone and a website, watch them expire, and see three cheats fail. Then type a good code into a fake page and see who gets signed in.
 
 ## Privacy & Advanced
 

@@ -24,9 +24,10 @@ const { classify: classifyTier } = require('./challenge-tier-policy.js');
    baseline inventory and is never a recorded legacy implementation.
      2026-12-17  predicate-gate, circuit-gate (carded after the baseline).
      2026-12-28  quantum-link, structured-vs-unstructured-lattices, random-planes,
-                 structure-lens. */
+                 structure-lens, end-to-end-explained, password-strength,
+                 authenticator-app. */
 const BASELINE_DENOMINATOR = 269;
-const ADDITIONS = Object.freeze(['predicate-gate', 'circuit-gate', 'quantum-link', 'structured-vs-unstructured-lattices', 'random-planes', 'structure-lens']);
+const ADDITIONS = Object.freeze(['predicate-gate', 'circuit-gate', 'quantum-link', 'structured-vs-unstructured-lattices', 'random-planes', 'structure-lens', 'end-to-end-explained', 'password-strength', 'authenticator-app']);
 const DENOMINATOR = BASELINE_DENOMINATOR + ADDITIONS.length;
 const INITIAL_IMPLEMENTATIONS = 19;
 const INITIAL_INVENTORY_SHA256 = 'f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41';

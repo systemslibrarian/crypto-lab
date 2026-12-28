@@ -15,6 +15,27 @@
     <summary>Write a short Python program in your browser and test it against the lab's own task: recover a secret, forge a message, guess a hidden bit, predict a result or build an input. Each Challenge comes with a starter and a worked solution. The Has a Challenge filter in the catalog lists all 174.</summary>
   </entry>
   <entry>
+    <title>New lab: How Strong Is a Password</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-password-strength/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-28-how-strong-is-a-password</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Watch the page guess a PIN and a clever-looking password by really trying them in order. Then let dice pick your words, and see why it won’t search that one. There is nowhere to type your own.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Who Can Read This</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-28-who-can-read-this</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Send one message with no lock, then locked for the message company, then locked for your friend. Try to open it as each person along the way. The lock is the same kind; only the key holder changes.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Your Authenticator App</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-authenticator-app/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-28-your-authenticator-app</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Work out the same six digits on a phone and a website, watch them expire, and see three cheats fail. Then type a good code into a fake page and see who gets signed in.</summary>
+  </entry>
+  <entry>
     <title>New lab: Random Planes</title>
     <link href="https://systemslibrarian.github.io/crypto-lab-random-planes/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-27-random-planes</id>

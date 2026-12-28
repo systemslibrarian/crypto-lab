@@ -24,16 +24,20 @@ function render(){
   for(let j=0;j<(playing?state.botHand.length:state.stage==='ready'?5:0);j++){
     const n=document.createElement('div');n.className='playing-card back';n.textContent='✦';n.setAttribute('aria-hidden','true');el('rival-cards').append(n);
   }
-  say('rival-count',playing?`${state.botHand.length} cards hidden`:state.stage==='ready'?'5 cards hidden':'Hand complete');
+  say('rival-count',playing?`${state.botHand.length} card${state.botHand.length===1?'':'s'} hidden`:state.stage==='ready'?'5 cards hidden':'Hand complete');
   if(state.stage==='ready'){say('phase','THE DEAL IS YOURS');say('mission','Seal your seed, then draw.');say('lead','The rival has already committed to a secret seed. Lock yours independently before the shuffle.');}
   if(playing){say('phase',`DUEL ${state.round+1} OF 5`);say('mission','Choose a card. Choose your risk.');say('lead','Your rival has a hidden hand and a fixed play order. Can you finish with more chips?');}
   if(state.stage==='audit'){say('phase','FINAL BOSS / INVESTIGATION');say('mission','Trust, but SHA-256 verify.');say('lead','A mischievous rival might forge their seed disclosure. A real audit spots changed openings.');}
-  if(state.stage==='finished'){say('phase','MATCH COMPLETE');say('mission',state.auditRight?'Shuffle detective!':'The next deal awaits.');say('lead',`You finished with ${state.chips} chips. ${state.auditRight?'You correctly judged the opening.':'The audit decision was incorrect—try a new run.'}`);}
+  if(state.stage==='finished'){say('phase','MATCH COMPLETE');say('mission',state.auditRight?'Shuffle detective!':'The next deal awaits.');say('lead',`You finished with ${state.chips} chip${state.chips===1?'':'s'}. ${state.auditRight?'You correctly judged the opening.':'The audit decision was incorrect—try a new run.'}`);}
 }
 async function prepare(){
   const botSeed=randomHex(24),botNonce=randomHex(16);
   state={stage:'ready',botSeed,botNonce,botSeal:await seal('mental-poker-bot',botSeed,botNonce),chips:10,round:0,wager:1,botHand:[],userHand:[],auditRight:false};
-  say('bot-commit',state.botSeal);el('seal').disabled=false;el('seal').textContent='Lock my seed & deal →';feedback('The rival’s fingerprint is public. Their seed stays hidden. Your turn to seal.');render();
+  say('bot-commit',state.botSeal);
+  // Clear the last game's evidence. These are the starting strings in index.html.
+  say('user-commit','Not sealed');say('bonus','—');say('my-play','?');say('rival-play','?');
+  say('lesson',"Independent committed randomness prevents either participant from freely rewriting their seed after learning the other player's choice.");
+  el('seal').disabled=false;el('seal').textContent='Lock my seed & deal →';feedback('The rival’s fingerprint is public. Their seed stays hidden. Your turn to seal.');render();
 }
 async function start(){
   state.userSeed=randomHex(24);state.userNonce=randomHex(16);
@@ -48,15 +52,18 @@ async function start(){
 async function playCard(card){
   if(state.stage!=='playing' || !state.userHand.includes(card))return;
   const bot=state.botHand.shift();state.userHand=state.userHand.filter(x=>x!==card);
-  const win=card.power>bot.power;state.chips=Math.max(1,state.chips+(win?state.wager:-state.wager));
+  const win=card.power>bot.power,before=state.chips;state.chips=Math.max(1,before+(win?state.wager:-state.wager));
+  // Report the chips that really moved: a loss never takes the last one.
+  const change=Math.abs(state.chips-before);
   say('my-play',`${card.rank}${card.suit}`);say('rival-play',`${bot.rank}${bot.suit}`);
-  feedback(`${win?'You win!':'Rival wins!'} ${card.rank} vs ${bot.rank}. ${win?'+':'−'}${state.wager} chip${state.wager===1?'':'s'}.`,win?'good':'bad');
+  feedback(`${win?'You win!':'Rival wins!'} ${card.rank} vs ${bot.rank}. ${change?`${win?'+':'−'}${change} chip${change===1?'':'s'}.`:'You keep your last chip.'}`,win?'good':'bad');
   state.round++;
   if(state.round===5){
     state.stage='audit';state.cheat=secureIndex(2)===1;
     state.openedSeed=state.cheat?`${state.botSeed.slice(0,-1)}${state.botSeed.at(-1)==='0'?'1':'0'}`:state.botSeed;
     state.openedNonce=state.botNonce;
-    say('original-hash',state.botSeal);
+    say('original-hash',state.botSeal);say('opened-values','Run the audit to reveal');
+    say('user-commit-audit',state.userSeal);say('user-reopened','Run the audit to compute');
     say('reopened-hash','Not computed yet');say('deck-check','A claimed seed and nonce are ready for verification.');
     el('verify').disabled=false;el('authentic').disabled=true;el('forged').disabled=true;
     feedback('The hand is over! Earn a 5-chip audit bonus by verifying whether the rival altered their opening.');

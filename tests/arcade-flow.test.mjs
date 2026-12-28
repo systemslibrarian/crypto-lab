@@ -16,7 +16,10 @@ test('Mental Poker can complete 5-card match and cryptographic audit',async()=>{
  const el=newDom();await import('../games/mental-poker/game.mjs');await waitFor(()=>el('bot-commit').textContent.length===64 && el('seal').textContent.includes('Lock my seed'),'seed');
  assert.equal(el('bot-commit').textContent.length,64);await el('seal').click();
  await waitFor(()=>el('hand').children.length===5,'deal');assert.equal(el('user-commit').textContent.length,64);
- for(let i=0;i<5;i++){await el('hand').children[0].click();await waitFor(()=>el('hand').children.length===4-i||i===4,'cards played');}
+ for(let i=0;i<5;i++){
+  await el('hand').children[0].click();await waitFor(()=>el('hand').children.length===4-i||i===4,'cards played');
+  if(i===3)assert.equal(el('rival-count').textContent,'1 card hidden');
+ }
  assert.equal(el('audit-panel').hidden,false);await el('verify').click();await waitFor(()=>!el('authentic').disabled,'audit');
  /* The verdict must NOT be readable before the decision. The page instructs the
     player to "check that the revealed values match the commitment" and pays a
@@ -37,6 +40,54 @@ test('Mental Poker can complete 5-card match and cryptographic audit',async()=>{
  assert.equal(el('bonus').textContent,'+5'); assert.match(el('feedback').textContent,/Great catch/);
  /* And it IS revealed once the judgement is on the record, naming all three parts. */
  assert.match(el('deck-check').textContent,/Rival seal (matches|FAILS) · your seal (matches|FAILS) · reconstructed deck (matches|DIFFERS)\./);
+ /* A new game must not show the last game's evidence: the audit asks the player to
+    compare digests by eye. */
+ await el('replay').click();await waitFor(()=>!el('seal').hidden,'new game');
+ assert.equal(el('bonus').textContent,'—');assert.equal(el('user-commit').textContent,'Not sealed');
+ assert.equal(el('my-play').textContent,'?');assert.equal(el('rival-play').textContent,'?');
+ assert.match(el('lesson').textContent,/^Independent committed randomness/);
+ await el('seal').click();await waitFor(()=>el('hand').children.length===5,'second deal');
+ for(let i=0;i<5;i++)await el('hand').children[0].click();
+ assert.equal(el('audit-panel').hidden,false);
+ assert.equal(el('opened-values').textContent,'Run the audit to reveal');
+ assert.equal(el('user-commit-audit').textContent,el('user-commit').textContent);
+ assert.equal(el('user-reopened').textContent,'Run the audit to compute');
+});
+test('Mental Poker reports the chips that really moved, including the last chip a loss cannot take',async()=>{
+ /* A counter instead of the browser RNG, so the deals are the same on every run and
+    always reach the one-chip floor. Wagers of 3, 3, 2 and 2 lose down to the floor
+    part-way through a wager; wagers of 3, 3 and 3 reach it exactly. */
+ let n=0;crypto.getRandomValues=a=>{for(let i=0;i<a.length;i++)a[i]=n++;return a;};
+ try{
+  const el=newDom();await import('../games/mental-poker/game.mjs?floor');await waitFor(()=>el('seal').textContent.includes('Lock my seed'),'seed');
+  const chips=()=>Number(el('chips').textContent),power=b=>['3','4','5','6','7','8','9','10','J','Q','K','A'].indexOf(b.textContent.split(' ')[0]);
+  let partial=false,floor=false,last=false;
+  for(let game=0;game<20&&!(partial&&floor&&last);game++){
+   await el('seal').click();await waitFor(()=>el('hand').children.length===5,'deal');
+   for(let i=0;i<5;i++){
+    const before=chips(),wager=Math.min(before,i===2&&!partial?2:3);
+    await el('wagers').children[wager-1].click();
+    await [...el('hand').children].sort((a,b)=>power(a)-power(b))[0].click();
+    const change=chips()-before,text=el('feedback').textContent;
+    /* The fifth card moves on to the audit message, so only four results stay on screen. */
+    if(i===4)continue;
+    if(change===0){assert.match(text,/^Rival wins! .* You keep your last chip\.$/);floor=true;}
+    else{
+     const [,sign,count,noun]=text.match(/ ([+−])(\d+) (chips?)\.$/);
+     assert.equal(Number(count)*(sign==='+'?1:-1),change,text);assert.equal(noun,Math.abs(change)===1?'chip':'chips');
+     if(change<0&&-change<wager)partial=true;
+    }
+   }
+   await el('verify').click();await waitFor(()=>!el('authentic').disabled,'audit');
+   const honest=el('reopened-hash').textContent===el('original-hash').textContent;
+   if(chips()===1){
+    await el(honest?'forged':'authentic').click();
+    assert.match(el('lead').textContent,/^You finished with 1 chip\. /);last=true;
+   }else await el(honest?'authentic':'forged').click();
+   await el('replay').click();await waitFor(()=>!el('seal').hidden,'new game');
+  }
+  assert.deepEqual({partial,floor,last},{partial:true,floor:true,last:true},'the deals must reach every case');
+ }finally{delete crypto.getRandomValues;}
 });
 test('Coin Flip six cases can be verified and properly classified',async()=>{
  const el=newDom();await import('../games/coin-flip-challenge/game.mjs');await waitFor(()=>el('lock').disabled===true&&el('seal').textContent.length===64,'ready');

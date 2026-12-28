@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 278,
-    "mapBlob": "8f8ad76a93612d270e9f7bb293b7f67d7450f25b",
+    "mapBlob": "fa6f23b50e8c35daff01eb1b7fad4f9df0c2c95b",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -12230,23 +12230,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "14cc4672dc837a7da691464179cdd3be2a82ad9b",
+        "commit": "d438e03a88ae42584377df6405d1d90fba900123",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "eb77e5e3e9981bc7fb2b913419537c0f0721ba485e15e7deff2c1378f76617e5"
+            "sha256": "bc55a6a005c6085710fad1af94b827cfa1e8ffeb775fad45e6a62a7465429379"
           },
           {
-            "path": "assets/index-BFEif295.js",
-            "sha256": "25fc894044648b9d393d6c0a11e67c94a0c32733f5b9de35007504873c9d5d3a"
+            "path": "assets/index-CEAGA4fE.js",
+            "sha256": "41aba91d53d535749aed5169483115606cf41a252f0d1a6b7439a8753bc126b7"
           },
           {
             "path": "assets/index-DUWy6p75.css",
             "sha256": "d1d3694ec43966b9225915a8226ce332cb561f8ccb2971227122ac2359e72a01"
           },
           {
-            "path": "assets/runtime-fSododss.js",
-            "sha256": "7581e21d42dd194eaab0cfd4132ad8f0b873e3ab64a0e1e6f44b99b129cfb60a"
+            "path": "assets/runtime-Bjv1dQCF.js",
+            "sha256": "20e0c99e5a6414dfd23fc180c9ea37a824fa48b44e13214dfce749e70242aced"
           },
           {
             "path": "multivariate-python-kit.zip",
@@ -19417,14 +19417,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-ablation-wire/",
       "order": 167,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -19438,9 +19441,61 @@
         "sectionKey": "ablation-wire",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "41a99c2fbe3ad07015c31a6469afc48e5c94884b",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "7c56c18745c02fe5444301221cfcdf88b388264df1b8f5339064df395635612d"
+          },
+          {
+            "path": "assets/index-501afad038f3.js",
+            "sha256": "501afad038f34312bde40583416fd83e6b939ade627040de2d3d5569d7251230"
+          },
+          {
+            "path": "ablation-wire-python-kit.zip",
+            "sha256": "2090814b37962a5b9553900ffd5cdb1cfa97df7677377bfb09cae703ed4d15ca"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [
+          {
+            "name": "Demo",
+            "selector": "#mode-guided"
+          },
+          {
+            "name": "Full lab",
+            "selector": "#mode-explore"
+          }
+        ],
+        "fullViewActiveSelector": "#mode-explore[aria-pressed=\"true\"]",
+        "exhibitsSelector": "#lab-card, #layers-card, #verdict, #threat-card, #metadata-card, #wire-card, #recipient-card, #handshake-card, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "accumulator",
@@ -23011,14 +23066,17 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-verifiable-ballot/",
       "order": 209,
       "mapKind": "SCENARIO",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
@@ -23032,9 +23090,68 @@
         "sectionKey": "verifiable-ballot",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "ff8cd07f103264a2d38c17544885a3619a65cc9f",
+        "assets": [
+          {
+            "path": "index.html",
+            "sha256": "f98c1fd400fc9b72f8cf93f4fe4040b79af528cba22a9f0501f9b3e69ef969d2"
+          },
+          {
+            "path": "assets/index-CBEKINTb.js",
+            "sha256": "4a09dab687cfb928560b9e52542136f6b60eb92a7229fefd2398cb543115a12c"
+          },
+          {
+            "path": "assets/index-DC9AOEx1.css",
+            "sha256": "cb092023b1768a14238a66480e3cffe4500e54496f14094094af1b1d85029074"
+          },
+          {
+            "path": "assets/runtime-DTzpCOPm.js",
+            "sha256": "48c91672b539b1491eb2c447fc2377831f2dad22f0d0637f188f88fb05f1023e"
+          },
+          {
+            "path": "assets/student-challenge-7VhY2Hpu.js",
+            "sha256": "4237fce7571988dc319e12edb2f141ffc1e5520c8ef4b5610075d4269678f86f"
+          },
+          {
+            "path": "assets/student-challenge-CrbdNxsJ.css",
+            "sha256": "2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901"
+          },
+          {
+            "path": "verifiable-ballot-python-kit.zip",
+            "sha256": "2ed3912b6b0a97ccf533ab82c14c499d1207c4af0aa6721e7d7b8bdb8779b21c"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "web-of-trust",

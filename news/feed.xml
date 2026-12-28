@@ -8,11 +8,11 @@
   <updated>2026-12-28T00:00:00Z</updated>
   <author><name>Paul A. Clark</name><uri>https://crypto-lab.systemslibrarian.dev/about/</uri></author>
   <entry>
-    <title>Challenges in 174 labs</title>
+    <title>Challenges in 210 labs</title>
     <link href="https://crypto-lab.systemslibrarian.dev/#challenge=1"/>
-    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-28-challenges-in-174-labs</id>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-28-challenges-in-210-labs</id>
     <updated>2026-12-28T00:00:00Z</updated>
-    <summary>Write a short Python program in your browser and test it against the lab's own task: recover a secret, forge a message, guess a hidden bit, predict a result or build an input. Each Challenge comes with a starter and a worked solution. The Has a Challenge filter in the catalog lists all 174.</summary>
+    <summary>Write a short Python program in your browser and test it against the lab's own task: recover a secret, forge a message, guess a hidden bit, predict a result or build an input. Each Challenge comes with a starter and a worked solution. The Has a Challenge filter in the catalog lists all 210.</summary>
   </entry>
   <entry>
     <title>New lab: How Strong Is a Password</title>

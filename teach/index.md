@@ -226,6 +226,7 @@ Make a prediction, run the experiment and explain the result.
 - [Next Number](https://systemslibrarian.github.io/crypto-lab-next-number/#challenge) Advanced
 - [PUF Gate](https://systemslibrarian.github.io/crypto-lab-puf-gate/#challenge) Intermediate
 - [VSS Gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/#challenge) Advanced
+- [Ablation Wire](https://systemslibrarian.github.io/crypto-lab-ablation-wire/#challenge) Intermediate
 - [Accumulator](https://systemslibrarian.github.io/crypto-lab-accumulator/#challenge) Advanced
 - [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/#challenge) Advanced
 - [Attestation Gate](https://systemslibrarian.github.io/crypto-lab-attestation-gate/#challenge) Advanced
@@ -265,6 +266,7 @@ Make a prediction, run the experiment and explain the result.
 - [Time Trust](https://systemslibrarian.github.io/crypto-lab-time-trust/#challenge) Intermediate
 - [Time-Lock Puzzle](https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/#challenge) Advanced
 - [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/#challenge) Intermediate
+- [Verifiable Ballot](https://systemslibrarian.github.io/crypto-lab-verifiable-ballot/#challenge) Advanced
 - [Web of Trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/#challenge) Intermediate
 - [WebAuthn](https://systemslibrarian.github.io/crypto-lab-webauthn/#challenge) Intermediate
 

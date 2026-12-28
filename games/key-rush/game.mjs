@@ -89,7 +89,7 @@ function renderRecovery(){
   const list=document.createElement('ol');for(const t of e.terms){const li=document.createElement('li');li.dataset.term=t.id;li.textContent=`${NAMES[t.id]}: ${t.y} × ${t.weight} = ${t.contribution} (mod 17)`;list.append(li);}$('recovery-steps').append(list);
   const sum=document.createElement('p');sum.className='recovery-sum';sum.textContent=`(${e.terms.map(t=>t.contribution).join(' + ')}) mod 17 = ${e.value}. That is the recovered key.`;$('recovery-steps').append(sum);
  }else{
-  const p=document.createElement('p');p.textContent=`For each candidate, we construct a polynomial through (0, candidate) and all ${e.points.length} observed shares. Its degree is at most ${e.points.length}, below the threshold ${e.threshold}. Every candidate is compatible. Shamir’s uniformly random coefficients make the shares reveal no information about the secret.`;$('recovery-steps').append(p);
+  const p=document.createElement('p');p.textContent=`For each candidate, we construct a polynomial through (0, candidate)${e.points.length===0?'':e.points.length===1?' and the 1 observed share':` and all ${e.points.length} observed shares`}. Its degree is at most ${e.points.length}, below the threshold ${e.threshold}. Every candidate is compatible. Shamir’s uniformly random coefficients make the shares reveal no information about the secret.`;$('recovery-steps').append(p);
  }
 }
 function renderUI(){
@@ -117,7 +117,7 @@ function renderUI(){
  else if(state.phase==='paused'){$('overlay-kicker').textContent='Take a breath';$('overlay-title').textContent='Paused.';$('overlay-copy').textContent='Your bots and the hazards are frozen. Resume when you’re ready.';$('start').textContent='Keep going →';$('overlay-hint').textContent='P / Escape also resumes.';}
  else if(state.phase==='result'){
   const e=explanation(state);$('overlay-kicker').textContent=state.reason==='win'?'RUN COMPLETE':'RETRY IS FREE';$('overlay-title').textContent=e.title;
-  $('overlay-copy').textContent=state.reason==='win'?`${state.delivered.length} shares home recovered key ${state.recovered}. Try removing one share below to see why the threshold matters.`:state.reason==='breach'?`${state.copied.length} different stolen shares reconstructed key ${state.exposed}. Compare the scanners’ shares with Home below.`:`Only ${level.bots-state.offline.length} bots remained available. Your threshold needed ${state.threshold}. See why the shares at Home are insufficient below.`;$('overlay-hint').textContent='Rebuild the key below the arena.';$('start').textContent='Run again →';$('next').textContent=state.reason==='win'?'Why did it unlock? ↓':state.reason==='breach'?'How was it exposed? ↓':'Why was it lost? ↓';$('next-arena').textContent=state.level===2?'First arena →':'Next arena →';
+  $('overlay-copy').textContent=state.reason==='win'?`${state.delivered.length} shares home recovered key ${state.recovered}. Try removing one share below to see why the threshold matters.`:state.reason==='breach'?`${state.copied.length} different stolen shares reconstructed key ${state.exposed}. Compare the scanners’ shares with Home below.`:`Only ${level.bots-state.offline.length} bot${level.bots-state.offline.length===1?'':'s'} remained available. Your threshold needed ${state.threshold}. See why the shares at Home are insufficient below.`;$('overlay-hint').textContent='Rebuild the key below the arena.';$('start').textContent='Run again →';$('next').textContent=state.reason==='win'?'Why did it unlock? ↓':state.reason==='breach'?'How was it exposed? ↓':'Why was it lost? ↓';$('next-arena').textContent=state.level===2?'First arena →':'Next arena →';
  }
  if(state.dealt){
   $('share-table').innerHTML=state.dealt.shares.map(p=>`<tr><th scope="row">${NAMES[p.id]}</th><td data-point="${p.id}">(${p.x}, ${p.y})</td><td>${state.delivered.includes(p.id)?'Yes':'No'}</td><td>${state.copied.includes(p.id)?'Yes':'No'}</td><td>${state.offline.includes(p.id)?'Yes':'No'}</td></tr>`).join('');
@@ -195,7 +195,7 @@ window.addEventListener('blur',()=>{held=null;if(state.phase==='playing')pauseRu
 document.addEventListener('visibilitychange',()=>{if(document.hidden){held=null;if(state.phase==='playing')pauseRun();}});
 $('slow').addEventListener('change',()=>{saved.slow=$('slow').checked;save();});
 $('sound').addEventListener('click',()=>{saved.sound=!saved.sound;audioEpoch++;save();renderUI();sound();});
-$('clear').addEventListener('click',()=>{try{localStorage.removeItem(STORE);}catch{storageOK=false;}saved=cleanProgress(null);previous=null;ready(0);$('game-status').textContent='Arcade progress and preferences cleared.';});
+$('clear').addEventListener('click',()=>{try{localStorage.removeItem(STORE);}catch{storageOK=false;}saved=cleanProgress(null);ready(0);previous=null;$('game-status').textContent='Arcade progress and preferences cleared.';});
 $('lesson-title').tabIndex=-1;
 for(const party of ['home','scanners'])$('view-'+party).addEventListener('click',()=>{audience=party;removeOne=false;candidate=0;renderRecovery();});
 $('remove-share').addEventListener('click',()=>{removeOne=!removeOne;candidate=0;renderRecovery();});

@@ -5,6 +5,14 @@ const dirs={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]};
 const walk=(s,path)=>[...path].reduce((s,c)=>move(s,...dirs[c]),s);
 const deal0=()=>0;
 
+test('arena tips name no number, because the threshold is adjustable; counts of one read as singular',()=>{
+ for(const level of LEVELS)assert.doesNotMatch(level.tip,/\b(two|three|four|five|[2-5])\b/i,level.name);
+ let s=walk(start(create(0,2),deal0),'URRRR');assert.match(s.message,/1 distinct copy stolen; 2 expose/);
+ s=walk(start(create(0,3),deal0),'URRRRRRRRRRDURRRR');assert.match(s.message,/2 distinct copies stolen; 3 expose/);
+ s=start(create(1,2),deal0);for(let bot=0;bot<4;bot++)s=walk(s,'UURRRRDDR');
+ assert.equal(s.reason,'lost');assert.match(explanation(s).lesson,/only 1 bot remained/);
+});
+
 test('distinct deliveries really reconstruct a zero secret; no result before the threshold',()=>{
  let s=start(create(0,2),deal0);
  s=walk(s,'RRRRRRRRRR');assert.deepEqual(s.delivered,[0]);assert.equal(s.phase,'playing');assert.equal(s.recovered,null);

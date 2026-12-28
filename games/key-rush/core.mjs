@@ -3,7 +3,7 @@ export const STORE = 'crypto-lab-key-rush-v1';
 export const COLS = 11, ROWS = 7, EXIT = { x: 10, y: 3 };
 export const NAMES = ['Zip', 'Pip', 'Bop', 'Dot', 'Hex'];
 export const LEVELS = [
-  { name:'First run', bots:3, threshold:2, tip:'Cyan scanners COPY a share. The bot can still deliver it. Get two bots home before two distinct shares are copied.',
+  { name:'First run', bots:3, threshold:2, tip:'Cyan scanners COPY a share. The bot can still deliver it. Get enough bots home before too many distinct shares are copied.',
     walls:[[5,1],[5,5]], scanners:[{x:4,offset:0,period:2000,gap:3}], jammers:[] },
   { name:'Double trouble', bots:5, threshold:3, tip:'Pink traps knock a bot OFFLINE without copying its share. Dodge them, watch the scanners, and get enough bots home.',
     walls:[[6,0],[6,1],[6,5],[6,6]], scanners:[{x:3,offset:0,period:1900,gap:1},{x:7,offset:850,period:1900,gap:5}],
@@ -42,7 +42,7 @@ function collision(state) {
   if(state.phase!=='playing')return state;
   const h=hazards(state),name=NAMES[state.active];
   if(h.scanners.some(s=>s.active&&s.x===state.x&&s.gap!==state.y)&&!state.copied.includes(state.active)) {
-    state={...state,copied:[...state.copied,state.active],event:state.event+1,message:`${name} was scanned. ${state.copied.length+1} distinct copies stolen; ${state.threshold} expose the secret. This bot can still deliver.`};
+    state={...state,copied:[...state.copied,state.active],event:state.event+1,message:`${name} was scanned. ${state.copied.length+1} distinct cop${state.copied.length===0?'y':'ies'} stolen; ${state.threshold} expose the secret. This bot can still deliver.`};
     if(state.copied.length>=state.threshold) {
       const exposed=reconstruct(state.dealt.shares.filter(p=>state.copied.includes(p.id)),state.threshold);
       return end({...state,exposed},'breach',`The scanners collected ${state.copied.length} distinct shares and reconstructed secret ${exposed}.`);
@@ -89,7 +89,7 @@ export function explanation(state) {
   const possibilities=possibleSecrets(state.dealt.shares.filter(p=>state.copied.includes(p.id)),state.threshold).length;
   return {possibilities,title:state.reason==='win'?'Key delivered. Secret protected.':state.reason==='breach'?'Too many copies got out.':'Too few bots made it.',
     lesson:state.reason==='breach'?`Your threshold was ${state.threshold}. The scanners copied ${state.copied.length} different shares and actually reconstructed the secret. A higher threshold would require more stolen shares, but also more deliveries.`
-    :state.reason==='lost'?`You needed ${state.threshold} shares, but only ${count} bots remained available. A lower threshold can tolerate more missing shares, but fewer stolen shares would expose the secret.`
+    :state.reason==='lost'?`You needed ${state.threshold} shares, but only ${count} bot${count===1?'':'s'} remained available. A lower threshold can tolerate more missing shares, but fewer stolen shares would expose the secret.`
     :`${state.delivered.length} delivered shares reconstructed the secret. The scanners had ${state.copied.length}, below your threshold of ${state.threshold}; all ${possibilities} possible secret values still fit those stolen shares.`,
     connection:'This is Shamir secret sharing: a backup key can be split so some shares may be missing or stolen without losing recovery or revealing the key. Scanners copy a share; traps make it unavailable. Those are different problems.'};
 }

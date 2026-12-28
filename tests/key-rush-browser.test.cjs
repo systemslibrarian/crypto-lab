@@ -253,6 +253,10 @@ test('blocked/corrupt storage and absent secure randomness fail honestly and lea
       assert.equal(await page.locator('#sound').textContent(),'Sound off');
       await begin(page);await route(page,'RRRRRRRRRRRRRRRRRRRR');assert.equal(await attr(page,'reason'),'win');
       await page.locator('#clear').click();assert.equal(await page.locator('#levels .complete').count(),0);
+      // The cleared run is gone, so the next result has nothing to compare with.
+      await begin(page);await route(page,'RRRRRRRRRRRRRRRRRRRR');assert.equal(await attr(page,'reason'),'win');
+      assert.equal(await page.locator('#compare').isVisible(),false);
+      await page.locator('#clear').click();
       if(await page.evaluate(()=>{try{return !!localStorage;}catch{return false;}})){
         assert.equal(await page.evaluate(()=>localStorage.getItem('theme')),'dark');
         assert.equal(await page.evaluate(()=>localStorage.getItem('crypto-lab-secret-council-v1')),'retained');

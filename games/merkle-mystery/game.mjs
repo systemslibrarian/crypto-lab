@@ -86,7 +86,7 @@ function selectionSummary() {
   if (kind === 'inspect') $('selection-summary').textContent = `Parcel ${parcelIndex+1} of ${data.parcels.length} · ${verification ? 'Proof checked' : 'Awaiting verification'}`;
   else if (kind === 'trust') $('selection-summary').textContent = verification ? 'Proof checked · Choose a disposition' : 'Choose a reference seal above';
   else if (kind === 'pack') $('selection-summary').textContent = `${selected.size} / 3 proof pieces packed · Book ${data.mission.target+1} included`;
-  else if (kind === 'trace') $('selection-summary').textContent = `${selected.size} nodes marked on the trail`;
+  else if (kind === 'trace') $('selection-summary').textContent = `${selected.size} node${selected.size === 1 ? '' : 's'} marked on the trail`;
   else $('selection-summary').textContent = selected.size ? `Books selected: ${[...selected].map(id=>Number(id.split(':')[1])+1).sort((a,b)=>a-b).join(', ')}` : 'No books selected yet';
 }
 function renderParcel() {

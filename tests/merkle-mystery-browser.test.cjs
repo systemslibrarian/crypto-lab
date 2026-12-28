@@ -55,7 +55,8 @@ test('complete six chapters; independently check parcel verdicts, scores, persis
   try{
     await page.screenshot({path:'test-results/merkle-mystery/desktop.png',fullPage:true});
     await select(page,['0:2']);await submit(page);await closed(page);await submit(page);
-    await select(page,['0:5','1:2','2:1','3:0']);await submit(page);await closed(page);await submit(page);
+    await select(page,['0:5']);assert.equal(await page.locator('#selection-summary').innerText(),'1 node marked on the trail');
+    await select(page,['1:2','2:1','3:0']);assert.equal(await page.locator('#selection-summary').innerText(),'4 nodes marked on the trail');await submit(page);await closed(page);await submit(page);
     await select(page,['0:3','1:0','2:1']);await submit(page);await closed(page);
     assert.equal(await page.locator('#proof-steps li').count(),5);
     await submit(page);

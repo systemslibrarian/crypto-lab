@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — ATTACKS
 
-Generated 2026-12-28T06:35:08.424Z from 38 lab record(s).
+Generated 2026-12-28T21:25:03.834Z from 38 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -1932,7 +1932,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-nonce-guard/blob/HEA
 - **slug**: `crypto-lab-protocol-compose`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-protocol-compose
 - **live**: https://systemslibrarian.github.io/crypto-lab-protocol-compose/
-- **commit_sha**: `a2861660192ff6d010923809ee90dc2e9fa4fee7` (the commit these bytes were read from)
+- **commit_sha**: `7a3fc9cb750eb544f326d70d9f28766831535737` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: intermediate  ·  **--accent**: var(--focus)
 - **MISSING FIELDS**: verification
@@ -1985,6 +1985,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-nonce-guard/blob/HEA
 - `RFC 1951` — first seen src/main.ts:368 (1×)
 - `RFC 2104` — first seen README.md:79 (3×)
 - `RFC 4231` — first seen README.md:126 (1×)
+- `RFC 4253` — first seen src/main.ts:642 (1×)
 - `RFC 5246` — first seen README.md:89 (2×)
 - `RFC 7366` — first seen README.md:78 (8×)
 - `RFC 8032` — first seen src/signcrypt-panel.ts:22 (2×)
@@ -1993,6 +1994,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-nonce-guard/blob/HEA
 - `RFC 9846` — first seen README.md:90 (2×)
 - `rfc1951` — first seen src/main.ts:368 (1×)
 - `rfc2104` — first seen README.md:79 (1×)
+- `rfc4253` — first seen src/main.ts:642 (1×)
 - `rfc5246` — first seen README.md:89 (2×)
 - `rfc7366` — first seen README.md:78 (3×)
 - `rfc8032` — first seen src/signcrypt-panel.ts:23 (1×)
@@ -2489,9 +2491,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-nonce-lattice/blob/H
 - **slug**: `crypto-lab-jwt-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-jwt-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-jwt-forge/
-- **commit_sha**: `6265fbcb209e378af84c90b12f3843de50c8b699` (the commit these bytes were read from)
+- **commit_sha**: `180e64315281274e3c5ee0bb13bcd17c7d32e42d` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: ATTACKS | SIGNATURES  ·  **level**: beginner  ·  **--accent**: #e0a23b
+- **category**: ATTACKS | SIGNATURES  ·  **level**: intermediate  ·  **--accent**: #e0a23b
 - **MISSING FIELDS**: verification
 
 **Name (H1)**: JWT Forge  — _read from src/ui/app.ts_
@@ -2520,35 +2522,35 @@ Full README: https://github.com/systemslibrarian/crypto-lab-nonce-lattice/blob/H
 
 **Spec citations, exactly as written**:
 
-- `10.1007/3-540-68697-5_1` — first seen README.md:171 (2×)
-- `10.1007/978-3-031-51479-1_14` — first seen README.md:173 (2×)
-- `10.1109/SP63933.2026.00116` — first seen README.md:174 (2×)
-- `10.17487/RFC7515` — first seen README.md:168 (2×)
-- `10.17487/RFC7518` — first seen README.md:170 (2×)
-- `10.17487/RFC7519` — first seen README.md:169 (2×)
-- `10.17487/RFC8725` — first seen README.md:172 (2×)
-- `CRYPTO ’96` — first seen README.md:171 (2×)
-- `doi.org/10.1007/3-540-68697-5_1` — first seen README.md:171 (2×)
-- `doi.org/10.1007/978-3-031-51479-1_14` — first seen README.md:173 (2×)
-- `doi.org/10.1109/SP63933.2026.00116` — first seen README.md:112 (3×)
-- `doi.org/10.17487/RFC7515` — first seen README.md:168 (2×)
-- `doi.org/10.17487/RFC7518` — first seen README.md:170 (2×)
-- `doi.org/10.17487/RFC7519` — first seen README.md:169 (2×)
-- `doi.org/10.17487/RFC8725` — first seen README.md:172 (3×)
-- `draft-ietf-jose-deprecate-none-rsa15-08` — first seen README.md:67 (2×)
+- `10.1007/3-540-68697-5_1` — first seen README.md:172 (2×)
+- `10.1007/978-3-031-51479-1_14` — first seen README.md:174 (2×)
+- `10.1109/SP63933.2026.00116` — first seen README.md:175 (2×)
+- `10.17487/RFC7515` — first seen README.md:169 (2×)
+- `10.17487/RFC7518` — first seen README.md:171 (2×)
+- `10.17487/RFC7519` — first seen README.md:170 (2×)
+- `10.17487/RFC8725` — first seen README.md:173 (2×)
+- `CRYPTO ’96` — first seen README.md:172 (2×)
+- `doi.org/10.1007/3-540-68697-5_1` — first seen README.md:172 (2×)
+- `doi.org/10.1007/978-3-031-51479-1_14` — first seen README.md:174 (2×)
+- `doi.org/10.1109/SP63933.2026.00116` — first seen README.md:113 (3×)
+- `doi.org/10.17487/RFC7515` — first seen README.md:169 (2×)
+- `doi.org/10.17487/RFC7518` — first seen README.md:171 (2×)
+- `doi.org/10.17487/RFC7519` — first seen README.md:170 (2×)
+- `doi.org/10.17487/RFC8725` — first seen README.md:173 (3×)
+- `draft-ietf-jose-deprecate-none-rsa15-08` — first seen README.md:68 (2×)
 - `RFC 4648` — first seen src/jwt/base64url.ts:2 (1×)
 - `RFC 7515` — first seen README.md:8 (13×)
 - `RFC 7518` — first seen README.md:30 (4×)
 - `RFC 7519` — first seen README.md:9 (6×)
 - `RFC 7797` — first seen README.md:58 (2×)
 - `RFC 8725` — first seen README.md:12 (8×)
-- `RFC 9068` — first seen README.md:124 (1×)
+- `RFC 9068` — first seen README.md:125 (1×)
 - `rfc7515` — first seen README.md:8 (4×)
 - `rfc7518` — first seen README.md:30 (2×)
 - `rfc7519` — first seen README.md:9 (2×)
-- `rfc7797` — first seen README.md:58 (1×)
+- `rfc7797` — first seen README.md:58 (2×)
 - `rfc8725` — first seen README.md:12 (5×)
-- `rfc9068` — first seen README.md:124 (1×)
+- `rfc9068` — first seen README.md:125 (1×)
 
 **README — What Can Go Wrong**:
 
@@ -3007,7 +3009,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-nonce-lattice/blob/H
 - `scripts/challenge-mutations.mjs` (4514 bytes)
 - `scripts/check-challenge-mutations.mjs` (6707 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 17279 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 17356 bytes):
 
 ```markdown
 ## What It Is
@@ -3184,7 +3186,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lwe-hints/blob/HEAD/
 - **slug**: `crypto-lab-syndrome-drain`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-syndrome-drain
 - **live**: https://systemslibrarian.github.io/crypto-lab-syndrome-drain/
-- **commit_sha**: `2fe8c07545cd696036a88e520c4d7323cc2454a4` (the commit these bytes were read from)
+- **commit_sha**: `a04c3f3c9f113181b94296acc749bb338471e07d` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #58a6ff
 - **MISSING FIELDS**: claims, verification
@@ -3858,9 +3860,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-timing-sidechannel/b
 - **slug**: `crypto-lab-time-trust`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-time-trust
 - **live**: https://systemslibrarian.github.io/crypto-lab-time-trust/
-- **commit_sha**: `c529e01a0c493b9cfb498fb2c9623eb7ee8ec9f0` (the commit these bytes were read from)
+- **commit_sha**: `d53aa6b51233572dfaf4a2d0b19fa3da9e22a304` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: ATTACKS | PROTOCOLS  ·  **level**: beginner  ·  **--accent**: #0891b2
+- **category**: ATTACKS | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #0891b2
 - **MISSING FIELDS**: verification
 
 **Name (H1)**: Time Trust  — _read from index.html_
@@ -4116,7 +4118,7 @@ These are the failures the lab *demonstrates*, each against the real primitive:
 - `scripts/challenge-mutations.mjs` (1408 bytes)
 - `scripts/check-challenge-mutations.mjs` (7321 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 16060 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 16063 bytes):
 
 ```markdown
 **Clock-dependent security · RFC 5280 · RFC 7519 · RFC 6238**
@@ -5191,10 +5193,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-matsui-line/blob/HEA
 - **slug**: `crypto-lab-context-ward`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-context-ward
 - **live**: https://systemslibrarian.github.io/crypto-lab-context-ward/
-- **commit_sha**: `2ca848beaba81abac420e099f4b49d8e01d7c087` (the commit these bytes were read from)
+- **commit_sha**: `8b4a285cfdc771c60883d360ef0d91100a026850` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #d9a441
-- **MISSING FIELDS**: mutations
 
 **Name (H1)**: Context Ward  — _read from src/ui/app.ts_
 
@@ -5220,31 +5221,29 @@ Full README: https://github.com/systemslibrarian/crypto-lab-matsui-line/blob/HEA
 
 **Spec citations, exactly as written**:
 
-- `10.1109/tse.2026.3694876` — first seen README.md:280 (2×)
-- `10.1145/317087.317089` — first seen README.md:277 (2×)
-- `10.1145/3605764.3623985` — first seen README.md:278 (2×)
-- `10.17487/RFC2104` — first seen README.md:283 (2×)
-- `10.17487/RFC5869` — first seen README.md:282 (2×)
-- `10.17487/RFC8032` — first seen README.md:281 (2×)
-- `10.48550/arxiv.2405.20234` — first seen README.md:279 (2×)
-- `10.6028/NIST.FIPS.180-4` — first seen README.md:284 (2×)
-- `arXiv:2405.20234` — first seen README.md:279 (3×)
-- `arXiv:2506.02040` — first seen README.md:162 (3×)
-- `arXiv:2602.10481` — first seen README.md:156 (1×)
-- `doi.org/10.1109/tse.2026.3694876` — first seen README.md:280 (2×)
-- `doi.org/10.1145/317087.317089` — first seen README.md:277 (2×)
-- `doi.org/10.1145/3605764.3623985` — first seen README.md:278 (2×)
-- `doi.org/10.17487/RFC2104` — first seen README.md:283 (2×)
-- `doi.org/10.17487/RFC5869` — first seen README.md:282 (2×)
-- `doi.org/10.17487/RFC8032` — first seen README.md:281 (2×)
-- `doi.org/10.48550/arxiv.2405.20234` — first seen README.md:279 (2×)
-- `doi.org/10.6028/NIST.FIPS.180-4` — first seen README.md:284 (2×)
-- `FIPS 180-4` — first seen README.md:284 (2×)
-- `FIPS 186-5` — first seen vendor/noble-ed25519/index.js:4 (1×)
-- `RFC 2104` — first seen README.md:283 (2×)
-- `RFC 5869` — first seen README.md:282 (2×)
-- `RFC 8032` — first seen README.md:281 (17×)
-- `RFC8032` — first seen vendor/noble-ed25519/index.d.ts:111 (19×)
+- `10.1109/tse.2026.3694876` — first seen README.md:316 (2×)
+- `10.1145/317087.317089` — first seen README.md:313 (2×)
+- `10.1145/3605764.3623985` — first seen README.md:314 (2×)
+- `10.17487/RFC2104` — first seen README.md:319 (2×)
+- `10.17487/RFC5869` — first seen README.md:318 (2×)
+- `10.17487/RFC8032` — first seen README.md:317 (2×)
+- `10.48550/arxiv.2405.20234` — first seen README.md:315 (2×)
+- `10.6028/NIST.FIPS.180-4` — first seen README.md:320 (2×)
+- `arXiv:2405.20234` — first seen README.md:315 (3×)
+- `arXiv:2506.02040` — first seen README.md:166 (3×)
+- `arXiv:2602.10481` — first seen README.md:160 (1×)
+- `doi.org/10.1109/tse.2026.3694876` — first seen README.md:316 (2×)
+- `doi.org/10.1145/317087.317089` — first seen README.md:313 (3×)
+- `doi.org/10.1145/3605764.3623985` — first seen README.md:314 (3×)
+- `doi.org/10.17487/RFC2104` — first seen README.md:319 (2×)
+- `doi.org/10.17487/RFC5869` — first seen README.md:318 (2×)
+- `doi.org/10.17487/RFC8032` — first seen README.md:317 (2×)
+- `doi.org/10.48550/arxiv.2405.20234` — first seen README.md:315 (2×)
+- `doi.org/10.6028/NIST.FIPS.180-4` — first seen README.md:320 (2×)
+- `FIPS 180-4` — first seen README.md:320 (2×)
+- `RFC 2104` — first seen README.md:319 (2×)
+- `RFC 5869` — first seen README.md:318 (2×)
+- `RFC 8032` — first seen README.md:317 (2×)
 
 **README — What Can Go Wrong**:
 
@@ -5364,16 +5363,20 @@ patched:
     - :394 `toContainText` expected _no expected value_ _(none)_
     - :398 `toHaveCount` expected `6` _(literal)_
 
-**Mutation records**: _MISSING — no file matching /mutation/i_
+**Mutation records** (3 file(s)):
+
+- `mutation-evidence-challenge.json` (1927 bytes)
+- `scripts/challenge-mutations.mjs` (1499 bytes)
+- `scripts/check-challenge-mutations.mjs` (7353 bytes)
 
 **verification/ manifest** (4 file(s)):
 
-- `verification/CLAIMS.yaml` (21561 bytes)
+- `verification/CLAIMS.yaml` (21814 bytes)
 - `verification/HARNESS.md` (6505 bytes)
 - `verification/requirements.txt` (154 bytes)
 - `verification/verify.py` (23306 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 19565 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 22829 bytes):
 
 ```markdown
 **Context injection + cryptographic context provenance.**
@@ -5784,7 +5787,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-masked-core/blob/HEA
 - **slug**: `crypto-lab-hidden-bit`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hidden-bit
 - **live**: https://systemslibrarian.github.io/crypto-lab-hidden-bit/
-- **commit_sha**: `eedb40d2ceb52a93a8fb869641c5f14c09beab4d` (the commit these bytes were read from)
+- **commit_sha**: `06889b7e43880db5c1a7498f6bf4465591a86945` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #e4572e
 - **MISSING FIELDS**: verification
@@ -6193,7 +6196,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/HEAD
 - **live**: https://systemslibrarian.github.io/crypto-lab-ghost-commit/
 - **commit_sha**: `41b8949b7e2e651f246860076a15a8d2caf020f3` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: ATTACKS | HASHING & KDFS  ·  **level**: beginner  ·  **--accent**: #9085e9
+- **category**: ATTACKS | HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #9085e9
 - **MISSING FIELDS**: claims, verification
 
 **Name (H1)**: Ghost Commit  — _read from index.html_
@@ -7659,7 +7662,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-next-number/blob/HEA
 - **slug**: `crypto-lab-dvd-scramble`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dvd-scramble
 - **live**: https://systemslibrarian.github.io/crypto-lab-dvd-scramble/
-- **commit_sha**: `7f84b3b3789f1afb30c07b3aed2f8f7965be07ba` (the commit these bytes were read from)
+- **commit_sha**: `beb20b21d2cf81240b366ed3e4d7d9b163defcb7` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #ffce75
 - **MISSING FIELDS**: verification
@@ -7750,7 +7753,7 @@ Three known bytes leave 65,536 candidates. With more known bytes, the generator�
 - `scripts/mutations.json` (4011 bytes)
 - `scripts/mutations.mjs` (3434 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 14881 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 14895 bytes):
 
 ```markdown
 ## What It Is

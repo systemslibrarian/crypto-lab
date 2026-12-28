@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — ZERO-KNOWLEDGE
 
-Generated 2026-12-28T06:35:08.424Z from 8 lab record(s).
+Generated 2026-12-28T21:25:03.834Z from 8 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -11,7 +11,7 @@ Every finding must cite **commit_sha + lab slug + field**. A field printed as
 - **slug**: `crypto-lab-zk-proof-lab`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-zk-proof-lab
 - **live**: https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/
-- **commit_sha**: `df837370876bf35e0e1e891ad4b06f8895e10c2d` (the commit these bytes were read from)
+- **commit_sha**: `f427bba4993ecd0a4da46d9d4051ca6cd32e9060` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: var(--acc2)
 - **MISSING FIELDS**: verification
@@ -2381,10 +2381,10 @@ Full README: https://github.com/systemslibrarian/crypto-lab-polynomial-forge/blo
 - **slug**: `crypto-lab-verifiable-ballot`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-verifiable-ballot
 - **live**: https://systemslibrarian.github.io/crypto-lab-verifiable-ballot/
-- **commit_sha**: `9acf6097ea7c894ebceeccc9e7254dcf5edb984e` (the commit these bytes were read from)
+- **commit_sha**: `ff8cd07f103264a2d38c17544885a3619a65cc9f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ZERO-KNOWLEDGE | HOMOMORPHIC  ·  **level**: advanced  ·  **--accent**: #e881f8
-- **MISSING FIELDS**: mutations, verification
+- **MISSING FIELDS**: verification
 
 **Name (H1)**: Verifiable Ballot  — _read from index.html_
 
@@ -2410,34 +2410,34 @@ Full README: https://github.com/systemslibrarian/crypto-lab-polynomial-forge/blo
 
 **Spec citations, exactly as written**:
 
-- `10.1007/3-540-48071-4_7` — first seen README.md:132 (2×)
-- `10.1007/3-540-48658-5_19` — first seen README.md:133 (2×)
-- `10.1007/3-540-69053-0_9` — first seen README.md:134 (2×)
-- `10.1007/978-3-642-34961-4_38` — first seen README.md:137 (2×)
-- `10.1109/msp.2015.54` — first seen README.md:135 (2×)
-- `10.1109/SP.2012.32` — first seen README.md:136 (2×)
-- `10.1109/TIT.1985.1057074` — first seen README.md:130 (2×)
-- `10.6028/NIST.FIPS.180-4` — first seen README.md:131 (2×)
-- `ASIACRYPT 2012` — first seen README.md:57 (5×)
-- `CRYPTO ’92` — first seen README.md:132 (2×)
-- `CRYPTO ’94` — first seen README.md:133 (2×)
-- `CRYPTO 1994` — first seen README.md:115 (2×)
-- `doi.org/10.1007/3-540-48071-4_7` — first seen README.md:132 (2×)
-- `doi.org/10.1007/3-540-48658-5_19` — first seen README.md:115 (3×)
-- `doi.org/10.1007/3-540-69053-0_9` — first seen README.md:134 (2×)
-- `doi.org/10.1007/978-3-642-34961-4_38` — first seen README.md:114 (3×)
-- `doi.org/10.1007/978-3-662-53357-4_12` — first seen README.md:117 (1×)
-- `doi.org/10.1109/csf.2011.27` — first seen README.md:116 (1×)
-- `doi.org/10.1109/msp.2015.54` — first seen README.md:135 (2×)
-- `doi.org/10.1109/SP.2012.32` — first seen README.md:136 (2×)
-- `doi.org/10.1109/TIT.1985.1057074` — first seen README.md:130 (2×)
-- `doi.org/10.6028/NIST.FIPS.180-4` — first seen README.md:131 (2×)
-- `ePrint 2012/116` — first seen README.md:113 (1×)
-- `eprint.iacr.org/2012/116` — first seen README.md:113 (1×)
-- `EUROCRYPT ’97` — first seen README.md:134 (2×)
-- `FIPS 180-4` — first seen README.md:131 (2×)
+- `10.1007/3-540-48071-4_7` — first seen README.md:169 (2×)
+- `10.1007/3-540-48658-5_19` — first seen README.md:170 (2×)
+- `10.1007/3-540-69053-0_9` — first seen README.md:171 (2×)
+- `10.1007/978-3-642-34961-4_38` — first seen README.md:174 (2×)
+- `10.1109/msp.2015.54` — first seen README.md:172 (2×)
+- `10.1109/SP.2012.32` — first seen README.md:173 (2×)
+- `10.1109/TIT.1985.1057074` — first seen README.md:167 (2×)
+- `10.6028/NIST.FIPS.180-4` — first seen README.md:168 (2×)
+- `ASIACRYPT 2012` — first seen README.md:84 (5×)
+- `CRYPTO ’92` — first seen README.md:169 (2×)
+- `CRYPTO ’94` — first seen README.md:170 (2×)
+- `CRYPTO 1994` — first seen README.md:152 (1×)
+- `doi.org/10.1007/3-540-48071-4_7` — first seen README.md:169 (2×)
+- `doi.org/10.1007/3-540-48658-5_19` — first seen README.md:152 (3×)
+- `doi.org/10.1007/3-540-69053-0_9` — first seen README.md:171 (2×)
+- `doi.org/10.1007/978-3-642-34961-4_38` — first seen README.md:151 (3×)
+- `doi.org/10.1007/978-3-662-53357-4_12` — first seen README.md:154 (1×)
+- `doi.org/10.1109/csf.2011.27` — first seen README.md:153 (1×)
+- `doi.org/10.1109/msp.2015.54` — first seen README.md:172 (3×)
+- `doi.org/10.1109/SP.2012.32` — first seen README.md:173 (3×)
+- `doi.org/10.1109/TIT.1985.1057074` — first seen README.md:167 (2×)
+- `doi.org/10.6028/NIST.FIPS.180-4` — first seen README.md:168 (2×)
+- `ePrint 2012/116` — first seen README.md:150 (1×)
+- `eprint.iacr.org/2012/116` — first seen README.md:150 (1×)
+- `EUROCRYPT ’97` — first seen README.md:171 (2×)
+- `FIPS 180-4` — first seen README.md:168 (2×)
 - `RFC 5114` — first seen README.md:15 (6×)
-- `rfc5114` — first seen README.md:118 (2×)
+- `rfc5114` — first seen README.md:155 (3×)
 
 **README — What Can Go Wrong**:
 
@@ -2512,9 +2512,13 @@ Voters can check that their ballot was counted, and anyone can check the tally, 
     - :186 `toHaveText` expected `'2'` _(literal)_
     - :187 `toEqual` expected `['true', 'true', 'true', 'true', 'false']` _(expression)_
 
-**Mutation records**: _MISSING — no file matching /mutation/i_
+**Mutation records** (3 file(s)):
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 16082 bytes):
+- `mutation-evidence-challenge.json` (2305 bytes)
+- `scripts/challenge-mutations.mjs` (1999 bytes)
+- `scripts/check-challenge-mutations.mjs` (7353 bytes)
+
+**README, first section** (full text in `labs.jsonl`, field `readme`; 20825 bytes):
 
 ```markdown
 **Homomorphic tally · disjunctive Chaum–Pedersen · Benaloh challenge**

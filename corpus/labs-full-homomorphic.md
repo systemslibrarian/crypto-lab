@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — HOMOMORPHIC
 
-Generated 2026-12-28T06:35:08.424Z from 4 lab record(s).
+Generated 2026-12-28T21:25:03.834Z from 4 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -395,7 +395,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ckks-lab/blob/HEAD/R
 - **slug**: `crypto-lab-fhe-arena`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-fhe-arena
 - **live**: https://systemslibrarian.github.io/crypto-lab-fhe-arena/
-- **commit_sha**: `f5c04f4120291f0761c673ca548fce7788c312c5` (the commit these bytes were read from)
+- **commit_sha**: `26e4f849c0b5d0c06fbc9220b217fda4deb01cbf` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HOMOMORPHIC  ·  **level**: advanced  ·  **--accent**: var(--green)
 - **MISSING FIELDS**: verification

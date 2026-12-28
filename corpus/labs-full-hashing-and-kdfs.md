@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — HASHING & KDFS
 
-Generated 2026-12-28T06:35:08.424Z from 17 lab record(s).
+Generated 2026-12-28T21:25:03.834Z from 18 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -929,7 +929,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-mac-race/blob/HEAD/R
 - **live**: https://systemslibrarian.github.io/crypto-lab-kdf-chain/
 - **commit_sha**: `436293df261af67fc82002b33f85eeea9e74f1dc` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: HASHING & KDFS  ·  **level**: beginner  ·  **--accent**: #58a6ff
+- **category**: HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #58a6ff
 - **MISSING FIELDS**: mutations, verification
 
 **Name (H1)**: KDF Chain  — _read from src/ui.ts_
@@ -1676,9 +1676,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hash-zoo/blob/HEAD/R
 - **slug**: `crypto-lab-world-hashes`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-world-hashes
 - **live**: https://systemslibrarian.github.io/crypto-lab-world-hashes/
-- **commit_sha**: `0033d7f189bb969d867c66fd11263e8988df5aa3` (the commit these bytes were read from)
+- **commit_sha**: `7e66b2f6bc88db626563f42e09089b909a3cfc4b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: HASHING & KDFS  ·  **level**: beginner  ·  **--accent**: #6ecfff
+- **category**: HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #6ecfff
 - **MISSING FIELDS**: verification
 
 **Name (H1)**: World Hashes  — _read from src/main.ts_
@@ -1855,7 +1855,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hash-zoo/blob/HEAD/R
 - `scripts/challenge-mutations.mjs` (9361 bytes)
 - `scripts/check-challenge-mutations.mjs` (7161 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 30802 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 30806 bytes):
 
 ```markdown
 ## What It Is
@@ -1878,9 +1878,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-world-hashes/blob/HE
 - **slug**: `crypto-lab-kdf-arena`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-kdf-arena
 - **live**: https://systemslibrarian.github.io/crypto-lab-kdf-arena/
-- **commit_sha**: `4698f663e6e0c33ff8729ebd3a051527c651bb46` (the commit these bytes were read from)
+- **commit_sha**: `3314ccfa6bf7638c929c1cd35bd08fa5ac21ff49` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: HASHING & KDFS  ·  **level**: beginner  ·  **--accent**: #aa3bff
+- **category**: HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #aa3bff
 - **MISSING FIELDS**: verification
 
 **Name (H1)**: KDF Arena  — _read from src/main.ts_
@@ -2134,7 +2134,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-world-hashes/blob/HE
 - `scripts/challenge-mutations.mjs` (1329 bytes)
 - `scripts/check-challenge-mutations.mjs` (7353 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 24059 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 24063 bytes):
 
 ```markdown
 ## What It Is
@@ -2382,9 +2382,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-poly1305-mac/blob/HE
 - **slug**: `crypto-lab-merkle-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-merkle-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-merkle-vault/
-- **commit_sha**: `57d4c3b51b86464c0d22ee36ee97f9e416189ed7` (the commit these bytes were read from)
+- **commit_sha**: `41367cdd0793bab72f3330bc8077bbe5dae4e91a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: HASHING & KDFS  ·  **level**: beginner  ·  **--accent**: #c99b45
+- **category**: HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #c99b45
 - **MISSING FIELDS**: claims, verification
 
 **Name (H1)**: Merkle Vault  — _read from src/main.ts_
@@ -2452,7 +2452,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-poly1305-mac/blob/HE
 - `scripts/challenge-mutations.mjs` (9013 bytes)
 - `scripts/check-challenge-mutations.mjs` (6707 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 20780 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 20784 bytes):
 
 ```markdown
 [![crypto-lab portfolio](https://img.shields.io/badge/crypto--lab-portfolio-blue?style=flat-square)](https://systemslibrarian.github.io/crypto-lab/)
@@ -2468,9 +2468,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-merkle-vault/blob/HE
 - **slug**: `crypto-lab-bcrypt-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-bcrypt-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/
-- **commit_sha**: `79c29e0fcf43475011d133123fd149c43ca3eac7` (the commit these bytes were read from)
+- **commit_sha**: `61d38bcc9407912cfb2bff94b3aa68de345aba7f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: HASHING & KDFS  ·  **level**: beginner  ·  **--accent**: var(--color-primary)
+- **category**: HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: var(--color-primary)
 - **MISSING FIELDS**: verification
 
 **Name (H1)**: bcrypt Forge  — _read from index.html_
@@ -3000,7 +3000,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-bitcoin-wallet/blob/
 - **live**: https://systemslibrarian.github.io/crypto-lab-collision-vault/
 - **commit_sha**: `e6923c4b149197db6c486d20cca6a64162881a03` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: HASHING & KDFS | ATTACKS  ·  **level**: beginner  ·  **--accent**: #d6455d
+- **category**: HASHING & KDFS | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #d6455d
 - **MISSING FIELDS**: claims, mutations, verification
 
 **Name (H1)**: Collision Vault  — _read from demos/collision-vault/src/main.ts_
@@ -4323,5 +4323,129 @@ An interactive, browser-only lab for LtHash, the lattice-based set hash you can 
 ```
 
 Full README: https://github.com/systemslibrarian/crypto-lab-lthash/blob/HEAD/README.md
+
+---
+
+## How Strong Is a Password
+
+- **slug**: `crypto-lab-password-strength`
+- **repo**: https://github.com/systemslibrarian/crypto-lab-password-strength
+- **live**: https://systemslibrarian.github.io/crypto-lab-password-strength/
+- **commit_sha**: `6798f23c9af405a192f2840f04dd55a2e2122628` (the commit these bytes were read from)
+- **read_from**: working tree (clean)
+- **category**: HASHING & KDFS | RANDOMNESS  ·  **level**: beginner  ·  **--accent**: #9f88ff
+- **MISSING FIELDS**: name, subtitle, description, why_it_matters, verification
+
+**Name (H1)**: _MISSING_
+
+**Subtitle**: _MISSING_
+
+**Description**: _MISSING_
+
+**Why it matters**: _MISSING_
+
+**Card copy**: Watch the page guess a PIN and a clever-looking password by really trying them in order. Then let dice pick your words, and see why it won’t search that one. There is nowhere to type your own.
+
+**Chips**: Guessing Cost · Dice Passphrases · EFF Word List · No Password Box
+
+**Implements**: SHA-256 `src/words/lists.ts:16`
+
+**Attacks shown**: Brute force `src/guess/recipe.ts:53`
+
+**References**: bcrypt
+
+**Standards body**: NIST
+
+**Implementation**: TypeScript search over an exact recipe; crypto.getRandomValues with rejection sampling; WebCrypto SHA-256 only to check the vendored word list
+
+**Spec citations, exactly as written**:
+
+- `10.1007/978-3-642-34638-5_1` — first seen README.md:116 (2×)
+- `10.1109/SP.2012.38` — first seen README.md:113 (2×)
+- `10.1109/SP.2012.49` — first seen README.md:112 (2×)
+- `10.1145/2335356.2335366` — first seen README.md:117 (2×)
+- `10.1145/3243734.3243769` — first seen README.md:114 (2×)
+- `10.6028/NIST.SP.800-63B-4` — first seen README.md:118 (2×)
+- `doi.org/10.1007/978-3-642-34638-5_1` — first seen README.md:116 (2×)
+- `doi.org/10.1109/SP.2012.38` — first seen README.md:113 (2×)
+- `doi.org/10.1109/SP.2012.49` — first seen README.md:112 (2×)
+- `doi.org/10.1145/2335356.2335366` — first seen README.md:117 (2×)
+- `doi.org/10.1145/3243734.3243769` — first seen README.md:114 (2×)
+- `doi.org/10.6028/NIST.SP.800-63B-4` — first seen README.md:118 (2×)
+- `NIST SP 800-63B` — first seen README.md:3 (5×)
+- `sp800-63b` — first seen src/main.ts:311 (1×)
+
+**README — What Can Go Wrong**:
+
+```text
+- **Choosing the words yourself.** The Step 3 count holds only when the dice choose every word.
+- **Real attackers do better than counting up.** They use longer lists and try likely passwords first. This page tries them in
+  order, so real life is worse than Steps 1 and 2 suggest.
+- **Reading the speeds as measurements.** They are round numbers for comparing. Real speeds depend on how a site stores
+  passwords and whether it limits tries.
+- **Using a strong password twice.** One leak then opens both accounts.
+- **A biased random choice.** Taking a random number modulo 6 favours some faces very slightly. The lab throws the uneven
+  values away, and a test feeds it one to prove it.
+```
+
+**Claims tested** (e2e/claims.spec.ts, 10 test(s)):
+
+- `(assertions outside a test block)` — e2e/claims.spec.ts:11
+    - :11 `toHaveAttribute` expected `'data-ready', 'yes'` _(expression)_
+- `the PIN stays hidden until it is found, and the guess number is the PIN plus one` — e2e/claims.spec.ts:16
+    - :20 `toHaveText` expected `'Your PIN: • • • •'` _(literal)_
+    - :21 `toContainText` expected `': ${digits.join('')}'` _(expression)_
+    - :24 `expect` expected _no expected value_ _(none)_
+    - :25 `toBe` expected `Number(digits.join('')) + 1` _(expression)_
+- `three random passwords are each found, and the page reports the one it made` — e2e/claims.spec.ts:29
+    - :33 `toMatch` expected `/^[A-Z][a-z]+\d[!@#$%&*?+=]$/` _(regex)_
+    - :36 `expect` expected _no expected value_ _(none)_
+    - :37 `expect` expected _no expected value_ _(none)_
+- `the running count really counts up while the search runs` — e2e/claims.spec.ts:41
+    - :47 `expect` expected _no expected value_ _(none)_
+    - :50 `expect` expected _no expected value_ _(none)_
+    - :52 `toEqual` expected `[...seen].sort((a, b) => a - b)` _(expression)_
+    - :53 `toHaveCount` expected `1, { timeout: 20_000 }` _(expression)_
+    - :54 `toBeHidden` expected _no expected value_ _(none)_
+- `negative claim: the complicated-looking password is found, and the page says it is only ten times a PIN` — e2e/claims.spec.ts:58
+    - :61 `toHaveAttribute` expected `'data-result', 'alarm'` _(expression)_
+    - :62 `toContainText` expected `'It is only ten times harder.'` _(literal)_
+    - :64 `toBe` expected `10n * (await value('count-pin'))` _(expression)_
+    - :65 `toBe` expected `true` _(expression)_
+    - :66 `toBe` expected `true` _(expression)_
+- `Step 3 never offers to search, and says why` — e2e/claims.spec.ts:69
+    - :71 `toHaveText` expected `['Add a word', 'Start again']` _(expression)_
+    - :72 `toContainText` expected `'This page won’t search these.'` _(literal)_
+    - :73 `toContainText` expected `/strong!|very strong|unbreakable/i` _(regex)_
+- `no input exists: there is nowhere to type a password` — e2e/claims.spec.ts:76
+    - :78 `toHaveCount` expected `0` _(literal)_
+- `fail closed: a damaged word list switches the dice off and says so` — e2e/claims.spec.ts:82
+    - :88 `toContainText` expected `'the dice are switched off'` _(literal)_
+    - :89 `toBeDisabled` expected _no expected value_ _(none)_
+    - :90 `toBeEnabled` expected _no expected value_ _(none)_
+- `fail closed: with no random source every generating button is off and the page says so` — e2e/claims.spec.ts:93
+    - :96 `toContainText` expected `'can’t make fair random choices'` _(literal)_
+    - :97 `toBeDisabled` expected _no expected value_ _(none)_
+- `no request after load, and nothing is stored` — e2e/claims.spec.ts:100
+    - :105 `toEqual` expected `[]` _(expression)_
+    - :106 `toEqual` expected `['theme']` _(expression)_
+
+**Mutation records** (2 file(s)):
+
+- `e2e/verdict-mutations.json` (7430 bytes)
+- `mutations/unit-mutations.json` (1679 bytes)
+
+**README, first section** (full text in `labs.jsonl`, field `readme`; 10352 bytes):
+
+```markdown
+**Guessing cost · dice passphrases · NIST SP 800-63B-4.** The page finds two passwords by really searching for them, then
+rolls one there are too many of to search.
+
+**Live demo:** https://systemslibrarian.github.io/crypto-lab-password-strength/
+
+---
+```
+
+Full README: https://github.com/systemslibrarian/crypto-lab-password-strength/blob/HEAD/README.md
 
 ---

@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — PROTOCOLS
 
-Generated 2026-12-28T06:35:08.424Z from 32 lab record(s).
+Generated 2026-12-28T21:25:03.834Z from 33 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -1947,10 +1947,10 @@ Full README: https://github.com/systemslibrarian/crypto-lab-gg20-wallet/blob/HEA
 - **slug**: `crypto-lab-commit-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-commit-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-commit-gate/
-- **commit_sha**: `43813cd29b92cbe8c34f11228f6f52e95037d24e` (the commit these bytes were read from)
+- **commit_sha**: `96c74addf985beb94146ce650897a8218ca9bd81` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: PROTOCOLS | ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: MISSING
-- **MISSING FIELDS**: accent, verification
+- **category**: PROTOCOLS | ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: var(--brand)
+- **MISSING FIELDS**: verification
 
 **Name (H1)**: Commitment Schemes  — _read from src/main.ts_
 
@@ -1978,30 +1978,30 @@ Full README: https://github.com/systemslibrarian/crypto-lab-gg20-wallet/blob/HEA
 
 **Spec citations, exactly as written**:
 
-- `10.1007/3-540-46766-1_9` — first seen README.md:77 (2×)
-- `10.1007/978-3-030-17138-4_8` — first seen README.md:53 (1×)
-- `10.1007/978-3-319-65127-9_22` — first seen README.md:53 (1×)
-- `10.1109/sp40000.2020.00031` — first seen README.md:84 (2×)
-- `10.1145/1008908.1008911` — first seen README.md:80 (2×)
-- `10.1145/12130.12168` — first seen README.md:81 (2×)
-- `10.1145/191177.191231` — first seen README.md:79 (2×)
-- `10.17487/RFC9380` — first seen README.md:83 (2×)
-- `10.6028/NIST.FIPS.180-4` — first seen README.md:78 (2×)
-- `10.6028/NIST.SP.800-186` — first seen README.md:82 (2×)
-- `arXiv:1705.05897` — first seen README.md:53 (1×)
-- `CRYPTO ’91` — first seen README.md:77 (2×)
-- `doi.org/10.1007/3-540-46766-1_9` — first seen README.md:77 (2×)
-- `doi.org/10.1007/978-3-030-17138-4_8` — first seen README.md:53 (1×)
-- `doi.org/10.1007/978-3-319-65127-9_22` — first seen README.md:53 (1×)
-- `doi.org/10.1109/sp40000.2020.00031` — first seen README.md:84 (2×)
-- `doi.org/10.1145/1008908.1008911` — first seen README.md:80 (2×)
-- `doi.org/10.1145/12130.12168` — first seen README.md:81 (2×)
-- `doi.org/10.1145/191177.191231` — first seen README.md:79 (2×)
-- `doi.org/10.17487/RFC9380` — first seen README.md:83 (2×)
-- `doi.org/10.6028/NIST.FIPS.180-4` — first seen README.md:78 (2×)
-- `doi.org/10.6028/NIST.SP.800-186` — first seen README.md:82 (2×)
-- `FIPS 180-4` — first seen README.md:78 (2×)
-- `NIST SP 800-186` — first seen README.md:82 (2×)
+- `10.1007/3-540-46766-1_9` — first seen README.md:93 (2×)
+- `10.1007/978-3-030-17138-4_8` — first seen README.md:69 (1×)
+- `10.1007/978-3-319-65127-9_22` — first seen README.md:69 (1×)
+- `10.1109/sp40000.2020.00031` — first seen README.md:100 (2×)
+- `10.1145/1008908.1008911` — first seen README.md:96 (2×)
+- `10.1145/12130.12168` — first seen README.md:97 (2×)
+- `10.1145/191177.191231` — first seen README.md:95 (2×)
+- `10.17487/RFC9380` — first seen README.md:99 (2×)
+- `10.6028/NIST.FIPS.180-4` — first seen README.md:94 (2×)
+- `10.6028/NIST.SP.800-186` — first seen README.md:98 (2×)
+- `arXiv:1705.05897` — first seen README.md:69 (1×)
+- `CRYPTO ’91` — first seen README.md:93 (2×)
+- `doi.org/10.1007/3-540-46766-1_9` — first seen README.md:93 (2×)
+- `doi.org/10.1007/978-3-030-17138-4_8` — first seen README.md:69 (1×)
+- `doi.org/10.1007/978-3-319-65127-9_22` — first seen README.md:69 (1×)
+- `doi.org/10.1109/sp40000.2020.00031` — first seen README.md:100 (2×)
+- `doi.org/10.1145/1008908.1008911` — first seen README.md:96 (2×)
+- `doi.org/10.1145/12130.12168` — first seen README.md:97 (2×)
+- `doi.org/10.1145/191177.191231` — first seen README.md:95 (2×)
+- `doi.org/10.17487/RFC9380` — first seen README.md:99 (2×)
+- `doi.org/10.6028/NIST.FIPS.180-4` — first seen README.md:94 (2×)
+- `doi.org/10.6028/NIST.SP.800-186` — first seen README.md:98 (2×)
+- `FIPS 180-4` — first seen README.md:94 (2×)
+- `NIST SP 800-186` — first seen README.md:98 (2×)
 - `RFC 9380` — first seen README.md:27 (8×)
 - `rfc9380` — first seen README.md:27 (3×)
 
@@ -2218,9 +2218,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-gg20-wallet/blob/HEA
 
 **Mutation records** (1 file(s)):
 
-- `docs/evidence/student-challenge-mutations.json` (23659 bytes)
+- `docs/evidence/student-challenge-mutations.json` (31440 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 13136 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 13989 bytes):
 
 ```markdown
 ## What It Is
@@ -2818,7 +2818,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-kerberos/blob/HEAD/R
 - **slug**: `crypto-lab-mls-group`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-mls-group
 - **live**: https://systemslibrarian.github.io/crypto-lab-mls-group/
-- **commit_sha**: `d6fda5ff9a336f9e9991d19f1fd0ef786b4e285f` (the commit these bytes were read from)
+- **commit_sha**: `ac107c69f8c881c0ac692ac1b93c2ed029bbb2a2` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: #4ec6b6
 - **MISSING FIELDS**: verification
@@ -3067,9 +3067,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-mls-group/blob/HEAD/
 - **slug**: `crypto-lab-webauthn`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-webauthn
 - **live**: https://systemslibrarian.github.io/crypto-lab-webauthn/
-- **commit_sha**: `0bdd2ac0661a92f4946512fce3035c90d2950e29` (the commit these bytes were read from)
+- **commit_sha**: `45f709fb91eb758310100fcc645eca1792c24966` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: PROTOCOLS | KEY EXCHANGE  ·  **level**: beginner  ·  **--accent**: #b58cff
+- **category**: PROTOCOLS | KEY EXCHANGE  ·  **level**: intermediate  ·  **--accent**: #b58cff
 - **MISSING FIELDS**: verification
 
 **Name (H1)**: WebAuthn  — _read from src/ui.ts_
@@ -3157,7 +3157,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-mls-group/blob/HEAD/
 - `scripts/challenge-mutations.mjs` (1679 bytes)
 - `scripts/check-challenge-mutations.mjs` (7353 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 19802 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 19865 bytes):
 
 ```markdown
 ## What It Is
@@ -3178,7 +3178,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-webauthn/blob/HEAD/R
 - **live**: https://systemslibrarian.github.io/crypto-lab-blind-hello/
 - **commit_sha**: `b97dfe7ce55f58f726870e894c8211ddee4fc4a4` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: PROTOCOLS | PRIVACY  ·  **level**: beginner  ·  **--accent**: #4338CA
+- **category**: PROTOCOLS | PRIVACY  ·  **level**: intermediate  ·  **--accent**: #4338CA
 - **MISSING FIELDS**: mutations, verification
 
 **Name (H1)**: Blind Hello  — _read from index.html_
@@ -3290,7 +3290,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-blind-hello/blob/HEA
 - **slug**: `crypto-lab-key-mirror`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-key-mirror
 - **live**: https://systemslibrarian.github.io/crypto-lab-key-mirror/
-- **commit_sha**: `54cf800e46146a7c897e8799a995213f201d1348` (the commit these bytes were read from)
+- **commit_sha**: `9f231fc3898e7fc596bf55c0510a702b83e75ae2` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #0F766E
 - **MISSING FIELDS**: verification
@@ -3648,10 +3648,10 @@ Full README: https://github.com/systemslibrarian/crypto-lab-spdz-forge/blob/HEAD
 - **slug**: `crypto-lab-ablation-wire`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ablation-wire
 - **live**: https://systemslibrarian.github.io/crypto-lab-ablation-wire/
-- **commit_sha**: `3fcdd302cfbdd369954dcd03d3324650d905151c` (the commit these bytes were read from)
+- **commit_sha**: `41a99c2fbe3ad07015c31a6469afc48e5c94884b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | ATTACKS | POST-QUANTUM  ·  **level**: intermediate  ·  **--accent**: #4c7bb8
-- **MISSING FIELDS**: claims, mutations, verification, limitations
+- **MISSING FIELDS**: claims, verification, limitations
 
 **Name (H1)**: Ablation Wire  — _read from web/index.html_
 
@@ -3677,35 +3677,39 @@ Full README: https://github.com/systemslibrarian/crypto-lab-spdz-forge/blob/HEAD
 
 **Spec citations, exactly as written**:
 
-- `10.1145/1180405.1180435` — first seen README.md:511 (2×)
-- `10.17487/RFC5869` — first seen README.md:509 (2×)
-- `10.17487/RFC7748` — first seen README.md:507 (2×)
-- `10.17487/RFC8032` — first seen README.md:508 (2×)
-- `10.17487/RFC8439` — first seen README.md:510 (2×)
-- `10.6028/NIST.FIPS.203` — first seen README.md:505 (2×)
-- `10.6028/NIST.FIPS.204` — first seen README.md:506 (2×)
-- `10.62056/a3qj89n4e` — first seen README.md:504 (2×)
-- `doi.org/10.1145/1180405.1180435` — first seen README.md:511 (2×)
-- `doi.org/10.17487/RFC5869` — first seen README.md:509 (2×)
-- `doi.org/10.17487/RFC7748` — first seen README.md:507 (2×)
-- `doi.org/10.17487/RFC8032` — first seen README.md:508 (2×)
-- `doi.org/10.17487/RFC8439` — first seen README.md:510 (2×)
-- `doi.org/10.6028/NIST.FIPS.203` — first seen README.md:505 (2×)
-- `doi.org/10.6028/NIST.FIPS.204` — first seen README.md:506 (2×)
-- `doi.org/10.62056/a3qj89n4e` — first seen README.md:504 (2×)
-- `FIPS 203` — first seen README.md:259 (4×)
-- `FIPS 204` — first seen README.md:179 (3×)
-- `RFC 5869` — first seen README.md:252 (3×)
-- `RFC 7748` — first seen README.md:253 (3×)
-- `RFC 8032` — first seen README.md:178 (4×)
-- `RFC 8439` — first seen README.md:257 (3×)
-- `RFC 9180` — first seen README.md:178 (1×)
+- `10.1145/1180405.1180435` — first seen README.md:550 (2×)
+- `10.17487/RFC5869` — first seen README.md:548 (2×)
+- `10.17487/RFC7748` — first seen README.md:546 (2×)
+- `10.17487/RFC8032` — first seen README.md:547 (2×)
+- `10.17487/RFC8439` — first seen README.md:549 (2×)
+- `10.6028/NIST.FIPS.203` — first seen README.md:544 (2×)
+- `10.6028/NIST.FIPS.204` — first seen README.md:545 (2×)
+- `10.62056/a3qj89n4e` — first seen README.md:543 (2×)
+- `doi.org/10.1145/1180405.1180435` — first seen README.md:550 (3×)
+- `doi.org/10.17487/RFC5869` — first seen README.md:548 (2×)
+- `doi.org/10.17487/RFC7748` — first seen README.md:546 (2×)
+- `doi.org/10.17487/RFC8032` — first seen README.md:547 (2×)
+- `doi.org/10.17487/RFC8439` — first seen README.md:549 (2×)
+- `doi.org/10.6028/NIST.FIPS.203` — first seen README.md:544 (2×)
+- `doi.org/10.6028/NIST.FIPS.204` — first seen README.md:545 (2×)
+- `doi.org/10.62056/a3qj89n4e` — first seen README.md:543 (3×)
+- `FIPS 203` — first seen README.md:297 (4×)
+- `FIPS 204` — first seen README.md:214 (3×)
+- `RFC 5869` — first seen README.md:290 (3×)
+- `RFC 7748` — first seen README.md:291 (3×)
+- `RFC 8032` — first seen README.md:213 (4×)
+- `RFC 8439` — first seen README.md:295 (3×)
+- `RFC 9180` — first seen README.md:213 (1×)
 
 **Claims tested**: _MISSING — no claims suite found_
 
-**Mutation records**: _MISSING — no file matching /mutation/i_
+**Mutation records** (3 file(s)):
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 33889 bytes):
+- `panel/mutation-evidence-challenge.json` (1896 bytes)
+- `panel/scripts/challenge-mutations.mjs` (1644 bytes)
+- `panel/scripts/check-challenge-mutations.mjs` (7353 bytes)
+
+**README, first section** (full text in `labs.jsonl`, field `readme`; 38052 bytes):
 
 ```markdown
 The codetalker stack — the 1942 Navajo code-talker stack rebuilt on modern
@@ -3727,7 +3731,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/H
 - **slug**: `crypto-lab-accumulator`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-accumulator
 - **live**: https://systemslibrarian.github.io/crypto-lab-accumulator/
-- **commit_sha**: `2ac504f97f468e43f82e11a7b61600db33d48393` (the commit these bytes were read from)
+- **commit_sha**: `c7bd9f9bd23b56d6285d5a0a91796cdbf06183ee` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | PRIVACY  ·  **level**: advanced  ·  **--accent**: #0ea5e9
 - **MISSING FIELDS**: claims, verification
@@ -3758,32 +3762,32 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/H
 
 **Spec citations, exactly as written**:
 
-- `10.1007/3-540-45539-6_1` — first seen README.md:282 (2×)
-- `10.1007/3-540-45708-9_5` — first seen README.md:280 (2×)
-- `10.1007/3-540-48285-7_24` — first seen README.md:278 (2×)
-- `10.1007/3-540-69053-0_33` — first seen README.md:279 (2×)
-- `10.1007/978-3-030-26948-7_20` — first seen README.md:284 (2×)
-- `10.1007/978-3-540-72738-5_17` — first seen README.md:281 (2×)
-- `10.1007/978-3-642-32009-5_37` — first seen README.md:283 (2×)
-- `10.17487/RFC6962` — first seen README.md:285 (2×)
+- `10.1007/3-540-45539-6_1` — first seen README.md:284 (2×)
+- `10.1007/3-540-45708-9_5` — first seen README.md:282 (2×)
+- `10.1007/3-540-48285-7_24` — first seen README.md:280 (2×)
+- `10.1007/3-540-69053-0_33` — first seen README.md:281 (2×)
+- `10.1007/978-3-030-26948-7_20` — first seen README.md:286 (2×)
+- `10.1007/978-3-540-72738-5_17` — first seen README.md:283 (2×)
+- `10.1007/978-3-642-32009-5_37` — first seen README.md:285 (2×)
+- `10.17487/RFC6962` — first seen README.md:287 (2×)
 - `CRYPTO 2002` — first seen README.md:20 (4×)
-- `CRYPTO 2012` — first seen README.md:283 (2×)
-- `CRYPTO 2019` — first seen README.md:174 (4×)
-- `doi.org/10.1007/3-540-45539-6_1` — first seen README.md:282 (2×)
-- `doi.org/10.1007/3-540-45708-9_5` — first seen README.md:280 (2×)
-- `doi.org/10.1007/3-540-48285-7_24` — first seen README.md:278 (2×)
-- `doi.org/10.1007/3-540-69053-0_33` — first seen README.md:279 (3×)
-- `doi.org/10.1007/978-3-030-26948-7_20` — first seen README.md:284 (2×)
-- `doi.org/10.1007/978-3-540-72738-5_17` — first seen README.md:281 (3×)
-- `doi.org/10.1007/978-3-642-32009-5_37` — first seen README.md:283 (2×)
-- `doi.org/10.17487/RFC6962` — first seen README.md:285 (2×)
+- `CRYPTO 2012` — first seen README.md:285 (2×)
+- `CRYPTO 2019` — first seen README.md:175 (4×)
+- `doi.org/10.1007/3-540-45539-6_1` — first seen README.md:284 (2×)
+- `doi.org/10.1007/3-540-45708-9_5` — first seen README.md:282 (2×)
+- `doi.org/10.1007/3-540-48285-7_24` — first seen README.md:280 (2×)
+- `doi.org/10.1007/3-540-69053-0_33` — first seen README.md:281 (3×)
+- `doi.org/10.1007/978-3-030-26948-7_20` — first seen README.md:286 (2×)
+- `doi.org/10.1007/978-3-540-72738-5_17` — first seen README.md:283 (3×)
+- `doi.org/10.1007/978-3-642-32009-5_37` — first seen README.md:285 (2×)
+- `doi.org/10.17487/RFC6962` — first seen README.md:287 (2×)
 - `doi.org/10.6028/NIST.FIPS.180-4` — first seen src/ui/dom.ts:341 (1×)
 - `eprint.iacr.org/2018/1188` — first seen src/ui/dom.ts:323 (1×)
-- `EUROCRYPT ’93` — first seen README.md:278 (4×)
+- `EUROCRYPT ’93` — first seen README.md:280 (4×)
 - `EUROCRYPT 1993` — first seen README.md:15 (2×)
 - `EUROCRYPT 1997` — first seen README.md:17 (4×)
-- `EUROCRYPT 2000` — first seen README.md:282 (2×)
-- `FIPS 180-4` — first seen README.md:208 (2×)
+- `EUROCRYPT 2000` — first seen README.md:284 (2×)
+- `FIPS 180-4` — first seen README.md:209 (2×)
 - `fips180` — first seen src/ui/dom.ts:337 (1×)
 - `RFC 6962` — first seen README.md:70 (7×)
 - `RFC 9162` — first seen README.md:71 (3×)
@@ -3819,7 +3823,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/H
 - `scripts/challenge-mutations.mjs` (1397 bytes)
 - `scripts/check-challenge-mutations.mjs` (7353 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 23131 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 23375 bytes):
 
 ```markdown
 **RSA accumulator · dynamic membership · non-membership proofs**
@@ -3933,9 +3937,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-card-trick/blob/HEAD
 - **slug**: `crypto-lab-dnssec-chain`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dnssec-chain
 - **live**: https://systemslibrarian.github.io/crypto-lab-dnssec-chain/
-- **commit_sha**: `ddf260483b83a55f2a266d2ae8fc4b5095bece7e` (the commit these bytes were read from)
+- **commit_sha**: `22020f9508cd1c1b5539043f521ac969c74bfabd` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: PROTOCOLS  ·  **level**: beginner  ·  **--accent**: #9f88ff
+- **category**: PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: verification
 
 **Name (H1)**: DNSSEC Chain  — _read from src/ui/app.ts_
@@ -4241,7 +4245,7 @@ Three that are subtler, and are called out in the page rather than smoothed over
 - `scripts/challenge-mutations.mjs` (9776 bytes)
 - `scripts/check-challenge-mutations.mjs` (6812 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 36153 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 36157 bytes):
 
 ```markdown
 Authenticated denial of existence, and the trust hierarchy it hangs off — in the browser, with real cryptography and a real captured chain.
@@ -4260,7 +4264,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-dnssec-chain/blob/HE
 - **slug**: `crypto-lab-attestation-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-attestation-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-attestation-gate/
-- **commit_sha**: `a978a1cda3e5f36504ce05b2549efe68491d6125` (the commit these bytes were read from)
+- **commit_sha**: `f121e44a87387b12ad76d2a150399d88660478f5` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | PRIVACY  ·  **level**: advanced  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: verification
@@ -4719,7 +4723,7 @@ PCR policy v
 - `scripts/check-challenge-mutations.mjs` (7353 bytes)
 - `scripts/mutations.mjs` (18454 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 34445 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 34488 bytes):
 
 ```markdown
 Browser demo: measured boot into PCRs, a real TPMS_ATTEST quote, and a verifier with reference values — then execute something outside the measured set after the final boot measurement and watch every check pass. It also compares that stable attestation identity with a bounded, executable Direct Anonymous Attestation membership proof, and seals a synthetic secret to a PCR policy the TPM model enforces locally. A boot quote proves what was measured, not what is running — and a sealed secret is released to a machine whose registers match, which is the same limit arriving from the other direction.
@@ -5612,7 +5616,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-tesla-broadcast/blob
 - **slug**: `crypto-lab-hostile-paths`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hostile-paths
 - **live**: https://systemslibrarian.github.io/crypto-lab-hostile-paths/
-- **commit_sha**: `26502356b7d29bafd2d8bf085f6c5c8cdcf1717b` (the commit these bytes were read from)
+- **commit_sha**: `226fa046eaa9b096d43f91f5360bc02cc9f16428` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD | PRIVACY  ·  **level**: advanced  ·  **--accent**: #63e6d3
 - **MISSING FIELDS**: verification, limitations
@@ -5657,7 +5661,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-tesla-broadcast/blob
 - `doi.org/10.1145/359168.359176` — first seen README.md:200 (4×)
 - `doi.org/10.48550/arxiv.2610.06312` — first seen README.md:273 (2×)
 
-**Claims tested** (e2e/claims.spec.ts, 13 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 14 test(s)):
 
 - `(assertions outside a test block)` — e2e/claims.spec.ts:8
     - :8 `toContainText` expected `"independently checked"` _(literal)_
@@ -5678,63 +5682,70 @@ Full README: https://github.com/systemslibrarian/crypto-lab-tesla-broadcast/blob
     - :51 `toHaveText` expected `"recovered 42"` _(literal)_
     - :52 `toHaveText` expected `"recovered 42"` _(literal)_
     - :53 `toHaveText` expected `"2·1 + 0 = 2"` _(literal)_
-    - :54 `toHaveText` expected `"n − (t+1) = 2"` _(literal)_
-    - :55 `expect` expected _no expected value_ _(none)_
-- `changed inputs retire old evidence before a fresh run` — e2e/claims.spec.ts:60
-    - :63 `toHaveText` expected `"recovered 42"` _(literal)_
-    - :65 `toContainText` expected _no expected value_ _(none)_
-    - :68 `toContainText` expected _no expected value_ _(none)_
-    - :72 `toHaveText` expected `"recovered 77"` _(literal)_
+    - :54 `toHaveText` expected `"≤"` _(literal)_
+    - :55 `toHaveText` expected `"n − (t+1) = 2"` _(literal)_
+    - :56 `expect` expected _no expected value_ _(none)_
+- `changed inputs retire old evidence before a fresh run` — e2e/claims.spec.ts:61
+    - :64 `toHaveText` expected `"recovered 42"` _(literal)_
+    - :66 `toContainText` expected _no expected value_ _(none)_
+    - :69 `toContainText` expected _no expected value_ _(none)_
     - :73 `toHaveText` expected `"recovered 77"` _(literal)_
-- `mixed error and erasure satisfy the exact t=2 correction inequality` — e2e/claims.spec.ts:76
-    - :85 `toHaveCount` expected `7` _(literal)_
-    - :86 `toHaveText` expected `"recovered 200"` _(literal)_
+    - :74 `toHaveText` expected `"recovered 77"` _(literal)_
+- `mixed error and erasure satisfy the exact t=2 correction inequality` — e2e/claims.spec.ts:77
+    - :86 `toHaveCount` expected `7` _(literal)_
     - :87 `toHaveText` expected `"recovered 200"` _(literal)_
-    - :88 `toHaveText` expected `"2·1 + 1 = 3"` _(literal)_
-    - :89 `toHaveText` expected `"n − (t+1) = 4"` _(literal)_
-    - :90 `toHaveText` expected `"257"` _(literal)_
-- `three one-way paths expose ambiguity and withdraw the guarantee` — e2e/claims.spec.ts:93
-    - :98 `toHaveText` expected `"4"` _(literal)_
-    - :99 `toContainText` expected _no expected value_ _(none)_
-    - :102 `toContainText` expected `"REFUSED"` _(literal)_
-    - :103 `expect` expected _no expected value_ _(none)_
-    - :116 `toEqual` expected `[` _(expression)_
-- `two-round feedback shows the 2t+1 theorem boundary but executes no fake protocol` — e2e/claims.spec.ts:123
-    - :129 `toHaveText` expected `"3"` _(literal)_
-    - :130 `toContainText` expected _no expected value_ _(none)_
+    - :88 `toHaveText` expected `"recovered 200"` _(literal)_
+    - :89 `toHaveText` expected `"2·1 + 1 = 3"` _(literal)_
+    - :90 `toHaveText` expected `"n − (t+1) = 4"` _(literal)_
+    - :91 `toHaveText` expected `"257"` _(literal)_
+- `three one-way paths expose ambiguity and withdraw the guarantee` — e2e/claims.spec.ts:94
+    - :99 `toHaveText` expected `"4"` _(literal)_
+    - :100 `toContainText` expected _no expected value_ _(none)_
+    - :103 `toContainText` expected `"REFUSED"` _(literal)_
+    - :104 `expect` expected _no expected value_ _(none)_
+    - :117 `toEqual` expected `[` _(expression)_
+- `too many changed paths give a wrong message, and the page says so` — e2e/claims.spec.ts:124
+    - :129 `toHaveText` expected `"output 33 (wrong)"` _(literal)_
+    - :130 `toHaveText` expected `"recovered 33"` _(literal)_
+    - :131 `expect` expected _no expected value_ _(none)_
     - :134 `toContainText` expected _no expected value_ _(none)_
-    - :137 `toHaveCount` expected `0` _(literal)_
-    - :138 `toContainText` expected `"different construction"` _(literal)_
-- `one-round feedback is rejected as an invalid round model` — e2e/claims.spec.ts:141
-    - :145 `toContainText` expected _no expected value_ _(none)_
-    - :148 `toContainText` expected _no expected value_ _(none)_
-- `more than t observations reveal the exact secret and withdraw privacy` — e2e/claims.spec.ts:153
-    - :159 `toHaveText` expected `"1"` _(literal)_
-    - :160 `toHaveText` expected `"1"` _(literal)_
-    - :161 `toContainText` expected _no expected value_ _(none)_
-    - :164 `toHaveText` expected `"recovered 42"` _(literal)_
-    - :165 `expect` expected _no expected value_ _(none)_
-- `empty message is refused and an explicit zero is a valid byte` — e2e/claims.spec.ts:170
-    - :175 `toBeVisible` expected _no expected value_ _(none)_
-    - :176 `toHaveCount` expected `0` _(literal)_
-    - :179 `toHaveText` expected `"recovered 0"` _(literal)_
+    - :137 `expect` expected _no expected value_ _(none)_
+- `two-round feedback shows the 2t+1 theorem boundary but executes no fake protocol` — e2e/claims.spec.ts:142
+    - :148 `toHaveText` expected `"3"` _(literal)_
+    - :149 `toContainText` expected _no expected value_ _(none)_
+    - :153 `toContainText` expected _no expected value_ _(none)_
+    - :156 `toHaveCount` expected `0` _(literal)_
+    - :157 `toContainText` expected `"different construction"` _(literal)_
+- `one-round feedback is rejected as an invalid round model` — e2e/claims.spec.ts:160
+    - :164 `toContainText` expected _no expected value_ _(none)_
+    - :167 `toContainText` expected _no expected value_ _(none)_
+- `more than t observations reveal the exact secret and withdraw privacy` — e2e/claims.spec.ts:172
+    - :178 `toHaveText` expected `"1"` _(literal)_
+    - :179 `toHaveText` expected `"1"` _(literal)_
     - :180 `toContainText` expected _no expected value_ _(none)_
-- `invalid action totals release no stale protocol result` — e2e/claims.spec.ts:185
-    - :192 `toContainText` expected `"path actions exceed"` _(literal)_
-    - :193 `toBeVisible` expected _no expected value_ _(none)_
-    - :194 `toHaveCount` expected `0` _(literal)_
-- `source and limitation claims remain explicit` — e2e/claims.spec.ts:197
-    - :198 `expect` expected _no expected value_ _(none)_
-    - :203 `expect` expected _no expected value_ _(none)_
-    - :206 `expect` expected _no expected value_ _(none)_
-    - :209 `expect` expected _no expected value_ _(none)_
+    - :183 `toHaveText` expected `"recovered 42"` _(literal)_
+    - :184 `expect` expected _no expected value_ _(none)_
+- `empty message is refused and an explicit zero is a valid byte` — e2e/claims.spec.ts:189
+    - :194 `toBeVisible` expected _no expected value_ _(none)_
+    - :195 `toHaveCount` expected `0` _(literal)_
+    - :198 `toHaveText` expected `"recovered 0"` _(literal)_
+    - :199 `toContainText` expected _no expected value_ _(none)_
+- `invalid action totals release no stale protocol result` — e2e/claims.spec.ts:204
+    - :211 `toContainText` expected `"path actions exceed"` _(literal)_
+    - :212 `toBeVisible` expected _no expected value_ _(none)_
+    - :213 `toHaveCount` expected `0` _(literal)_
+- `source and limitation claims remain explicit` — e2e/claims.spec.ts:216
+    - :217 `expect` expected _no expected value_ _(none)_
+    - :222 `expect` expected _no expected value_ _(none)_
+    - :225 `expect` expected _no expected value_ _(none)_
+    - :228 `expect` expected _no expected value_ _(none)_
 
 **Mutation records** (4 file(s)):
 
 - `mutation-evidence-challenge.json` (1939 bytes)
 - `scripts/challenge-mutations.mjs` (1610 bytes)
 - `scripts/check-challenge-mutations.mjs` (7827 bytes)
-- `scripts/claim-mutations.mjs` (9345 bytes)
+- `scripts/claim-mutations.mjs` (9350 bytes)
 
 **README, first section** (full text in `labs.jsonl`, field `readme`; 18599 bytes):
 
@@ -6608,7 +6619,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-quic-packet/blob/HEA
 - **slug**: `crypto-lab-exposure-notification`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-exposure-notification
 - **live**: https://systemslibrarian.github.io/crypto-lab-exposure-notification/
-- **commit_sha**: `5fe2c2e96b1639b690fb5a1009919b3d713ddc75` (the commit these bytes were read from)
+- **commit_sha**: `9138744d0a84ce818ab6a5cafcef33abdeb6e659` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | PRIVACY  ·  **level**: intermediate  ·  **--accent**: #8fb339
 - **MISSING FIELDS**: verification
@@ -6619,7 +6630,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-quic-packet/blob/HEA
 
 **Description**: Derive a day of rolling identifiers from one 16-byte key with the real Apple/Google schedule, put three phones on a timeline you control, publish one key, and watch the matching happen on the phone — then relay an identifier between two people who never met, and use a published key to pick one reporter's whole day out of an antenna log.  — _read from index.html_
 
-**Why it matters**: In 2020 this ran on billions of phones, and the argument about it was mostly about cryptography. The cryptography did what it claimed. What it could not do — stop a relay faking an encounter, or stop a reported key linking a day of sightings — was written down in the designers' own documents, and is what you can reproduce here.  — _read from index.html_
+**Why it matters**: In 2020 Apple and Google built this into their phone systems, and the argument about it was mostly about cryptography. The cryptography did what it claimed. What it could not do — stop a relay faking an encounter, or stop a reported key linking a day of sightings — was written down in the designers' own documents, and is what you can reproduce here.  — _read from index.html_
 
 **Card copy**: Exposure notification as deployed in 2020: the Apple/Google key schedule beside the DP-3T designs on real HKDF, HMAC-SHA-256 and AES, matching on the phone, and what the cryptography cannot stop: a relayed identifier and a linkable day.
 
@@ -6940,7 +6951,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-exposure-notificatio
 - **slug**: `crypto-lab-consensus-arena`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-consensus-arena
 - **live**: https://systemslibrarian.github.io/crypto-lab-consensus-arena/
-- **commit_sha**: `f0e578f69b9de37f27e639fd915abc04cdb35e7d` (the commit these bytes were read from)
+- **commit_sha**: `fab1fc87b706d6b9dc9e70a1c206e9701b45f8e7` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #caf425
 - **MISSING FIELDS**: verification
@@ -7094,7 +7105,7 @@ An attacker with enough hash power wins the race, a selfish miner profits before
 - `scripts/challenge-mutations.mjs` (1472 bytes)
 - `scripts/check-challenge-mutations.mjs` (7321 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 18813 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 18926 bytes):
 
 ```markdown
 **Proof of work · double-spend probability · selfish mining · BFT quorums**
@@ -7103,5 +7114,124 @@ Browser-based blockchain consensus — real SHA-256 proof of work, the double-sp
 ```
 
 Full README: https://github.com/systemslibrarian/crypto-lab-consensus-arena/blob/HEAD/README.md
+
+---
+
+## Your Authenticator App
+
+- **slug**: `crypto-lab-authenticator-app`
+- **repo**: https://github.com/systemslibrarian/crypto-lab-authenticator-app
+- **live**: https://systemslibrarian.github.io/crypto-lab-authenticator-app/
+- **commit_sha**: `79a2c027a0ffafcd036c8c82e6568aa4135adc82` (the commit these bytes were read from)
+- **read_from**: working tree (clean)
+- **category**: PROTOCOLS | ATTACKS  ·  **level**: beginner  ·  **--accent**: #ff6b7f
+- **MISSING FIELDS**: name, subtitle, description, why_it_matters, verification
+
+**Name (H1)**: _MISSING_
+
+**Subtitle**: _MISSING_
+
+**Description**: _MISSING_
+
+**Why it matters**: _MISSING_
+
+**Card copy**: Work out the same six digits on a phone and a website, watch them expire, and see three cheats fail. Then type a good code into a fake page and see who gets signed in.
+
+**Chips**: TOTP · HOTP · HMAC-SHA-1 · Fake Sign-In Page
+
+**Implements**: HMAC `src/codes/totp.ts:31`, SHA-256 `src/ui/panels.ts:6`, TOTP `src/codes/totp.ts:26`
+
+**Attacks shown**: Man-in-the-middle `src/codes/people.ts:52`
+
+**Comment-only (named in code comments, not executed)**: HOTP `src/codes/totp.ts:2`
+
+**References**: HOTP, SHA-1, WebAuthn
+
+**Standards body**: IETF, NIST
+
+**Implementation**: WebCrypto HMAC-SHA-1; hand-rolled HOTP truncation and TOTP time step
+
+**Spec citations, exactly as written**:
+
+- `10.1007/978-3-662-45472-5_24` — first seen README.md:103 (2×)
+- `10.1109/SP.2012.44` — first seen README.md:102 (2×)
+- `10.1145/3460120.3484765` — first seen README.md:104 (2×)
+- `10.17487/RFC4226` — first seen README.md:100 (2×)
+- `10.17487/RFC6238` — first seen README.md:101 (2×)
+- `10.6028/NIST.SP.800-63B-4` — first seen README.md:105 (2×)
+- `doi.org/10.1007/978-3-662-45472-5_24` — first seen README.md:103 (2×)
+- `doi.org/10.1109/SP.2012.44` — first seen README.md:102 (2×)
+- `doi.org/10.1145/3460120.3484765` — first seen README.md:104 (2×)
+- `doi.org/10.17487/RFC4226` — first seen README.md:100 (2×)
+- `doi.org/10.17487/RFC6238` — first seen README.md:101 (2×)
+- `doi.org/10.6028/NIST.SP.800-63B-4` — first seen README.md:105 (2×)
+- `NIST SP 800-63B` — first seen README.md:57 (3×)
+- `RFC 4226` — first seen README.md:14 (7×)
+- `RFC 6238` — first seen README.md:3 (10×)
+
+**README — What Can Go Wrong**:
+
+```text
+- **Giving a good code to the wrong page or person.** This is Step 4, and the code itself cannot prevent it.
+- **Somebody copies the secret.** Whoever has it, from the phone or from the site, can make every future code.
+- **A site that forgets which codes were used.** RFC 6238 section 5.2 says a second use must be refused. The lab also refuses
+  two sign-ins that arrive at the same moment.
+- **Dropped leading zeros.** 081804 is a six-digit code. A test with published values fails if the zero goes missing.
+- **Clocks that disagree.** The site allows one step for delay, and refuses good codes once the clocks are too far apart.
+```
+
+**Claims tested** (e2e/claims.spec.ts, 8 test(s)):
+
+- `(assertions outside a test block)` — e2e/claims.spec.ts:13
+    - :13 `toHaveAttribute` expected `'data-ready', 'yes'` _(expression)_
+- `the working leads to the code on the phone, by Node’s own arithmetic` — e2e/claims.spec.ts:18
+    - :24 `toHaveCount` expected `4` _(literal)_
+    - :29 `toBe` expected `String(Math.floor(1234567890 / 30))` _(expression)_
+    - :30 `toBe` expected `expected.toString('hex')` _(expression)_
+    - :32 `toHaveText` expected `chosen.toString('hex')` _(expression)_
+    - :33 `toBe` expected `chosen.readUInt32BE() & 0x7fffffff` _(expression)_
+    - :34 `toBe` expected `'005924'` _(literal)_
+    - :35 `toBe` expected `'005924'` _(literal)_
+- `the two patterns match each other, and change with a new secret` — e2e/claims.spec.ts:38
+    - :42 `toHaveLength` expected `2` _(literal)_
+    - :43 `toBe` expected `first[1]` _(expression)_
+    - :44 `toBe` expected `''` _(literal)_
+    - :46 `toBe` expected `first[0]` _(expression)_
+- `the clock stands still until the reader moves it, and then moves 30 seconds` — e2e/claims.spec.ts:49
+    - :54 `toBe` expected `before` _(expression)_
+    - :56 `toBe` expected `30` _(literal)_
+- `negative claim: a good code from the fake page signs in the wrong person, painted as an alarm` — e2e/claims.spec.ts:60
+    - :64 `toHaveText` expected `'So far, so good. Every trick failed.'` _(literal)_
+    - :67 `toBe` expected `await shown(page, 's2-phone-code')` _(expression)_
+    - :68 `toContainText` expected `'It never had your secret.'` _(literal)_
+    - :69 `toHaveText` expected `'Fake page, run by somebody else'` _(literal)_
+- `the conclusion of Step 3 waits for all three cheats` — e2e/claims.spec.ts:72
+    - :76 `toHaveCount` expected `1` _(literal)_
+    - :77 `toBeHidden` expected _no expected value_ _(none)_
+    - :79 `toBeVisible` expected _no expected value_ _(none)_
+- `fail closed: with no WebCrypto the buttons are off and the page says so` — e2e/claims.spec.ts:82
+    - :85 `toContainText` expected `'the buttons are switched off'` _(literal)_
+    - :86 `toBeDisabled` expected _no expected value_ _(none)_
+- `nothing can be typed, nothing is sent after the page loads, and nothing is stored` — e2e/claims.spec.ts:89
+    - :94 `toHaveCount` expected `0` _(literal)_
+    - :96 `toEqual` expected `[]` _(expression)_
+    - :97 `toEqual` expected `['theme']` _(expression)_
+
+**Mutation records** (2 file(s)):
+
+- `e2e/verdict-mutations.json` (4349 bytes)
+- `mutations/unit-mutations.json` (1935 bytes)
+
+**README, first section** (full text in `labs.jsonl`, field `readme`; 9127 bytes):
+
+```markdown
+**Time-based codes · TOTP · RFC 6238.** A phone and a website work out the same six digits, three cheats fail, and one works.
+
+**Live demo:** https://systemslibrarian.github.io/crypto-lab-authenticator-app/
+
+---
+```
+
+Full README: https://github.com/systemslibrarian/crypto-lab-authenticator-app/blob/HEAD/README.md
 
 ---

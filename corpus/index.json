@@ -1,35 +1,35 @@
 {
-  "generated_at": "2026-12-28T06:35:08.424Z",
+  "generated_at": "2026-12-28T21:25:03.834Z",
   "registry": {
     "source": "index.html cards, via tools/card-reader.js",
-    "cards": 271
+    "cards": 278
   },
-  "lab_count": 271,
-  "lesson_count": 270,
+  "lab_count": 278,
+  "lesson_count": 277,
   "learning_game_count": 1,
   "complete": true,
   "commit_sha_means": "the commit whose bytes each record was read from, not the remote tip",
   "clones_behind_remote": [],
   "per_category": {
-    "ATTACKS": 88,
-    "PROTOCOLS": 57,
-    "ENCRYPTION": 55,
-    "POST-QUANTUM": 55,
+    "ATTACKS": 91,
+    "POST-QUANTUM": 58,
+    "PROTOCOLS": 58,
+    "ENCRYPTION": 56,
     "SIGNATURES": 49,
-    "KEY EXCHANGE": 37,
-    "PRIVACY": 30,
-    "HASHING & KDFS": 26,
+    "KEY EXCHANGE": 38,
+    "PRIVACY": 31,
+    "HASHING & KDFS": 27,
     "MPC & THRESHOLD": 20,
-    "RANDOMNESS": 16,
+    "RANDOMNESS": 18,
     "ZERO-KNOWLEDGE": 15,
     "STEGANOGRAPHY": 7,
     "HOMOMORPHIC": 6,
     "HISTORICAL": 5
   },
   "per_level": {
-    "advanced": 162,
-    "intermediate": 76,
-    "beginner": 33
+    "advanced": 163,
+    "intermediate": 100,
+    "beginner": 15
   },
   "labs_with_missing_fields": [
     {
@@ -539,7 +539,6 @@
     {
       "slug": "crypto-lab-commit-gate",
       "missing": [
-        "accent",
         "verification"
       ]
     },
@@ -1193,7 +1192,6 @@
       "slug": "crypto-lab-ablation-wire",
       "missing": [
         "claims",
-        "mutations",
         "verification",
         "limitations"
       ]
@@ -1255,12 +1253,6 @@
       "missing": [
         "mutations",
         "verification"
-      ]
-    },
-    {
-      "slug": "crypto-lab-context-ward",
-      "missing": [
-        "mutations"
       ]
     },
     {
@@ -1762,7 +1754,6 @@
     {
       "slug": "crypto-lab-verifiable-ballot",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1789,36 +1780,92 @@
       "missing": [
         "verification"
       ]
+    },
+    {
+      "slug": "crypto-lab-quantum-link",
+      "missing": [
+        "verification"
+      ]
+    },
+    {
+      "slug": "crypto-lab-structured-vs-unstructured-lattices",
+      "missing": [
+        "mutations",
+        "verification"
+      ]
+    },
+    {
+      "slug": "crypto-lab-random-planes",
+      "missing": [
+        "verification"
+      ]
+    },
+    {
+      "slug": "crypto-lab-structure-lens",
+      "missing": [
+        "verification"
+      ]
+    },
+    {
+      "slug": "crypto-lab-end-to-end-explained",
+      "missing": [
+        "name",
+        "subtitle",
+        "description",
+        "why_it_matters",
+        "verification"
+      ]
+    },
+    {
+      "slug": "crypto-lab-password-strength",
+      "missing": [
+        "name",
+        "subtitle",
+        "description",
+        "why_it_matters",
+        "verification"
+      ]
+    },
+    {
+      "slug": "crypto-lab-authenticator-app",
+      "missing": [
+        "name",
+        "subtitle",
+        "description",
+        "why_it_matters",
+        "verification"
+      ]
     }
   ],
   "missing_field_totals": {
-    "verification": 266,
+    "verification": 273,
     "claims": 52,
-    "mutations": 48,
-    "accent": 19,
+    "mutations": 46,
+    "accent": 18,
     "limitations": 15,
-    "why_it_matters": 6,
-    "subtitle": 1,
-    "description": 1
+    "why_it_matters": 9,
+    "subtitle": 4,
+    "description": 4,
+    "name": 3
   },
   "shards": [
     {
       "file": "labs-full-attacks.md",
       "category": "ATTACKS",
       "labs": 38,
-      "bytes": 564955
+      "bytes": 565019
     },
     {
       "file": "labs-full-encryption.md",
       "category": "ENCRYPTION",
-      "labs": 45,
-      "bytes": 810842
+      "labs": 46,
+      "bytes": 816896
     },
     {
       "file": "labs-full-hashing-and-kdfs.md",
       "category": "HASHING & KDFS",
-      "labs": 17,
-      "bytes": 295902
+      "labs": 18,
+      "bytes": 302399
     },
     {
       "file": "labs-full-historical.md",
@@ -1836,7 +1883,7 @@
       "file": "labs-full-key-exchange.md",
       "category": "KEY EXCHANGE",
       "labs": 22,
-      "bytes": 342212
+      "bytes": 342234
     },
     {
       "file": "labs-full-mpc-and-threshold.md",
@@ -1847,32 +1894,32 @@
     {
       "file": "labs-full-post-quantum.md",
       "category": "POST-QUANTUM",
-      "labs": 47,
-      "bytes": 718894
+      "labs": 50,
+      "bytes": 761306
     },
     {
       "file": "labs-full-privacy.md",
       "category": "PRIVACY",
       "labs": 12,
-      "bytes": 280952
+      "bytes": 281344
     },
     {
       "file": "labs-full-protocols.md",
       "category": "PROTOCOLS",
-      "labs": 32,
-      "bytes": 470141
+      "labs": 33,
+      "bytes": 476696
     },
     {
       "file": "labs-full-randomness.md",
       "category": "RANDOMNESS",
-      "labs": 10,
-      "bytes": 175432
+      "labs": 11,
+      "bytes": 183208
     },
     {
       "file": "labs-full-signatures.md",
       "category": "SIGNATURES",
       "labs": 25,
-      "bytes": 387460
+      "bytes": 387503
     },
     {
       "file": "labs-full-steganography.md",
@@ -1884,7 +1931,7 @@
       "file": "labs-full-zero-knowledge.md",
       "category": "ZERO-KNOWLEDGE",
       "labs": 8,
-      "bytes": 178798
+      "bytes": 178911
     }
   ],
   "files": [
@@ -1894,7 +1941,7 @@
     },
     {
       "file": "index.json",
-      "bytes": 34901
+      "bytes": 35804
     },
     {
       "file": "index.md",
@@ -1902,15 +1949,15 @@
     },
     {
       "file": "labs-full-attacks.md",
-      "bytes": 564955
+      "bytes": 565019
     },
     {
       "file": "labs-full-encryption.md",
-      "bytes": 810842
+      "bytes": 816896
     },
     {
       "file": "labs-full-hashing-and-kdfs.md",
-      "bytes": 295902
+      "bytes": 302399
     },
     {
       "file": "labs-full-historical.md",
@@ -1922,7 +1969,7 @@
     },
     {
       "file": "labs-full-key-exchange.md",
-      "bytes": 342212
+      "bytes": 342234
     },
     {
       "file": "labs-full-mpc-and-threshold.md",
@@ -1930,23 +1977,23 @@
     },
     {
       "file": "labs-full-post-quantum.md",
-      "bytes": 718894
+      "bytes": 761306
     },
     {
       "file": "labs-full-privacy.md",
-      "bytes": 280952
+      "bytes": 281344
     },
     {
       "file": "labs-full-protocols.md",
-      "bytes": 470141
+      "bytes": 476696
     },
     {
       "file": "labs-full-randomness.md",
-      "bytes": 175432
+      "bytes": 183208
     },
     {
       "file": "labs-full-signatures.md",
-      "bytes": 387460
+      "bytes": 387503
     },
     {
       "file": "labs-full-steganography.md",
@@ -1954,11 +2001,11 @@
     },
     {
       "file": "labs-full-zero-knowledge.md",
-      "bytes": 178798
+      "bytes": 178911
     },
     {
       "file": "labs.jsonl",
-      "bytes": 20205267
+      "bytes": 20534010
     }
   ]
 }

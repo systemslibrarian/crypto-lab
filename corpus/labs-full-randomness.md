@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — RANDOMNESS
 
-Generated 2026-12-28T06:35:08.424Z from 10 lab record(s).
+Generated 2026-12-28T21:25:03.834Z from 11 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -997,7 +997,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-entropy-collapse/blo
 - **slug**: `crypto-lab-quantum-entropy`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-quantum-entropy
 - **live**: https://systemslibrarian.github.io/crypto-lab-quantum-entropy/
-- **commit_sha**: `10ca51b69a599a5fd3c8c371a6fb2c18a7808145` (the commit these bytes were read from)
+- **commit_sha**: `16d70f44788fc301f51ebeeed14c4ddc6954d950` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS  ·  **level**: advanced  ·  **--accent**: #6154dc
 - **MISSING FIELDS**: verification
@@ -1319,7 +1319,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-entropy-collapse/blo
 - `scripts/challenge-mutations.mjs` (1567 bytes)
 - `scripts/check-challenge-mutations.mjs` (7353 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 24648 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 24788 bytes):
 
 ```markdown
 **QRNG · min-entropy · randomness extraction.** A *modeled* biased beam-splitter QRNG — the bits come from the browser CSPRNG, not from photons — feeding real entropy accounting and a real extractor that turns a partially predictable stream into fewer bits with an explicit statistical-distance bound.
@@ -2710,5 +2710,126 @@ repeated rows that let anyone tell a codeword from noise.
 ```
 
 Full README: https://github.com/systemslibrarian/crypto-lab-pseudorandom-code/blob/HEAD/README.md
+
+---
+
+## Random Planes
+
+- **slug**: `crypto-lab-random-planes`
+- **repo**: https://github.com/systemslibrarian/crypto-lab-random-planes
+- **live**: https://systemslibrarian.github.io/crypto-lab-random-planes/
+- **commit_sha**: `339f9fabdd2a1444cf574b9698b437585a81248c` (the commit these bytes were read from)
+- **read_from**: working tree (clean)
+- **category**: RANDOMNESS | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #ff7a90
+- **MISSING FIELDS**: verification
+
+**Name (H1)**: Random Planes  — _read from index.html_
+
+**Subtitle**: RANDU · java.util.Random · Web Crypto  — _read from index.html_
+
+**Description**: Plots three number generators as 3D point clouds, turns RANDU until its points line up in 15 flat sheets, then predicts the next number.  — _read from index.html_
+
+**Why it matters**: A key or one-time pad must be unpredictable, not merely balanced. A hidden rule can be invisible from one angle and obvious from another—and a cloud with no visible pattern can still be predictable.  — _read from index.html_
+
+**Card copy**: Turn a cloud of RANDU's points until its hidden rule appears as 15 flat sheets, then predict the next number. Compare Java's generator and the browser's from the same angle.
+
+**Chips**: RANDU · java.util.Random · Web Crypto · 15 Planes
+
+**Implements**: N/A
+
+**Attacks shown**: _none derived_
+
+**References**: One-time pad
+
+**Standards body**: _none_
+
+**Implementation**: N/A (model or attack)
+
+**Spec citations, exactly as written**:
+
+- `10.1073/pnas.61.1.25` — first seen README.md:87 (2×)
+- `doi.org/10.1073/pnas.61.1.25` — first seen README.md:87 (2×)
+
+**Stated limitations (page)**:
+
+- _(caveat, index.html)_ Java has sheet families too. One has normal (43587, 36586, 15843) and spacing about 0.000017 of the cube’s side—far too fine to see here. No visible sheets does not mean no structure, and does not establish security.
+- _(scope-note, index.html)_ Teaching model, not a randomness test. The three generators, integer arithmetic, point positions, sheet labels and predictions are real. This is not production crypto. It does not run a general spectral test, NIST suite, entropy estimate or certification, and it does not cover other generators.
+
+**README — What Can Go Wrong**:
+
+```text
+- A balanced leading bit can hide an always-odd last bit or a fully public recurrence.
+- A patternless view can hide sheets that are visible from another angle or too fine to see at the current scale.
+- Java recovery can return multiple candidates. The page reports the full list and refuses a unique prediction rather than choosing silently.
+- Altered observations, settings, or inputs retire earlier verdicts. A success message compares a prediction with an independently advanced generator, never with the predictor’s own output alone.
+- Web Crypto availability does not turn this visualization into a randomness or security test.
+```
+
+**Claims tested** (e2e/claims.spec.ts, 8 test(s)):
+
+- `published RANDU seed-1 values produce an independently checked exact third output` — e2e/claims.spec.ts:16
+    - :20 `toHaveText` expected `'65539'` _(literal)_
+    - :21 `toHaveText` expected `'393225'` _(literal)_
+    - :24 `toHaveAttribute` expected `'data-state', 'success'` _(expression)_
+    - :25 `toContainText` expected `'Two-output rule predicted: 1769499'` _(literal)_
+    - :26 `toContainText` expected `'Independent generator produced: 1769499'` _(literal)_
+- `Java prediction uses published seed-42 values and altered observations cannot stay correct` — e2e/claims.spec.ts:29
+    - :32 `toHaveAttribute` expected `'data-state', 'success'` _(expression)_
+    - :33 `toContainText` expected `'Predicted third: -1360544799'` _(literal)_
+    - :34 `toContainText` expected `'Independent generator produced: -1360544799'` _(literal)_
+    - :36 `toHaveText` expected `'No Java recovery run.'` _(literal)_
+    - :38 `toHaveAttribute` expected `'data-state', 'success'` _(expression)_
+    - :39 `toContainText` expected `'EXACT'` _(literal)_
+- `generator, seed and point-count changes retire verdicts; reselecting the same generator does not` — e2e/claims.spec.ts:42
+    - :46 `toHaveAttribute` expected `'data-state', 'success'` _(expression)_
+    - :48 `toHaveAttribute` expected `'data-state', 'success'` _(expression)_
+    - :50 `toHaveText` expected `'No Java recovery run.'` _(literal)_
+    - :52 `toHaveText` expected `'No RANDU prediction checked.'` _(literal)_
+    - :53 `toContainText` expected `'retired'` _(literal)_
+- `even, zero, blank and non-numeric RANDU seeds are refused with named causes` — e2e/claims.spec.ts:56
+    - :61 `toContainText` expected `'Refused:'` _(literal)_
+    - :62 `toContainText` expected `cause` _(expression)_
+    - :63 `toHaveValue` expected `seed` _(expression)_
+- `the exact-prediction fixture keeps its negative security claim visible` — e2e/claims.spec.ts:67
+    - :73 `toHaveAttribute` expected `'data-state', 'success'` _(expression)_
+    - :74 `toBeVisible` expected _no expected value_ _(none)_
+    - :75 `toContainText` expected `'do not establish unpredictability'` _(literal)_
+- `the edge-on announcement is tied to the actual fifteen-sheet state` — e2e/claims.spec.ts:78
+    - :80 `toBeHidden` expected _no expected value_ _(none)_
+    - :82 `toHaveText` expected `'15'` _(literal)_
+    - :83 `toHaveText` expected `'15 separate sheets, seen edge-on'` _(literal)_
+    - :84 `toBeVisible` expected _no expected value_ _(none)_
+    - :86 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
+- `Web Crypto is a control with no prediction form and no security certificate` — e2e/claims.spec.ts:89
+    - :92 `toHaveValue` expected `'browser'` _(literal)_
+    - :93 `toBeHidden` expected _no expected value_ _(none)_
+    - :94 `toBeVisible` expected _no expected value_ _(none)_
+    - :95 `toContainText` expected `'not proof of security'` _(literal)_
+    - :96 `toHaveCount` expected `0` _(literal)_
+    - :97 `toContainText` expected `'15 separate sheets'` _(literal)_
+- `reading and related labs are visible initially, outside main, with exact DOI links` — e2e/claims.spec.ts:100
+    - :103 `toBeVisible` expected _no expected value_ _(none)_
+    - :104 `toBe` expected `'MAIN'` _(literal)_
+    - :106 `toHaveAttribute` expected `'href', 'https://doi.org/10.1073/pnas.61.1.25'` _(expression)_
+    - :107 `toBeVisible` expected _no expected value_ _(none)_
+    - :108 `toHaveCount` expected `4` _(literal)_
+
+**Mutation records** (1 file(s)):
+
+- `scripts/check-mutations.mjs` (4902 bytes)
+
+**README, first section** (full text in `labs.jsonl`, field `readme`; 8535 bytes):
+
+```markdown
+## What It Is
+
+Random Planes is a browser teaching model of RANDU, Java SE 21 `java.util.Random.nextInt()`, and `crypto.getRandomValues`. It plots non-overlapping output triples in an orthographic 3D cube, lets the reader turn RANDU until its 15 sheets appear edge-on, and predicts later outputs from the real recurrences. The point is that “looks random” is not “unpredictable”.
+
+RANDU and Java arithmetic use `BigInt`; browser values come only from `crypto.getRandomValues(new Uint32Array(...))`. Sheet labels use the exact integer relation `k = 9x − 6y + z`. Java recovery enumerates all 65,536 possible low halves and returns every candidate. No result is simulated, no generator is substituted, and no picture is treated as a security proof.
+
+**Not production crypto — a teaching demo and not a randomness test.** It does not run a general spectral test, NIST suite, entropy estimate, certification, or proof of Web Crypto security. Other generators and a Python Challenge panel are outside this version’s scope.
+```
+
+Full README: https://github.com/systemslibrarian/crypto-lab-random-planes/blob/HEAD/README.md
 
 ---

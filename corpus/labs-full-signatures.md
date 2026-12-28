@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — SIGNATURES
 
-Generated 2026-12-28T06:35:08.424Z from 25 lab record(s).
+Generated 2026-12-28T21:25:03.834Z from 25 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -356,7 +356,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-sm2-forge/blob/HEAD/
 - **slug**: `crypto-lab-frost-threshold`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-frost-threshold
 - **live**: https://systemslibrarian.github.io/crypto-lab-frost-threshold/
-- **commit_sha**: `d15438adb55f58913ee437417bb369de1e2af73d` (the commit these bytes were read from)
+- **commit_sha**: `8b57425e20ae5839d0246b84cb8efcb5cc69b430` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: #06b6d4
 - **MISSING FIELDS**: verification
@@ -413,7 +413,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-sm2-forge/blob/HEAD/
 - `RFC 9380` — first seen README.md:43 (2×)
 - `RFC 9591` — first seen README.md:4 (22×)
 - `rfc9380` — first seen README.md:43 (1×)
-- `rfc9591` — first seen README.md:73 (1×)
+- `rfc9591` — first seen README.md:48 (2×)
 
 **README — What Can Go Wrong**:
 
@@ -520,7 +520,7 @@ The "Nonce attack and binding consistency" section contains a live nonce-reuse a
 - `scripts/mutation-report.mjs` (3664 bytes)
 - `scripts/run-mutations.mjs` (6238 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 25365 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 25512 bytes):
 
 ```markdown
 ## What It Is
@@ -1097,7 +1097,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pairing-gate/blob/HE
 - **slug**: `crypto-lab-blind-sign`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-blind-sign
 - **live**: https://systemslibrarian.github.io/crypto-lab-blind-sign/
-- **commit_sha**: `50b3511e4dba15f65b44552964473110fc1ba3d3` (the commit these bytes were read from)
+- **commit_sha**: `34c18b482ea1e420d53343f05ba3f90fb3cd1f18` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | PRIVACY  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -1422,7 +1422,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-blind-sign/blob/HEAD
 - **slug**: `crypto-lab-pki-chain`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-pki-chain
 - **live**: https://systemslibrarian.github.io/crypto-lab-pki-chain/
-- **commit_sha**: `cbf97c6bb9ac00219030f3121683274364764fc4` (the commit these bytes were read from)
+- **commit_sha**: `7e552cc6c53fe09d1c80f7f3bf4a2ad94ed81257` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: #df8b2f
 - **MISSING FIELDS**: verification
@@ -1481,7 +1481,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-blind-sign/blob/HEAD
 - `RFC 9846` — first seen README.md:95 (4×)
 - `rfc5280` — first seen README.md:145 (1×)
 - `rfc6960` — first seen README.md:111 (2×)
-- `rfc6962` — first seen src/main.ts:902 (1×)
+- `rfc6962` — first seen src/main.ts:903 (1×)
 - `rfc8446` — first seen README.md:170 (1×)
 - `rfc8555` — first seen README.md:117 (1×)
 - `rfc9525` — first seen README.md:109 (1×)
@@ -1731,7 +1731,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-blind-sign/blob/HEAD
 - `scripts/challenge-mutations.mjs` (1589 bytes)
 - `scripts/check-challenge-mutations.mjs` (7353 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 29133 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 29246 bytes):
 
 ```markdown
 ## What It Is
@@ -2056,7 +2056,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ring-sign/blob/HEAD/
 - **slug**: `crypto-lab-ecdsa-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ecdsa-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/
-- **commit_sha**: `4f659ed9605ee168d654fd12c08674cd70ee4d76` (the commit these bytes were read from)
+- **commit_sha**: `38079c3f175237a655a3f43e6823e1474d02bdce` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | ATTACKS  ·  **level**: intermediate  ·  **--accent**: var(--pub)
 - **MISSING FIELDS**: verification
@@ -2304,7 +2304,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ring-sign/blob/HEAD/
 
 - `docs/evidence/student-challenge-mutations.json` (30452 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 17303 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 17423 bytes):
 
 ```markdown
 ## What It Is
@@ -2436,7 +2436,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-schnorr-forge/blob/H
 - **slug**: `crypto-lab-lms-xmss`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lms-xmss
 - **live**: https://systemslibrarian.github.io/crypto-lab-lms-xmss/
-- **commit_sha**: `5e7b40b198ae516b1eabd8e3db95d9a4c9adf5b2` (the commit these bytes were read from)
+- **commit_sha**: `7b79ba5b2a77326c70e8f3ea66c8a81f845a2213` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: var(--cyan)
 - **MISSING FIELDS**: verification
@@ -2846,7 +2846,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-jevil/blob/HEAD/READ
 - **slug**: `crypto-lab-web-of-trust`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-web-of-trust
 - **live**: https://systemslibrarian.github.io/crypto-lab-web-of-trust/
-- **commit_sha**: `80359d687a2b4790a052615ae32e9b0686da4fe8` (the commit these bytes were read from)
+- **commit_sha**: `1ee1a10b3e53ea806e46a584c0e8b5f00c500432` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | KEY EXCHANGE | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #0b7fab
 - **MISSING FIELDS**: verification
@@ -3374,9 +3374,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-bitcoin-script/blob/
 - **slug**: `crypto-lab-chain-of-trust`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-chain-of-trust
 - **live**: https://systemslibrarian.github.io/crypto-lab-chain-of-trust/
-- **commit_sha**: `bcea4beb91a26d65a1188f6b54c32b2473aa0ec2` (the commit these bytes were read from)
+- **commit_sha**: `c23b7fd8965443c83e76281c129495fd763ba19b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: SIGNATURES | PROTOCOLS  ·  **level**: beginner  ·  **--accent**: #15803d
+- **category**: SIGNATURES | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #15803d
 - **MISSING FIELDS**: verification
 
 **Name (H1)**: Chain of Trust  — _read from index.html_
@@ -3662,7 +3662,7 @@ Each is a stage in the puzzle; each shipped somewhere as a real bug:
 - `scripts/challenge-mutations.mjs` (18511 bytes)
 - `scripts/check-challenge-mutations.mjs` (7161 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 25349 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 25353 bytes):
 
 ```markdown
 A real X.509 hierarchy the learner must validate by hand, showing that **finding a chain and
@@ -3678,9 +3678,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-chain-of-trust/blob/
 - **slug**: `crypto-lab-signed-bytes`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-signed-bytes
 - **live**: https://systemslibrarian.github.io/crypto-lab-signed-bytes/
-- **commit_sha**: `046b523da524c279e2bbd5864bf15177efc9031a` (the commit these bytes were read from)
+- **commit_sha**: `1079c1a2d486f46ea88fb5b8d18b261211273cc0` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
-- **category**: SIGNATURES | ATTACKS  ·  **level**: beginner  ·  **--accent**: #c2410c
+- **category**: SIGNATURES | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #c2410c
 - **MISSING FIELDS**: claims, verification
 
 **Name (H1)**: Signed Bytes  — _read from index.html_
@@ -3751,7 +3751,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-chain-of-trust/blob/
 - `scripts/challenge-mutations.mjs` (9068 bytes)
 - `scripts/check-challenge-mutations.mjs` (7161 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 20328 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 20336 bytes):
 
 ```markdown
 ## What It Is
@@ -4431,11 +4431,11 @@ Full README: https://github.com/systemslibrarian/crypto-lab-token-tell/blob/HEAD
 
 **Implements**: EC point arithmetic `src/attack/nonce-reuse.ts:92`, Pairing `src/sm9/encrypt.ts:223`, SM9 `src/sm9/pairing.ts:57`
 
-**Attacks shown**: Nonce reuse `src/ui/pane5-break.ts:44`
+**Attacks shown**: Key recovery `src/attack/nonce-reuse.ts:110`, Nonce reuse `src/ui/pane5-break.ts:44`
 
 **Comment-only (named in code comments, not executed)**: One-time pad `src/sm9/encrypt.ts:86`
 
-**References**: BLS signatures, BLS12-381, Boneh-Franklin IBE, DSA, ECDSA, Hash-to-curve, MD5, One-time pad, SHA-256, SM4
+**References**: BLS signatures, Boneh-Franklin IBE, DSA, ECDSA, Hash-to-curve, MD5, One-time pad, SHA-256, SM4
 
 **Standards body**: ISO
 

@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — KEY EXCHANGE
 
-Generated 2026-12-28T06:35:08.424Z from 22 lab record(s).
+Generated 2026-12-28T21:25:03.834Z from 22 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -11,7 +11,7 @@ Every finding must cite **commit_sha + lab slug + field**. A field printed as
 - **slug**: `crypto-lab-ratchet-wire`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ratchet-wire
 - **live**: https://systemslibrarian.github.io/crypto-lab-ratchet-wire/
-- **commit_sha**: `0c29ebaaba97da0a336a2fe97a5801c9fb8e6117` (the commit these bytes were read from)
+- **commit_sha**: `c43d0186ff744c3c6f64c41b198a37a00c25251b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -155,7 +155,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ratchet-wire/blob/HE
 - **slug**: `crypto-lab-hybrid-wire`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hybrid-wire
 - **live**: https://systemslibrarian.github.io/crypto-lab-hybrid-wire/
-- **commit_sha**: `8c347009249c59e91a71fa4b3cc3489d7a665e29` (the commit these bytes were read from)
+- **commit_sha**: `b3f8ebe6c758302bdb14c906e0fe9aa53cf7f8b8` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, verification
@@ -250,7 +250,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hybrid-wire/blob/HEA
 - **slug**: `crypto-lab-curve-lens`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-curve-lens
 - **live**: https://systemslibrarian.github.io/crypto-lab-curve-lens/
-- **commit_sha**: `d53d1eec217e76dbc3b4ad6e05aab7c584773767` (the commit these bytes were read from)
+- **commit_sha**: `880c0a0dfb477e9967b53c1272af53ba0fa7dbc0` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE  ·  **level**: intermediate  ·  **--accent**: #b04f21
 - **MISSING FIELDS**: verification
@@ -281,52 +281,52 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hybrid-wire/blob/HEA
 
 **Spec citations, exactly as written**:
 
-- `10.1007/11745853_14` — first seen README.md:125 (2×)
-- `10.1007/3-540-39799-X_31` — first seen README.md:126 (2×)
-- `10.1007/3-540-68697-5_9` — first seen README.md:133 (2×)
-- `10.1007/3-540-69053-0_18` — first seen README.md:132 (2×)
-- `10.1007/s10623-015-0146-7` — first seen README.md:134 (2×)
-- `10.1090/s0025-5718-1978-0491431-9` — first seen README.md:131 (2×)
-- `10.17487/RFC5639` — first seen README.md:127 (2×)
-- `10.17487/RFC7748` — first seen README.md:124 (2×)
-- `10.6028/nist.sp.800-186` — first seen README.md:123 (2×)
-- `CRYPTO ’85` — first seen README.md:126 (2×)
-- `CRYPTO ’96` — first seen README.md:133 (2×)
-- `doi.org/10.1007/11745853_14` — first seen README.md:125 (2×)
-- `doi.org/10.1007/3-540-39799-X_31` — first seen README.md:126 (2×)
-- `doi.org/10.1007/3-540-68697-5_9` — first seen README.md:133 (2×)
-- `doi.org/10.1007/3-540-69053-0_18` — first seen README.md:132 (2×)
-- `doi.org/10.1007/s10623-015-0146-7` — first seen README.md:134 (2×)
-- `doi.org/10.1090/s0025-5718-1978-0491431-9` — first seen README.md:131 (2×)
-- `doi.org/10.17487/RFC5639` — first seen README.md:127 (2×)
-- `doi.org/10.17487/RFC7748` — first seen README.md:124 (2×)
-- `doi.org/10.6028/nist.sp.800-186` — first seen README.md:123 (2×)
-- `doi.org/10.6028/NIST.SP.800-56Ar3` — first seen README.md:78 (1×)
-- `ePrint 2026/3020` — first seen README.md:67 (2×)
-- `ePrint 2026/3145` — first seen README.md:67 (2×)
-- `eprint.iacr.org/2026/3145` — first seen README.md:67 (2×)
-- `EUROCRYPT ’97` — first seen README.md:132 (2×)
-- `FIPS 186-4` — first seen README.md:111 (7×)
-- `FIPS 186-5` — first seen README.md:113 (2×)
-- `FIPS 203` — first seen README.md:58 (1×)
-- `NIST SP 800-186` — first seen README.md:111 (6×)
+- `10.1007/11745853_14` — first seen README.md:129 (2×)
+- `10.1007/3-540-39799-X_31` — first seen README.md:130 (2×)
+- `10.1007/3-540-68697-5_9` — first seen README.md:137 (2×)
+- `10.1007/3-540-69053-0_18` — first seen README.md:136 (2×)
+- `10.1007/s10623-015-0146-7` — first seen README.md:138 (2×)
+- `10.1090/s0025-5718-1978-0491431-9` — first seen README.md:135 (2×)
+- `10.17487/RFC5639` — first seen README.md:131 (2×)
+- `10.17487/RFC7748` — first seen README.md:128 (2×)
+- `10.6028/nist.sp.800-186` — first seen README.md:127 (2×)
+- `CRYPTO ’85` — first seen README.md:130 (2×)
+- `CRYPTO ’96` — first seen README.md:137 (2×)
+- `doi.org/10.1007/11745853_14` — first seen README.md:129 (2×)
+- `doi.org/10.1007/3-540-39799-X_31` — first seen README.md:130 (2×)
+- `doi.org/10.1007/3-540-68697-5_9` — first seen README.md:137 (2×)
+- `doi.org/10.1007/3-540-69053-0_18` — first seen README.md:136 (2×)
+- `doi.org/10.1007/s10623-015-0146-7` — first seen README.md:138 (2×)
+- `doi.org/10.1090/s0025-5718-1978-0491431-9` — first seen README.md:135 (2×)
+- `doi.org/10.17487/RFC5639` — first seen README.md:131 (2×)
+- `doi.org/10.17487/RFC7748` — first seen README.md:128 (2×)
+- `doi.org/10.6028/nist.sp.800-186` — first seen README.md:127 (2×)
+- `doi.org/10.6028/NIST.SP.800-56Ar3` — first seen README.md:82 (1×)
+- `ePrint 2026/3020` — first seen README.md:71 (2×)
+- `ePrint 2026/3145` — first seen README.md:71 (2×)
+- `eprint.iacr.org/2026/3145` — first seen README.md:71 (2×)
+- `EUROCRYPT ’97` — first seen README.md:136 (2×)
+- `FIPS 186-4` — first seen README.md:115 (7×)
+- `FIPS 186-5` — first seen README.md:117 (2×)
+- `FIPS 203` — first seen README.md:62 (1×)
+- `NIST SP 800-186` — first seen README.md:115 (6×)
 - `NIST SP 800-56A` — first seen src/realcurve.ts:63 (1×)
-- `NIST SP 800-56A Rev. 3` — first seen README.md:78 (1×)
-- `RFC 10024` — first seen README.md:54 (2×)
+- `NIST SP 800-56A Rev. 3` — first seen README.md:82 (1×)
+- `RFC 10024` — first seen README.md:58 (2×)
 - `RFC 5639` — first seen README.md:11 (24×)
-- `RFC 5903` — first seen README.md:65 (5×)
+- `RFC 5903` — first seen README.md:69 (5×)
 - `RFC 7027` — first seen README.md:11 (14×)
-- `RFC 7748` — first seen README.md:65 (18×)
-- `RFC 8032` — first seen README.md:129 (2×)
-- `RFC 9846` — first seen README.md:54 (3×)
-- `rfc10024` — first seen README.md:54 (2×)
+- `RFC 7748` — first seen README.md:69 (18×)
+- `RFC 8032` — first seen README.md:133 (2×)
+- `RFC 9846` — first seen README.md:58 (3×)
+- `rfc10024` — first seen README.md:58 (2×)
 - `RFC5639` — first seen src/brainpool.ts:32 (13×)
 - `RFC7027` — first seen src/brainpool.ts:50 (13×)
-- `rfc7748` — first seen README.md:77 (17×)
-- `rfc8032` — first seen README.md:129 (3×)
-- `rfc9846` — first seen README.md:54 (2×)
-- `SP 800-186` — first seen README.md:113 (3×)
-- `SP 800-56A` — first seen README.md:65 (4×)
+- `rfc7748` — first seen README.md:81 (17×)
+- `rfc8032` — first seen README.md:133 (3×)
+- `rfc9846` — first seen README.md:58 (2×)
+- `SP 800-186` — first seen README.md:117 (3×)
+- `SP 800-56A` — first seen README.md:69 (4×)
 
 **README — What Can Go Wrong**:
 
@@ -555,9 +555,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hybrid-wire/blob/HEA
 
 **Mutation records** (1 file(s)):
 
-- `docs/evidence/student-challenge-mutations.json` (21669 bytes)
+- `docs/evidence/student-challenge-mutations.json` (34017 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 28210 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 28720 bytes):
 
 ```markdown
 ## What It Is
@@ -986,7 +986,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-x3dh-wire/blob/HEAD/
 - **slug**: `crypto-lab-noise-pipe`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-noise-pipe
 - **live**: https://systemslibrarian.github.io/crypto-lab-noise-pipe/
-- **commit_sha**: `917818a5f491955243d269549a1ebd48254f815b` (the commit these bytes were read from)
+- **commit_sha**: `d0b851d25b0c4b1c23afea9e4ecb8e32466f37e7` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -1234,7 +1234,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-noise-pipe/blob/HEAD
 - **slug**: `crypto-lab-ipsec-ike`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ipsec-ike
 - **live**: https://systemslibrarian.github.io/crypto-lab-ipsec-ike/
-- **commit_sha**: `cbbc1b6160060c247d0b65ad4234505736eb242c` (the commit these bytes were read from)
+- **commit_sha**: `fe0cb1aef02a5dddff59378b4ae3fcd13f75f492` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: var(--cyan)
 - **MISSING FIELDS**: verification, limitations
@@ -2158,7 +2158,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-key-exchange/blob/HE
 - **slug**: `crypto-lab-ssh-handshake`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ssh-handshake
 - **live**: https://systemslibrarian.github.io/crypto-lab-ssh-handshake/
-- **commit_sha**: `4694bdde2ba0e3dd80ed8a6a76984a4e2144de3b` (the commit these bytes were read from)
+- **commit_sha**: `4006706ea37171081f98732a7e9b5e8fbda1ab82` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS | SIGNATURES  ·  **level**: intermediate  ·  **--accent**: #0b7fab
 - **MISSING FIELDS**: verification
@@ -2353,7 +2353,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-key-exchange/blob/HE
 - `scripts/check-challenge-mutations.mjs` (7353 bytes)
 - `scripts/mutation-test.mjs` (4844 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 23136 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 23132 bytes):
 
 ```markdown
 ## What It Is
@@ -2370,7 +2370,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ssh-handshake/blob/H
 - **slug**: `crypto-lab-e91`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-e91
 - **live**: https://systemslibrarian.github.io/crypto-lab-e91/
-- **commit_sha**: `4e54ae64c02e07db398a5b47a5083e28eec0db25` (the commit these bytes were read from)
+- **commit_sha**: `4082fdac4f0671c67c252edc73806092dca62076` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: #086e96
 - **MISSING FIELDS**: verification
@@ -2379,7 +2379,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ssh-handshake/blob/H
 
 **Subtitle**: Ekert 1991 · Entanglement-based QKD · CHSH Bell test  — _read from src/ui.ts_
 
-**Description**: Run a CHSH Bell test on streams of entangled singlet pairs, watch |S| sit near Tsirelson's bound 2√2 ≈ 2.828, then switch on an intercept-resend Eve (or channel noise) and see S collapse back toward the classical bound of 2.  — _read from src/ui.ts_
+**Description**: Run a CHSH Bell test on streams of entangled singlet pairs, watch |S| sit near Tsirelson's bound 2√2 ≈ 2.828, then switch on an intercept-resend Eve and see |S| fall to √2 ≈ 1.414, below the classical bound of 2. Channel noise lowers |S| too.  — _read from src/ui.ts_
 
 **Why it matters**: Quantum computers already exist. Fault tolerance keeps errors in check during a calculation. Q-Day would require enough capacity and speed to break a deployed public-key system in practice. E91 uses Bell-test statistics to help bound an eavesdropper's information under specified protocol and device assumptions. This simulation compares those statistics with the classical bound; it does not certify a secret key.  — _read from src/ui.ts_
 
@@ -3536,7 +3536,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pake-gate/blob/HEAD/
 - **slug**: `crypto-lab-tls-handshake`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-tls-handshake
 - **live**: https://systemslibrarian.github.io/crypto-lab-tls-handshake/
-- **commit_sha**: `6b6382a97fb1ab4857d72a76cb5be26b348ffd19` (the commit these bytes were read from)
+- **commit_sha**: `766f30ca420a0e7626dd177a9fd55b161073269b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #6ea6f7
 - **MISSING FIELDS**: verification
@@ -3974,7 +3974,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-spake-gate/blob/HEAD
 - **slug**: `crypto-lab-pqxdh-wire`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-pqxdh-wire
 - **live**: https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/
-- **commit_sha**: `95ad54bb4e50a8c251a32d59c7a9b629aaa56d35` (the commit these bytes were read from)
+- **commit_sha**: `b836549bbfa152b1262daa268bb3916589887aa0` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #ff7eb6
 - **MISSING FIELDS**: verification
@@ -4005,26 +4005,26 @@ Full README: https://github.com/systemslibrarian/crypto-lab-spake-gate/blob/HEAD
 
 **Spec citations, exactly as written**:
 
-- `10.1109/csf.2016.19` — first seen README.md:262 (2×)
-- `10.1109/sp63933.2026.00120` — first seen README.md:261 (2×)
-- `10.17487/RFC5869` — first seen README.md:265 (2×)
-- `10.17487/RFC7748` — first seen README.md:263 (2×)
-- `10.17487/RFC8032` — first seen README.md:266 (2×)
-- `10.6028/NIST.FIPS.203` — first seen README.md:264 (2×)
-- `doi.org/10.1109/csf.2016.19` — first seen README.md:262 (2×)
-- `doi.org/10.1109/sp63933.2026.00120` — first seen README.md:261 (2×)
-- `doi.org/10.17487/RFC5869` — first seen README.md:265 (2×)
-- `doi.org/10.17487/RFC7748` — first seen README.md:263 (2×)
-- `doi.org/10.17487/RFC8032` — first seen README.md:266 (2×)
-- `doi.org/10.6028/NIST.FIPS.203` — first seen README.md:264 (2×)
-- `ePrint 2026/727` — first seen README.md:86 (3×)
-- `eprint.iacr.org/2026/727` — first seen README.md:86 (2×)
+- `10.1109/csf.2016.19` — first seen README.md:264 (2×)
+- `10.1109/sp63933.2026.00120` — first seen README.md:263 (2×)
+- `10.17487/RFC5869` — first seen README.md:267 (2×)
+- `10.17487/RFC7748` — first seen README.md:265 (2×)
+- `10.17487/RFC8032` — first seen README.md:268 (2×)
+- `10.6028/NIST.FIPS.203` — first seen README.md:266 (2×)
+- `doi.org/10.1109/csf.2016.19` — first seen README.md:264 (2×)
+- `doi.org/10.1109/sp63933.2026.00120` — first seen README.md:263 (2×)
+- `doi.org/10.17487/RFC5869` — first seen README.md:267 (2×)
+- `doi.org/10.17487/RFC7748` — first seen README.md:265 (2×)
+- `doi.org/10.17487/RFC8032` — first seen README.md:268 (2×)
+- `doi.org/10.6028/NIST.FIPS.203` — first seen README.md:266 (2×)
+- `ePrint 2026/727` — first seen README.md:88 (3×)
+- `eprint.iacr.org/2026/727` — first seen README.md:88 (2×)
 - `FIPS 203` — first seen README.md:9 (9×)
-- `RFC 5869` — first seen README.md:138 (6×)
-- `RFC 7748` — first seen README.md:137 (7×)
-- `RFC 8032` — first seen README.md:266 (2×)
-- `rfc5869` — first seen README.md:247 (2×)
-- `rfc7748` — first seen README.md:247 (2×)
+- `RFC 5869` — first seen README.md:140 (6×)
+- `RFC 7748` — first seen README.md:139 (7×)
+- `RFC 8032` — first seen README.md:268 (2×)
+- `rfc5869` — first seen README.md:249 (2×)
+- `rfc7748` — first seen README.md:249 (2×)
 
 **README — What Can Go Wrong**:
 
@@ -4110,7 +4110,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-spake-gate/blob/HEAD
 - `scripts/challenge-mutations.mjs` (1479 bytes)
 - `scripts/check-challenge-mutations.mjs` (7321 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 26583 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 26720 bytes):
 
 ```markdown
 ## What It Is
@@ -4457,7 +4457,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-log-forge/blob/HEAD/
 - **slug**: `crypto-lab-ake-ladder`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ake-ladder
 - **live**: https://systemslibrarian.github.io/crypto-lab-ake-ladder/
-- **commit_sha**: `7ad38c2cf3b5d765d61b71fa4303090a560644d5` (the commit these bytes were read from)
+- **commit_sha**: `2112d488fb8badbae19f1c725787eb067696ce21` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: #f5a66f
 - **MISSING FIELDS**: verification
@@ -4578,7 +4578,7 @@ AKE1 authenticates its session but does not provide forward secrecy: a later lea
 - `scripts/mutations.json` (5026 bytes)
 - `scripts/mutations.mjs` (3029 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 15005 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 15115 bytes):
 
 ```markdown
 ## What It Is

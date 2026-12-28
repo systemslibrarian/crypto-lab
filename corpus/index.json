@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T06:33:59.829Z",
+  "generated_at": "2026-12-28T06:35:08.424Z",
   "registry": {
     "source": "index.html cards, via tools/card-reader.js",
     "cards": 271
@@ -43,14 +43,12 @@
     {
       "slug": "crypto-lab-key-lifecycle",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-compression-leak",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -64,7 +62,6 @@
     {
       "slug": "crypto-lab-phantom-vault",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -97,7 +94,6 @@
     {
       "slug": "crypto-lab-sm2-forge",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -125,14 +121,12 @@
       "slug": "crypto-lab-bb84",
       "missing": [
         "accent",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-shor",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -140,16 +134,13 @@
       "slug": "crypto-lab-grover",
       "missing": [
         "accent",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-model-breach",
       "missing": [
-        "accent",
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -172,28 +163,24 @@
     {
       "slug": "crypto-lab-zk-proof-lab",
       "missing": [
-        "accent",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-stark-tower",
       "missing": [
-        "accent",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-snark-arena",
       "missing": [
-        "accent",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-blind-oracle",
       "missing": [
-        "accent",
         "claims",
         "mutations",
         "verification"
@@ -202,7 +189,6 @@
     {
       "slug": "crypto-lab-ckks-lab",
       "missing": [
-        "accent",
         "mutations",
         "verification"
       ]
@@ -210,22 +196,18 @@
     {
       "slug": "crypto-lab-fhe-arena",
       "missing": [
-        "accent",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-patron-shield",
       "missing": [
-        "accent",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-vss-gate",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -245,8 +227,6 @@
     {
       "slug": "crypto-lab-silent-tally",
       "missing": [
-        "accent",
-        "mutations",
         "verification"
       ]
     },
@@ -267,14 +247,12 @@
       "slug": "crypto-lab-ratchet-wire",
       "missing": [
         "accent",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-kyber-vault",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -296,7 +274,6 @@
     {
       "slug": "crypto-lab-shamir-gate",
       "missing": [
-        "accent",
         "verification"
       ]
     },
@@ -309,8 +286,6 @@
     {
       "slug": "crypto-lab-sphincs-ledger",
       "missing": [
-        "accent",
-        "mutations",
         "verification"
       ]
     },
@@ -325,7 +300,6 @@
       "missing": [
         "accent",
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -333,7 +307,6 @@
       "slug": "crypto-lab-downgrade-wire",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -358,7 +331,6 @@
     {
       "slug": "crypto-lab-rsa-forge",
       "missing": [
-        "accent",
         "verification"
       ]
     },
@@ -380,7 +352,6 @@
       "slug": "crypto-lab-x3dh-wire",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -388,17 +359,12 @@
       "slug": "crypto-lab-noise-pipe",
       "missing": [
         "accent",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-ipsec-ike",
       "missing": [
-        "subtitle",
-        "description",
-        "why_it_matters",
-        "accent",
         "verification",
         "limitations"
       ]
@@ -426,7 +392,6 @@
     {
       "slug": "crypto-lab-padding-oracle",
       "missing": [
-        "accent",
         "claims",
         "verification"
       ]
@@ -434,15 +399,12 @@
     {
       "slug": "crypto-lab-timing-oracle",
       "missing": [
-        "spec_citations",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-mceliece-gate",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -456,7 +418,6 @@
       "slug": "crypto-lab-bike-vault",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -497,14 +458,12 @@
     {
       "slug": "crypto-lab-world-hashes",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-kdf-arena",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -523,7 +482,6 @@
     {
       "slug": "crypto-lab-lms-ledger",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -531,14 +489,12 @@
       "slug": "crypto-lab-merkle-vault",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-nonce-guard",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -570,7 +526,6 @@
     {
       "slug": "crypto-lab-bcrypt-forge",
       "missing": [
-        "accent",
         "verification"
       ]
     },
@@ -578,7 +533,6 @@
       "slug": "crypto-lab-blind-sign",
       "missing": [
         "accent",
-        "mutations",
         "verification"
       ]
     },
@@ -592,14 +546,12 @@
     {
       "slug": "crypto-lab-pki-chain",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-protocol-compose",
       "missing": [
-        "accent",
         "verification"
       ]
     },
@@ -628,28 +580,24 @@
       "slug": "crypto-lab-harvest-vault",
       "missing": [
         "accent",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-isogeny-gate",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-lattice-fault",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-lll-break",
       "missing": [
-        "accent",
         "claims",
         "verification"
       ]
@@ -657,23 +605,18 @@
     {
       "slug": "crypto-lab-mpcith-sign",
       "missing": [
-        "accent",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-opaque-gate",
       "missing": [
-        "accent",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-vrf-gate",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -700,8 +643,6 @@
     {
       "slug": "crypto-lab-dilithium-reject",
       "missing": [
-        "accent",
-        "mutations",
         "verification"
       ]
     },
@@ -714,14 +655,12 @@
     {
       "slug": "crypto-lab-schnorr-forge",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-elgamal-plain",
       "missing": [
-        "accent",
         "verification"
       ]
     },
@@ -729,7 +668,6 @@
       "slug": "crypto-lab-harvest-timeline",
       "missing": [
         "accent",
-        "mutations",
         "verification"
       ]
     },
@@ -745,7 +683,6 @@
     {
       "slug": "crypto-lab-hqc-timing-break",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -754,7 +691,6 @@
       "missing": [
         "accent",
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -769,22 +705,18 @@
     {
       "slug": "crypto-lab-kyberslash",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-lms-xmss",
       "missing": [
-        "accent",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-ntru-classic",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -820,8 +752,6 @@
     {
       "slug": "crypto-lab-psi-gate",
       "missing": [
-        "accent",
-        "mutations",
         "verification"
       ]
     },
@@ -857,21 +787,18 @@
     {
       "slug": "crypto-lab-nonce-lattice",
       "missing": [
-        "claims",
-        "mutations"
+        "claims"
       ]
     },
     {
       "slug": "crypto-lab-kerberos",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-mls-group",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -886,7 +813,6 @@
     {
       "slug": "crypto-lab-jevil",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -919,14 +845,12 @@
     {
       "slug": "crypto-lab-web-of-trust",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-webauthn",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -971,14 +895,12 @@
     {
       "slug": "crypto-lab-jwt-forge",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-e91",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -991,7 +913,6 @@
     {
       "slug": "crypto-lab-multivariate",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1015,7 +936,6 @@
       "slug": "crypto-lab-syndrome-drain",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -1035,7 +955,6 @@
     {
       "slug": "crypto-lab-diffie-hellman-mitm",
       "missing": [
-        "mutations",
         "verification",
         "limitations"
       ]
@@ -1052,7 +971,6 @@
     {
       "slug": "crypto-lab-merkle-proofs",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1076,7 +994,6 @@
       "slug": "crypto-lab-time-lock-puzzle",
       "missing": [
         "claims",
-        "mutations",
         "verification",
         "limitations"
       ]
@@ -1084,7 +1001,6 @@
     {
       "slug": "crypto-lab-timing-sidechannel",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1105,21 +1021,18 @@
     {
       "slug": "crypto-lab-chain-of-trust",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-kem-trap",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-time-trust",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1133,7 +1046,6 @@
       "slug": "crypto-lab-signed-bytes",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -1159,21 +1071,18 @@
     {
       "slug": "crypto-lab-key-mirror",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-spake-gate",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-reshare-circle",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1193,7 +1102,6 @@
     {
       "slug": "crypto-lab-frozen-heart",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1208,21 +1116,18 @@
       "slug": "crypto-lab-power-trace",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-protocol-checker",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-quantum-entropy",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1237,7 +1142,6 @@
       "slug": "crypto-lab-traitor-trace",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -1253,7 +1157,6 @@
       "slug": "crypto-lab-syndrome-hints",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -1261,7 +1164,6 @@
       "slug": "crypto-lab-lattice-gentle",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -1284,16 +1186,12 @@
       "slug": "crypto-lab-musig-gate",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-ablation-wire",
       "missing": [
-        "subtitle",
-        "description",
-        "why_it_matters",
         "claims",
         "mutations",
         "verification",
@@ -1304,14 +1202,12 @@
       "slug": "crypto-lab-accumulator",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-beacon-lock",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1344,7 +1240,6 @@
     {
       "slug": "crypto-lab-simon-period",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1352,7 +1247,6 @@
       "slug": "crypto-lab-stream-ward",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -1372,7 +1266,6 @@
     {
       "slug": "crypto-lab-fte",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1391,7 +1284,6 @@
     {
       "slug": "crypto-lab-rekey-relay",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1404,21 +1296,18 @@
     {
       "slug": "crypto-lab-dnssec-chain",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-masked-core",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-sector-vault",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1431,7 +1320,6 @@
     {
       "slug": "crypto-lab-sphinx-mix",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1444,9 +1332,6 @@
     {
       "slug": "crypto-lab-distance-bounding",
       "missing": [
-        "subtitle",
-        "description",
-        "why_it_matters",
         "verification",
         "limitations"
       ]
@@ -1521,10 +1406,6 @@
     {
       "slug": "crypto-lab-lattice-builder",
       "missing": [
-        "subtitle",
-        "description",
-        "why_it_matters",
-        "accent",
         "claims",
         "mutations",
         "verification",
@@ -1534,9 +1415,6 @@
     {
       "slug": "crypto-lab-covert-channel-studio",
       "missing": [
-        "subtitle",
-        "description",
-        "why_it_matters",
         "claims",
         "verification"
       ]
@@ -1596,7 +1474,6 @@
     {
       "slug": "crypto-lab-sm9-forge",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1610,7 +1487,6 @@
     {
       "slug": "crypto-lab-adaptor-gate",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1680,7 +1556,6 @@
     {
       "slug": "crypto-lab-confirmer-signatures",
       "missing": [
-        "why_it_matters",
         "claims",
         "verification",
         "limitations"
@@ -1725,7 +1600,6 @@
     {
       "slug": "crypto-lab-dvd-scramble",
       "missing": [
-        "spec_citations",
         "verification"
       ]
     },
@@ -1770,9 +1644,6 @@
     {
       "slug": "crypto-lab-hostile-paths",
       "missing": [
-        "subtitle",
-        "description",
-        "why_it_matters",
         "verification",
         "limitations"
       ]
@@ -1780,10 +1651,6 @@
     {
       "slug": "crypto-lab-rank-metric",
       "missing": [
-        "subtitle",
-        "description",
-        "why_it_matters",
-        "accent",
         "verification",
         "limitations"
       ]
@@ -1791,9 +1658,6 @@
     {
       "slug": "crypto-lab-saml-binding",
       "missing": [
-        "subtitle",
-        "description",
-        "why_it_matters",
         "verification",
         "limitations"
       ]
@@ -1892,7 +1756,6 @@
     {
       "slug": "crypto-lab-consensus-arena",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1906,7 +1769,6 @@
     {
       "slug": "crypto-lab-puf-gate",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1931,16 +1793,100 @@
   ],
   "missing_field_totals": {
     "verification": 266,
-    "mutations": 134,
     "claims": 52,
-    "accent": 44,
+    "mutations": 48,
+    "accent": 19,
     "limitations": 15,
-    "why_it_matters": 15,
-    "subtitle": 9,
-    "description": 9,
-    "spec_citations": 2
+    "why_it_matters": 6,
+    "subtitle": 1,
+    "description": 1
   },
-  "shards": [],
+  "shards": [
+    {
+      "file": "labs-full-attacks.md",
+      "category": "ATTACKS",
+      "labs": 38,
+      "bytes": 564955
+    },
+    {
+      "file": "labs-full-encryption.md",
+      "category": "ENCRYPTION",
+      "labs": 45,
+      "bytes": 810842
+    },
+    {
+      "file": "labs-full-hashing-and-kdfs.md",
+      "category": "HASHING & KDFS",
+      "labs": 17,
+      "bytes": 295902
+    },
+    {
+      "file": "labs-full-historical.md",
+      "category": "HISTORICAL",
+      "labs": 3,
+      "bytes": 70791
+    },
+    {
+      "file": "labs-full-homomorphic.md",
+      "category": "HOMOMORPHIC",
+      "labs": 4,
+      "bytes": 59726
+    },
+    {
+      "file": "labs-full-key-exchange.md",
+      "category": "KEY EXCHANGE",
+      "labs": 22,
+      "bytes": 342212
+    },
+    {
+      "file": "labs-full-mpc-and-threshold.md",
+      "category": "MPC & THRESHOLD",
+      "labs": 4,
+      "bytes": 56087
+    },
+    {
+      "file": "labs-full-post-quantum.md",
+      "category": "POST-QUANTUM",
+      "labs": 47,
+      "bytes": 718894
+    },
+    {
+      "file": "labs-full-privacy.md",
+      "category": "PRIVACY",
+      "labs": 12,
+      "bytes": 280952
+    },
+    {
+      "file": "labs-full-protocols.md",
+      "category": "PROTOCOLS",
+      "labs": 32,
+      "bytes": 470141
+    },
+    {
+      "file": "labs-full-randomness.md",
+      "category": "RANDOMNESS",
+      "labs": 10,
+      "bytes": 175432
+    },
+    {
+      "file": "labs-full-signatures.md",
+      "category": "SIGNATURES",
+      "labs": 25,
+      "bytes": 387460
+    },
+    {
+      "file": "labs-full-steganography.md",
+      "category": "STEGANOGRAPHY",
+      "labs": 4,
+      "bytes": 79623
+    },
+    {
+      "file": "labs-full-zero-knowledge.md",
+      "category": "ZERO-KNOWLEDGE",
+      "labs": 8,
+      "bytes": 178798
+    }
+  ],
   "files": [
     {
       "file": "README.md",
@@ -1948,19 +1894,71 @@
     },
     {
       "file": "index.json",
-      "bytes": 35012
+      "bytes": 34901
     },
     {
       "file": "index.md",
-      "bytes": 394
+      "bytes": 1845
     },
     {
-      "file": "labs-full.md",
-      "bytes": 4180065
+      "file": "labs-full-attacks.md",
+      "bytes": 564955
+    },
+    {
+      "file": "labs-full-encryption.md",
+      "bytes": 810842
+    },
+    {
+      "file": "labs-full-hashing-and-kdfs.md",
+      "bytes": 295902
+    },
+    {
+      "file": "labs-full-historical.md",
+      "bytes": 70791
+    },
+    {
+      "file": "labs-full-homomorphic.md",
+      "bytes": 59726
+    },
+    {
+      "file": "labs-full-key-exchange.md",
+      "bytes": 342212
+    },
+    {
+      "file": "labs-full-mpc-and-threshold.md",
+      "bytes": 56087
+    },
+    {
+      "file": "labs-full-post-quantum.md",
+      "bytes": 718894
+    },
+    {
+      "file": "labs-full-privacy.md",
+      "bytes": 280952
+    },
+    {
+      "file": "labs-full-protocols.md",
+      "bytes": 470141
+    },
+    {
+      "file": "labs-full-randomness.md",
+      "bytes": 175432
+    },
+    {
+      "file": "labs-full-signatures.md",
+      "bytes": 387460
+    },
+    {
+      "file": "labs-full-steganography.md",
+      "bytes": 79623
+    },
+    {
+      "file": "labs-full-zero-knowledge.md",
+      "bytes": 178798
     },
     {
       "file": "labs.jsonl",
-      "bytes": 13776589
+      "bytes": 20205267
     }
   ]
 }

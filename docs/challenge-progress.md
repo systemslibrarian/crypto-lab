@@ -992,3 +992,42 @@ Both labs' Python Challenges were built, reviewed and published, and the map sti
 - **DVD Scramble** has the Recover Challenge “Recover the 40-bit key from eight keystream bytes” on the same release as its final exhibit section, at `7f84b3b3789f1afb30c07b3aed2f8f7965be07ba`. `91917ab7a57d7cfb44e9a08b83ede8b17f10ca3e`, which GitHub `main` held on 2026-12-28, attributes the deployed-CSS differences to Boneh and Shoup's textbook in the page section “What this does and does not show” and in the README (DVD-04). `beb20b21d2cf81240b366ed3e4d7d9b163defcb7` does the same for the Challenge's worked explanation, shown under “Show solution”, which had stated them as plain fact although Stevenson's report says there is no truncation (DVD-10), so Accuracy is completed (4 fixed, 6 no-change). Stevenson's Cryptanalysis of Contents Scrambling System (8 November 1999, a web report with no DOI) was filed in the library by the owner; it has no catalog ID yet, so the manifest records it by its address. Further reading is its seven-entry page-standard list. The map's Browser column no longer names the missing paper.
 
 Both labs route the older `#student-adversary` and `#attack-challenge` names to `#challenge`, and the manifest lists both for the live check. No other row changed. The map's count of rows flagged as overlapping another lab's challenge now reads 66, the number of table rows with an Overlaps entry; it read 65 before this entry, although the table already held 66, and neither row changed here touches its Overlaps column.
+
+### 2026-12-28 — Challenge records, batch 1 of 3 (32 labs)
+
+These labs' Python Challenges were built and then independently reviewed (verdict publish) during the December rollout, and are live; the map still listed them as planned or in progress. Each record was prepared from the lab's GitHub `main` and checked by a second agent against the live page and the hub checker's own page assertions; each build was pinned byte for byte against the live site. Only the Challenge track changes: Further reading and Accuracy keep their states. The live check ran on all 98 claimed-complete labs with 0 required failures. The builder's and reviewer's results for each lab are kept with the rollout's working files.
+
+- **Adaptor Gate**: Recover, accepted at `2e925410540b910c65bb1eb2ec83ea53e6b427cf`; built and independently reviewed with verdict publish on 2026-12-22.
+- **AEGIS Gate**: Forge, accepted at `a1d02f15640b3aa579ac39ee15f2a6d52d497c84`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Chain of Trust**: Build, accepted at `bcea4beb91a26d65a1188f6b54c32b2473aa0ec2`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Compression Leak**: Recover, accepted at `1654264c1b1abee3c18f24e51be2fa3b8054735f`; built and independently reviewed with verdict publish on 2026-12-22.
+- **DH MITM**: Recover, accepted at `af3f57d9e0a271114c491f5b9ffa35ecda89ea30`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Dilithium Reject**: Distinguish, accepted at `f65dabc5a0771708637a16b030aff7762e499aba`; built and independently reviewed with verdict publish on 2026-12-22.
+- **DNSSEC Chain**: Recover, accepted at `ddf260483b83a55f2a266d2ae8fc4b5095bece7e`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Downgrade Wire**: Build, accepted at `5bb36a3626b4f8bcbb581335072fb88dc6754a69`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Ed25519 Forge**: Forge, accepted at `1e3a887398b0ac5848d558432898ff2dcacbeabf`; built and independently reviewed with verdict publish on 2026-12-22.
+- **ElGamal Plain**: Distinguish, accepted at `411dfd2b221b1c6733d89bac456b68306dd56021`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Fold Gate**: Forge, accepted at `e7d4f4e95b9019ef10f480fb87f3c5ee6e94ed02`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Frozen Heart**: Forge, accepted at `50256bade09b78e68545e73300aa4dff5194e17d`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Regex Veil — FTE**: Forge, accepted at `d380c91e81041233f2d67c71d9c57dcfd0ddd608`; built and independently reviewed with verdict publish on 2026-12-22.
+- **HQC Timing Break**: Recover, accepted at `ea880068dc1edd3c592a84f9dbed02d7954af8aa`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Isogeny Gate**: Recover, accepted at `ab913e2a0564e23550566d98a97a75a91522e6e4`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Jevil**: Forge, accepted at `6a5ebe1f1a3efc01c756414cb050ad2903c53212`; built and independently reviewed with verdict publish on 2026-12-22.
+- **KEM Trap**: Recover, accepted at `ed336b80cbbbaccf5b798d106393318ad8bfff91`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Kerberos v5**: Recover, accepted at `bd13b8657b17ef71522e8f15b1e2ca70cbeb5ea4`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Key Exchange**: Recover, accepted at `eab008f23117173dbfeec6bd8d3948c1ec3719bd`; built and independently reviewed with verdict publish on 2026-12-22.
+- **KyberSlash**: Recover, accepted at `475bdd7223b33948632b219a12de264c1be5f27f`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Lattice Fault**: Recover, accepted at `4b880ffbaba8d3604df89acf6b0eb44bbbf39c5b`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Lattice IBE**: Recover, accepted at `514434d3ed6027f676e11e6c636a281528011099`; built and independently reviewed with verdict publish on 2026-12-22.
+- **LFSR Forge**: Predict, accepted at `741d0e513b98603ba2ae2e59e80428647b7054aa`; built and independently reviewed with verdict publish on 2026-12-22.
+- **LLL Break**: Recover, accepted at `9eb92e2d522f8aa55912eb4658f5d58eb094112a`; built and independently reviewed with verdict publish on 2026-12-22.
+- **LMS Ledger**: Forge, accepted at `a5a0c8e988ecfa766597f9792543706f66d9575d`; built and independently reviewed with verdict publish on 2026-12-22.
+- **LMS/XMSS**: Forge, accepted at `7b79ba5b2a77326c70e8f3ea66c8a81f845a2213`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Log Forge**: Recover, accepted at `756269c5987feadb0d03e44b9d82beebef438380`; built and independently reviewed with verdict publish on 2026-12-22.
+- **LtHash**: Build, accepted at `0ed9f20360342207ea60de414e30c5daf75b8060`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Masked Core**: Recover, accepted at `a6b62f2d35a0e3d0912f7de81c6dcc8114656e63`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Matsui Line**: Recover, accepted at `9ad7cf606d5aa92cbe63f29fefdc0b493c1abfa6`; built and independently reviewed with verdict publish on 2026-12-22.
+- **McEliece Gate**: Recover, accepted at `5d3029960e51fc17eafa1b1f86f9a8dae6333b4a`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Merkle Proofs**: Build, accepted at `70d04d489951588ef4f3a2f64a9474b420220633`; built and independently reviewed with verdict publish on 2026-12-22.
+
+Hidden Bit's own page moved to `06889b7` and ORAM Vault to `a28106e`; both were rebuilt and re-pinned. No other row changed.

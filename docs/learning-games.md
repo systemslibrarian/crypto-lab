@@ -1,15 +1,16 @@
 # Learning games
 
 `games/index.html` is the entry point linked from the catalog navigation. It links
-Lattice Builder's existing standalone site with Key Rush, Merkle Mystery, and
-Quantum Courier, and Sealed Showdown, served directly from their respective `games/<slug>/` directories.
+Lattice Builder's existing standalone site with Key Rush, Merkle Mystery,
+Quantum Courier, Sealed Showdown, Mental Poker, Coin Flip Challenge and The Digital
+Trade, served directly from their respective `games/<slug>/` directories.
 Games are reached through the **Learn through play** menu and `games/`, not the
 main exhibit card display. The existing Lattice Builder source record remains
 in the catalog for evidence and maintainer tools, but `data-format="learning-game"`
 excludes it from the visible grid and its filter counts. Do not add game cards to
 the main display unless the owner requests that again.
 
-The four hub games are catalog-hosted games, not new fleet repositories: they do not increment the count
+The seven hub games are catalog-hosted games, not new fleet repositories: they do not increment the count
 of independently catalogued exhibits or borrow existing exhibits' evidence.
 
 ## The teaching standard
@@ -27,6 +28,9 @@ can add depth, but must not hide the essential connection to cryptography.
 | Merkle Mystery | Build a proof route from neighboring hash blocks and decide whether arcade collectibles pass the gate | Real hash joins, compact proof counts and comparison with the saved root explain inclusion, changed data and independent trust. |
 | Quantum Courier | Tune, sift, discard samples and review measurement errors | The measured replay and sample counts precede a lesson about basis agreement, disturbance or limits of the evidence. |
 | Sealed Showdown | Make sealed choices, guess weak seals and judge openings | Recomputed hashes and game outcomes lead into lessons about hiding, binding, context and refusal to reveal. |
+| Mental Poker, Simplified | Seal a seed, play five duels, then judge the rival's opening | Recomputed hashes for both seals and the rebuilt deck show how a changed opening is caught. |
+| Coin Flip Challenge | Commit a bit, probe leaked nonces, verify openings and name the failure | Six cases separate fair, leaky, forged and aborted commitments. |
+| The Digital Trade | Deposit, verify, release, wait or refund against an honest, fake or absent rival | The escrow state and item hash show what a hash proves and what the escrow rule adds. |
 
 Campaign browser tests exercise the gameplay and assert that the post-play lesson
 is visible. Lattice Builder has its own repository and browser gate, including

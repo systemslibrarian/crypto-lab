@@ -11380,7 +11380,7 @@ Several signers merge their public keys and nonces into one, producing a single 
 - **Card topics (discovery only):** MuSig2, BIP-327, secp256k1, Wagner & ROS — labels do not establish what any section runs.
 - **Implements:** EC point arithmetic `src/musig/toycurve.ts:53`, Schnorr `src/musig/bip340.ts:14`, secp256k1 `src/musig/field.ts:18`, SHA-256 `src/musig/field.ts:178`
 - **References:** BLS signatures, FROST, Pairing
-- **Attacks shown:** Discrete log `src/ui/roguePanel.ts:65`, Key recovery `README.md:104`, Nonce reuse `README.md:104`, Side-channel (unspecified) `src/ui/sessionPanel.ts:963`, Timing side-channel `src/ui/vectorsPanel.ts:131`
+- **Attacks shown:** Discrete log `src/ui/roguePanel.ts:65`, Key recovery `README.md:104`, Nonce reuse `README.md:104`, Side-channel (unspecified) `src/ui/sessionPanel.ts:983`, Timing side-channel `src/ui/vectorsPanel.ts:131`
 - **Standards body:** NIST, SECG
 - **Implementation:** @noble
 - **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [18c5e11856c5](https://github.com/systemslibrarian/crypto-lab-musig-gate/commit/18c5e11856c58e4a78e2cc3eb4621955d0fe7fa8) reviewed 2026-11-15; 5 mapped sections.

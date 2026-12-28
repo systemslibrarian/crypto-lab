@@ -1031,3 +1031,42 @@ These labs' Python Challenges were built and then independently reviewed (verdic
 - **Merkle Proofs**: Build, accepted at `70d04d489951588ef4f3a2f64a9474b420220633`; built and independently reviewed with verdict publish on 2026-12-22.
 
 Hidden Bit's own page moved to `06889b7` and ORAM Vault to `a28106e`; both were rebuilt and re-pinned. No other row changed.
+
+### 2026-12-28 — Challenge records, batch 2 of 3 (32 labs)
+
+Recorded the same way as batch 1: each lab's Challenge was built and independently reviewed (verdict publish) during the December rollout and is live; each record was prepared from GitHub `main` and checked by a second agent against the live page; each build was pinned byte for byte against the live site. Only the Challenge track changes. The live check ran on all 130 claimed-complete labs with 0 required failures.
+
+- **Merkle Vault**: Forge, accepted at `57d4c3b51b86464c0d22ee36ee97f9e416189ed7`; built and independently reviewed with verdict publish on 2026-12-22.
+- **MGM Mode**: Recover, accepted at `c1768a309ec008b075a1d56380dc865cef41e478`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Model Breach**: Recover, accepted at `870d1f99a8f87363e7993da157120659a7df6c57`; built and independently reviewed with verdict publish on 2026-12-22.
+- **MPCitH Sign**: Forge, accepted at `0d28b0b91be4d987e461edb66032d9f932055530`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Multivariate UOV**: Forge, accepted at `14cc4672dc837a7da691464179cdd3be2a82ad9b`; built and independently reviewed with verdict publish on 2026-12-22.
+- **MuSig Gate**: Forge, accepted at `70034ed0f867e3618566e45a8054028358fee64d`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Noisy Parity**: Recover, accepted at `001013d7a91f3ae8bd38b795719735164eee5974`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Nonce Guard**: Forge, accepted at `76e36f95d8b44cbfef1c6cad7bf6426fabcc2f1d`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Nonce Lattice**: Recover, accepted at `1f790a9d9549f15b652a53bc89a6aca0c924a52d`; built and independently reviewed with verdict publish on 2026-12-22.
+- **NTRU Classic**: Recover, accepted at `a9679175ace22a9c400a07d86d2566e0be960cf2`; built and independently reviewed with verdict publish on 2026-12-22.
+- **OPAQUE Gate**: Recover, accepted at `a963d815c522a1fc4428a6daa92a987d888b197b`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Order Leak**: Recover, accepted at `319fa924769eda5f013beb3c9272d4b02169ae60`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Padding Oracle**: Recover, accepted at `f2bd13c39c364d422c4f4aaa17aa6756731bed8b`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Paillier Gate**: Forge, accepted at `27dcfa036a51c2c3eb684de650b1fa574b57e5c9`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Pairing Gate**: Forge, accepted at `69c86aaff34d3c0b766fa34f9190b114e6c2a6eb`; built and independently reviewed with verdict publish on 2026-12-22.
+- **PAKE Gate**: Recover, accepted at `bb2bdc89bc20930ee78253a92a6557b67c33d131`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Passport Key**: Recover, accepted at `f059fcb8ffc6ea44915b226f7c62a9722fbcafe3`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Phantom Vault**: Recover, accepted at `9d96629ad4cc50152dc7cc3a064b859a71618ecd`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Poly1305 MAC**: Forge, accepted at `860b06d3d520027ed3319ca0c8b5bb9aaa8a0e1c`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Polynomial Forge**: Forge, accepted at `e12884a14d8b1e83bf92a4e3e4f64fe300013d95`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Power Trace**: Recover, accepted at `43cb0a236673c2bf90c17cf76e1a8be8e1a4f9b2`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Prime Witness**: Build, accepted at `78e1931a6ebbd07c01443ca81a008f0a7bfa0f76`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Privacy Pass**: Distinguish, accepted at `efe25c41b9f55e36d9ddf07b6ab7e065c3affed7`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Proof Tally**: Recover, accepted at `6d445e588ffa8779147b4c95803e18aaa9190d22`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Protocol Checker**: Build, accepted at `0e185adcf31c427317c4f9471bfb14c41ef054ed`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Protocol Compose**: Recover, accepted at `7a3fc9cb750eb544f326d70d9f28766831535737`; built and independently reviewed with verdict publish on 2026-12-23.
+- **PSI Gate**: Recover, accepted at `4a7e2af5f4294c5a9d35bba7c56529fd5a564b24`; built and independently reviewed with verdict publish on 2026-12-22.
+- **PUF Gate**: Predict, accepted at `f30a61ba0193b12af4ec6ac3ed0a094c8cb94fc7`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Rekey Relay**: Recover, accepted at `e43b7eae473a0c486df56f9b7f1bc5b8abebfc11`; built and independently reviewed with verdict publish on 2026-12-22.
+- **Return Path**: Recover, accepted at `bf1074aeebb4c2287edf99d58b84a72a346d5274`; built and independently reviewed with verdict publish on 2026-12-22.
+- **RSA Forge**: Recover, accepted at `52c51515b28e7b28a527d73e380d2a3f6e8ada61`; built and independently reviewed with verdict publish on 2026-12-22.
+- **RSA Small Roots**: Recover, accepted at `570a147e28cc08a68b0a18eeb8b5f3113964ede9`; built and independently reviewed with verdict publish on 2026-12-22.
+
+No other row changed.

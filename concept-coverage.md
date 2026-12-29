@@ -687,6 +687,8 @@ status change; §27 was already `DEEP` and §11 already `COVERED`. Catalogued to
 
 *Version 83 — cards three Beginner labs built and deployed on 2026-12-28: Who Can Read This under §46 (one message locked for nobody, for the company and for the reader, pinned at `af28e8a9a1a8`), How Strong Is a Password under §2 (two real searches and a dice passphrase, pinned at `6798f23c9af4`) and Your Authenticator App under §26 (RFC 6238 codes, three failed cheats and a fake page, pinned at `79a2c027a0ff`). No concept changes status: §2 stays `DEEP`, §26 and §46 stay `COVERED`. Catalogued total moves to 278.*
 
+*Version 84 — cards Inside SHA-3 under §3, live on GitHub Pages since 2026-12-29 (the 1,600-bit SHA-3 state as a 3D block, one flipped bit followed through theta, rho, pi, chi and iota, and each step switched off in turn, pinned at `156f68a35f25`). §3 stays `COVERED`. Catalogued total moves to 279.*
+
 **Purpose.** Crypto Lab is not trying to enumerate every cryptographic artifact — the
 artifact space is effectively unbounded (hundreds of standardized primitives, plus every
 named attack and variant). It is trying to cover the *concept* space: the finite set of
@@ -782,8 +784,15 @@ generator shows no sheets at that scale and still gives up its state, so a clean
 to prove nothing. It opens the arc Next Number takes further by algebra.
 
 **3. One-way functions and hashing — `COVERED`**
-Babel Hash · Hash Zoo · World Hashes · Collision Vault · Hash Hunt · LtHash. Construction, comparison,
+Babel Hash · Hash Zoo · World Hashes · Collision Vault · Hash Hunt · LtHash · Inside SHA-3. Construction, comparison,
 sovereignty context, and real published collisions.
+
+Inside SHA-3 opens one hash instead of comparing several. It draws SHA3-256's 1,600-bit state as a
+5 × 5 × 64 block and follows one flipped message bit through the five steps of a round. The reader
+then switches rho off, judges the block from the front, and turns it to find the change stuck in 5 of
+64 slices. With chi off about half the bits still change, but the same ones for every message, so the
+page shows that spreading a change is needed and is not enough. KMAC Gate steps the same permutation
+as numbers on the way to keyed use.
 
 **4. Confusion, diffusion, and cipher structure — `DEEP`**
 Iron Serpent · World Ciphers · AES Anatomy · AES Modes · ChaCha20 Stream · Ascon · Format Ward ·
@@ -2154,7 +2163,7 @@ specific construction, composition and teaching depth beyond this coarse taxonom
 map retains the concept boundaries; the roadmap tracks the implementation work and does
 not count a first exercise as completion of its broader proposal.
 
-**Catalogued total: 278.**
+**Catalogued total: 279.**
 
 ---
 

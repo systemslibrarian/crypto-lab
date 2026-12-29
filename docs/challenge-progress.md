@@ -1246,3 +1246,9 @@ An independent audit read every diff from the previous pin. No workflow changed 
 **Checked live without a pin (no completed track):** Boolean Bench, Lightweight Bench, Quantum Link, QUIC Packet, Random Planes, Structured vs Unstructured Lattices and TC26 Pair each serve their page from their current main.
 
 Every other new pin is a build of the recorded commit that matches the live site byte for byte. The live check ran on all 211 claimed-complete labs with 0 required failures, on top of `d867f95`. The verified count stays 211.
+
+### 2026-12-29 — Two re-pins after Dependabot, found while carding Inside SHA-3
+
+**Hash Hunt** (`a6d7e96` to `2949a0a`) and **SAML Binding** (`42098d4` to `30c7149`): each merged a Dependabot Vite 8.4.4 to 8.4.6 bump in `package.json` and `package-lock.json` on 2026-12-29 and was redeployed, which changed the built files. The Python kits, stylesheets and Pyodide files are unchanged.
+
+Inside SHA-3 joins the map as a Tier C row with no Challenge. Both new pins are builds of the recorded commit that match the live site byte for byte. The live check ran on all 211 claimed-complete labs with 0 required failures, on top of `8761cf1`. The verified count stays 211.

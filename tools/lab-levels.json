@@ -1688,6 +1688,12 @@
       "level": "beginner",
       "why": "No background needed: a phone and a website show the same six digits, every step is a button press, and the standard names stay behind a closed disclosure.",
       "reviewed": "2026-12-28: built to the beginner gate (e2e/beginner.spec.ts) and used live at 1280 and 390 px"
+    },
+    "crypto-lab-inside-sha3": {
+      "title": "Inside SHA-3",
+      "level": "intermediate",
+      "why": "Follows one changed bit through the five steps of a hash round by eye. Expects to know what a bit and a hash are; formulas stay in an optional section.",
+      "reviewed": "2026-12-29: README, the three exhibits and src/keccak.ts"
     }
   }
 }

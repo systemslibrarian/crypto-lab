@@ -71,7 +71,7 @@ text a learner can read, with no interactive implementation implied.
 A `related` term is context only, never proof that a concept is taught or implemented.
 The implementation index farther down answers a different question.
 
-The exhibit map currently records **1848 sections in 250 of 278 labs**
+The exhibit map currently records **1848 sections in 250 of 279 labs**
 (242 complete lab inventories, 8 selected-section reviews).
 **COMPLETE SOURCE REVIEW** means all substantive visible sections were inventoried
 at the pinned revision; it is not a security audit or a claim about future edits.
@@ -196,7 +196,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### KMAC
 
 - **Implemented by:** [KMAC Gate](https://systemslibrarian.github.io/crypto-lab-kmac-gate/) `src/demo/naive-mac.ts:70`; [Passport Key](https://systemslibrarian.github.io/crypto-lab-passport-key/) `src/bac/search.ts:271`
-- **Also referenced by:** *Hash Zoo*
+- **Also referenced by:** *Hash Zoo*, *Inside SHA-3*
 
 #### PMAC
 
@@ -377,7 +377,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### SHAKE
 
 - **Implemented by:** [KpqC Pair](https://systemslibrarian.github.io/crypto-lab-kpqc-pair/) `src/aimer/aim.ts:130`; [Lattice Fault](https://systemslibrarian.github.io/crypto-lab-lattice-fault/) `src/shake256.ts:88`; [Curve448](https://systemslibrarian.github.io/crypto-lab-curve448/) `src/hashdemo.ts:43`; [Dilithium Reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/) `src/real-sign.ts:25`; [Scloud+ Vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) `src/crypto/keccak.ts:140`; [Threshold ML-DSA](https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/) `src/toy-threshold.ts:58`; [Jevil](https://systemslibrarian.github.io/crypto-lab-jevil/) `src/hash.ts:34`; [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/) `src/lib/mlkem/sha3.ts:180`; [MAYO Seal](https://systemslibrarian.github.io/crypto-lab-mayo-seal/) `src/mayo/prf.ts:18`; [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) `src/kem/fo-transform.ts:99`; [KMAC Gate](https://systemslibrarian.github.io/crypto-lab-kmac-gate/) `src/demo/trace.ts:88`; [Proof Tally](https://systemslibrarian.github.io/crypto-lab-proof-tally/) `src/xof/turboshake.ts:33`; [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) `src/keccak.ts:235`; [Point Ledger](https://systemslibrarian.github.io/crypto-lab-point-ledger/) `src/fuzz.ts:2`; [Structure Lens](https://systemslibrarian.github.io/crypto-lab-structure-lens/) `src/ring/rand.ts:29`
-- **Also referenced by:** *Dilithium Seal*, *SPHINCS+ Ledger*, *Frodo Vault*, *LMS Ledger*, *MPCitH Sign*, *HAWK*, *LMS/XMSS*, *PQ Families*, *Credential Veil*, *Lattice Gentle*, *Ablation Wire*, *Structured vs Unstructured Lattices*
+- **Also referenced by:** *Dilithium Seal*, *SPHINCS+ Ledger*, *Frodo Vault*, *LMS Ledger*, *MPCitH Sign*, *HAWK*, *LMS/XMSS*, *PQ Families*, *Credential Veil*, *Lattice Gentle*, *Ablation Wire*, *Structured vs Unstructured Lattices*, *Inside SHA-3*
 
 ### anonymous attestation
 
@@ -732,7 +732,7 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### SHA-3
 
-- **Implemented by:** [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/) `demos/babel-hash/src/crypto/hash.ts:123`; [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) `src/hasher.ts:169`; [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/) `src/main.ts:246`; [Scloud+ Vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) `src/crypto/keccak.ts:152`; [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/) `src/lib/mlkem/sha3.ts:172`; [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) `demos/collision-vault/src/hashing/sha3.ts:9`; [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) `src/kem/kpke-encrypt.ts:46`; [KMAC Gate](https://systemslibrarian.github.io/crypto-lab-kmac-gate/) `src/demo/trace.ts:84`; [Proof Tally](https://systemslibrarian.github.io/crypto-lab-proof-tally/) `src/xof/turboshake.ts:1`; [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) `src/keccak.ts:227`; [Noise to Numbers](https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/) `src/entropy/keccak.ts:230`
+- **Implemented by:** [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/) `demos/babel-hash/src/crypto/hash.ts:123`; [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) `src/hasher.ts:169`; [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/) `src/main.ts:246`; [Scloud+ Vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) `src/crypto/keccak.ts:152`; [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/) `src/lib/mlkem/sha3.ts:172`; [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) `demos/collision-vault/src/hashing/sha3.ts:9`; [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) `src/kem/kpke-encrypt.ts:46`; [KMAC Gate](https://systemslibrarian.github.io/crypto-lab-kmac-gate/) `src/demo/trace.ts:84`; [Proof Tally](https://systemslibrarian.github.io/crypto-lab-proof-tally/) `src/xof/turboshake.ts:1`; [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) `src/keccak.ts:227`; [Noise to Numbers](https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/) `src/entropy/keccak.ts:230`; [Inside SHA-3](https://systemslibrarian.github.io/crypto-lab-inside-sha3/) `src/keccak.ts:111`
 - **Also referenced by:** *KpqC Pair*, *Shor*, *Grover*, *SPHINCS+ Ledger*, *MAC Race*, *Merkle Vault*, *Ascon*, *Curve448*, *Dilithium Reject*, *Threshold ML-DSA*, *Jevil*, *Bitcoin Wallet*, *Hybrid Guide*, *MAYO Seal*, *Lattice Gentle*, *Ablation Wire*, *Sleeve Check*, *Point Ledger*, *TESLA Broadcast*
 
 #### SHA-384
@@ -1032,7 +1032,7 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### Keccak
 
-- **Implemented by:** [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) `src/hasher.ts:172`; [Lattice Fault](https://systemslibrarian.github.io/crypto-lab-lattice-fault/) `src/shake256.ts:41`; [Scloud+ Vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) `src/crypto/keccak.ts:45`; [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/) `src/lib/mlkem/sha3.ts:69`; [KMAC Gate](https://systemslibrarian.github.io/crypto-lab-kmac-gate/) `src/keccak/keccak-f1600.ts:127`; [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) `src/keccak.ts:46`; [Noise to Numbers](https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/) `src/entropy/keccak.ts:52`
+- **Implemented by:** [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) `src/hasher.ts:172`; [Lattice Fault](https://systemslibrarian.github.io/crypto-lab-lattice-fault/) `src/shake256.ts:41`; [Scloud+ Vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) `src/crypto/keccak.ts:45`; [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/) `src/lib/mlkem/sha3.ts:69`; [KMAC Gate](https://systemslibrarian.github.io/crypto-lab-kmac-gate/) `src/keccak/keccak-f1600.ts:127`; [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) `src/keccak.ts:46`; [Noise to Numbers](https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/) `src/entropy/keccak.ts:52`; [Inside SHA-3](https://systemslibrarian.github.io/crypto-lab-inside-sha3/) `src/experiments.ts:4`
 - **Also referenced by:** *Babel Hash*, *World Hashes*, *Collision Vault*
 
 ### polynomial commitment
@@ -1526,7 +1526,7 @@ disagree about who owns SHA-256.
 | GHASH | SP 800-38D | 6 |
 | HMAC-DRBG | SP 800-90A | 4 |
 | HQC | selected 2025, FIPS pending | 1 |
-| Keccak | FIPS 202 | 7 |
+| Keccak | FIPS 202 | 8 |
 | KMAC | SP 800-185 | 2 |
 | Kyber | FIPS 203 (as ML-KEM) | 4 |
 | ML-DSA | FIPS 204 | 9 |
@@ -1535,7 +1535,7 @@ disagree about who owns SHA-256.
 | P-384 | SP 800-186 | 1 |
 | SHA-1 | FIPS 180-4 (deprecated) | 7 |
 | SHA-256 | FIPS 180-4 | 160 |
-| SHA-3 | FIPS 202 | 11 |
+| SHA-3 | FIPS 202 | 12 |
 | SHA-384 | FIPS 180-4 | 3 |
 | SHA-512 | FIPS 180-4 | 27 |
 | SHAKE | FIPS 202 | 15 |
@@ -1692,7 +1692,7 @@ may teach the same primitive from different angles — but an overlap **with no 
 difference** is a question nobody has answered, and a visitor choosing between the
 two has nothing to go on.
 
-75 pairs: 13 with a stated difference, **0 examined and found to be duplication**, 62 nobody has looked at.
+73 pairs: 13 with a stated difference, **0 examined and found to be duplication**, 60 nobody has looked at.
 
 A pair marked DUPLICATION is a finding, not a description: someone read both and
 found no difference worth having. It is listed first because it is the only row here
@@ -1753,15 +1753,15 @@ that asks for a decision.
 - **Shared:** FRI, Merkle tree, SHA-256
 - **Stated difference:** stark-tower runs a whole STARK, prover and verifier, catching a cheating prover through a FRI low-degree test; polynomial-forge opens the commitment layer underneath and compares KZG, IPA and FRI as schemes in their own right
 
-**Babel Hash / Hash Zoo**
-
-- **Shared:** BLAKE3, SHA-256, SHA-3
-- **Stated difference:** Both teach SHA-256/SHA3-256/BLAKE3, avalanche and real length-extension, so substantial overlap remains. Choose Babel Hash for the attack-to-defense sequence: sweep secret-length guesses, then test HMAC-SHA256 against the same attack. Choose Hash Zoo for construction inspection: examine SHA-256 padding and the SHA-3 rate/capacity split beside the Merkle-Damgard, sponge and tree views. Portfolio membership is not the distinction.
-
 **Protocol Compose / HPKE Envelope**
 
 - **Shared:** AES, AES-GCM, Ed25519, HKDF, SHA-256, Sign-then-Encrypt
 - **Stated difference:** **none stated**
+
+**Babel Hash / Hash Zoo**
+
+- **Shared:** BLAKE3, SHA-256, SHA-3
+- **Stated difference:** Both teach SHA-256/SHA3-256/BLAKE3, avalanche and real length-extension, so substantial overlap remains. Choose Babel Hash for the attack-to-defense sequence: sweep secret-length guesses, then test HMAC-SHA256 against the same attack. Choose Hash Zoo for construction inspection: examine SHA-256 padding and the SHA-3 rate/capacity split beside the Merkle-Damgard, sponge and tree views. Portfolio membership is not the distinction.
 
 **Blind Hello / Blind Relay**
 
@@ -1863,11 +1863,6 @@ that asks for a decision.
 - **Shared:** Feldman VSS, Pedersen commitment
 - **Stated difference:** **none stated**
 
-**Ciphertext Mirror / Lattice Builder**
-
-- **Shared:** Keccak, ML-KEM, NTT, SHA-3, SHAKE
-- **Stated difference:** **none stated**
-
 **X3DH Wire / PQXDH Wire**
 
 - **Shared:** AES, AES-GCM, Diffie-Hellman, Ed25519, HKDF, SHA-512, X25519, X3DH
@@ -1881,6 +1876,11 @@ that asks for a decision.
 **SSH Handshake / QUIC Packet**
 
 - **Shared:** AES, AES-CTR, ChaCha20, ChaCha20-Poly1305, HMAC, Poly1305, SHA-256
+- **Stated difference:** **none stated**
+
+**Ciphertext Mirror / Lattice Builder**
+
+- **Shared:** Keccak, ML-KEM, NTT, SHA-3, SHAKE
 - **Stated difference:** **none stated**
 
 **Format Ward / Hidden Bit**
@@ -2033,16 +2033,6 @@ that asks for a decision.
 - **Shared:** Kyber, LWE, SHA-256
 - **Stated difference:** **none stated**
 
-**Scloud+ Vault / Ciphertext Mirror**
-
-- **Shared:** Keccak, ML-KEM, SHA-3, SHAKE
-- **Stated difference:** **none stated**
-
-**Scloud+ Vault / Lattice Builder**
-
-- **Shared:** Keccak, ML-KEM, SHA-3, SHAKE
-- **Stated difference:** **none stated**
-
 **KDF Arena / OPAQUE Gate**
 
 - **Shared:** HKDF, scrypt, SHA-256
@@ -2075,7 +2065,7 @@ that asks for a decision.
 
 ## Labs
 
-278 labs. Implementation findings and source coverage are separate questions.
+279 labs. Implementation findings and source coverage are separate questions.
 
 **N/A (9)** — source-reviewed labs that model an attack or
 system but implement no named algorithm in this index. N/A is a reviewed
@@ -8700,6 +8690,21 @@ A t-of-n distributed random function anyone can verify: each partial result is p
     - **Concepts taught:** public verifiability; proof aggregation; transcript envelope; subset independence
     - **Limits:** Transcript checks are for this educational protocol, not interoperability or formal security certification.
     - **Evidence at pinned commit:** `index.html:318`, `index.html:330`, `index.html:331`, `index.html:335`, `index.html:350`, `src/dvrf/envelope.ts:1`
+
+### Inside SHA-3
+
+[`crypto-lab-inside-sha3`](https://systemslibrarian.github.io/crypto-lab-inside-sha3/) · Inside a Hash · HASHING & KDFS
+
+Open SHA3-256 as a 3D block of bits. Flip one bit, follow it through a round, then switch a step off and predict whether the result is really mixed before you turn the block.
+
+- **Card topics (discovery only):** SHA3-256, Keccak-f[1600], Avalanche, 3D State — labels do not establish what any section runs.
+- **Implements:** Keccak `src/experiments.ts:4`, SHA-3 `src/keccak.ts:111`
+- **Source review:** [156f68a35f25](https://github.com/systemslibrarian/crypto-lab-inside-sha3/commit/156f68a35f2527376d7b137f418f3b72d5dc7d2d) — src/keccak.ts implements the five Keccak-f[1600] step mappings, all 24 round constants, SHA-3 padding with suffix 0x06 and multi-block SHA3-256, checked against known digests, so SHA-3 and Keccak are implementations. With any step switched off the page labels the result Not SHA-3 and hides the match badge. src/experiments.ts and src/main.ts compare two runs that differ by one or two bits and count what changed. There is no key, no collision or preimage search and no attack: the chi-off result shows one difference pattern for five messages and the page explains why that is unsafe without breaking anything. The page says that half the bits changing does not prove a hash is secure. SHAKE, cSHAKE and KMAC are named only as out of scope. Collision attack is removed: the README uses the words to say the lab does not establish collision resistance and runs no collision attack.
+- **References:** KMAC, SHAKE
+- **Standards body:** NIST
+- **Implementation:** hand-rolled TypeScript: Keccak-f[1600] on 64-bit BigInt lanes with each step switchable, SHA-3 padding and SHA3-256
+- **Overlaps:** `crypto-lab-kmac-gate` — KMAC Gate steps the same permutation as a grid of numbers on the way to SHAKE and KMAC tags; Inside SHA-3 shows it as a 3D block, follows one changed bit, and switches steps off to see what each one does.; `crypto-lab-hash-zoo` — Hash Zoo compares whole hash functions and their avalanche from the outside; Inside SHA-3 opens one of them and follows the change step by step.
+- **Exhibit map:** NOT REVIEWED — no source-backed panel inventory yet; inspect the current lab before ruling out a concept.
 
 ### IPsec / IKE
 

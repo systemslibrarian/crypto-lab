@@ -10,7 +10,7 @@ Three levels, as the hub filters on them:
 | `intermediate` | expects the basics (hashes, keys, certificates, everyday computing terms) and at most algebra or basic modular arithmetic | hashing, symmetric and asymmetric basics, simple attacks |
 | `advanced` | expects the underlying maths (groups, fields, lattices) | lattices, ZK, FHE, MPC, PQC internals, side channels, formal security games |
 
-**Counts:** Beginner — 15 · Intermediate — 100 · Advanced — 163. Total 278.
+**Counts:** Beginner — 15 · Intermediate — 101 · Advanced — 163. Total 279.
 
 Each level was read from that lab's own README and card copy, never from its name. Where a keyword rule and a reading disagreed, the reading won and the row says `hand`.
 
@@ -55,7 +55,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Who Can Read This](https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/) | 2026-12-28: built to the beginner gate (e2e/beginner.spec.ts) and used live at 1280 and 390 px | No background needed: each of the four steps is a button press, every special word is explained before it is used, and the algorithm names stay behind a closed disclosure. |
 | [Your Authenticator App](https://systemslibrarian.github.io/crypto-lab-authenticator-app/) | 2026-12-28: built to the beginner gate (e2e/beginner.spec.ts) and used live at 1280 and 390 px | No background needed: a phone and a website show the same six digits, every step is a button press, and the standard names stay behind a closed disclosure. |
 
-## Intermediate — `intermediate` (100)
+## Intermediate — `intermediate` (101)
 
 | Lab | Source | Reason |
 |---|---|---|
@@ -100,6 +100,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Honey Encryption](https://systemslibrarian.github.io/crypto-lab-honey-encryption/) | 2026-11-15: card copy, chips and README | Requires inverse-transform sampling over a message distribution plus AES-CTR/GCM and PBKDF2 mechanics, but no group, field or lattice theory. |
 | [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) | rule | school-level primitives: HKDF, AES, ChaCha20 |
 | [Hybrid Guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/) | hand | a guide to why a KEM combiner pairs X25519 with ML-KEM-768 and what breaking either half costs; it implements AES-GCM and SHA-256 and derives no PQC, so it sits with PQ Rotation, which implements ML-DSA and is also at this level |
+| [Inside SHA-3](https://systemslibrarian.github.io/crypto-lab-inside-sha3/) | 2026-12-29: README, the three exhibits and src/keccak.ts | Follows one changed bit through the five steps of a hash round by eye. Expects to know what a bit and a hash are; formulas stay in an optional section. |
 | [Iron Letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/) | rule | school-level primitives: HKDF, AES, symmetric |
 | [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) | rule | school-level primitives: HMAC, password, AES |
 | [Jevil](https://systemslibrarian.github.io/crypto-lab-jevil/) | rule | school-level primitives: public key, digital signature, signature |

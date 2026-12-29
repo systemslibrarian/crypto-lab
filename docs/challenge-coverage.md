@@ -4,7 +4,7 @@ What kind of Challenge tab, if any, each Crypto Lab lab could carry. Planning do
 
 **Source.** Every row comes from the catalog's own data at hub commit `0cc6fb4dfcdf`: the cards in `index.html` (read with `tools/card-reader.js`) and each lab's exhibit map in `CATALOG.md` (visible sections and learner actions). Labs were not cloned or run. 19 labs have no learner actions in their catalog entry yet, so their rows rest on the card description alone; they are marked † below.
 
-**Scope.** 278 standalone labs, one row each: the 269 reconciled at the rollout baseline below, plus nine carded after that baseline (Predicate Gate and Circuit Gate on 2026-12-17; Quantum Link, Structured vs Unstructured Lattices, Random Planes, Structure Lens, Who Can Read This, How Strong Is a Password and Your Authenticator App on 2026-12-28) and appended as the last nine rows so that no baseline row's order moves. The checker admits them only through its own `ADDITIONS` list; the baseline inventory stays immutable at 269. The hub-hosted interactive studies under `learn/` are outside the standalone-lab count and are not mapped.
+**Scope.** 279 standalone labs, one row each: the 269 reconciled at the rollout baseline below, plus ten carded after that baseline (Predicate Gate and Circuit Gate on 2026-12-17; Quantum Link, Structured vs Unstructured Lattices, Random Planes, Structure Lens, Who Can Read This, How Strong Is a Password and Your Authenticator App on 2026-12-28; Inside SHA-3 on 2026-12-29) and appended as the last ten rows so that no baseline row's order moves. The checker admits them only through its own `ADDITIONS` list; the baseline inventory stays immutable at 269. The hub-hosted interactive studies under `learn/` are outside the standalone-lab count and are not mapped.
 
 **Status is explicit per row.** Planned and legacy rows remain candidates until their source review, game contract, implementation, deployment and live gates pass. Completed rows have that lab-by-lab evidence recorded in the recovery checkpoint; blocked rows retain the exact unresolved decision instead of being treated as complete.
 
@@ -24,9 +24,9 @@ The tier changes repeated mutation depth only. Source review, the five-primary-s
 |---|---:|---|
 | A | 154 | The Challenge wins only when a cryptographic attack succeeds: distinguishing, forgery/integrity bypass, key or secret recovery, or collision/preimage. Run per-condition oracle mutations. |
 | B | 60 | Every other Challenge: unit, Python-kit and browser tests, one accessibility configuration, and one mutation of the oracle win/lose check. |
-| C | 64 | Exactly the no-Challenge rows: Further reading and Accuracy pass only. |
+| C | 65 | Exactly the no-Challenge rows: Further reading and Accuracy pass only. |
 
-Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, and five benign construction rows. Tier C is exactly the 64 `NONE` rows.
+Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, and five benign construction rows. Tier C is exactly the 65 `NONE` rows.
 
 ### Tier A IDs and win-condition reasons
 
@@ -202,10 +202,10 @@ Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, 
 | GAME-SEARCH | 5 | 48 | 66 | 119 |
 | CONSTRUCT | 1 | 6 | 16 | 23 |
 | SCENARIO | 0 | 18 | 27 | 45 |
-| NONE | 8 | 16 | 40 | 64 |
-| **All** | 15 | 100 | 163 | 278 |
+| NONE | 8 | 17 | 40 | 65 |
+| **All** | 15 | 101 | 163 | 279 |
 
-- Labs with some challenge: 214 of 278. Game-shaped (the shared runner fits): 146.
+- Labs with some challenge: 214 of 279. Game-shaped (the shared runner fits): 146.
 - Effort among non-NONE rows: S 113, M 95, L 6.
 - Rows flagged as overlapping another lab's challenge: 67 (23 of them marked NONE for that reason). Build the challenge once, in the lab named first, and link to it from the others.
 - Rows with a browser-feasibility condition: 12. Two timing labs need a modelled timing oracle: real `performance.now()` inside a sandboxed worker is too coarse and noisy to grade.
@@ -528,6 +528,7 @@ Columns: **Kind**; **Task** (concrete, or why NONE); **Success check** (exact, e
 | [Who Can Read This](https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/) | Beginner | NONE | Beginner introduction; every action is a button press and writing Python is not a beginner step. | — | n/a | OK | — |  | end-to-end-explained | none | — | C | no Challenge | not-applicable | in-progress | in-progress |
 | [How Strong Is a Password](https://systemslibrarian.github.io/crypto-lab-password-strength/) | Beginner | NONE | Beginner introduction; the page runs its two searches itself and writing Python is not a beginner step. | — | n/a | OK | — |  | password-strength | none | — | C | no Challenge | not-applicable | in-progress | in-progress |
 | [Your Authenticator App](https://systemslibrarian.github.io/crypto-lab-authenticator-app/) | Beginner | NONE | Beginner introduction; its attack is one button press and writing Python is not a beginner step. | — | n/a | OK | — |  | authenticator-app | none | — | C | no Challenge | not-applicable | in-progress | in-progress |
+| [Inside SHA-3](https://systemslibrarian.github.io/crypto-lab-inside-sha3/) | Intermediate | NONE | The page asks for its own prediction and has no secret to recover or forgery to win. | — | n/a | OK | — |  | inside-sha3 | none | — | C | no Challenge | not-applicable | in-progress | in-progress |
 
 † Classified from the card description only; the catalog entry has no learner actions yet.
 

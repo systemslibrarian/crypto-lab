@@ -2686,5 +2686,17 @@
     "implementation": "WebCrypto HMAC-SHA-1; hand-rolled HOTP truncation and TOTP time step",
     "note": "src/codes/totp.ts computes RFC 4226 HOTP over the RFC 6238 time step: WebCrypto HMAC-SHA-1, then dynamic truncation written out by hand, checked against all ten Appendix D codes and all six SHA-1 values in Appendix B. src/codes/people.ts is the site: it takes the current step and the one before it, remembers the newest step it accepted, and decides with no wait in between so two sign-ins cannot share a code. The fake page holds only the typed code and calls the same signIn, which accepts it; that is the lesson, and it is the man-in-the-middle credit: one code passed on once, not a proxy that keeps a session. HOTP is computed here and named only in a comment, so the index lists it as a reference. The password is assumed known, there is no session, and the sites are invented.",
     "reviewedCommit": "79a2c027a0ffafcd036c8c82e6568aa4135adc82"
+  },
+  "crypto-lab-inside-sha3": {
+    "commit": "156f68a35f2527376d7b137f418f3b72d5dc7d2d",
+    "range": "156f68a35f2527376d7b137f418f3b72d5dc7d2d..156f68a35f2527376d7b137f418f3b72d5dc7d2d",
+    "reviewed": "2026-12-29",
+    "reason": "First catalog pin, at the deployed main commit 156f68a35f2527376d7b137f418f3b72d5dc7d2d. Read at that exact commit: README, brief.md, docs/accuracy-findings.md, index.html, src/keccak.ts, src/experiments.ts, src/main.ts, src/scene.ts and src/round-chart.ts. The same session made the page revision of 2026-12-29 and cards it here.",
+    "remove": [
+      "Collision attack"
+    ],
+    "implementation": "hand-rolled TypeScript: Keccak-f[1600] on 64-bit BigInt lanes with each step switchable, SHA-3 padding and SHA3-256",
+    "note": "src/keccak.ts implements the five Keccak-f[1600] step mappings, all 24 round constants, SHA-3 padding with suffix 0x06 and multi-block SHA3-256, checked against known digests, so SHA-3 and Keccak are implementations. With any step switched off the page labels the result Not SHA-3 and hides the match badge. src/experiments.ts and src/main.ts compare two runs that differ by one or two bits and count what changed. There is no key, no collision or preimage search and no attack: the chi-off result shows one difference pattern for five messages and the page explains why that is unsafe without breaking anything. The page says that half the bits changing does not prove a hash is secure. SHAKE, cSHAKE and KMAC are named only as out of scope. Collision attack is removed: the README uses the words to say the lab does not establish collision resistance and runs no collision attack.",
+    "reviewedCommit": "156f68a35f2527376d7b137f418f3b72d5dc7d2d"
   }
 }

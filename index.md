@@ -1,4 +1,4 @@
-# Crypto Lab — learn cryptography with 277 interactive browser labs
+# Crypto Lab — learn cryptography with 278 interactive browser labs
 
 > Hands-on labs that run in your browser and show how cryptography works — and how it breaks — from first principles to post-quantum. Every lab states what is real versus simulated and what it does not prove; each is a teaching demo, not production cryptography.
 
@@ -143,7 +143,7 @@ How two parties agree on a secret — classical ECDH to hybrid post-quantum hand
 
 ## Labs by section
 
-### Foundations (38)
+### Foundations (39)
 
 Hashes, MACs, key derivation, randomness, elliptic-curve basics, commitments, secret sharing and password hashing.
 
@@ -185,6 +185,7 @@ Hashes, MACs, key derivation, randomness, elliptic-curve basics, commitments, se
 - [LtHash](https://systemslibrarian.github.io/crypto-lab-lthash/) — Advanced. LtHash, a set hash you can add to and remove from: watch the 2,048-byte digest follow word by word against Folly's own vector, then cancel the modulus bit by bit until a set hashes to all zeros.
 - [Random Planes](https://systemslibrarian.github.io/crypto-lab-random-planes/) — Intermediate. Turn a cloud of RANDU's points until its hidden rule appears as 15 flat sheets, then predict the next number. Compare Java's generator and the browser's from the same angle.
 - [How Strong Is a Password](https://systemslibrarian.github.io/crypto-lab-password-strength/) — Beginner. Watch the page guess a PIN and a clever-looking password by really trying them in order. Then let dice pick your words, and see why it won’t search that one. There is nowhere to type your own.
+- [Inside SHA-3](https://systemslibrarian.github.io/crypto-lab-inside-sha3/) — Intermediate. Open SHA3-256 as a 3D block of bits. Flip one bit, follow it through a round, then switch a step off and predict whether the result is really mixed before you turn the block.
 
 ### Symmetric Encryption (18)
 

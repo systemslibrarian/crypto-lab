@@ -2242,6 +2242,14 @@
    "addedFrom": "2026-12-28T18:28:42Z",
    "updatedFrom": "2026-12-28T14:28:06-05:00",
    "updatedCommit": "79a2c027a0ffafcd036c8c82e6568aa4135adc82"
+  },
+  "crypto-lab-inside-sha3": {
+   "added": "2026-12",
+   "addedOn": "2026-12-29",
+   "updated": "2026-12",
+   "addedFrom": "2026-12-29T15:38:28Z",
+   "updatedFrom": "2026-12-29T15:31:26-05:00",
+   "updatedCommit": "156f68a35f2527376d7b137f418f3b72d5dc7d2d"
   }
  }
 }

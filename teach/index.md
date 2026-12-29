@@ -317,9 +317,10 @@ Titles beginning H Harvest Timeline · Harvest Vault · Hash Hunt · Hash Zoo ·
 - Clark, P. A. _Hybrid Sign_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-hybrid-sign/
 - Clark, P. A. _Hybrid Wire_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-hybrid-wire/
 
-Titles beginning I IBE Gate · Icy DVRF · IPsec / IKE · Iron Letter · Iron Serpent · Isogeny Atlas · Isogeny Gate
+Titles beginning I IBE Gate · Icy DVRF · Inside SHA-3 · IPsec / IKE · Iron Letter · Iron Serpent · Isogeny Atlas · Isogeny Gate
 - Clark, P. A. _IBE Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ibe-gate/
 - Clark, P. A. _Icy DVRF_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-icy-dvrf/
+- Clark, P. A. _Inside SHA-3_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-inside-sha3/
 - Clark, P. A. _IPsec / IKE_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ipsec-ike/
 - Clark, P. A. _Iron Letter_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-iron-letter/
 - Clark, P. A. _Iron Serpent_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-iron-serpent/

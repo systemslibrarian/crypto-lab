@@ -5,8 +5,15 @@
   <link href="https://crypto-lab.systemslibrarian.dev/news/feed.xml" rel="self"/>
   <link href="https://crypto-lab.systemslibrarian.dev/news/"/>
   <id>https://crypto-lab.systemslibrarian.dev/news/</id>
-  <updated>2026-12-28T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
   <author><name>Paul A. Clark</name><uri>https://crypto-lab.systemslibrarian.dev/about/</uri></author>
+  <entry>
+    <title>New lab: Inside SHA-3</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-inside-sha3/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-29-inside-sha-3</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Open SHA3-256 as a 3D block of bits. Flip one bit, follow it through a round, then switch a step off and predict whether the result is really mixed before you turn the block.</summary>
+  </entry>
   <entry>
     <title>Challenges in 211 labs</title>
     <link href="https://crypto-lab.systemslibrarian.dev/#challenge=1"/>

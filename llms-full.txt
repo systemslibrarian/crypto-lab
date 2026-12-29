@@ -1,4 +1,4 @@
-# Crypto Lab — every lab (277)
+# Crypto Lab — every lab (278)
 
 > Generated from https://crypto-lab.systemslibrarian.dev/ by tools/findability.js. One entry per interactive lab: where it lives, its level and section, what it teaches, the algorithms its own source implements (each anchored to a source line in the catalog's evidence), and the standards it cites. Labs are teaching demos, not production cryptography.
 
@@ -533,6 +533,20 @@ Turn a cloud of RANDU's points until its hidden rule appears as 15 flat sheets, 
 - Added: 2026-12-28
 
 Watch the page guess a PIN and a clever-looking password by really trying them in order. Then let dice pick your words, and see why it won’t search that one. There is nowhere to type your own.
+
+### Inside SHA-3
+
+- URL: https://systemslibrarian.github.io/crypto-lab-inside-sha3/
+- Level: Intermediate
+- Section: Foundations
+- Categories: HASHING & KDFS
+- Topic: Inside a Hash
+- Tags: SHA3-256, Keccak-f[1600], Avalanche, 3D State
+- Implements: Keccak, SHA-3
+- Standards bodies: NIST
+- Added: 2026-12-29
+
+Open SHA3-256 as a 3D block of bits. Flip one bit, follow it through a round, then switch a step off and predict whether the result is really mixed before you turn the block.
 
 ## Symmetric Encryption
 

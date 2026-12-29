@@ -280,6 +280,10 @@
   "lab": "crypto-lab-structured-vs-unstructured-lattices"
  },
  {
+  "port": 4269,
+  "lab": "crypto-lab-inside-sha3"
+ },
+ {
   "port": 4270,
   "lab": "crypto-lab-pairing-gate"
  },

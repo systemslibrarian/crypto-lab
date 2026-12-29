@@ -350,9 +350,10 @@ test('excluding the open bracket does not change what is parsed', () => {
      §2, Structured vs Unstructured Lattices §10, Quantum Link §34.
      Later that day: 358 -> 359, Structure Lens §10.
      And 359 -> 362: Who Can Read This §46, How Strong Is a Password §2,
-     Your Authenticator App §26. */
+     Your Authenticator App §26.
+     2026-12-29: 362 -> 363, Inside SHA-3 §3. */
   assert.equal(before.length, 48, 'the input should still hold 48 concepts');
-  assert.equal(before.reduce((n, c) => n + c.cites.length, 0), 362);
+  assert.equal(before.reduce((n, c) => n + c.cites.length, 0), 363);
   assert.equal(JSON.stringify(after), JSON.stringify(before), 'output must be byte-identical');
 });
 

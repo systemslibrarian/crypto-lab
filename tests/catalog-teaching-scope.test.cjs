@@ -226,9 +226,11 @@ function checkDcNetScope(source) {
   assert.match(card, /DC-net@src\/dcnet\/round\.ts:171/);
   assert.match(card, /bounded collect-all-then-reveal teaching adaptation/);
   assert.match(card, /does not prove hiding, equation compliance, identity, availability, accountability or Dissent\/Verdict properties/);
-  const references = card.match(/data-references="([^"]*)"/)[1].split(' | ');
-  assert.ok(references.includes('Shamir secret sharing'),
-    'Silent Tally is a comparison to Shamir aggregation, not a DC-net implementation dependency');
+  /* The lab named Shamir sharing only in a sentence about Silent Tally, which its shared
+     Related demos list replaced. Bert den Boer in the reading list is an author, not the
+     five-card trick, so the card has no references. */
+  assert.deepEqual(referencesFor(source, slug), [],
+    'An author name or a comparison system is not a construction that this lab discusses');
 }
 
 test('DC-net credits the executable anonymous broadcast without importing comparison-system guarantees', () => {
@@ -269,7 +271,10 @@ test('DC-net scope controls reject lost, moved or invented credit', () => {
       'data-implements="',
       'data-implements="Dissent@README.md:113 | Verdict@README.md:114 | ',
     )),
-    html.replace(cardRe, (card) => card.replace('Shamir secret sharing', '')),
+    html.replace(cardRe, (card) => card.replace(
+      'data-attacks="',
+      'data-references="Five-card trick" data-attacks="',
+    )),
   ]) {
     assert.notEqual(changed, html, 'Negative control must change the DC-net card');
     assert.throws(() => checkDcNetScope(changed), assert.AssertionError);
@@ -1863,7 +1868,7 @@ function checkConfirmerAd09Scope(source, manifest = exhibitManifest, reviews = c
     'Research limitations and proof obligations are not executed cryptanalytic attacks');
 
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, 'db6695e0f136507572dcc10e652bff83ea357383');
+  assert.equal(review.reviewedCommit || review.commit, '986098a10f99c53163079f4c59a04e1c6db3afb1');
   assert.match(review.note, /concrete trapdoor-commitment realization of the semantic disjunction/);
   assert.match(review.note, /not a generic Cramer–Damgård–Schoenmakers OR composition/);
   assert.match(review.note, /no proof-of-knowledge, soundness or unforgeability theorem/);
@@ -1873,7 +1878,7 @@ function checkConfirmerAd09Scope(source, manifest = exhibitManifest, reviews = c
   const mapped = manifest.labs[slug];
   assert.equal(mapped.commit, review.reviewedCommit || review.commit,
     'the exhibit map records what a PERSON reviewed, so it tracks the frozen commit, not a machine advance');
-  assert.equal(mapped.reviewed, '2026-10-25');
+  assert.equal(mapped.reviewed, '2026-12-29');
   assert.equal(mapped.reviewScope, 'complete');
   assert.equal(mapped.exhibits.length, 7);
   const lesson = mapped.exhibits.find(exhibit => exhibit.id === 'designated-verifier-proof');
@@ -1884,12 +1889,12 @@ function checkConfirmerAd09Scope(source, manifest = exhibitManifest, reviews = c
   assert.match(lesson.outcome, /false statement/);
   assert.match(lesson.outcome, /equations any reader can recompute/);
   for (const anchor of [
-    'research/real-pairing/index.html:11',
-    'research/real-pairing/app.mjs:210',
-    'research/real-pairing/app.mjs:226',
-    'research/real-pairing/app.mjs:241',
-    'research/real-pairing/app.mjs:256',
-    'research/real-pairing/app.mjs:265',
+    'research/real-pairing/index.html:95',
+    'research/real-pairing/app.mjs:214',
+    'research/real-pairing/app.mjs:230',
+    'research/real-pairing/app.mjs:245',
+    'research/real-pairing/app.mjs:261',
+    'research/real-pairing/app.mjs:270',
     'research/real-pairing/designated-verifier.mjs:195',
     'research/real-pairing/designated-verifier.mjs:225',
     'research/real-pairing/designated-verifier.mjs:272',
@@ -2720,7 +2725,7 @@ function checkIpsecIkeScope(source, manifests = exhibitManifest, reviews = catal
   assert.deepEqual(chipsFor(source, slug), ['IKEv2', 'ESP', 'AES-GCM-16', 'Anti-Replay']);
 
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, '3019cef4c514b5649aa530b74f3a6053deda4b4c');
+  assert.equal(review.reviewedCommit || review.commit, 'fe0cb1aef02a5dddff59378b4ae3fcd13f75f492');
   assert.deepEqual(review.add, [
     'IKEv2@src/protocol/ike-wire.ts:91',
     'IPsec ESP@src/protocol/esp.ts:149',

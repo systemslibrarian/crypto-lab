@@ -6769,8 +6769,8 @@
       ]
     },
     "crypto-lab-confirmer-signatures": {
-      "commit": "db6695e0f136507572dcc10e652bff83ea357383",
-      "reviewed": "2026-10-25",
+      "commit": "986098a10f99c53163079f4c59a04e1c6db3afb1",
+      "reviewed": "2026-12-29",
       "exhibits": [
         {
           "id": "public-signature",
@@ -6810,14 +6810,14 @@
             "confirmation"
           ],
           "evidence": [
-            "research/real-pairing/index.html:8",
-            "research/real-pairing/index.html:10",
-            "research/real-pairing/app.mjs:104",
-            "research/real-pairing/app.mjs:123",
-            "research/real-pairing/app.mjs:125",
-            "research/real-pairing/app.mjs:136",
-            "research/real-pairing/app.mjs:142",
-            "research/real-pairing/app.mjs:143"
+            "research/real-pairing/index.html:92",
+            "research/real-pairing/index.html:94",
+            "research/real-pairing/app.mjs:107",
+            "research/real-pairing/app.mjs:126",
+            "research/real-pairing/app.mjs:128",
+            "research/real-pairing/app.mjs:139",
+            "research/real-pairing/app.mjs:145",
+            "research/real-pairing/app.mjs:146"
           ],
           "limits": "Experimental Type-3 adaptation; full-scheme security and non-transferability are not established.",
           "section": "Make the prover answer you."
@@ -6836,13 +6836,13 @@
             "non-transferability limits"
           ],
           "evidence": [
-            "research/real-pairing/index.html:11",
-            "research/real-pairing/app.mjs:154",
+            "research/real-pairing/index.html:95",
             "research/real-pairing/app.mjs:157",
-            "research/real-pairing/app.mjs:158",
-            "research/real-pairing/app.mjs:168",
-            "research/real-pairing/app.mjs:169",
-            "research/real-pairing/app.mjs:174"
+            "research/real-pairing/app.mjs:160",
+            "research/real-pairing/app.mjs:161",
+            "research/real-pairing/app.mjs:171",
+            "research/real-pairing/app.mjs:172",
+            "research/real-pairing/app.mjs:177"
           ],
           "limits": "The comparison illustrates transcript simulation but does not prove malicious-verifier or concurrent-session guarantees.",
           "section": "A passing recording. A failing live answer."
@@ -6861,16 +6861,16 @@
             "interactive challenge"
           ],
           "evidence": [
-            "research/real-pairing/index.html:9",
-            "research/real-pairing/index.html:10",
-            "research/real-pairing/app.mjs:112",
-            "research/real-pairing/app.mjs:121",
-            "research/real-pairing/app.mjs:123",
-            "research/real-pairing/app.mjs:127",
-            "research/real-pairing/app.mjs:134",
-            "research/real-pairing/app.mjs:142",
+            "research/real-pairing/index.html:93",
+            "research/real-pairing/index.html:94",
+            "research/real-pairing/app.mjs:115",
+            "research/real-pairing/app.mjs:124",
+            "research/real-pairing/app.mjs:126",
+            "research/real-pairing/app.mjs:130",
+            "research/real-pairing/app.mjs:137",
             "research/real-pairing/app.mjs:145",
-            "research/real-pairing/app.mjs:147"
+            "research/real-pairing/app.mjs:148",
+            "research/real-pairing/app.mjs:150"
           ],
           "limits": "The inequality proof is an experimental Type-3 reconstruction; complete DCS security and malicious-verifier guarantees are unproved.",
           "section": "Same signed object. Different words."
@@ -6889,13 +6889,13 @@
             "security proof obligations"
           ],
           "evidence": [
-            "research/real-pairing/index.html:5",
-            "research/real-pairing/index.html:12",
-            "research/real-pairing/index.html:13",
-            "research/real-pairing/app.mjs:92",
-            "research/real-pairing/app.mjs:144",
-            "research/real-pairing/app.mjs:150",
-            "research/real-pairing/app.mjs:178"
+            "research/real-pairing/index.html:89",
+            "research/real-pairing/index.html:96",
+            "research/real-pairing/index.html:97",
+            "research/real-pairing/app.mjs:95",
+            "research/real-pairing/app.mjs:147",
+            "research/real-pairing/app.mjs:153",
+            "research/real-pairing/app.mjs:181"
           ],
           "limits": "The abstract field model and independent sample verifier do not establish security of the complete browser protocol.",
           "section": "Inspect the claim. Reproduce the check."
@@ -6944,13 +6944,13 @@
             "non-transferability limits"
           ],
           "evidence": [
-            "research/real-pairing/index.html:11",
-            "research/real-pairing/app.mjs:201",
-            "research/real-pairing/app.mjs:210",
-            "research/real-pairing/app.mjs:226",
-            "research/real-pairing/app.mjs:241",
-            "research/real-pairing/app.mjs:256",
-            "research/real-pairing/app.mjs:265",
+            "research/real-pairing/index.html:95",
+            "research/real-pairing/app.mjs:204",
+            "research/real-pairing/app.mjs:214",
+            "research/real-pairing/app.mjs:230",
+            "research/real-pairing/app.mjs:245",
+            "research/real-pairing/app.mjs:261",
+            "research/real-pairing/app.mjs:270",
             "research/real-pairing/designated-verifier.mjs:139",
             "research/real-pairing/designated-verifier.mjs:195",
             "research/real-pairing/designated-verifier.mjs:225",
@@ -6963,7 +6963,8 @@
           "section": "A proof addressed to one verifier."
         }
       ],
-      "reviewScope": "complete"
+      "reviewScope": "complete",
+      "reviewNote": "Re-read 2026-12-29 with the source pin: all seven exhibits kept. Evidence lines re-pointed by exact line identity; six page lines whose text changed were placed by hand. No outcome or limit changed."
     },
     "crypto-lab-context-ward": {
       "commit": "30d84c75431b5fca9547dc2302c09ddf39b79ebc",
@@ -9734,13 +9735,8 @@
       "reviewScope": "complete"
     },
     "crypto-lab-dc-net": {
-      "commit": "339b660be6d37424e73c75bd2629568e4fe47cda",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "713d988065783cd269d215365286593846dfcb57",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "b950d665c76f688f10557ad2aaf70c7e86e0b6e2",
+      "reviewed": "2026-12-29",
       "exhibits": [
         {
           "id": "fresh-round",
@@ -9758,8 +9754,8 @@
             "public aggregate"
           ],
           "evidence": [
-            "src/ui/app.ts:59",
-            "src/ui/round.ts:173",
+            "src/ui/app.ts:60",
+            "src/ui/round.ts:175",
             "src/ui/model-adapter.ts:647",
             "src/dcnet/round.ts:160",
             "src/dcnet/round.ts:171"
@@ -9891,7 +9887,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 8de5cb25042c..339b660be6d3. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-29 with the source pin: all six exhibits kept, two evidence lines re-pointed by exact line identity. The Python Challenge is recorded in tools/challenge-manifest.json. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 8de5cb25042c..339b660be6d3. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-distance-bounding": {
       "commit": "4458307b57a02da4362cee5b799f20bdade03fd4",
@@ -46892,13 +46888,8 @@
       "reviewScope": "complete"
     },
     "crypto-lab-ipsec-ike": {
-      "commit": "3019cef4c514b5649aa530b74f3a6053deda4b4c",
-      "reviewed": "2026-10-25",
-      "anchorsUnchangedAt": {
-        "commit": "71960aa2efc4651905a4e0122ffc8669c0761b22",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "fe0cb1aef02a5dddff59378b4ae3fcd13f75f492",
+      "reviewed": "2026-12-29",
       "exhibits": [
         {
           "id": "policy-selectors",
@@ -46914,7 +46905,7 @@
             "routing separation"
           ],
           "evidence": [
-            "src/main.ts:178",
+            "src/main.ts:244",
             "src/protocol/spd.ts:78",
             "src/protocol/spd.ts:118"
           ],
@@ -46936,13 +46927,13 @@
             "encrypted IKE_AUTH"
           ],
           "evidence": [
-            "src/main.ts:188",
+            "src/main.ts:254",
             "src/protocol/ike-wire.ts:91",
             "src/protocol/ike.ts:237",
             "src/protocol/ike.ts:567"
           ],
           "section": "Four-message IKEv2",
-          "limits": "The bounded profile supports one PSK, one transform proposal and no certificate, EAP, NAT-traversal, MOBIKE or interoperable socket layer."
+          "limits": "The bounded profile supports one PSK, one transform proposal and no certificate, EAP, NAT-traversal, MOBIKE or interoperable socket layer. One process constructs both peers from shared inputs, and the received Child SA and traffic-selector payloads are not independently parsed."
         },
         {
           "id": "child-sa-directions",
@@ -46958,7 +46949,7 @@
             "SPI"
           ],
           "evidence": [
-            "src/main.ts:206",
+            "src/main.ts:273",
             "src/protocol/ike.ts:237",
             "src/protocol/esp.ts:490"
           ],
@@ -46979,7 +46970,7 @@
             "Child-SA deletion"
           ],
           "evidence": [
-            "src/main.ts:223",
+            "src/main.ts:290",
             "src/protocol/ike.ts:529",
             "src/protocol/rekey.ts:250"
           ],
@@ -47001,7 +46992,7 @@
             "tunnel mode"
           ],
           "evidence": [
-            "src/main.ts:238",
+            "src/main.ts:305",
             "src/protocol/esp.ts:176",
             "src/protocol/ipv4.ts:82"
           ],
@@ -47022,7 +47013,7 @@
             "packet reordering"
           ],
           "evidence": [
-            "src/main.ts:263",
+            "src/main.ts:330",
             "src/protocol/esp.ts:125",
             "src/protocol/esp.ts:305"
           ],
@@ -47044,7 +47035,7 @@
             "sequence restart"
           ],
           "evidence": [
-            "src/main.ts:274",
+            "src/main.ts:341",
             "src/protocol/rekey.ts:83",
             "src/protocol/rekey.ts:108",
             "src/protocol/esp.ts:476"
@@ -47053,7 +47044,8 @@
           "limits": "This is Child-SA rekey without a fresh DH transform; it does not implement IKE-SA rekey or production lifecycle coordination."
         }
       ],
-      "reviewScope": "complete"
+      "reviewScope": "complete",
+      "reviewNote": "Re-read 2026-12-29 with the source pin: all seven exhibits kept. Evidence lines in src/main.ts re-pointed; the three section tags that gained ids were placed by hand. The handshake limits now carry the page's own statement that one process constructs both peers. The Python Challenge is recorded in tools/challenge-manifest.json."
     }
   }
 }

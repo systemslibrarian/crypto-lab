@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — SIGNATURES
 
-Generated 2026-12-28T21:25:03.834Z from 25 lab record(s).
+Generated 2026-12-29T22:27:46.771Z from 25 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -356,7 +356,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-sm2-forge/blob/HEAD/
 - **slug**: `crypto-lab-frost-threshold`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-frost-threshold
 - **live**: https://systemslibrarian.github.io/crypto-lab-frost-threshold/
-- **commit_sha**: `8b57425e20ae5839d0246b84cb8efcb5cc69b430` (the commit these bytes were read from)
+- **commit_sha**: `7786275e491697eaedce6e9488edd9f035093c80` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: #06b6d4
 - **MISSING FIELDS**: verification
@@ -1748,7 +1748,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pki-chain/blob/HEAD/
 - **slug**: `crypto-lab-ring-sign`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ring-sign
 - **live**: https://systemslibrarian.github.io/crypto-lab-ring-sign/
-- **commit_sha**: `6ca8ebda0410958e36bd338c7696359fcc9f2c6a` (the commit these bytes were read from)
+- **commit_sha**: `22bdfcbb6ef02a5e46365a21602e7ba91cede8dd` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | PRIVACY  ·  **level**: intermediate  ·  **--accent**: #5ce0b6
 - **MISSING FIELDS**: mutations
@@ -2056,7 +2056,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ring-sign/blob/HEAD/
 - **slug**: `crypto-lab-ecdsa-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ecdsa-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/
-- **commit_sha**: `38079c3f175237a655a3f43e6823e1474d02bdce` (the commit these bytes were read from)
+- **commit_sha**: `51a0d7b3ed335fa6d5189993838dd5b28dcf216d` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | ATTACKS  ·  **level**: intermediate  ·  **--accent**: var(--pub)
 - **MISSING FIELDS**: verification
@@ -2107,7 +2107,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ring-sign/blob/HEAD/
 - `fips186-5` — first seen src/content.ts:85 (4×)
 - `RFC 6979` — first seen README.md:5 (66×)
 - `RFC 8032` — first seen README.md:98 (2×)
-- `rfc6979` — first seen README.md:62 (26×)
+- `rfc6979` — first seen README.md:62 (27×)
 - `rfc8032` — first seen README.md:98 (2×)
 
 **README — What Can Go Wrong**:
@@ -2302,7 +2302,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ring-sign/blob/HEAD/
 
 **Mutation records** (1 file(s)):
 
-- `docs/evidence/student-challenge-mutations.json` (30452 bytes)
+- `docs/evidence/student-challenge-mutations.json` (30465 bytes)
 
 **README, first section** (full text in `labs.jsonl`, field `readme`; 17423 bytes):
 
@@ -2846,7 +2846,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-jevil/blob/HEAD/READ
 - **slug**: `crypto-lab-web-of-trust`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-web-of-trust
 - **live**: https://systemslibrarian.github.io/crypto-lab-web-of-trust/
-- **commit_sha**: `1ee1a10b3e53ea806e46a584c0e8b5f00c500432` (the commit these bytes were read from)
+- **commit_sha**: `88e0a37e6091f91446e03004101d7744456b48a1` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | KEY EXCHANGE | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #0b7fab
 - **MISSING FIELDS**: verification
@@ -4412,7 +4412,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-token-tell/blob/HEAD
 - **slug**: `crypto-lab-sm9-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-sm9-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-sm9-forge/
-- **commit_sha**: `0efdc5f9f734fbefd72986996116a9b5f8b72837` (the commit these bytes were read from)
+- **commit_sha**: `97ee23221b8d6f747b44ee8ea27463716d61f794` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: verification
@@ -4443,25 +4443,25 @@ Full README: https://github.com/systemslibrarian/crypto-lab-token-tell/blob/HEAD
 
 **Spec citations, exactly as written**:
 
-- `10.1007/3-540-44647-8_13` — first seen README.md:412 (2×)
-- `10.1007/978-3-319-61273-7_5` — first seen README.md:416 (2×)
-- `10.1007/s00145-018-9280-5` — first seen README.md:417 (2×)
-- `10.1016/j.future.2019.08.034` — first seen README.md:414 (2×)
-- `10.1049/ip-ifs:20055070` — first seen README.md:413 (2×)
-- `10.1155/2018/9701756` — first seen README.md:415 (2×)
-- `CRYPTO 2001` — first seen README.md:412 (2×)
-- `doi.org/10.1007/3-540-44647-8_13` — first seen README.md:412 (2×)
-- `doi.org/10.1007/978-3-319-61273-7_5` — first seen README.md:416 (2×)
-- `doi.org/10.1007/s00145-018-9280-5` — first seen README.md:417 (2×)
-- `doi.org/10.1016/j.future.2019.08.034` — first seen README.md:414 (2×)
-- `doi.org/10.1049/ip-ifs:20055070` — first seen README.md:413 (2×)
-- `doi.org/10.1155/2018/9701756` — first seen README.md:415 (2×)
-- `ePrint 2016/1102` — first seen README.md:383 (2×)
-- `ePrint 2017/334` — first seen README.md:385 (2×)
-- `eprint.iacr.org/2016/1102` — first seen README.md:383 (1×)
-- `eprint.iacr.org/2017/334` — first seen README.md:385 (1×)
-- `ISO/IEC 14888-3` — first seen README.md:257 (3×)
-- `ISO/IEC 18033-5` — first seen README.md:258 (1×)
+- `10.1007/3-540-44647-8_13` — first seen README.md:413 (2×)
+- `10.1007/978-3-319-61273-7_5` — first seen README.md:417 (2×)
+- `10.1007/s00145-018-9280-5` — first seen README.md:418 (2×)
+- `10.1016/j.future.2019.08.034` — first seen README.md:415 (2×)
+- `10.1049/ip-ifs:20055070` — first seen README.md:414 (2×)
+- `10.1155/2018/9701756` — first seen README.md:416 (2×)
+- `CRYPTO 2001` — first seen README.md:413 (2×)
+- `doi.org/10.1007/3-540-44647-8_13` — first seen README.md:413 (2×)
+- `doi.org/10.1007/978-3-319-61273-7_5` — first seen README.md:417 (2×)
+- `doi.org/10.1007/s00145-018-9280-5` — first seen README.md:418 (2×)
+- `doi.org/10.1016/j.future.2019.08.034` — first seen README.md:415 (2×)
+- `doi.org/10.1049/ip-ifs:20055070` — first seen README.md:414 (2×)
+- `doi.org/10.1155/2018/9701756` — first seen README.md:416 (2×)
+- `ePrint 2016/1102` — first seen README.md:384 (2×)
+- `ePrint 2017/334` — first seen README.md:386 (2×)
+- `eprint.iacr.org/2016/1102` — first seen README.md:384 (1×)
+- `eprint.iacr.org/2017/334` — first seen README.md:386 (1×)
+- `ISO/IEC 14888-3` — first seen README.md:258 (3×)
+- `ISO/IEC 18033-5` — first seen README.md:259 (1×)
 
 **Stated limitations (page)**:
 
@@ -4924,7 +4924,7 @@ originated in the Chinese source or its translation.
 - `scripts/challenge-mutations.mjs` (11721 bytes)
 - `scripts/check-challenge-mutations.mjs` (7321 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 30913 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 31050 bytes):
 
 ```markdown
 **GM/T 0044.5-2016 vectors · GM/T 0044-2025 · GB/T 38635 · ISO SM9**

@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — KEY EXCHANGE
 
-Generated 2026-12-28T21:25:03.834Z from 22 lab record(s).
+Generated 2026-12-29T22:27:46.771Z from 22 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -2158,7 +2158,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-key-exchange/blob/HE
 - **slug**: `crypto-lab-ssh-handshake`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ssh-handshake
 - **live**: https://systemslibrarian.github.io/crypto-lab-ssh-handshake/
-- **commit_sha**: `4006706ea37171081f98732a7e9b5e8fbda1ab82` (the commit these bytes were read from)
+- **commit_sha**: `182b0db72901373ee1b026dbad78fbb69284ec7b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS | SIGNATURES  ·  **level**: intermediate  ·  **--accent**: #0b7fab
 - **MISSING FIELDS**: verification
@@ -4131,7 +4131,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pqxdh-wire/blob/HEAD
 - **slug**: `crypto-lab-agreeing-in-public`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-agreeing-in-public
 - **live**: https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/
-- **commit_sha**: `f3fe9b96bfb3d7c3a36b22d31591ceb7f05d10cc` (the commit these bytes were read from)
+- **commit_sha**: `e911e1e7e52ab8f6615d6077c9133ba607f0e038` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE  ·  **level**: beginner  ·  **--accent**: #35d6bb
 - **MISSING FIELDS**: verification
@@ -4329,7 +4329,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-agreeing-in-public/b
 - **slug**: `crypto-lab-log-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-log-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-log-forge/
-- **commit_sha**: `756269c5987feadb0d03e44b9d82beebef438380` (the commit these bytes were read from)
+- **commit_sha**: `275dac152128367f26ec3982b0bf9399a22cccbc` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #83c9f4
 - **MISSING FIELDS**: verification

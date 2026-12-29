@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — RANDOMNESS
 
-Generated 2026-12-28T21:25:03.834Z from 11 lab record(s).
+Generated 2026-12-29T22:27:46.771Z from 11 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -11,7 +11,7 @@ Every finding must cite **commit_sha + lab slug + field**. A field printed as
 - **slug**: `crypto-lab-drbg-arena`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-drbg-arena
 - **live**: https://systemslibrarian.github.io/crypto-lab-drbg-arena/
-- **commit_sha**: `3178d14ef61fe605fff0eff2d24bdd99d7d68dba` (the commit these bytes were read from)
+- **commit_sha**: `75602b0b14727e492ce35ea379fb85ae7f9e6e2d` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS  ·  **level**: advanced  ·  **--accent**: var(--green-clean)
 - **MISSING FIELDS**: claims, verification
@@ -44,6 +44,7 @@ Every finding must cite **commit_sha + lab slug + field**. A field printed as
 
 - `10.1002/j.1538-7305.1948.tb01338.x` — first seen README.md:132 (2×)
 - `10.1007/3-540-69710-1_12` — first seen README.md:125 (2×)
+- `10.1007/978-3-030-17656-3_6.` — first seen README.md:127 (2×)
 - `10.1109/sp40000.2020.00046` — first seen README.md:128 (2×)
 - `10.1145/1609956.1609966` — first seen README.md:126 (2×)
 - `10.6028/NIST.SP.800-90Ar1` — first seen README.md:129 (3×)
@@ -57,10 +58,11 @@ Every finding must cite **commit_sha + lab slug + field**. A field printed as
 - `ePrint 2018/349` — first seen README.md:5 (1×)
 - `eprint.iacr.org/2017/336` — first seen README.md:131 (2×)
 - `eprint.iacr.org/2018/349` — first seen README.md:9 (4×)
+- `EUROCRYPT 2019` — first seen README.md:127 (2×)
 - `FIPS 140-2` — first seen README.md:50 (1×)
 - `NIST SP 800-22` — first seen README.md:31 (2×)
 - `NIST SP 800-22 Rev. 1a` — first seen README.md:43 (1×)
-- `NIST SP 800-90A` — first seen README.md:5 (8×)
+- `NIST SP 800-90A` — first seen README.md:5 (10×)
 - `NIST SP 800-90A Rev 1` — first seen src/crypto/ctr-drbg.ts:2 (4×)
 - `NIST SP 800-90A Rev. 1` — first seen README.md:7 (2×)
 - `RFC 6979` — first seen src/ui/exhibit2.ts:180 (1×)
@@ -89,7 +91,7 @@ Every finding must cite **commit_sha + lab slug + field**. A field printed as
 - `challenge-mutation-evidence.json` (7664 bytes)
 - `scripts/challenge-mutations.mjs` (8578 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 22362 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 22530 bytes):
 
 ```markdown
 ## What It Is
@@ -110,7 +112,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-drbg-arena/blob/HEAD
 - **slug**: `crypto-lab-vrf-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-vrf-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-vrf-gate/
-- **commit_sha**: `276f798d9442faa13f3bf0f305d26e9e8f1d7017` (the commit these bytes were read from)
+- **commit_sha**: `9cea0fa07b76d1185a26bfdd7c3afe7ecfb8255d` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS  ·  **level**: advanced  ·  **--accent**: var(--cyan)
 - **MISSING FIELDS**: verification
@@ -171,12 +173,12 @@ Full README: https://github.com/systemslibrarian/crypto-lab-drbg-arena/blob/HEAD
 ```text
 - A VRF needs a unique, secret-derived nonce; a biased or reused nonce in the `s = k + c·x` response can leak the secret key, the same class of failure that breaks ECDSA.
 - Hash-to-curve must be implemented carefully (try-and-increment, correct ciphersuite tag); a flawed mapping can bias outputs or break verifier interoperability.
-- The toy Wesolowski VDF offers no delay guarantee whatsoever, and the reason is the factorisation rather than the size: `N` is the product of two famous published primes, so `λ(N)` is public and the whole sequential computation collapses to one modular exponentiation. A production VDF needs a modulus whose order nobody knows — a 2048-bit RSA modulus from a trusted ceremony, or a class group.
+- The toy Wesolowski VDF offers no delay guarantee whatsoever, and the reason is the factorisation rather than the size: `N` is the product of two famous published primes, so `λ(N)` is public and the whole sequential computation collapses to two short modular exponentiations. A production VDF needs a modulus whose order nobody knows — a 2048-bit RSA modulus from a trusted ceremony, or a class group.
 - VDF security assumes inherently sequential computation; specialized or parallel hardware can shrink the intended delay below the protocol's assumptions.
 - In commit-reveal beacons the last participant to reveal can choose to withhold and bias the result — the "last-revealer" problem. A sufficient delay can limit early prediction within the reveal window. The ability to withhold remains.
 ```
 
-**Claims tested** (e2e/claims.spec.ts, 42 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 45 test(s)):
 
 - `(assertions outside a test block)` — e2e/claims.spec.ts:28
     - :28 `toEqual` expected `[]` _(expression)_
@@ -307,126 +309,145 @@ Full README: https://github.com/systemslibrarian/crypto-lab-drbg-arena/blob/HEAD
     - :505 `toHaveText` expected `'Verify a proof to populate r.'` _(literal)_
     - :512 `toBeCloseTo` expected `chainMs / verifyMs, 0` _(expression)_
     - :514 `expect` expected _no expected value_ _(none)_
-- `verifying before evaluating refuses instead of reporting a result` — e2e/claims.spec.ts:517
-    - :524 `toHaveText` expected `'—'` _(literal)_
-    - :526 `toHaveAttribute` expected `'data-tone', 'bad'` _(expression)_
-    - :527 `expect` expected _no expected value_ _(none)_
-    - :528 `toHaveText` expected `'Verify a proof to populate r.'` _(literal)_
-- `the lambda shortcut lands on the identical y the squaring chain produced` — e2e/claims.spec.ts:531
-    - :539 `toHaveText` expected `'—', { timeout: 60_000 }` _(expression)_
-    - :544 `toContainText` expected `'Byte-identical', {` _(expression)_
-    - :551 `toBe` expected `chainY` _(expression)_
-    - :552 `expect` expected _no expected value_ _(none)_
-    - :553 `toHaveText` expected _no expected value_ _(none)_
-    - :559 `expect` expected _no expected value_ _(none)_
-- `the shortcut states the equality whichever button is pressed first` — e2e/claims.spec.ts:562
-    - :570 `toContainText` expected `'Press “Evaluate VDF”', {` _(expression)_
-    - :578 `toHaveText` expected `'—', { timeout: 60_000 }` _(expression)_
-    - :581 `toContainText` expected `'Byte-identical'` _(literal)_
-    - :582 `toBe` expected `skipY` _(expression)_
-- `moving T retires the proof bundle built for the old T` — e2e/claims.spec.ts:585
-    - :590 `toHaveText` expected `'—', { timeout: 60_000 }` _(expression)_
-    - :592 `toHaveAttribute` expected `'data-tone', 'good'` _(expression)_
-    - :596 `toHaveText` expected `'—'` _(literal)_
-    - :597 `toHaveText` expected `'—'` _(literal)_
-    - :598 `toHaveText` expected `'—'` _(literal)_
-    - :599 `toHaveText` expected `'Verify a proof to populate r.'` _(literal)_
-    - :600 `toHaveAttribute` expected `'data-tone', 'neutral'` _(expression)_
-    - :601 `expect` expected _no expected value_ _(none)_
-    - :602 `expect` expected _no expected value_ _(none)_
-    - :603 `toHaveText` expected _no expected value_ _(none)_
-    - :610 `toHaveText` expected `'—', { timeout: 60_000 }` _(expression)_
-    - :611 `toBe` expected `8192` _(literal)_
-    - :613 `toHaveAttribute` expected `'data-tone', 'good'` _(expression)_
-    - :614 `expect` expected _no expected value_ _(none)_
-- `changing VDF controls during evaluation cannot publish the retired result` — e2e/claims.spec.ts:617
-    - :626 `toBeEnabled` expected `{ timeout: 60_000 }` _(expression)_
-    - :628 `toHaveText` expected `'—'` _(literal)_
-    - :629 `toHaveText` expected `'—'` _(literal)_
-    - :630 `toHaveAttribute` expected `'aria-valuenow', '0'` _(expression)_
+- `a check that ran slower than the chain is never called cheaper` — e2e/claims.spec.ts:517
+    - :522 `toHaveText` expected `'—', { timeout: 60_000 }` _(expression)_
+    - :533 `toHaveAttribute` expected `'data-tone', 'good'` _(expression)_
+    - :536 `expect` expected _no expected value_ _(none)_
+    - :537 `expect` expected _no expected value_ _(none)_
+    - :538 `expect` expected _no expected value_ _(none)_
+- `verifying before evaluating refuses instead of reporting a result` — e2e/claims.spec.ts:541
+    - :548 `toHaveText` expected `'—'` _(literal)_
+    - :550 `toHaveAttribute` expected `'data-tone', 'bad'` _(expression)_
+    - :551 `expect` expected _no expected value_ _(none)_
+    - :552 `toHaveText` expected `'Verify a proof to populate r.'` _(literal)_
+- `the lambda shortcut lands on the identical y the squaring chain produced` — e2e/claims.spec.ts:555
+    - :563 `toHaveText` expected `'—', { timeout: 60_000 }` _(expression)_
+    - :568 `toContainText` expected `'Byte-identical', {` _(expression)_
+    - :575 `toBe` expected `chainY` _(expression)_
+    - :576 `expect` expected _no expected value_ _(none)_
+    - :577 `toHaveText` expected _no expected value_ _(none)_
+    - :582 `expect` expected _no expected value_ _(none)_
+    - :583 `expect` expected _no expected value_ _(none)_
+    - :584 `expect` expected _no expected value_ _(none)_
+    - :588 `expect` expected _no expected value_ _(none)_
+- `the shortcut states the equality whichever button is pressed first` — e2e/claims.spec.ts:591
+    - :599 `toContainText` expected `'Press “Evaluate VDF”', {` _(expression)_
+    - :607 `toHaveText` expected `'—', { timeout: 60_000 }` _(expression)_
+    - :610 `toContainText` expected `'Byte-identical'` _(literal)_
+    - :611 `toBe` expected `skipY` _(expression)_
+- `moving T retires the proof bundle built for the old T` — e2e/claims.spec.ts:614
+    - :619 `toHaveText` expected `'—', { timeout: 60_000 }` _(expression)_
+    - :621 `toHaveAttribute` expected `'data-tone', 'good'` _(expression)_
+    - :625 `toHaveText` expected `'—'` _(literal)_
+    - :626 `toHaveText` expected `'—'` _(literal)_
+    - :627 `toHaveText` expected `'—'` _(literal)_
+    - :628 `toHaveText` expected `'Verify a proof to populate r.'` _(literal)_
+    - :629 `toHaveAttribute` expected `'data-tone', 'neutral'` _(expression)_
+    - :630 `expect` expected _no expected value_ _(none)_
     - :631 `expect` expected _no expected value_ _(none)_
-- `changing x retires the proof bundle and the g it was derived from` — e2e/claims.spec.ts:634
-    - :643 `toHaveText` expected `'—', { timeout: 60_000 }` _(expression)_
-    - :646 `toHaveText` expected `'—'` _(literal)_
-    - :647 `toHaveText` expected `g` _(expression)_
-    - :648 `toHaveText` expected `'—'` _(literal)_
-- `a non-hex x takes down g rather than leaving the previous one under it` — e2e/claims.spec.ts:651
-    - :659 `toBe` expected `'—'` _(literal)_
-    - :662 `toHaveText` expected `'—'` _(literal)_
-    - :663 `toHaveAttribute` expected `'data-tone', 'bad'` _(expression)_
-    - :664 `expect` expected _no expected value_ _(none)_
-    - :668 `toContainText` expected `'not valid hex'` _(literal)_
-    - :669 `toHaveText` expected `'—'` _(literal)_
-    - :673 `toHaveText` expected `'—'` _(literal)_
-- `the real-world projection says whether its rate was measured or assumed` — e2e/claims.spec.ts:676
-    - :684 `expect` expected _no expected value_ _(none)_
-    - :687 `toHaveText` expected `'—', { timeout: 60_000 }` _(expression)_
-    - :690 `expect` expected _no expected value_ _(none)_
-    - :691 `expect` expected _no expected value_ _(none)_
-    - :697 `toBe` expected `squarings` _(expression)_
-    - :703 `expect` expected _no expected value_ _(none)_
-    - :704 `expect` expected _no expected value_ _(none)_
-- `a withholding round verifies only the proofs that were actually published` — e2e/claims.spec.ts:709
-    - :717 `toBeChecked` expected _no expected value_ _(none)_
-    - :720 `toContainText` expected `'Beacon verification', {` _(expression)_
-    - :727 `toHaveLength` expected `validators` _(expression)_
-    - :728 `toHaveLength` expected `1` _(literal)_
-    - :729 `toBe` expected `'malicious'` _(literal)_
-    - :734 `toBe` expected `validators` _(expression)_
-    - :736 `toBe` expected `validators - 1` _(expression)_
-    - :737 `toBe` expected `total` _(expression)_
-    - :739 `expect` expected _no expected value_ _(none)_
-    - :740 `expect` expected _no expected value_ _(none)_
-    - :741 `expect` expected _no expected value_ _(none)_
-    - :742 `expect` expected _no expected value_ _(none)_
-    - :743 `expect` expected _no expected value_ _(none)_
-    - :748 `expect` expected _no expected value_ _(none)_
-    - :749 `expect` expected _no expected value_ _(none)_
-    - :750 `toBe` expected `honest` _(expression)_
-    - :753 `expect` expected _no expected value_ _(none)_
-    - :754 `expect` expected _no expected value_ _(none)_
-- `an honest round verifies every proof and says the delay was still zero` — e2e/claims.spec.ts:757
-    - :767 `toContainText` expected `'Beacon verification', {` _(expression)_
-    - :772 `toHaveLength` expected `6` _(literal)_
-    - :773 `expect` expected _no expected value_ _(none)_
-    - :774 `expect` expected _no expected value_ _(none)_
-    - :775 `expect` expected _no expected value_ _(none)_
-    - :776 `expect` expected _no expected value_ _(none)_
+    - :632 `toHaveText` expected _no expected value_ _(none)_
+    - :639 `toHaveText` expected `'—', { timeout: 60_000 }` _(expression)_
+    - :640 `toBe` expected `8192` _(literal)_
+    - :642 `toHaveAttribute` expected `'data-tone', 'good'` _(expression)_
+    - :643 `expect` expected _no expected value_ _(none)_
+- `changing VDF controls during evaluation cannot publish the retired result` — e2e/claims.spec.ts:646
+    - :655 `toBeEnabled` expected `{ timeout: 60_000 }` _(expression)_
+    - :657 `toHaveText` expected `'—'` _(literal)_
+    - :658 `toHaveText` expected `'—'` _(literal)_
+    - :659 `toHaveAttribute` expected `'aria-valuenow', '0'` _(expression)_
+    - :660 `expect` expected _no expected value_ _(none)_
+- `changing x retires the proof bundle and the g it was derived from` — e2e/claims.spec.ts:663
+    - :672 `toHaveText` expected `'—', { timeout: 60_000 }` _(expression)_
+    - :675 `toHaveText` expected `'—'` _(literal)_
+    - :676 `toHaveText` expected `g` _(expression)_
+    - :677 `toHaveText` expected `'—'` _(literal)_
+- `a non-hex x takes down g rather than leaving the previous one under it` — e2e/claims.spec.ts:680
+    - :688 `toBe` expected `'—'` _(literal)_
+    - :691 `toHaveText` expected `'—'` _(literal)_
+    - :692 `toHaveAttribute` expected `'data-tone', 'bad'` _(expression)_
+    - :693 `expect` expected _no expected value_ _(none)_
+    - :697 `toContainText` expected `'not valid hex'` _(literal)_
+    - :698 `toHaveText` expected `'—'` _(literal)_
+    - :702 `toHaveText` expected `'—'` _(literal)_
+- `the real-world projection says whether its rate was measured or assumed` — e2e/claims.spec.ts:705
+    - :713 `expect` expected _no expected value_ _(none)_
+    - :716 `toHaveText` expected `'—', { timeout: 60_000 }` _(expression)_
+    - :719 `expect` expected _no expected value_ _(none)_
+    - :720 `expect` expected _no expected value_ _(none)_
+    - :726 `toBe` expected `squarings` _(expression)_
+    - :732 `expect` expected _no expected value_ _(none)_
+    - :733 `expect` expected _no expected value_ _(none)_
+- `a withholding round verifies only the proofs that were actually published` — e2e/claims.spec.ts:738
+    - :746 `toBeChecked` expected _no expected value_ _(none)_
+    - :749 `toContainText` expected `'Beacon verification', {` _(expression)_
+    - :756 `toHaveLength` expected `validators` _(expression)_
+    - :757 `toHaveLength` expected `1` _(literal)_
+    - :758 `toBe` expected `'malicious'` _(literal)_
+    - :763 `toBe` expected `validators` _(expression)_
+    - :765 `toBe` expected `validators - 1` _(expression)_
+    - :766 `toBe` expected `total` _(expression)_
+    - :768 `expect` expected _no expected value_ _(none)_
+    - :769 `expect` expected _no expected value_ _(none)_
+    - :770 `expect` expected _no expected value_ _(none)_
+    - :771 `expect` expected _no expected value_ _(none)_
+    - :772 `expect` expected _no expected value_ _(none)_
     - :777 `expect` expected _no expected value_ _(none)_
-    - :780 `expect` expected _no expected value_ _(none)_
-    - :781 `expect` expected _no expected value_ _(none)_
-- `the beacon VDF runs the delay its own slider names` — e2e/claims.spec.ts:784
-    - :789 `toBe` expected `'2^12 squarings'` _(literal)_
-    - :791 `toContainText` expected `'Beacon verification', {` _(expression)_
-    - :795 `toBe` expected `4096` _(literal)_
-    - :796 `expect` expected _no expected value_ _(none)_
-    - :797 `toHaveAttribute` expected `'aria-valuenow', '100'` _(expression)_
-- `changing the beacon controls retires the round that was run under the old ones` — e2e/claims.spec.ts:800
-    - :814 `toContainText` expected `'Beacon verification', {` _(expression)_
-    - :817 `expect` expected _no expected value_ _(none)_
-    - :822 `expect` expected _no expected value_ _(none)_
-    - :823 `expect` expected _no expected value_ _(none)_
-    - :824 `expect` expected _no expected value_ _(none)_
+    - :778 `expect` expected _no expected value_ _(none)_
+    - :779 `toBe` expected `honest` _(expression)_
+    - :782 `expect` expected _no expected value_ _(none)_
+    - :783 `expect` expected _no expected value_ _(none)_
+- `an honest round verifies every proof and says the delay was still zero` — e2e/claims.spec.ts:786
+    - :796 `toContainText` expected `'Beacon verification', {` _(expression)_
+    - :801 `toHaveLength` expected `6` _(literal)_
+    - :802 `expect` expected _no expected value_ _(none)_
+    - :803 `expect` expected _no expected value_ _(none)_
+    - :804 `expect` expected _no expected value_ _(none)_
+    - :805 `expect` expected _no expected value_ _(none)_
+    - :806 `expect` expected _no expected value_ _(none)_
+    - :809 `expect` expected _no expected value_ _(none)_
+    - :810 `expect` expected _no expected value_ _(none)_
+- `the beacon VDF runs the delay its own slider names` — e2e/claims.spec.ts:813
+    - :818 `toBe` expected `'2^12 squarings'` _(literal)_
+    - :820 `toContainText` expected `'Beacon verification', {` _(expression)_
+    - :824 `toBe` expected `4096` _(literal)_
     - :825 `expect` expected _no expected value_ _(none)_
-    - :826 `toHaveAttribute` expected `'aria-valuenow', '0'` _(expression)_
-- `changing beacon controls during a round prevents stale completion from repainting` — e2e/claims.spec.ts:830
-    - :883 `expect` expected _no expected value_ _(none)_
-    - :884 `expect` expected _no expected value_ _(none)_
-    - :885 `expect` expected _no expected value_ _(none)_
-    - :886 `toHaveAttribute` expected `'aria-valuenow', '0'` _(expression)_
-    - :887 `toBeEnabled` expected _no expected value_ _(none)_
-- `nothing carrying the hidden attribute is still painted` — e2e/claims.spec.ts:892
-    - :903 `toEqual` expected `[]` _(expression)_
-- `the page never sells the toy VDF as providing a delay` — e2e/claims.spec.ts:906
-    - :910 `toContainText` expected _no expected value_ _(none)_
-    - :913 `toContainText` expected `'public factors leave both outcomes'` _(literal)_
-    - :914 `toContainText` expected `'No. A sufficient delay'` _(literal)_
-    - :915 `toContainText` expected `'public key, α and π'` _(literal)_
-    - :917 `expect` expected _no expected value_ _(none)_
-    - :918 `toMatch` expected `/proof JSON is a\s+teaching display/` _(regex)_
-    - :919 `expect` expected _no expected value_ _(none)_
-    - :920 `expect` expected _no expected value_ _(none)_
-    - :921 `expect` expected _no expected value_ _(none)_
+    - :826 `toHaveAttribute` expected `'aria-valuenow', '100'` _(expression)_
+- `changing the beacon controls retires the round that was run under the old ones` — e2e/claims.spec.ts:829
+    - :843 `toContainText` expected `'Beacon verification', {` _(expression)_
+    - :846 `expect` expected _no expected value_ _(none)_
+    - :851 `expect` expected _no expected value_ _(none)_
+    - :852 `expect` expected _no expected value_ _(none)_
+    - :853 `expect` expected _no expected value_ _(none)_
+    - :854 `expect` expected _no expected value_ _(none)_
+    - :855 `toHaveAttribute` expected `'aria-valuenow', '0'` _(expression)_
+- `changing beacon controls during a round prevents stale completion from repainting` — e2e/claims.spec.ts:859
+    - :912 `expect` expected _no expected value_ _(none)_
+    - :913 `expect` expected _no expected value_ _(none)_
+    - :914 `expect` expected _no expected value_ _(none)_
+    - :915 `toHaveAttribute` expected `'aria-valuenow', '0'` _(expression)_
+    - :916 `toBeEnabled` expected _no expected value_ _(none)_
+- `nothing carrying the hidden attribute is still painted` — e2e/claims.spec.ts:921
+    - :932 `toEqual` expected `[]` _(expression)_
+- `text that prints symbols is not turned into capitals` — e2e/claims.spec.ts:935
+    - :950 `toEqual` expected `[]` _(expression)_
+- `the exhibits use their full cards and nothing is stretched or cut at ${width}px` — e2e/claims.spec.ts:954
+    - :986 `expect` expected _no expected value_ _(none)_
+    - :987 `toBe` expected `true` _(expression)_
+    - :988 `expect` expected _no expected value_ _(none)_
+    - :989 `toEqual` expected `[]` _(expression)_
+    - :990 `expect` expected _no expected value_ _(none)_
+    - :991 `toEqual` expected `[]` _(expression)_
+    - :992 `expect` expected _no expected value_ _(none)_
+- `the page never sells the toy VDF as providing a delay` — e2e/claims.spec.ts:996
+    - :1000 `toContainText` expected _no expected value_ _(none)_
+    - :1003 `toContainText` expected `'public factors leave both outcomes'` _(literal)_
+    - :1004 `toContainText` expected `'No. A sufficient delay'` _(literal)_
+    - :1005 `toContainText` expected `'public key, α and π'` _(literal)_
+    - :1007 `expect` expected _no expected value_ _(none)_
+    - :1008 `toMatch` expected `/proof JSON is a\s+teaching display/` _(regex)_
+    - :1009 `expect` expected _no expected value_ _(none)_
+    - :1010 `toMatch` expected `/identical output from\s+two short modular exponentiations/` _(regex)_
+    - :1011 `expect` expected _no expected value_ _(none)_
 
 **Mutation records** (3 file(s)):
 
@@ -434,14 +455,14 @@ Full README: https://github.com/systemslibrarian/crypto-lab-drbg-arena/blob/HEAD
 - `scripts/challenge-mutations.mjs` (11318 bytes)
 - `scripts/check-challenge-mutations.mjs` (7321 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 16685 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 16698 bytes):
 
 ```markdown
 ## What It Is
 
 This demo combines ECVRF-P256-SHA256 and a Wesolowski VDF over an RSA-style group to show how public randomness can be both verifiable and delayed. The VRF side solves the problem of proving that a deterministic pseudorandom output came from one specific public key and input without exposing the secret key. The VDF side illustrates sequential evaluation and cheaper verification. The toy’s public group order means it enforces no delay. The security model is asymmetric and publicly verifiable, uses WebCrypto plus exact BigInt arithmetic, and is not post-quantum secure.
 
-The VRF is **byte-exact RFC 9381** (ciphersuite ECVRF-P256-SHA256-TAI): try-and-increment hash-to-curve, an RFC 6979 deterministic nonce, the `s = k + c·x` response, and SEC1 compressed points. A known-answer test (`npm run check:rfc9381`) checks H, k, U, V, encoded π and β for [RFC 9381 Appendix B.1, Example 10](https://www.rfc-editor.org/rfc/rfc9381.html#appendix-B.1), then verifies the case with the lab verifier. RFC 9381 §5.3 takes the public key, input and proof and returns β on success. The proof JSON shows the component fields for teaching. The RFC proof is their concatenated byte encoding (§5.1). The VDF is an intentionally broken "toy" Wesolowski construction, and the page says so where you run it. The construction is genuine, but its modulus is `N = p · n` — the NIST P-256 field prime times the P-256 curve order, both public constants. Wesolowski’s construction requires a suitable group of unknown order and a sequentiality assumption; here everybody does, so anyone can reduce the exponent mod `λ(N) = lcm(p − 1, n − 1)` and reproduce the output with a single modular exponentiation, for any T. The delay is not short, it is zero. This VDF construction needs a suitable group of unknown order — an RSA modulus from a ceremony where no participant learns the factors, or a class group. Each exhibit has a layered **"See the math"** panel that exposes these intermediate values live.
+The VRF is **byte-exact RFC 9381** (ciphersuite ECVRF-P256-SHA256-TAI): try-and-increment hash-to-curve, an RFC 6979 deterministic nonce, the `s = k + c·x` response, and SEC1 compressed points. A known-answer test (`npm run check:rfc9381`) checks H, k, U, V, encoded π and β for [RFC 9381 Appendix B.1, Example 10](https://www.rfc-editor.org/rfc/rfc9381.html#appendix-B.1), then verifies the case with the lab verifier. RFC 9381 §5.3 takes the public key, input and proof and returns β on success. The proof JSON shows the component fields for teaching. The RFC proof is their concatenated byte encoding (§5.1). The VDF is an intentionally broken "toy" Wesolowski construction, and the page says so where you run it. The construction is genuine, but its modulus is `N = p · n` — the NIST P-256 field prime times the P-256 curve order, both public constants. Wesolowski’s construction requires a suitable group of unknown order and a sequentiality assumption; here everybody does, so anyone can reduce the exponent mod `λ(N) = lcm(p − 1, n − 1)` and reproduce the output with **two** short modular exponentiations, for any T. The delay is not short, it is zero. This VDF construction needs a suitable group of unknown order — an RSA modulus from a ceremony where no participant learns the factors, or a class group. Each exhibit has a layered **"See the math"** panel that exposes these intermediate values live.
 
 At the end of the page a **Python Challenge** puts you in the last validator's seat: your program decides whether to reveal or withhold its VRF value, and the page measures how often it gets the beacon it wants, first with the toy VDF and then with a VDF modulus whose factors nobody knows.
 ```
@@ -1932,7 +1953,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pulse-chain/blob/HEA
 - **slug**: `crypto-lab-good-randomness`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-good-randomness
 - **live**: https://systemslibrarian.github.io/crypto-lab-good-randomness/
-- **commit_sha**: `56e07d877c0fdc4fac1681bbf11c6e84044eb5af` (the commit these bytes were read from)
+- **commit_sha**: `580c616c7c3cbdc2345291ddcad7b015f2931056` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS  ·  **level**: beginner  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: verification
@@ -2372,7 +2393,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-good-randomness/blob
 - **slug**: `crypto-lab-prime-witness`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-prime-witness
 - **live**: https://systemslibrarian.github.io/crypto-lab-prime-witness/
-- **commit_sha**: `78e1931a6ebbd07c01443ca81a008f0a7bfa0f76` (the commit these bytes were read from)
+- **commit_sha**: `5e5583cd3e9a5de629a2f8f83ada1fb467e9fff2` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #93dbb4
 - **MISSING FIELDS**: verification
@@ -2502,7 +2523,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-prime-witness/blob/H
 - **slug**: `crypto-lab-pseudorandom-code`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-pseudorandom-code
 - **live**: https://systemslibrarian.github.io/crypto-lab-pseudorandom-code/
-- **commit_sha**: `4fe311de087afba8b7d0e0a73036aaaebbe700bc` (the commit these bytes were read from)
+- **commit_sha**: `36deba594aabe0968de85b218d072f43b5c06b1f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS | ATTACKS | STEGANOGRAPHY  ·  **level**: advanced  ·  **--accent**: #9ccc65
 - **MISSING FIELDS**: verification
@@ -2718,7 +2739,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pseudorandom-code/bl
 - **slug**: `crypto-lab-random-planes`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-random-planes
 - **live**: https://systemslibrarian.github.io/crypto-lab-random-planes/
-- **commit_sha**: `339f9fabdd2a1444cf574b9698b437585a81248c` (the commit these bytes were read from)
+- **commit_sha**: `ba8e29b7565487b73a4e6f29ffa97f4bd6265ce4` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #ff7a90
 - **MISSING FIELDS**: verification
@@ -2765,7 +2786,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pseudorandom-code/bl
 - Web Crypto availability does not turn this visualization into a randomness or security test.
 ```
 
-**Claims tested** (e2e/claims.spec.ts, 8 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 12 test(s)):
 
 - `published RANDU seed-1 values produce an independently checked exact third output` — e2e/claims.spec.ts:16
     - :20 `toHaveText` expected `'65539'` _(literal)_
@@ -2813,12 +2834,32 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pseudorandom-code/bl
     - :106 `toHaveAttribute` expected `'href', 'https://doi.org/10.1073/pnas.61.1.25'` _(expression)_
     - :107 `toBeVisible` expected _no expected value_ _(none)_
     - :108 `toHaveCount` expected `4` _(literal)_
+- `an unapplied point count does not follow the reader to another generator` — e2e/claims.spec.ts:111
+    - :116 `toHaveValue` expected `'5000'` _(literal)_
+    - :117 `toContainText` expected `'15,000 outputs'` _(literal)_
+    - :118 `toHaveText` expected `'15'` _(literal)_
+- `the edge-on announcement gives the number of sheets counted from the triples` — e2e/claims.spec.ts:121
+    - :126 `toContainText` expected `'1,200 outputs'` _(literal)_
+    - :129 `toBe` expected `'14'` _(literal)_
+    - :130 `toHaveText` expected `'${counted} separate sheets, seen edge-on'` _(expression)_
+    - :131 `toContainText` expected `'${counted} thin lines'` _(expression)_
+- `the reveal opens within two degrees and not at three; other generators are never said to have the sheets` — e2e/claims.spec.ts:134
+    - :138 `toBeHidden` expected _no expected value_ _(none)_
+    - :140 `toBeVisible` expected _no expected value_ _(none)_
+    - :142 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
+    - :144 `toHaveAttribute` expected `'aria-pressed', 'false'` _(expression)_
+    - :147 `toContainText` expected `'from RANDU’s edge-on angle'` _(literal)_
+- `a refused point count is marked on its own field` — e2e/claims.spec.ts:150
+    - :154 `toHaveAttribute` expected `'aria-invalid', 'true'` _(expression)_
+    - :155 `toHaveAttribute` expected `'aria-invalid', 'true'` _(expression)_
+    - :157 `toHaveValue` expected `'5000'` _(literal)_
+    - :158 `toHaveAttribute` expected `'aria-invalid', 'true'` _(expression)_
 
 **Mutation records** (1 file(s)):
 
 - `scripts/check-mutations.mjs` (4902 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 8535 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 8528 bytes):
 
 ```markdown
 ## What It Is

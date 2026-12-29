@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — POST-QUANTUM
 
-Generated 2026-12-28T21:25:03.834Z from 50 lab record(s).
+Generated 2026-12-29T22:27:46.771Z from 50 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -328,7 +328,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-kpqc-pair/blob/HEAD/
 - **slug**: `crypto-lab-tc26-pair`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-tc26-pair
 - **live**: https://systemslibrarian.github.io/crypto-lab-tc26-pair/
-- **commit_sha**: `d46cc4898d21a605c3b625898fc29657533012ba` (the commit these bytes were read from)
+- **commit_sha**: `8adda77dc9be08fd695ac17507c079615e72eaac` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | SIGNATURES  ·  **level**: advanced  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: mutations, verification
@@ -2023,7 +2023,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-downgrade-wire/blob/
 - **slug**: `crypto-lab-mceliece-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-mceliece-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-mceliece-gate/
-- **commit_sha**: `5d3029960e51fc17eafa1b1f86f9a8dae6333b4a` (the commit these bytes were read from)
+- **commit_sha**: `9a0864d8baa95a20432012f40995f4065bb8c70f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #00796b
 - **MISSING FIELDS**: verification
@@ -2610,7 +2610,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-frodo-vault/blob/HEA
 - **slug**: `crypto-lab-bike-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-bike-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-bike-vault/
-- **commit_sha**: `7f0a7f80e699545517fd115a8de72a13afb446b7` (the commit these bytes were read from)
+- **commit_sha**: `ce885994ca32d494c767bd53f359a2703f6f7bc9` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #60a5fa
 - **MISSING FIELDS**: claims, verification
@@ -6447,7 +6447,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-threshold-mldsa/blob
 - **slug**: `crypto-lab-ciphertext-mirror`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ciphertext-mirror
 - **live**: https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/
-- **commit_sha**: `f8c3629c5d05acb62b84bd7ca8afe7bbf8bf8edc` (the commit these bytes were read from)
+- **commit_sha**: `93d292798481989f90246a19c51ba3276546a6a5` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: #2a9d8f
 - **MISSING FIELDS**: verification
@@ -7120,7 +7120,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hybrid-guide/blob/HE
 - **slug**: `crypto-lab-multivariate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-multivariate
 - **live**: https://systemslibrarian.github.io/crypto-lab-multivariate/
-- **commit_sha**: `14cc4672dc837a7da691464179cdd3be2a82ad9b` (the commit these bytes were read from)
+- **commit_sha**: `d438e03a88ae42584377df6405d1d90fba900123` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | SIGNATURES  ·  **level**: advanced  ·  **--accent**: #0b6f96
 - **MISSING FIELDS**: verification
@@ -7477,7 +7477,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hybrid-pqc/blob/HEAD
 - **slug**: `crypto-lab-kem-trap`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-kem-trap
 - **live**: https://systemslibrarian.github.io/crypto-lab-kem-trap/
-- **commit_sha**: `ed336b80cbbbaccf5b798d106393318ad8bfff91` (the commit these bytes were read from)
+- **commit_sha**: `9a93a57c3302d08e4ecb99483acfa7b3574ecd3b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: #7c3aed
 - **MISSING FIELDS**: verification
@@ -8252,7 +8252,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-simon-period/blob/HE
 - **slug**: `crypto-lab-ggh-trapdoor`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ggh-trapdoor
 - **live**: https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/
-- **commit_sha**: `a35c841d18f8e3cda0e5ab9f0fd4f1df9c70e9c4` (the commit these bytes were read from)
+- **commit_sha**: `669c9ae74c84e1822e5a467c4666ee6e05c61d38` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: #35d6bb
 - **MISSING FIELDS**: verification
@@ -9835,7 +9835,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-rank-metric/blob/HEA
 - **slug**: `crypto-lab-quantum-link`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-quantum-link
 - **live**: https://systemslibrarian.github.io/crypto-lab-quantum-link/
-- **commit_sha**: `ef201a3e378e21e9dea5aa7887669bb4ed40bfcf` (the commit these bytes were read from)
+- **commit_sha**: `823c309d1ff1352e426f306e88d8663ecefda338` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | KEY EXCHANGE  ·  **level**: intermediate  ·  **--accent**: #65e6c6
 - **MISSING FIELDS**: verification
@@ -9898,7 +9898,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-rank-metric/blob/HEA
 See [accuracy findings](docs/accuracy-findings.md) for the paper-to-code mapping and numerical corrections, and [the handoff](docs/HANDOFF.md) for the delivered scope and verification record.
 ```
 
-**Claims tested** (e2e/claims.spec.ts, 12 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 14 test(s)):
 
 - `the first screen exposes starting actions, manual choices and reviewed reading` — e2e/claims.spec.ts:13
     - :15 `toHaveText` expected `'Send one photon'` _(literal)_
@@ -9995,24 +9995,33 @@ See [accuracy findings](docs/accuracy-findings.md) for the paper-to-code mapping
     - :263 `toBeVisible` expected _no expected value_ _(none)_
     - :265 `toBeHidden` expected _no expected value_ _(none)_
     - :267 `toBeHidden` expected _no expected value_ _(none)_
-- `sample count, mismatches, QBER and Wilson interval agree across UI and exported data` — e2e/claims.spec.ts:270
-    - :280 `expect` expected _no expected value_ _(none)_
-    - :281 `expect` expected _no expected value_ _(none)_
-    - :282 `expect` expected _no expected value_ _(none)_
-    - :283 `toBe` expected `await numeric(page, '#count-sampled')` _(expression)_
-    - :284 `toBe` expected `await numeric(page, '#count-mismatches')` _(expression)_
-    - :286 `toBeCloseTo` expected `p, 12` _(expression)_
-    - :298 `toHaveLength` expected `1` _(literal)_
-    - :299 `expect` expected _no expected value_ _(none)_
-    - :301 `toHaveLength` expected `2` _(literal)_
-    - :303 `expect` expected _no expected value_ _(none)_
-- `a normal noisy run that exceeds Q names that cause rather than claiming missing statistics` — e2e/claims.spec.ts:307
-    - :312 `toContainText` expected `'%'` _(literal)_
-    - :313 `toContainText` expected `/exceed|abort|tolerance/i` _(regex)_
-    - :314 `toContainText` expected `/insufficient statistics/i` _(regex)_
-    - :316 `toBeDisabled` expected _no expected value_ _(none)_
-    - :318 `toContainText` expected `/QBER|tolerance|test.*error/i` _(regex)_
-    - :319 `toBeDisabled` expected _no expected value_ _(none)_
+- `with all stages shown, choosing a stage brings that stage into view` — e2e/claims.spec.ts:270
+    - :274 `toHaveAttribute` expected `'aria-selected', 'true'` _(expression)_
+    - :275 `expect` expected _no expected value_ _(none)_
+    - :277 `expect` expected _no expected value_ _(none)_
+- `the larger-block suggestion names the sizes it filled in, and brings that stage into view` — e2e/claims.spec.ts:280
+    - :286 `toBeVisible` expected _no expected value_ _(none)_
+    - :290 `expect` expected _no expected value_ _(none)_
+    - :291 `toContainText` expected `'n = ${n.toLocaleString('en-US')}, k = ${k.toLocaleString('en-US')}.'` _(expression)_
+    - :292 `expect` expected _no expected value_ _(none)_
+- `sample count, mismatches, QBER and Wilson interval agree across UI and exported data` — e2e/claims.spec.ts:295
+    - :305 `expect` expected _no expected value_ _(none)_
+    - :306 `expect` expected _no expected value_ _(none)_
+    - :307 `expect` expected _no expected value_ _(none)_
+    - :308 `toBe` expected `await numeric(page, '#count-sampled')` _(expression)_
+    - :309 `toBe` expected `await numeric(page, '#count-mismatches')` _(expression)_
+    - :311 `toBeCloseTo` expected `p, 12` _(expression)_
+    - :323 `toHaveLength` expected `1` _(literal)_
+    - :324 `expect` expected _no expected value_ _(none)_
+    - :326 `toHaveLength` expected `2` _(literal)_
+    - :328 `expect` expected _no expected value_ _(none)_
+- `a normal noisy run that exceeds Q names that cause rather than claiming missing statistics` — e2e/claims.spec.ts:332
+    - :337 `toContainText` expected `'%'` _(literal)_
+    - :338 `toContainText` expected `/exceed|abort|tolerance/i` _(regex)_
+    - :339 `toContainText` expected `/insufficient statistics/i` _(regex)_
+    - :341 `toBeDisabled` expected _no expected value_ _(none)_
+    - :343 `toContainText` expected `/QBER|tolerance|test.*error/i` _(regex)_
+    - :344 `toBeDisabled` expected _no expected value_ _(none)_
 
 **Mutation records** (4 file(s)):
 
@@ -10042,7 +10051,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-quantum-link/blob/HE
 - **slug**: `crypto-lab-structured-vs-unstructured-lattices`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-structured-vs-unstructured-lattices
 - **live**: https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/
-- **commit_sha**: `3f8855017c5d753a528041fcfd731b86c480625b` (the commit these bytes were read from)
+- **commit_sha**: `8a9fcf02a79850d32fb29cc913e982d7eceb50eb` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: intermediate  ·  **--accent**: #6cdccf
 - **MISSING FIELDS**: mutations, verification
@@ -10095,7 +10104,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-quantum-link/blob/HE
 - **Confusing seeds with structure.** Both schemes can expand a matrix from a short seed. That is compression, not a polynomial relation between entries.
 ```
 
-**Claims tested** (e2e/claims.spec.ts, 10 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 11 test(s)):
 
 - `(assertions outside a test block)` — e2e/claims.spec.ts:14
     - :14 `toHaveLength` expected `3` _(literal)_
@@ -10147,6 +10156,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-quantum-link/blob/HE
     - :160 `toHaveCount` expected `5` _(literal)_
     - :163 `toHaveAttribute` expected `'href', 'https://doi.org/${text.replace(/^doi:/, '')}'` _(expression)_
     - :165 `toHaveCount` expected `5` _(literal)_
+- `the Step 3 explanation still plays after the Step 1 turn` — e2e/claims.spec.ts:168
+    - :171 `toBeVisible` expected _no expected value_ _(none)_
+    - :175 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 

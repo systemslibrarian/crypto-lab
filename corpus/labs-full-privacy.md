@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — PRIVACY
 
-Generated 2026-12-28T21:25:03.834Z from 12 lab record(s).
+Generated 2026-12-29T22:27:46.771Z from 12 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -1049,7 +1049,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-oram-vault/blob/HEAD
 - **slug**: `crypto-lab-psi-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-psi-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-psi-gate/
-- **commit_sha**: `4a7e2af5f4294c5a9d35bba7c56529fd5a564b24` (the commit these bytes were read from)
+- **commit_sha**: `9d8ff4c3ef4f7721b6e38450d645e71efca0e42e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY  ·  **level**: advanced  ·  **--accent**: var(--alice)
 - **MISSING FIELDS**: verification
@@ -1078,31 +1078,31 @@ Full README: https://github.com/systemslibrarian/crypto-lab-oram-vault/blob/HEAD
 
 **Spec citations, exactly as written**:
 
-- `10.1007/978-3-642-19379-8_10` — first seen README.md:312 (2×)
-- `10.1109/CSF.2019.00013` — first seen README.md:314 (2×)
-- `10.1109/SP.1986.10022` — first seen README.md:307 (2×)
-- `10.14722/ndss.2021.23159` — first seen README.md:276 (3×)
-- `10.17487/RFC9380` — first seen README.md:309 (2×)
-- `10.17487/RFC9496` — first seen README.md:308 (2×)
-- `10.17487/RFC9497` — first seen README.md:311 (2×)
-- `10.6028/NIST.FIPS.180-4` — first seen README.md:310 (2×)
-- `doi.org/10.1007/978-3-642-15317-4_26` — first seen README.md:232 (1×)
-- `doi.org/10.1007/978-3-642-19379-8_10` — first seen README.md:312 (2×)
-- `doi.org/10.1109/CSF.2019.00013` — first seen README.md:314 (2×)
-- `doi.org/10.1109/SP.1986.10022` — first seen README.md:307 (2×)
-- `doi.org/10.14722/ndss.2021.23159` — first seen README.md:276 (3×)
-- `doi.org/10.17487/RFC9380` — first seen README.md:309 (3×)
-- `doi.org/10.17487/RFC9496` — first seen README.md:308 (3×)
-- `doi.org/10.17487/RFC9497` — first seen README.md:311 (2×)
-- `doi.org/10.6028/NIST.FIPS.180-4` — first seen README.md:310 (2×)
+- `10.1007/978-3-642-19379-8_10` — first seen README.md:313 (2×)
+- `10.1109/CSF.2019.00013` — first seen README.md:315 (2×)
+- `10.1109/SP.1986.10022` — first seen README.md:308 (2×)
+- `10.14722/ndss.2021.23159` — first seen README.md:277 (3×)
+- `10.17487/RFC9380` — first seen README.md:310 (2×)
+- `10.17487/RFC9496` — first seen README.md:309 (2×)
+- `10.17487/RFC9497` — first seen README.md:312 (2×)
+- `10.6028/NIST.FIPS.180-4` — first seen README.md:311 (2×)
+- `doi.org/10.1007/978-3-642-15317-4_26` — first seen README.md:233 (1×)
+- `doi.org/10.1007/978-3-642-19379-8_10` — first seen README.md:313 (2×)
+- `doi.org/10.1109/CSF.2019.00013` — first seen README.md:315 (2×)
+- `doi.org/10.1109/SP.1986.10022` — first seen README.md:308 (2×)
+- `doi.org/10.14722/ndss.2021.23159` — first seen README.md:277 (3×)
+- `doi.org/10.17487/RFC9380` — first seen README.md:310 (3×)
+- `doi.org/10.17487/RFC9496` — first seen README.md:309 (3×)
+- `doi.org/10.17487/RFC9497` — first seen README.md:312 (2×)
+- `doi.org/10.6028/NIST.FIPS.180-4` — first seen README.md:311 (2×)
 - `ePrint 2010/220` — first seen README.md:49 (4×)
 - `eprint.iacr.org/2010/220` — first seen README.md:49 (1×)
 - `eprint.iacr.org/2020/193` — first seen README.md:50 (1×)
 - `eprint.iacr.org/2020/729` — first seen README.md:52 (1×)
-- `FIPS 180-4` — first seen README.md:310 (2×)
+- `FIPS 180-4` — first seen README.md:311 (2×)
 - `RFC 9380` — first seen README.md:10 (13×)
 - `RFC 9496` — first seen README.md:119 (18×)
-- `RFC 9497` — first seen README.md:311 (4×)
+- `RFC 9497` — first seen README.md:312 (4×)
 - `rfc9496` — first seen README.md:119 (1×)
 
 **Stated limitations (page)**:
@@ -1430,7 +1430,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-oram-vault/blob/HEAD
 - `scripts/challenge-mutations.mjs` (12343 bytes)
 - `scripts/check-challenge-mutations.mjs` (7321 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 24524 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 24654 bytes):
 
 ```markdown
 ## What It Is
@@ -3603,7 +3603,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-privacy-pass/blob/HE
 - **slug**: `crypto-lab-order-leak`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-order-leak
 - **live**: https://systemslibrarian.github.io/crypto-lab-order-leak/
-- **commit_sha**: `319fa924769eda5f013beb3c9272d4b02169ae60` (the commit these bytes were read from)
+- **commit_sha**: `bf2b475c02b590061bb01a7828c1c985d577a54a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #A06CD5
 - **MISSING FIELDS**: verification

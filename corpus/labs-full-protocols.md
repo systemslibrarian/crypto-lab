@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — PROTOCOLS
 
-Generated 2026-12-28T21:25:03.834Z from 33 lab record(s).
+Generated 2026-12-29T22:27:46.771Z from 33 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -251,7 +251,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-vss-gate/blob/HEAD/R
 - **slug**: `crypto-lab-dkg-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dkg-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-dkg-gate/
-- **commit_sha**: `bb91442beaea331ea4c4682d9f223faa3264e611` (the commit these bytes were read from)
+- **commit_sha**: `6d733582800dedc32d79ab95ca12361fab8c9532` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: #4a9dd6
 - **MISSING FIELDS**: claims, verification
@@ -2236,7 +2236,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-commit-gate/blob/HEA
 - **slug**: `crypto-lab-threshold-decrypt`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-threshold-decrypt
 - **live**: https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/
-- **commit_sha**: `846286a1dccaaf3de88e917623f638d7bc741812` (the commit these bytes were read from)
+- **commit_sha**: `f1b4314fbc6b8ef7a8ed9d94de95ea0cff066c3e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -3648,7 +3648,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-spdz-forge/blob/HEAD
 - **slug**: `crypto-lab-ablation-wire`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ablation-wire
 - **live**: https://systemslibrarian.github.io/crypto-lab-ablation-wire/
-- **commit_sha**: `41a99c2fbe3ad07015c31a6469afc48e5c94884b` (the commit these bytes were read from)
+- **commit_sha**: `bc1bfae8c3319eabe45906df022f42eb3e958e08` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | ATTACKS | POST-QUANTUM  ·  **level**: intermediate  ·  **--accent**: #4c7bb8
 - **MISSING FIELDS**: claims, verification, limitations
@@ -3709,7 +3709,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-spdz-forge/blob/HEAD
 - `panel/scripts/challenge-mutations.mjs` (1644 bytes)
 - `panel/scripts/check-challenge-mutations.mjs` (7353 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 38052 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 38067 bytes):
 
 ```markdown
 The codetalker stack — the 1942 Navajo code-talker stack rebuilt on modern
@@ -5763,7 +5763,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hostile-paths/blob/H
 - **slug**: `crypto-lab-saml-binding`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-saml-binding
 - **live**: https://systemslibrarian.github.io/crypto-lab-saml-binding/
-- **commit_sha**: `42098d4c008c3ea0ec0914fae2468ca7e05060d6` (the commit these bytes were read from)
+- **commit_sha**: `30c7149000e7bd91fb2aeeb2f4769d31fe645092` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | SIGNATURES | ATTACKS  ·  **level**: advanced  ·  **--accent**: #5ad1c8
 - **MISSING FIELDS**: verification, limitations
@@ -6061,7 +6061,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-noisy-parity/blob/HE
 - **slug**: `crypto-lab-passport-key`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-passport-key
 - **live**: https://systemslibrarian.github.io/crypto-lab-passport-key/
-- **commit_sha**: `f059fcb8ffc6ea44915b226f7c62a9722fbcafe3` (the commit these bytes were read from)
+- **commit_sha**: `3fca2df81e6f2f5dd7e35dce48e1f6e5a8565003` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #d1a05a
 - **MISSING FIELDS**: verification
@@ -6418,7 +6418,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-passport-key/blob/HE
 - **slug**: `crypto-lab-quic-packet`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-quic-packet
 - **live**: https://systemslibrarian.github.io/crypto-lab-quic-packet/
-- **commit_sha**: `b73ee203b1081378a3e50c30501fc06f53ec0bb6` (the commit these bytes were read from)
+- **commit_sha**: `58ce6e79e1dcc49a34ccac548ef931fbdc8c1ab7` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #d08c60
 - **MISSING FIELDS**: verification
@@ -6619,7 +6619,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-quic-packet/blob/HEA
 - **slug**: `crypto-lab-exposure-notification`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-exposure-notification
 - **live**: https://systemslibrarian.github.io/crypto-lab-exposure-notification/
-- **commit_sha**: `9138744d0a84ce818ab6a5cafcef33abdeb6e659` (the commit these bytes were read from)
+- **commit_sha**: `12f4b2f591b2fc57ff2a1ed919ba4d0c52b45fcd` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | PRIVACY  ·  **level**: intermediate  ·  **--accent**: #8fb339
 - **MISSING FIELDS**: verification
@@ -6951,7 +6951,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-exposure-notificatio
 - **slug**: `crypto-lab-consensus-arena`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-consensus-arena
 - **live**: https://systemslibrarian.github.io/crypto-lab-consensus-arena/
-- **commit_sha**: `fab1fc87b706d6b9dc9e70a1c206e9701b45f8e7` (the commit these bytes were read from)
+- **commit_sha**: `5cbf5e07e32f776b884cd39b8565a70f4589c1d9` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #caf425
 - **MISSING FIELDS**: verification

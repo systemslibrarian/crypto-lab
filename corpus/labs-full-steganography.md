@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — STEGANOGRAPHY
 
-Generated 2026-12-28T21:25:03.834Z from 4 lab record(s).
+Generated 2026-12-29T22:27:46.771Z from 4 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -11,7 +11,7 @@ Every finding must cite **commit_sha + lab slug + field**. A field printed as
 - **slug**: `crypto-lab-stego-suite`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-stego-suite
 - **live**: https://systemslibrarian.github.io/crypto-lab-stego-suite/
-- **commit_sha**: `effdbeaad632882b1f559bb5447086369d4833a4` (the commit these bytes were read from)
+- **commit_sha**: `c4621138c193a8a25ea6aab26ec407a9a5c427ac` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: STEGANOGRAPHY  ·  **level**: beginner  ·  **--accent**: #ff9f1c
 - **MISSING FIELDS**: verification
@@ -1087,7 +1087,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-fte/blob/HEAD/README
 - **slug**: `crypto-lab-covert-channel-studio`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-covert-channel-studio
 - **live**: https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/
-- **commit_sha**: `fc972129fa5e49bca7bc505800f297f02c22f896` (the commit these bytes were read from)
+- **commit_sha**: `99bff8ccd6a6c6cd50fab0565e23a50d9c14bc7f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: STEGANOGRAPHY | ATTACKS  ·  **level**: advanced  ·  **--accent**: #2dd4bf
 - **MISSING FIELDS**: claims, verification

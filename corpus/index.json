@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-28T21:25:03.834Z",
+  "generated_at": "2026-12-29T22:27:46.771Z",
   "registry": {
     "source": "index.html cards, via tools/card-reader.js",
-    "cards": 278
+    "cards": 279
   },
-  "lab_count": 278,
-  "lesson_count": 277,
+  "lab_count": 279,
+  "lesson_count": 278,
   "learning_game_count": 1,
   "complete": true,
   "commit_sha_means": "the commit whose bytes each record was read from, not the remote tip",
@@ -18,7 +18,7 @@
     "SIGNATURES": 49,
     "KEY EXCHANGE": 38,
     "PRIVACY": 31,
-    "HASHING & KDFS": 27,
+    "HASHING & KDFS": 28,
     "MPC & THRESHOLD": 20,
     "RANDOMNESS": 18,
     "ZERO-KNOWLEDGE": 15,
@@ -28,7 +28,7 @@
   },
   "per_level": {
     "advanced": 163,
-    "intermediate": 100,
+    "intermediate": 101,
     "beginner": 15
   },
   "labs_with_missing_fields": [
@@ -1835,10 +1835,16 @@
         "why_it_matters",
         "verification"
       ]
+    },
+    {
+      "slug": "crypto-lab-inside-sha3",
+      "missing": [
+        "verification"
+      ]
     }
   ],
   "missing_field_totals": {
-    "verification": 273,
+    "verification": 274,
     "claims": 52,
     "mutations": 46,
     "accent": 18,
@@ -1853,19 +1859,19 @@
       "file": "labs-full-attacks.md",
       "category": "ATTACKS",
       "labs": 38,
-      "bytes": 565019
+      "bytes": 565265
     },
     {
       "file": "labs-full-encryption.md",
       "category": "ENCRYPTION",
       "labs": 46,
-      "bytes": 816896
+      "bytes": 816963
     },
     {
       "file": "labs-full-hashing-and-kdfs.md",
       "category": "HASHING & KDFS",
-      "labs": 18,
-      "bytes": 302399
+      "labs": 19,
+      "bytes": 320902
     },
     {
       "file": "labs-full-historical.md",
@@ -1895,7 +1901,7 @@
       "file": "labs-full-post-quantum.md",
       "category": "POST-QUANTUM",
       "labs": 50,
-      "bytes": 761306
+      "bytes": 762252
     },
     {
       "file": "labs-full-privacy.md",
@@ -1913,7 +1919,7 @@
       "file": "labs-full-randomness.md",
       "category": "RANDOMNESS",
       "labs": 11,
-      "bytes": 183208
+      "bytes": 186154
     },
     {
       "file": "labs-full-signatures.md",
@@ -1941,7 +1947,7 @@
     },
     {
       "file": "index.json",
-      "bytes": 35804
+      "bytes": 35907
     },
     {
       "file": "index.md",
@@ -1949,15 +1955,15 @@
     },
     {
       "file": "labs-full-attacks.md",
-      "bytes": 565019
+      "bytes": 565265
     },
     {
       "file": "labs-full-encryption.md",
-      "bytes": 816896
+      "bytes": 816963
     },
     {
       "file": "labs-full-hashing-and-kdfs.md",
-      "bytes": 302399
+      "bytes": 320902
     },
     {
       "file": "labs-full-historical.md",
@@ -1977,7 +1983,7 @@
     },
     {
       "file": "labs-full-post-quantum.md",
-      "bytes": 761306
+      "bytes": 762252
     },
     {
       "file": "labs-full-privacy.md",
@@ -1989,7 +1995,7 @@
     },
     {
       "file": "labs-full-randomness.md",
-      "bytes": 183208
+      "bytes": 186154
     },
     {
       "file": "labs-full-signatures.md",
@@ -2005,7 +2011,7 @@
     },
     {
       "file": "labs.jsonl",
-      "bytes": 20534010
+      "bytes": 20589307
     }
   ]
 }

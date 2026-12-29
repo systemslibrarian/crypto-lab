@@ -6,12 +6,13 @@
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
-    "approvedTarget": "2026.12.28.1",
+    "approvedTarget": "2026.12.29.1",
     "migration": {
-      "id": "2026.12.10.1-to-2026.12.28.1",
-      "target": "2026.12.28.1",
+      "id": "2026.12.10.1-and-2026.12.28.1-to-2026.12.29.1",
+      "target": "2026.12.29.1",
       "from": [
-        "2026.12.10.1"
+        "2026.12.10.1",
+        "2026.12.28.1"
       ]
     }
   },
@@ -26,6 +27,12 @@
       "id": "2026.12.28.1",
       "packageRepo": "crypto-lab-hidden-bit",
       "packageCommit": "b34e766076c3bcfa14baa18bb69bde9161f7dd6c",
+      "pyodideVersion": "314.0.8"
+    },
+    {
+      "id": "2026.12.29.1",
+      "packageRepo": "crypto-lab-hidden-bit",
+      "packageCommit": "095510c3304e124b615f1a908b40274aa55b1581",
       "pyodideVersion": "314.0.8"
     }
   ],
@@ -156,27 +163,35 @@
         "blocker": "Post-pass commit 126bc73 added quantum-AES guidance sourced to the NIST PQC FAQ after this lab had already exceeded the five-primary-source cap. Decision needed: remove that new claim from the rollout audit scope or authorize a source substitution/cap exception; the deployed wording is preserved."
       },
       "verifiedBuild": {
-        "commit": "0411f9b7090f67ebdce7f01561dc3366c7891486",
+        "commit": "74cb8c3d6292e7fd38b8e848ebafbe56e8489f7e",
         "assets": [
+          {
+            "path": "index.html",
+            "sha256": "7e0ceceac9c331cda91d9f997026ff13354648727e170a4b000657a57cd2106f"
+          },
+          {
+            "path": "assets/index-Ul9jJiyt.css",
+            "sha256": "f311a6ed1b8b9ad844b3eab0894a73270ea10e62fe002c1bd41c2eb8a41c91f3"
+          },
+          {
+            "path": "assets/index-dANSqWn1.js",
+            "sha256": "5cf5b17af0c34768053546e2db1dc96fef2d8bfec675a71040ee255a6d8192cb"
+          },
+          {
+            "path": "assets/index-dANSqWn1.js.map",
+            "sha256": "e90c9845f5bf65332040d8cb30baa37670a59492efabc72d9a54fa5a478e4588"
+          },
+          {
+            "path": "assets/runtime-Dp3Ekclq.js",
+            "sha256": "d61e59bd9ba3b317d243dabb9c88c689d12afe625aed22dfdb7c8a7a26fb5f57"
+          },
+          {
+            "path": "assets/runtime-Dp3Ekclq.js.map",
+            "sha256": "06e28f9b5e106f79aea62a533ebace6725aad1b67d59ee11cc4028bff3c65b0c"
+          },
           {
             "path": "aes-modes-python-kit.zip",
             "sha256": "3a6564ba58b8752c4a4ce07a42b4f54e2e0b22c6dcf481fbc9298aeefce9a4f5"
-          },
-          {
-            "path": "assets/index-CewDcZ0K.js",
-            "sha256": "56f0f1970630f2db5b4881bde3efcad577f832f1add63a751493a9a0129ba2ce"
-          },
-          {
-            "path": "assets/index-CyGD07ZT.css",
-            "sha256": "be5615286dcaf3eed51ce0c821ed22d0aaca5aba55c8eeefa2291036a3e1a362"
-          },
-          {
-            "path": "assets/runtime-BW1MkQeV.js",
-            "sha256": "15528ee00c0c869faa6463af1e335d51a99e8f6027960370fece228bb85379ce"
-          },
-          {
-            "path": "index.html",
-            "sha256": "842885e3a9d79d29d2f650c645fe880fc35f1ff5c1c59315225711292eabb2d1"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -208,7 +223,7 @@
         "fullViewActiveSelector": null,
         "exhibitsSelector": null
       },
-      "componentRelease": "2026.12.10.1"
+      "componentRelease": "2026.12.29.1"
     },
     {
       "id": "blind-relay",
@@ -670,31 +685,31 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "dfe018ac7b7fbbba2bfceb80775c44323a5c6b0d",
+        "commit": "99bff8ccd6a6c6cd50fab0565e23a50d9c14bc7f",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "7a547618aa1cefbf7657bd632f0036accf2f3b56bc37ad0a18e8e92904a85b80"
+            "sha256": "c4d5f9208e75e680f1a29f3828b15cd39063ef1ceb16cfaf9b47166295dbcb00"
           },
           {
             "path": "assets/index-Dlcallbd.css",
             "sha256": "80616c301be9b1e4d7105c80b89e06688469ca27ded0c666e202f7c13417f9d2"
           },
           {
-            "path": "assets/index-waxTIVbK.js",
-            "sha256": "11e451e586e7cd9769906947393bbbc3d87ea725e1ef4549a08aeaa421169ec2"
+            "path": "assets/index-fXbZudaZ.js",
+            "sha256": "38395e6c678f1fc1003db08fc575f4ed890e680c67e0a501a650ee972d3a6ce2"
           },
           {
-            "path": "assets/index-waxTIVbK.js.map",
-            "sha256": "7a027e2ae275808310c471e7c07519cfa1ee9fd6c0af728ff910a3d43bc7eae1"
+            "path": "assets/index-fXbZudaZ.js.map",
+            "sha256": "5075390a9633edd78e3729406a158e4cd643b3d517b892ccecb734d1d408bf49"
           },
           {
-            "path": "assets/runtime-CGOXAw8c.js",
-            "sha256": "89dcd31c22a9a609593d64aa40c33db20f507621b96e7865a887bd3d86bb0173"
+            "path": "assets/runtime-iwaO3kho.js",
+            "sha256": "fe94602c4d5ef640229ce849424c4bbcc758fb7f6ec07dccea5906b43be513c4"
           },
           {
-            "path": "assets/runtime-CGOXAw8c.js.map",
-            "sha256": "1a630b4b506b0690c8939ee64760abcd445b5b06a9907d9803198c0d76cdab10"
+            "path": "assets/runtime-iwaO3kho.js.map",
+            "sha256": "9a0805ec82167d064c923e31c2749cc4667428b8e0e6c5bd71cd0c53f38359a5"
           },
           {
             "path": "assets/sample-cover-image-BC_EAfsq.png",
@@ -1200,23 +1215,35 @@
         "blocker": "Post-pass commits ae163c0 and a7e7295 added NIST SP 800-57 and TLS 1.3 security-strength/protocol claims after all five allowed primary sources were already consumed. Decision needed: remove those new claims from the rollout audit scope or substitute sources within the cap; the deployed wording is preserved."
       },
       "verifiedBuild": {
-        "commit": "b7834f443d26f4985da046a003523fe0227cf947",
+        "commit": "efbb3f133dab7f8a1876f58e553e84f012db0b5b",
         "assets": [
           {
-            "path": "assets/index-4SfHUntX.js",
-            "sha256": "a1562a23a175dbcbbc0066262cb5469fa2ff50df2cc9b8e562a0b6883aad4d12"
+            "path": "index.html",
+            "sha256": "e448a09e9bbf612e870d27ae179361217da062c6a424be18565187a94087225c"
+          },
+          {
+            "path": "assets/index-D9NvzNwT.js",
+            "sha256": "bbd4c21cf50f69bd351973c1fd99ba57671d1acb95d3ffb9593701833f82c0ec"
+          },
+          {
+            "path": "assets/index-D9NvzNwT.js.map",
+            "sha256": "635e3f7ab80bf74e20f6833ef834f8a0979ccdb612f6787d26471510959a4658"
           },
           {
             "path": "assets/index-DRtsI-Ja.css",
             "sha256": "47e9c166b358faa5e618e2c0e64e380988578adf2ad19d181526915f782fdc4d"
           },
           {
-            "path": "assets/runtime-BmZdqBrq.js",
-            "sha256": "e29252cfaaead5a3dbffbe5cbdfc1597bd2e7155a2160f617d330d6d85c608ac"
+            "path": "assets/runtime-DFVxAEaN.js",
+            "sha256": "979880cfaf76f148755622480378fe7f7aeea234415f7a2c2f2c872277682a4f"
           },
           {
-            "path": "index.html",
-            "sha256": "727155502ad0c13e7fe81d78283baead631534b2434e1b3037b4e443d04a3c7d"
+            "path": "assets/runtime-DFVxAEaN.js.map",
+            "sha256": "e4b8bca60e4a056ae950fff32daf6988a31bb1a4a07799579ebb651197df69a5"
+          },
+          {
+            "path": "rsa-educational-python-kit.zip",
+            "sha256": "ae5f4db8ccadfc025bbbf5a0c61d15534e1825c308969c501c26531ac65a7901"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -1237,10 +1264,6 @@
           {
             "path": "pyodide/python_stdlib.zip",
             "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
-          },
-          {
-            "path": "rsa-educational-python-kit.zip",
-            "sha256": "ae5f4db8ccadfc025bbbf5a0c61d15534e1825c308969c501c26531ac65a7901"
           }
         ]
       },
@@ -1435,35 +1458,47 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "ae6dca719ba49709be8e5f36bdc47f65d55e9e29",
+        "commit": "3f64f74d17a75fee203247fccd0ac54a878c4646",
         "assets": [
+          {
+            "path": "index.html",
+            "sha256": "ddb137cfd0d4ec272e6cc52aaab6f0242c6e456482fd75b091f315a54c804a5b"
+          },
+          {
+            "path": "assets/index-CA8gM53w.js",
+            "sha256": "76610cdfc90f47efae364d9203274af2e8d59c8b2c122888bb683f8757435d11"
+          },
+          {
+            "path": "assets/index-CA8gM53w.js.map",
+            "sha256": "b87beb5656c105d2ce03451ad2861b17d2e0895b8c040fe40641f462c19f09ad"
+          },
           {
             "path": "assets/index-CTm-1Kly.css",
             "sha256": "3251f4cacdc42a6cc62ae6658ff9ad39c0b29258df34372141cfb857bfc87d43"
           },
           {
-            "path": "assets/index-Do_ZGcTy.js",
-            "sha256": "5e4b7159d07be9150963dc3ade02dc9b54200f51f24608f29c2bc65f19f1e37c"
+            "path": "assets/runtime-B-HA8bOk.js",
+            "sha256": "e90d620d4d5f32ea982effb14c2061c1f54e88811bd04cb10213970d4649339e"
           },
           {
-            "path": "assets/runtime-DKlT6XiP.js",
-            "sha256": "3dbfaa258e16e7336b7a9b0d75eb9acb717ba9d0707268993b2c4a1b27dab5f1"
+            "path": "assets/runtime-B-HA8bOk.js.map",
+            "sha256": "c89dbb87d5b933351f66c424d5919e3b4c790c86c1388e28786211aee97ea329"
           },
           {
             "path": "assets/student-challenge-CrbdNxsJ.css",
             "sha256": "2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901"
           },
           {
-            "path": "assets/student-challenge-DLjQHpDB.js",
-            "sha256": "6b51550482a4e6f6d6c6c7415a53c420d29c2ed6a24489550b517eefaeefe2de"
+            "path": "assets/student-challenge-DSaH1EVh.js",
+            "sha256": "0e9b1d659c478938b7524bf7aef3bc052f9bb4fdd9ee2008b3da81165087dacc"
+          },
+          {
+            "path": "assets/student-challenge-DSaH1EVh.js.map",
+            "sha256": "0999e872d0d23d082fdfb8878ca0f3632e70a2903ecd37e4a6edd36a699d2e93"
           },
           {
             "path": "enclave-breach-python-kit.zip",
             "sha256": "c936d1f2b9537be04102bb3c4a13cf9d2e0bd40963f0af9078da8fa8f67e03df"
-          },
-          {
-            "path": "index.html",
-            "sha256": "ec376518acbe771648fe4af11eba2a828a4614a9ee209384602b08df91120593"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -1588,15 +1623,15 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "b34e766076c3bcfa14baa18bb69bde9161f7dd6c",
+        "commit": "a3762b129ab225d22d574a137830244ad31c3b10",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "4d464948a68ebb564912a8d831e71772fc0a245a8eb85c20eb623f1a6116ffd0"
+            "sha256": "02158371f5cc15a94a5753380a1d27526869d71b0ed84e953bf7a780698793c0"
           },
           {
-            "path": "assets/exercises-8R17l2mu.js",
-            "sha256": "eb84bceba184a1b9454354b13fbf98f6c1db0ffc487caea6715c14af8a06feb9"
+            "path": "assets/exercises-C7aUdRJa.js",
+            "sha256": "a7ade211bc7a812b3f2afc26760dc8917b6a23ee8bdd8384deead56b1a95b59f"
           },
           {
             "path": "assets/ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2",
@@ -1719,12 +1754,12 @@
             "sha256": "e4c71658a1eebc5d2b50d801aa4450c94956da1342c2df261442d674ecb96f0e"
           },
           {
-            "path": "assets/index-C-iaZqBk.css",
-            "sha256": "dd002f45b6f87496c1ede7325f72cfdd2d6611657d8e45e3f3f6b6719f0d1b81"
+            "path": "assets/index-B6BK6yO4.css",
+            "sha256": "8273a2e1f0c543370ffef0ad498a14386d317d10598144fe4d6b74279f9a2608"
           },
           {
-            "path": "assets/index-D72mqauQ.js",
-            "sha256": "a05dbf58b64e088f56e05f57c96b69b5068f5f355e3f0131bc1d766ff61b4699"
+            "path": "assets/index-OFzy5R00.js",
+            "sha256": "015a202da77bcec6bf342bde25718592b6de29c51547dd92e361efafc86e6068"
           },
           {
             "path": "assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2",
@@ -1739,16 +1774,16 @@
             "sha256": "f0dcc9795666850cc4cd8d50d55c44d48d9103cc86f552b4a12f0793eb915840"
           },
           {
-            "path": "assets/runtime-CrLnnfSj.js",
-            "sha256": "fa49025e44acc7a35935434c3c32ddeb64eeb613c0408a1aa63e7d0f994c30b4"
+            "path": "assets/runtime-s-l75C9m.js",
+            "sha256": "f317e71ad131a5d4bf16d8dbe40bcadef233326456b39d3d7d4ad333afe9073c"
+          },
+          {
+            "path": "assets/worksheets-BJfyBu5q.js",
+            "sha256": "b2edea3d9d14d35d04b9cbc4530f65bcb9d52e060d7b01513a180c860a5c62a5"
           },
           {
             "path": "assets/worksheets-C6ofOUkR.css",
             "sha256": "ca94569253442d83070cbeb918f931c2e65a85533997e98a9cacf71b1cc8f0cd"
-          },
-          {
-            "path": "assets/worksheets-CYdmsNeZ.js",
-            "sha256": "db2e139d0ed01b64b57c982b5f12f309e988b32167dca4ff7be3d913ddba56f3"
           },
           {
             "path": "hidden-bit-python-kit.zip",
@@ -1784,7 +1819,7 @@
         "fullViewActiveSelector": null,
         "exhibitsSelector": null
       },
-      "componentRelease": "2026.12.28.1"
+      "componentRelease": "2026.12.29.1"
     },
     {
       "id": "oram-vault",
@@ -2543,39 +2578,39 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "4fe311de087afba8b7d0e0a73036aaaebbe700bc",
+        "commit": "36deba594aabe0968de85b218d072f43b5c06b1f",
         "assets": [
           {
-            "path": "assets/index-8nzkoCWh.js",
-            "sha256": "fffb5ff8dae87de0ca34e7123751c4bb3e3644e0c86dca8474ef77b9eaa8cc20"
-          },
-          {
-            "path": "assets/index-8nzkoCWh.js.map",
-            "sha256": "5618f91bf23eebaf4272c031619849b88a9dc3be3fa2a5e25ecc7cd2d93f5892"
+            "path": "index.html",
+            "sha256": "d18fb4c2c3998c95d316133509d6b5a4495c17f2a6418db12fe4c51911e5fce9"
           },
           {
             "path": "assets/index-BsNehGUE.css",
             "sha256": "633c798c1338ef06c2998525a5fbf908bdb6066f43224deb879568ebae8acca1"
           },
           {
-            "path": "assets/runtime-CPLeNsqM.js",
-            "sha256": "ec659837a0b5740a76cbbd76ac4f45669d7436746ae31ed87d9f15975760d348"
+            "path": "assets/index-DtElAILW.js",
+            "sha256": "df067672cd5eda615e27d77e326a7d0eab9a4b1e6e692a20ce339ae5e476b1e1"
           },
           {
-            "path": "assets/runtime-CPLeNsqM.js.map",
-            "sha256": "96967037c0729059afbca1b3b291c6d5493c4b0e691a202c0da4c4eb8abe8e93"
+            "path": "assets/index-DtElAILW.js.map",
+            "sha256": "c8ce139020ca4d4803922bb0bb203d1333e169fe123ed6ef5ce5a6c381ee4f4a"
           },
           {
-            "path": "assets/trials.worker-zH6BWrCl.js",
-            "sha256": "c6a18d6a65690df80e28aa064308c6327b34112ae415f5f87109caacbb23a32f"
+            "path": "assets/runtime-jPv7t7ih.js",
+            "sha256": "9e2b032cf548fa4ddb3e67828c756bdf255ce18395b23425646493ed0b2dd644"
           },
           {
-            "path": "assets/trials.worker-zH6BWrCl.js.map",
-            "sha256": "13d6d5afd97afeb449b660bddbaab47b5642ff0b7db1bea8a0b3198c95ad4c16"
+            "path": "assets/runtime-jPv7t7ih.js.map",
+            "sha256": "5596b43dc3100db41ac9fe0074276b6a74f1124a8d387a69ea77d7fb82bbe603"
           },
           {
-            "path": "index.html",
-            "sha256": "7a4fe3baf4ce1ec6d3218baef1977f5596002f362b9083da6521ac9c38bcf8ca"
+            "path": "assets/trials.worker-BXHU4eq3.js",
+            "sha256": "0cce7321b7a4f39af170410ccf94d77b625c430bbb9c318d67ae5f9d5f9a6606"
+          },
+          {
+            "path": "assets/trials.worker-BXHU4eq3.js.map",
+            "sha256": "1c8d43ad57fe6c133c41ef85c24ecb617d64bd137e35d9b7c1a8e61fec6ce439"
           },
           {
             "path": "pseudorandom-code-python-kit.zip",
@@ -2851,23 +2886,27 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "6ca8ebda0410958e36bd338c7696359fcc9f2c6a",
+        "commit": "22bdfcbb6ef02a5e46365a21602e7ba91cede8dd",
         "assets": [
+          {
+            "path": "index.html",
+            "sha256": "99cede2ad0a4d2667c6129b3b5fc7f7466f53067716125863b60ce42066dae22"
+          },
           {
             "path": "assets/index-BNX9ReiI.css",
             "sha256": "b795f2a4e8a6c45bfc8963ad995e7c293c01e76fb184b8dd202668dc907df335"
           },
           {
-            "path": "assets/index-x24XHJe3.js",
-            "sha256": "383ae5160d12179ec0f30bc85ae407b518d9dd46c95de0e95690e26764a45396"
+            "path": "assets/index-C8A7mMPI.js",
+            "sha256": "54ce9b4c7d6b2ba2b700e62f905f634606337d345596d4e7e61ced74189f73d4"
           },
           {
-            "path": "assets/runtime-BwNQkJmt.js",
-            "sha256": "b786166637b1b27beb34840313b224895ab422b64e239537773d3492eb122cbb"
+            "path": "assets/runtime-BBHMEC1X.js",
+            "sha256": "e9477e435700a64505c2cc034e2cb3c6c60893a2c6f9da6b7e3f8e93c137aec3"
           },
           {
-            "path": "index.html",
-            "sha256": "1d671086e249c19b8d10393fe0255e0dc4b5b3cb27a7a1b1cdd20a3a93a55cb4"
+            "path": "ring-sign-python-kit.zip",
+            "sha256": "27c3deef1536eaacb952195992ec866c51bdb9101e9d6c4e53db9ec0fe2b9558"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -2888,10 +2927,6 @@
           {
             "path": "pyodide/python_stdlib.zip",
             "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
-          },
-          {
-            "path": "ring-sign-python-kit.zip",
-            "sha256": "27c3deef1536eaacb952195992ec866c51bdb9101e9d6c4e53db9ec0fe2b9558"
           }
         ]
       },
@@ -3711,23 +3746,27 @@
         "blocker": "The five-source cap is reached without a canonical catalog source that settles the live WOW-inspired and SRNet-class lineage claims. Substitute within the cap or remove/narrow that claim family; no sixth source may be opened."
       },
       "verifiedBuild": {
-        "commit": "effdbeaad632882b1f559bb5447086369d4833a4",
+        "commit": "c4621138c193a8a25ea6aab26ec407a9a5c427ac",
         "assets": [
           {
-            "path": "assets/index-D1C_I2jY.js",
-            "sha256": "2a7eab6feb7c26372fd62d9c58051a6e48b30049f9673cb614450c02fde7e46f"
-          },
-          {
-            "path": "assets/index-Dhz58rSa.css",
-            "sha256": "d81a0f24ddcdb6d9cf2c2fde22bf36f017e86f6ab5658054b06115676cda86a9"
-          },
-          {
-            "path": "assets/runtime-DgpD8BBk.js",
-            "sha256": "837ba64ea94aef53a00a2ff009e0d336a5b711ed40e24c72aaee2f75bf92b6cd"
-          },
-          {
             "path": "index.html",
-            "sha256": "263287958c8481b64f4bbe28bf683c4cb112168497b1dcd829e97ff896662bc4"
+            "sha256": "18a3c2b1a7c8167f5ce4b4a560e33b9276fe6e17571ae3c1a732a97098e08b4b"
+          },
+          {
+            "path": "assets/index-9mzWwi1J.js",
+            "sha256": "65f6efeb4924400f7890b04a379b8b1f4f220c59d5636daab53f6815ea90636e"
+          },
+          {
+            "path": "assets/index-CaZqICJl.css",
+            "sha256": "72bc67dfc1b678b7de22e918d017f0bfb0d75ad89647e1d9fbccebea80b1527c"
+          },
+          {
+            "path": "assets/runtime-CyDUl5rv.js",
+            "sha256": "a620d4201fa87a0584b98bd1a9174475b8280f2e1b2e4307233f8ca4e8fabad6"
+          },
+          {
+            "path": "stego-suite-python-kit.zip",
+            "sha256": "81be205a738da5aabb293c53c0ab43787ea8a566bbb079bee65434abb458b2c0"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -3748,10 +3787,6 @@
           {
             "path": "pyodide/python_stdlib.zip",
             "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
-          },
-          {
-            "path": "stego-suite-python-kit.zip",
-            "sha256": "81be205a738da5aabb293c53c0ab43787ea8a566bbb079bee65434abb458b2c0"
           }
         ]
       },
@@ -3763,7 +3798,7 @@
         "fullViewActiveSelector": null,
         "exhibitsSelector": "main > section:not(#challenge-host), #challenge"
       },
-      "componentRelease": "2026.12.10.1"
+      "componentRelease": "2026.12.29.1"
     },
     {
       "id": "subliminal-channels",
@@ -4001,23 +4036,27 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "195a3dc906980d7f98a8ae5ba4336cfa33fe42db",
+        "commit": "e186a75d6b1a95b1fb61d5699782f20f85f8014d",
         "assets": [
+          {
+            "path": "index.html",
+            "sha256": "add20ede6a9834e834e6fe18c2934e5bc1eaae7ff4ff010a6508bf700eaa0fee"
+          },
           {
             "path": "assets/index-CwNgFmAE.css",
             "sha256": "f4f62a486819d8aa69fd6f3b58c6fbd0aefdcad1ddb8c1eda48f8dfc03b03472"
           },
           {
-            "path": "assets/index-DqBFiNkl.js",
-            "sha256": "56dc9481ef02b379074185203d00435541d151449aa4aa3bdfc8cb56de22870f"
+            "path": "assets/index-sUZtIC2Z.js",
+            "sha256": "4881801b75b2bd8e7ddab04c62fb7f3da057cd023850efda1c9a431be1bd8b61"
           },
           {
-            "path": "assets/runtime-Dp6sSqIW.js",
-            "sha256": "4218f6c6ac7efd5a1f178e02e6d3cefad4afe7ba5a0fcb045309bb889b709df3"
+            "path": "assets/runtime-s7srCn2m.js",
+            "sha256": "0aa5cc6f3e005f2830a4bb3486d655b704f58020118c11ac86fc9d83669995c6"
           },
           {
-            "path": "index.html",
-            "sha256": "7241b9e9fbafbcc3112bf50233c51cffa7eee5b0f6af11678c24d9ad5d48939b"
+            "path": "subverted-cipher-python-kit.zip",
+            "sha256": "b4db6216c64586be8a315c6b8bfb379c39c9b1550a0f327696ad1b4dc8d9d752"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -4038,10 +4077,6 @@
           {
             "path": "pyodide/python_stdlib.zip",
             "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
-          },
-          {
-            "path": "subverted-cipher-python-kit.zip",
-            "sha256": "b4db6216c64586be8a315c6b8bfb379c39c9b1550a0f327696ad1b4dc8d9d752"
           }
         ]
       },
@@ -6128,55 +6163,55 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "a01acb327b5d5c1326c5fa890e279cf3b009f87d",
+        "commit": "52997bd4d9ac504885b17b2c1d48ef7d38762cd3",
         "assets": [
+          {
+            "path": "index.html",
+            "sha256": "8b1cb22298662032b657b5a653663695b7c8fa5e6ec9a2eb4c65b684ac8a2fc8"
+          },
+          {
+            "path": "assets/index-BKMRa9Iq.js",
+            "sha256": "49e13cc3c69e51de0bf547dd7bedb163a39be1d4b10d161cb0831f23fa54d68c"
+          },
+          {
+            "path": "assets/index-BKMRa9Iq.js.map",
+            "sha256": "eb0c74e70dffef2ee7500f89e984b84f05a9953473a605dd38f0fecaa9da7215"
+          },
           {
             "path": "assets/index-D218gs3E.css",
             "sha256": "adf86dae1207824fbd4e4e76b4d9bd898876aba734f6ff6de86e6db704d28fb5"
           },
           {
-            "path": "assets/index-bJUhyP-L.js",
-            "sha256": "fc9d39ff93ca2c75a410f204b257e925f7a03be5fcf3ca5a0886f315654af741"
+            "path": "assets/runtime-Y4G5Vizs.js",
+            "sha256": "1fef10f3076baabcdce00f909e9027a3cc74797cd185c46bc3c6772ce49ab1d6"
           },
           {
-            "path": "assets/index-bJUhyP-L.js.map",
-            "sha256": "2858650cebd93aba710793a5e8116c35b77f4f975df98cab46eefab1893abccc"
+            "path": "assets/runtime-Y4G5Vizs.js.map",
+            "sha256": "91f7574330756f1d8b0e2d2e171cf2fccff2675c2b6f2abe1194d48fe327a4ed"
           },
           {
-            "path": "assets/runtime-DO06dkyF.js",
-            "sha256": "327623c26fdf8ead7445df5883afe68b91339ad4d0f31c95c9d34b49c6ee3cc8"
+            "path": "assets/student-challenge-DjAZoj18.js",
+            "sha256": "70c889263cc62a7bba108819a5bc1a7190c2138e545285ab44b8c3cd903deef3"
           },
           {
-            "path": "assets/runtime-DO06dkyF.js.map",
-            "sha256": "90ae78217c8d29d379c987bd943bfd4b31d1cd9cc6fee513b6e871c7a55b9687"
+            "path": "assets/student-challenge-DjAZoj18.js.map",
+            "sha256": "098a7d2426bcfa5e3773a00707922c31a50c3287fd31fbf15673ddc3fb4b19fe"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
             "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
           },
           {
-            "path": "assets/student-challenge-n7GAb5f1.js",
-            "sha256": "fc7ea0d690a2d1323ac6ff539a79040a7140718a1a62bc3c56d8063a81d40ec2"
+            "path": "assets/worker-DCCL5Jpc.js",
+            "sha256": "c1b9e4eadc200b7eed9da27520db9299be11253510e51ac128b1d50832866783"
           },
           {
-            "path": "assets/student-challenge-n7GAb5f1.js.map",
-            "sha256": "a9f439739e93d65dd049b7f99635380b89b2f2a66b56a28d703b298fcf45e188"
-          },
-          {
-            "path": "assets/worker-B3mEyYzc.js",
-            "sha256": "736ea5ce10779911fa453ea46751411181dbc6a6b74408076501b81ade4d12e0"
-          },
-          {
-            "path": "assets/worker-B3mEyYzc.js.map",
-            "sha256": "de6086f84eb92f79837ff76cae4e2c7af86a561a86cbccf19a76c99be60b6b56"
+            "path": "assets/worker-DCCL5Jpc.js.map",
+            "sha256": "4683b6b79d9c857546706f045acb79f04371c2e4721c2dea191f973f7a4b13f3"
           },
           {
             "path": "cold-boot-python-kit.zip",
             "sha256": "0e73fe31852aee0d70b2cdcb2637b79bed9b79a032f26a0d8206cfbf9b5309db"
-          },
-          {
-            "path": "index.html",
-            "sha256": "90436929dac19fbf9166c02bf0f999ede552ac4bea02e444e3cf8ae9bb163b7a"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -6387,39 +6422,39 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "f827d9ed6d9d6adc24b317222185c96f51574878",
+        "commit": "9eddf8334596629b862b8b3183f7aed2b889b0f4",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "e82aa9486ec1dc8f7c7b85c44ac6bc056473a1761b1f77ca1ff157e8bda5c1fb"
+            "sha256": "55d6919b915097e4ecf0ac306b929bfa14776cce376d6e9f2928770567c8ae89"
           },
           {
-            "path": "assets/index-2KZo3nn-.js",
-            "sha256": "07412411f5ea5fff1fc5bc8c4e5f0c2a5013f8c746054f59ec8d7018e06456b4"
+            "path": "assets/index-B_qGW3Uz.js",
+            "sha256": "a9203630ccbefb0f3990fa96dd4fb1a2fbcd344c445924c0076ab3f446edb198"
           },
           {
-            "path": "assets/index-2KZo3nn-.js.map",
-            "sha256": "7e75851562bb4a26a4fe4a7a839339d931cb1b6c4e04f4a2d828222119de728f"
+            "path": "assets/index-B_qGW3Uz.js.map",
+            "sha256": "135dee82fe00412ff21839c4fec39f668ab7822bf37a4a80827d9aa80a245086"
           },
           {
             "path": "assets/index-JSrz4DXI.css",
             "sha256": "fe8a6ee5ba463b715071ede70a7cf2bbb0318766f2b9af8acf2b25217822210e"
           },
           {
-            "path": "assets/runtime-jGzGevx3.js",
-            "sha256": "17b50312d3cef7e8cdf6d07697866f4b37cb60c7625b41acf103b4a8c272d98f"
+            "path": "assets/runtime-C7Iv6yDv.js",
+            "sha256": "fba12ca1d9068d05b0611dac54ba86c1c1e883a19bfd8d8555fbaa93a07c784b"
           },
           {
-            "path": "assets/runtime-jGzGevx3.js.map",
-            "sha256": "915cdaf1c91a0144df830970a886f709bc13b26587926fd9a2c875b9cec7e273"
+            "path": "assets/runtime-C7Iv6yDv.js.map",
+            "sha256": "5892ac6d15bda9a088c6676b8417d3ed7bd82abe5ae9c24d636ab89c060f469b"
           },
           {
-            "path": "assets/student-challenge-BT9E44Q5.js",
-            "sha256": "77dbb9ee25da64f4b3de580360e5f766bdb2680b3c5ff40328499c4b45a3c90e"
+            "path": "assets/student-challenge-BRlSbLha.js",
+            "sha256": "ae9dafd4860b54ea276b52da003781b0dd7992a2bb4b3470efae34c2f422303d"
           },
           {
-            "path": "assets/student-challenge-BT9E44Q5.js.map",
-            "sha256": "f67e540eb86a58439695b293d1a341e3459dc08d97ecd93af4f4f70f908bc1ec"
+            "path": "assets/student-challenge-BRlSbLha.js.map",
+            "sha256": "74d08c01333c6a6ef214ba6504eb0dfb63fa8a5780206dec7db33bf90d4242a6"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
@@ -6638,35 +6673,47 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "cddbce12e17b30c319d3fc3aceabf5dc2406e171",
+        "commit": "708d40c61064fed2572560357aba3e20b58f772e",
         "assets": [
           {
-            "path": "assets/index-GaOsrHOC.js",
-            "sha256": "5bf497f41cbb75bebfa251b68a03d531054822fe55757c2ab7320855f46f5121"
+            "path": "index.html",
+            "sha256": "5bece840b3b589a5eaa0632875837f62087d7fe6b06db4f883f74541748fab31"
+          },
+          {
+            "path": "assets/index-BRbr7cMt.js",
+            "sha256": "64a0b159eb444535db9386348e32089668e0294b8b7d8ad43d20fbbed436cd91"
+          },
+          {
+            "path": "assets/index-BRbr7cMt.js.map",
+            "sha256": "d987b689ecf0bbe60305b97a116d78001bfab7041f31b7307872d95e98740724"
           },
           {
             "path": "assets/index-xBibD_wF.css",
             "sha256": "de5b2653f5704d6cbb0625ed1a7bb818592ea6ccddd0e05d9788d4eaadc15a60"
           },
           {
-            "path": "assets/runtime-CxkA4kLd.js",
-            "sha256": "60191623aaeb353408cb5b486b6cf5be396a9dba621dbd2052bc5e37dd6c8096"
+            "path": "assets/runtime-BH_UAcmL.js",
+            "sha256": "e49dd450ed85f006027a8e8361a4cd22c45cfa759bbaabc7720f154a6dbe1428"
           },
           {
-            "path": "assets/student-challenge-Cjz6hQtu.js",
-            "sha256": "47540301b6ad6c84eb54df760a159f14fc4985b1fe986fea3ebee8783a0cb1d1"
+            "path": "assets/runtime-BH_UAcmL.js.map",
+            "sha256": "78b4ed1959f42a8fd37791cda90580e307adee1dd1aded45bc58f2dc8e93018f"
           },
           {
-            "path": "assets/student-challenge-NOx6E4nN.css",
-            "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
+            "path": "assets/student-challenge--ea1n-r-.css",
+            "sha256": "bf71c5846fa8c7989d11d66f76d4512605b87f6822ea345aa3c124cd39e8b010"
+          },
+          {
+            "path": "assets/student-challenge-BHm3crhz.js",
+            "sha256": "ca2ba3864c16291963099e6cdf25638762dcd279d1235f2fa642061602bb58e6"
+          },
+          {
+            "path": "assets/student-challenge-BHm3crhz.js.map",
+            "sha256": "6cc9a977ce3e808c51099527b70df25675d10dc050a3daedddba89c9ad095401"
           },
           {
             "path": "dead-sea-cipher-python-kit.zip",
             "sha256": "c5d067ecccee338de066df10adb63f972f9e90a1d0d82968fda70132c615d91f"
-          },
-          {
-            "path": "index.html",
-            "sha256": "0d517c11420cd79e4cc37acaab2551bca0cf193e9ccb289caadd07073eeaee33"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -6698,7 +6745,7 @@
         "fullViewActiveSelector": null,
         "exhibitsSelector": null
       },
-      "componentRelease": "2026.12.10.1"
+      "componentRelease": "2026.12.29.1"
     },
     {
       "id": "dedup-vault",
@@ -6791,39 +6838,39 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "a4e6266b988bcdbf8821847da819367a25fd4958",
+        "commit": "3677c16bcffe31a9383451dc0ffc03abbb4d0928",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "0ab1ea48f744726fa50846e5d23c98e61fa6a428dec7b5b881f2a6375548bdc6"
+            "sha256": "b33f7e8fb185c66d5f974899be78f36695f022e072b4e8eabe96adae0e8c6cbc"
           },
           {
             "path": "assets/index-CFFbDWV1.css",
             "sha256": "7ce209bc424fbe54fcc59d73da94355a387e5ac5d30181fe728d5498ab90f7f8"
           },
           {
-            "path": "assets/index-DsSPVqW-.js",
-            "sha256": "4b84d72d64854f4439f9d04e3df3c6a311c44d1855dd14bf27730469e103f374"
+            "path": "assets/index-D2u6Y2ka.js",
+            "sha256": "a903e522a9dd2becb4ea73d0dd07f717bcfa1be19e73928a2562c80221cb7341"
           },
           {
-            "path": "assets/index-DsSPVqW-.js.map",
-            "sha256": "e389e29c78144bcc9cca1f72770a9f2a4468127922a3add5b2cdb30fa50c99c3"
+            "path": "assets/index-D2u6Y2ka.js.map",
+            "sha256": "20022f8187ca3ff868642c52b8fbf38c3cc0ddf50fd82ee03a38ef80d83ef119"
           },
           {
-            "path": "assets/runtime-NNFV8PPs.js",
-            "sha256": "6aca74a884b8a432c0f86a4cdf0e5c054ff17b36a896f454c032cf6d3dfe57c1"
+            "path": "assets/runtime-DTpE96kv.js",
+            "sha256": "4d787b589496aa4b85c0cd057768fa11a71ee9e3da26461618c86251ee1e1ef6"
           },
           {
-            "path": "assets/runtime-NNFV8PPs.js.map",
-            "sha256": "4ad0360d6cf2ad384decbb48c8def7e10dde42e625a4c41f974f58b8cc5b5927"
+            "path": "assets/runtime-DTpE96kv.js.map",
+            "sha256": "e9d5750bb9d99d6da9d0f77966a08b25f9f5d2ae44e0254de692791c4aaf15c7"
           },
           {
-            "path": "assets/student-challenge-DY5TrHpo.js",
-            "sha256": "0de540385364a2247f2cc79bcb3e77e8c370fcca1b044e265c32cc584dcb12e1"
+            "path": "assets/student-challenge-BzLCDulv.js",
+            "sha256": "984a1fea763f122d33d4f27ff5a877748f4f7630f82ec91956d42ffeca96d02c"
           },
           {
-            "path": "assets/student-challenge-DY5TrHpo.js.map",
-            "sha256": "298e82870528cbd31d69831f990ee3961191093fda763aec079228282bec4abe"
+            "path": "assets/student-challenge-BzLCDulv.js.map",
+            "sha256": "aed1bbb90206838be1d80acf3290f9fd5bbc5abc9fe97a5ce717a9ea80a6d42b"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
@@ -7386,43 +7433,43 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "ce123ceec00a4572e2292c0fa3469f9376e824e6",
+        "commit": "75602b0b14727e492ce35ea379fb85ae7f9e6e2d",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "2520a08a7cb79d24ac35b6e4377aa008d79c28fec500b88afa7fe48278b07ec0"
-          },
-          {
-            "path": "assets/index-CpVqbnSE.js",
-            "sha256": "c1f040d089d76e442a2c2f38af3aacbdb864a9b152e72d4b627677cfef0f75c3"
-          },
-          {
-            "path": "assets/index-CpVqbnSE.js.map",
-            "sha256": "915e6e010e18d1e1d0c3dcc6fcdc858c8a61ad9a43203e9e0c6f0a5f871ceae5"
+            "sha256": "8edcc7b516b98dec71de33f8fee373b5c68d4c528091982737840c19cba0e8eb"
           },
           {
             "path": "assets/index-D-Ym-Tqs.css",
             "sha256": "d70170006bfad635e019dfa35c766d97eab02c0e84c9c93a804243116c2d70d8"
           },
           {
-            "path": "assets/runtime-EN5sB2D3.js",
-            "sha256": "e6029b7026a80b1fc310e97587a587f40d8585e4e157f70d215fc3b1995d5e13"
+            "path": "assets/index-vpyMq2RZ.js",
+            "sha256": "928b6cd7eef219b569c6156932a10c127ef75b2284db0864851a3aaa53dcbf1e"
           },
           {
-            "path": "assets/runtime-EN5sB2D3.js.map",
-            "sha256": "43cf4981acd386fa776187791a8d564d9460ec5492120e98dd26a422a87e4d71"
+            "path": "assets/index-vpyMq2RZ.js.map",
+            "sha256": "135874c098ea5b7358081d1207550321d5ce2ddb874580e9dca7fc653ce0f0e6"
+          },
+          {
+            "path": "assets/runtime-BiSh29dA.js",
+            "sha256": "9e9f98e21cf7feaddd714b5a8a05d94e3314376a1edbf4720c7e27769b6f9ed8"
+          },
+          {
+            "path": "assets/runtime-BiSh29dA.js.map",
+            "sha256": "c36ae4acc9f933d559af9a7fdc424d0ae44de00b845c9a1ddd518f1589dbbc3b"
+          },
+          {
+            "path": "assets/student-challenge-DZRnR9-j.js",
+            "sha256": "58c076062d4af97a593fa2b354430c98bcaa994cfb42889f837d4f4824e947a7"
+          },
+          {
+            "path": "assets/student-challenge-DZRnR9-j.js.map",
+            "sha256": "5945e4793d61da2d6de61ecb948a27d3325921ebca1f85a8580f814e0dec5916"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
             "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
-          },
-          {
-            "path": "assets/student-challenge-iunRCwzw.js",
-            "sha256": "05d0c92090cfb850e28a483651240125bff0bb4bf5fa176fec8473fb76748d04"
-          },
-          {
-            "path": "assets/student-challenge-iunRCwzw.js.map",
-            "sha256": "7a406566787afa51ff8d79c0b3baeeb94718028150b53a2b671d5f6674445774"
           },
           {
             "path": "drbg-arena-python-kit.zip",
@@ -7551,39 +7598,39 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "4ca1376812d20fbf5da46a65eef629d9020b1fde",
+        "commit": "ef157917e0a70bbc82124c9e9bb27c03fcd0a6dc",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "20ba78cd3e28aac987ca3cf5bd5eea69ba154efb35f0e378043e6e42f7b408ce"
+            "sha256": "a21da0d9f1b5192f14c8f46f6397331d43f7232f8ea5bceeb704da37b6bc70e7"
           },
           {
-            "path": "assets/index-BCOjWeOg.js",
-            "sha256": "56404b74462fa520e9a4543261ddda423bc3416b8a5a6700c56a82f76a471821"
+            "path": "assets/index-BCq7hTnb.js",
+            "sha256": "c12f364d1c2a082b9242cdb962376973d81bfa3f8b3c54eb4544d5170e404b24"
           },
           {
-            "path": "assets/index-BCOjWeOg.js.map",
-            "sha256": "112834f88f77a86796cbd4003e9b4fa8d9903582783399b7fde72b044b09c570"
+            "path": "assets/index-BCq7hTnb.js.map",
+            "sha256": "320a2a040d96d60545147949f7ff76a9faba9fc677f7af5efb3e932b7066f85a"
           },
           {
             "path": "assets/index-sPvSTnht.css",
             "sha256": "e38459aac8716f566b24ded5afc16e22de0f559f0ef24b92f2f32c6be004ef24"
           },
           {
-            "path": "assets/runtime-BjlkmDyV.js",
-            "sha256": "c56fb519c8a1a251557b34590e45c2024c9fa1e86ec15958a1cacd847acbb9f8"
+            "path": "assets/runtime-Bvol93Cz.js",
+            "sha256": "32da16db951b2d179289811c50dd627b240d888ba61cd64920d1a27e79818206"
           },
           {
-            "path": "assets/runtime-BjlkmDyV.js.map",
-            "sha256": "3125b02a501952dee6a40cb5cfc4adcb7bcff693f5138c3dbd5a17a67f03d2ec"
+            "path": "assets/runtime-Bvol93Cz.js.map",
+            "sha256": "213fa18739660de293244f1393be3daf3394cfc11e84eca2e32022fedd3f92aa"
           },
           {
-            "path": "assets/student-challenge-BHHNRMpu.js",
-            "sha256": "bd82d7c4dc276996b6ec5ac071e18e4468dbeda560c98385de8120388de77ec7"
+            "path": "assets/student-challenge-DkjcCLvb.js",
+            "sha256": "2992739e1c07b178f5b35e000fc1267f3fbac21ac9f6aa8d9cdb429feb4c36d4"
           },
           {
-            "path": "assets/student-challenge-BHHNRMpu.js.map",
-            "sha256": "15d15e782015abdf04df538fde237045a49d2cdd2576fc6f5446a64fc59d6b61"
+            "path": "assets/student-challenge-DkjcCLvb.js.map",
+            "sha256": "d415f400d70da166e6611a82ba2f568bd11d295789d7702510f7f11c9906367f"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
@@ -7820,43 +7867,35 @@
         "blocker": "Owner decision requested: qualify ECDSA success claims by valid signatures and invertible recovery denominator, with independent exceptional fixtures; preserve signing, nonce policies, attacks, checkers and vectors."
       },
       "verifiedBuild": {
-        "commit": "38079c3f175237a655a3f43e6823e1474d02bdce",
+        "commit": "51a0d7b3ed335fa6d5189993838dd5b28dcf216d",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "c2567daa38b5628782be68cc8f05e7fd7199aa00936bd6849e7a85b06ed2609f"
+            "sha256": "43bddf44942937460aa941a0925e606873d1cbb4ecd49062de60bc48c8d10856"
           },
           {
-            "path": "assets/index-CgLWWzyV.js",
-            "sha256": "9462e9f556ac775d45a1bd8e0cd9772c9072b45d2c49ea99123d63f92119a456"
+            "path": "assets/index-BFkbB2bZ.css",
+            "sha256": "3d64d6012410fab91639b48ab83b6deb54514762fc0188a2b9914436e708d6ff"
           },
           {
-            "path": "assets/index-CgLWWzyV.js.map",
-            "sha256": "216bbb4301c2edd389bccb9140093c5116d5d6b5fd21c42d286116a31ce767c9"
+            "path": "assets/index-BWDPtuVx.js",
+            "sha256": "77b24ebc4e804ac235858ee6e396a6580becdb40b562d893db45f8126e23337a"
           },
           {
-            "path": "assets/index-DSAbOwbe.css",
-            "sha256": "85918bcb095c3367ad66e81071c5ef35858207d84f52112e1b61963b81d30fcf"
+            "path": "assets/index-BWDPtuVx.js.map",
+            "sha256": "93d4afe3b81446d114b1362f09bfc81f539ead26b8efe67a80cad7d3e441dc53"
           },
           {
-            "path": "assets/runtime-Ct35ZkEG.js",
-            "sha256": "4b878ccddfd201893915b839c4b66c2de0e1e308f2dd2d5723970607ae6e0759"
+            "path": "assets/runtime-dldi7RCr.js",
+            "sha256": "2d108ac3927cdf51e8f1b5e66f373c1486399b9dedb71dbe6b680e3586d98224"
           },
           {
-            "path": "assets/runtime-Ct35ZkEG.js.map",
-            "sha256": "347655d9d4ff64ed07a644a77d68fd619cd11f18cea134845911de648ce7d1fb"
+            "path": "assets/runtime-dldi7RCr.js.map",
+            "sha256": "36d4f398d6a320e2ec18dd754720e5fb7def3fdf6cc5dcd3092623c0ed51de86"
           },
           {
             "path": "ecdsa-forge-python-kit.zip",
             "sha256": "ece8e29d13c1280c1039c6c210414f05a55ae3a664e2a861c82daa01d6ca62f7"
-          },
-          {
-            "path": "favicon.svg",
-            "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66"
-          },
-          {
-            "path": "icons.svg",
-            "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -7888,7 +7927,7 @@
         "fullViewActiveSelector": null,
         "exhibitsSelector": "main > section"
       },
-      "componentRelease": "2026.12.10.1"
+      "componentRelease": "2026.12.29.1"
     },
     {
       "id": "enigma-forge",
@@ -8319,43 +8358,43 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "8cba0610d440ce05d2aa3b955b153d89f6b4cc09",
+        "commit": "dbe59729272cf50e6a991774fa362702b4bf1a77",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "941a58806071289b7cc9949fdb396d0a97334d14e969073c83bd0c0bc2fda37a"
+            "sha256": "10338b85fdc255ed1436dac29e326e5c8858c294c4416f26d72ff8dac2583def"
+          },
+          {
+            "path": "assets/index-C5WGoB-0.js",
+            "sha256": "8c0ca705be08256af44a6051a922b8a31c3d3de3daf1d36acb3c3878e9daae0e"
+          },
+          {
+            "path": "assets/index-C5WGoB-0.js.map",
+            "sha256": "e3d1a04979bea7fbdd63a2f820775651217dfb1cdf1e1f22be5e78c853b9547a"
           },
           {
             "path": "assets/index-CmGCeLz4.css",
             "sha256": "46cee2974a753db86cdbe5a39dd1e218a8f7e16e70b8d02ad242cd958b8842bb"
           },
           {
-            "path": "assets/index-CrqkZ-11.js",
-            "sha256": "4818376885e38904e8194c0ac357c2a663bbcd4c50ca5f452254eadd4a16f520"
+            "path": "assets/runtime-CDTVuRSA.js",
+            "sha256": "39ed9a2a4f422546350e914b6a7622195b3ae4054c33eaf50cc0a450c4c70d44"
           },
           {
-            "path": "assets/index-CrqkZ-11.js.map",
-            "sha256": "417b33f8ce36c163aca93dad362ffc9a4d3ca0c69732a9695189bcf111afefcc"
+            "path": "assets/runtime-CDTVuRSA.js.map",
+            "sha256": "6cab5168d442b699b81f6bc60ef971b946dea14c5c5d7ccf1a2b9c75f89638d9"
           },
           {
-            "path": "assets/runtime-CEPkdoaW.js",
-            "sha256": "4d5c625af6fd4d7ca6088b236f18f4d29727c04e82f57d145ad15c451b7fab2b"
+            "path": "assets/student-challenge-MLNZ3AGP.js",
+            "sha256": "c3da9f596a185923905f35033e5984712c22c112e72ac8d8fe9a8c4ffff58a2a"
           },
           {
-            "path": "assets/runtime-CEPkdoaW.js.map",
-            "sha256": "e34105722dedf3a4d16578ea13353994c91acfe05905fb2356f1049a02f1ed0c"
+            "path": "assets/student-challenge-MLNZ3AGP.js.map",
+            "sha256": "dc461f8a4fcd05652d9352d7a0c8de4cd92004cda26ce7f1362ba7a20319e2bb"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
             "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
-          },
-          {
-            "path": "assets/student-challenge-vH2cGgwe.js",
-            "sha256": "7b7c86b293087f0d3627319bc1c977ef560551713eba877777e57fe61e6f2d94"
-          },
-          {
-            "path": "assets/student-challenge-vH2cGgwe.js.map",
-            "sha256": "2242d44e9a2109556f84d6190f7a1a5059680db3205d7c73d078795ca7742ea5"
           },
           {
             "path": "assets/worker-DOA89Rqi.js",
@@ -8966,27 +9005,27 @@
         "blocker": "The five-source cap omits the accountable-threshold-BLS and adaptive-corruption primary sources; substitute them within the cap or defer those claim families."
       },
       "verifiedBuild": {
-        "commit": "d15438adb55f58913ee437417bb369de1e2af73d",
+        "commit": "7786275e491697eaedce6e9488edd9f035093c80",
         "assets": [
           {
-            "path": "assets/index-ByU6LajX.js",
-            "sha256": "3c860517c0280316ec39f9af24ea8f8a8b95d6bf3bd4b7ea9f5aac65e67781a5"
+            "path": "assets/index-i2Ml1jWi.js",
+            "sha256": "6e22069e2b824a4dcb69286c7adc7b830c67b89ac959cb6dfa9566206c76a3ff"
           },
           {
-            "path": "assets/index-ByU6LajX.js.map",
-            "sha256": "568a25d67684279ce17a60d804a784ca8fbb238ecdeaeb6209b9d15c7e7c0ff6"
+            "path": "assets/index-i2Ml1jWi.js.map",
+            "sha256": "f472106aec0f9bc8d6a77e5f51811f32fd79b545209e0ed87be4cdf0f7e6a92b"
           },
           {
             "path": "assets/index-CQaMZvid.css",
             "sha256": "2cf00867e84efb65796b54e26bbb64a8f90583dc5fc30f60fc10740c4d25f27c"
           },
           {
-            "path": "assets/runtime-Dbax2DPb.js",
-            "sha256": "c82628b074b59b1d7100238e3af0cc0408c7307b4c5505d8614407ab2757d8a6"
+            "path": "assets/runtime-B04A1ynV.js",
+            "sha256": "bdcb970b2b9450327ed04fe76383aedaa0190dbad3d45f4b5613106e3d114715"
           },
           {
-            "path": "assets/runtime-Dbax2DPb.js.map",
-            "sha256": "b4e39b5d623db26449d4f0b0ecc5b8ab82ef045d7d0639d39293ed70e58fdde2"
+            "path": "assets/runtime-B04A1ynV.js.map",
+            "sha256": "599e0bb108b7772ca506f74ed7132a82a01eecee81e863834f08cec6673f7a80"
           },
           {
             "path": "assets/frost_threshold_wasm-kprSnQaT.js",
@@ -9006,7 +9045,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "f99f76e148f42fd8476f703473c2f6100169944db0c9b2f0af945cae870daf69"
+            "sha256": "3fb621794ad600c842476e246f2379580d452e7a93d885714aeaa119bd28b84d"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -9752,43 +9791,43 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "4adc8f6110e9f66a67ff5a060e8a5f501b5928ed",
+        "commit": "f3076b4de4c6cd209ed8ebdec66505b175d9bc61",
         "assets": [
+          {
+            "path": "index.html",
+            "sha256": "efb3e672dec676b68f7d9030e7e3122630ef2786edbe4326bb0f42e3ff68b525"
+          },
           {
             "path": "assets/index-BhbUHx8w.css",
             "sha256": "0af67e2fb587593fdcecafd99e1044a701f8074939f43c88995055ff7510cf01"
           },
           {
-            "path": "assets/index-DMr--2RA.js",
-            "sha256": "09e93c9af2f29ab63ea4da37a7c7101323d888e9f7d2660a645e737ac134f158"
+            "path": "assets/index-jzJEkf_C.js",
+            "sha256": "41191ce0529d1e587726316b9a4b27ca95a32e34a63a739b78ada38b0646062d"
           },
           {
-            "path": "assets/index-DMr--2RA.js.map",
-            "sha256": "c956908ec2ebcdcb9735242f802d741e585b2c3047115968de7d52af07f8e947"
+            "path": "assets/index-jzJEkf_C.js.map",
+            "sha256": "5ef6b4da2da0496e4658ea4f7bb18d0a5bc957e07d8fb59b2adff4d508ac824b"
           },
           {
-            "path": "assets/lab.worker-D-_Cpqmh.js",
-            "sha256": "0a57ca11996cafea6b4cdb5e7f6d2fab23b6cda80d563fb923c840132563dfea"
+            "path": "assets/lab.worker-CLxKr9nz.js",
+            "sha256": "c2018f47734f1ae76ef492ebc66183c1ee3a7f69482c161b8664658144f6195e"
           },
           {
-            "path": "assets/lab.worker-D-_Cpqmh.js.map",
-            "sha256": "b0823a9cd3f16e1a6d888901b8302288cd672f631249081a718ead370d71922f"
+            "path": "assets/lab.worker-CLxKr9nz.js.map",
+            "sha256": "0ef9994c35ad24b6670ab9e2310faf742fd313d76041ef905e8197eee94786b6"
           },
           {
-            "path": "assets/runtime-Br4-BSgP.js",
-            "sha256": "a5add69603f6776a93f0a57f700377c83af6152680a8117c6daad27efde02c9a"
+            "path": "assets/runtime-C5DA4rSZ.js",
+            "sha256": "e0fe402d3ac19ee0d6dc65b1c85d6492e4e0c973c750c593c21bc7e35377e55c"
           },
           {
-            "path": "assets/runtime-Br4-BSgP.js.map",
-            "sha256": "61b9dba618ccd7f2b3996e07f823f189bf56ea67f06e875a984558f9a55352c4"
+            "path": "assets/runtime-C5DA4rSZ.js.map",
+            "sha256": "d70f47e4d37f06694da310b2bde29748f799ac2d57d471db1b8c8d0909447153"
           },
           {
             "path": "glass-box-python-kit.zip",
             "sha256": "c1b835e0d889aab8fbd22e0039dabc6df637d8b98a5091e5025b1f978575b199"
-          },
-          {
-            "path": "index.html",
-            "sha256": "a0183d8fb690c1da2d6254eb3b496a07962c1b739554e6a0e1d760aa2a2d58ff"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -9906,35 +9945,35 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "56e07d877c0fdc4fac1681bbf11c6e84044eb5af",
+        "commit": "580c616c7c3cbdc2345291ddcad7b015f2931056",
         "assets": [
           {
-            "path": "assets/index-DmQtjaJU.css",
-            "sha256": "476eb01b1c20bc9e688e0da08a325f11fe38cf5416e2de5a026ecdfef2bac571"
+            "path": "index.html",
+            "sha256": "3affcb4f6ebcdc23577c547d18b8f7cb3b45eb2a10db39ef395477ebbb503614"
           },
           {
-            "path": "assets/index-G04xIVpR.js",
-            "sha256": "aec66d2ec548a295fe445d915c4432d786df031674cb7a1eb9ffd226ebe4d68f"
+            "path": "assets/index-BmdUWQ9o.css",
+            "sha256": "ac725e0f87947883b886ef6b7db2d057ba18f8bb2b5804270f93ae689ee2e0c6"
           },
           {
-            "path": "assets/index-G04xIVpR.js.map",
-            "sha256": "6c35e2a5a4a962f3245607ba930d736f0b7a70d3997e2079b3499688cca4a614"
+            "path": "assets/index-CRdvnQW9.js",
+            "sha256": "67f1f10611f3d06a568af2b6aca30c7d9a60419c82a852b5941c6ab6da74f8ee"
           },
           {
-            "path": "assets/runtime--Vd_uskJ.js",
-            "sha256": "22a38617379254141e8750f4a225392c05fd915b975a36aa3714a762226c9cd7"
+            "path": "assets/index-CRdvnQW9.js.map",
+            "sha256": "72b3b3d0cd2f3e45ef6f532f8f646c214987797163676fbffde7fb2dc5936d4f"
           },
           {
-            "path": "assets/runtime--Vd_uskJ.js.map",
-            "sha256": "4f97a54ceb93241ec5e2b1af213ba22e5a7a2dba4301ae966d9bcc5c1340df86"
+            "path": "assets/runtime-4N5eFq-U.js",
+            "sha256": "273488c64bb4671fb32a87f401668fbcda548898d9808fbe2d8ab049fe84c252"
+          },
+          {
+            "path": "assets/runtime-4N5eFq-U.js.map",
+            "sha256": "dea2cd677fde6eb274397f92a2eb4acea09c3043639fa116d24da56a06f2035b"
           },
           {
             "path": "good-randomness-python-kit.zip",
             "sha256": "fd7266773b20dc5654de3b46f6aa2604f815f2c9402feb3fb4377d4141f935fe"
-          },
-          {
-            "path": "index.html",
-            "sha256": "664a0c87bd0e76b9d80144c64421204695bd82f6aab8e84fbc2082d0c8af0165"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -9966,7 +10005,7 @@
         "fullViewActiveSelector": null,
         "exhibitsSelector": "main > section, #challenge"
       },
-      "componentRelease": "2026.12.10.1"
+      "componentRelease": "2026.12.29.1"
     },
     {
       "id": "hash-hunt",
@@ -11006,23 +11045,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "180e64315281274e3c5ee0bb13bcd17c7d32e42d",
+        "commit": "a005d06b7ffd8e66e168bf7131df678757e79540",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "cc65f5457ac62621026b9df97aebc66c2b221010fdfe26ee7c185cbf8f912588"
+            "sha256": "f8bd86ef190da7bd6e6ea0e678ef2ce16c827f9b3322be28d2873b8ee0596217"
           },
           {
-            "path": "assets/index-B2m5lu0q.js",
-            "sha256": "d872cedc2efb1cdb29b6378ed2809e1b6284898b5a717bce6345eb8ea56401f8"
+            "path": "assets/index-ClX_1ofz.js",
+            "sha256": "10427117483ac0b92e9379cee06a066a1fbba80e22c45c72b78e127636be9d3d"
           },
           {
-            "path": "assets/index-CM0CoEey.css",
-            "sha256": "7587763456d5996653654c79263fd6c5d545e5f6bfb95a0ef8cf0ec01c7e45b4"
+            "path": "assets/index-DDkDQ2VG.css",
+            "sha256": "46b2e8d9b99b628cda53d6ee8b9143cbb0def026d67071606d95e9b381bd127b"
           },
           {
-            "path": "assets/runtime-DsMdHOfG.js",
-            "sha256": "efbdc84552111c44631ae344120de9d3bb804df63c64992de8d4787cb9d89e28"
+            "path": "assets/runtime-CILa2Srj.js",
+            "sha256": "073b8b4ab5369040e4dd013585b436f35d2e92771fbdbf53944dfe9677f1b303"
           },
           {
             "path": "jwt-forge-python-kit.zip",
@@ -11058,7 +11097,7 @@
         "fullViewActiveSelector": null,
         "exhibitsSelector": "main > section, #challenge"
       },
-      "componentRelease": "2026.12.10.1"
+      "componentRelease": "2026.12.29.1"
     },
     {
       "id": "kem-trap",
@@ -12176,39 +12215,39 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "cfa7fd814e2a6dbddcba1f01e0fe8a35aed1c8e5",
+        "commit": "ba13a5e90144b3427f40d30fe98b5f2123386255",
         "assets": [
           {
-            "path": "assets/exercises-CNUp1D1V.js",
-            "sha256": "af2a99f9106c4f4a272f0c6ce281db15c2179273db4e8a66a0d53f84e81114a8"
+            "path": "index.html",
+            "sha256": "e17f0189d154ba809542594efa61a964764cc9e1e53e6fa72121340b1cd2ea35"
           },
           {
-            "path": "assets/index-KOQmIBRb.css",
-            "sha256": "013ab598692ef4b408a1e008712af444339190f18e96d2a891243085a45ecdb8"
+            "path": "assets/exercises-DwmwIkYG.js",
+            "sha256": "d4536a41ce004d58444231ac10b99ab13f70a5290e4a31f5d6e38f14528fb4e7"
           },
           {
-            "path": "assets/index-xcRV9TYV.js",
-            "sha256": "a38794598f5e2993879431d6d71a32542ddd9b540e28586e3566a386bc9f65ab"
+            "path": "assets/index-ChUobfDA.js",
+            "sha256": "61432a6ec9e34dda42e0e988f7d0e648b3f1b994b76462811ae2f5fceff32511"
           },
           {
-            "path": "assets/runtime-UQBUju5Y.js",
-            "sha256": "c3f94f62c5fb397188cd132c9a32d1db9bbe37272db5b8ff2199a7f6e1f4dca3"
+            "path": "assets/index-DO3z2Vx1.css",
+            "sha256": "67b3d58a6af8a4fe0bf99b91c6cf228976cce77979078ff43404b71958223bf2"
+          },
+          {
+            "path": "assets/runtime-NIF9fBnZ.js",
+            "sha256": "ce64bc33a88decc7ed863e990a58df009393a7f312c0e19660b4e55b6c73bf29"
           },
           {
             "path": "assets/worksheets-C6ofOUkR.css",
             "sha256": "ca94569253442d83070cbeb918f931c2e65a85533997e98a9cacf71b1cc8f0cd"
           },
           {
-            "path": "assets/worksheets-ChQLywV0.js",
-            "sha256": "50243c899b8df6c7cb1b3902ec34b476d6fa2f813aba3e986bdd4c63abc44c70"
-          },
-          {
-            "path": "index.html",
-            "sha256": "44c93e4d1dd90c091724968b7498c6d61251932b8fb372c608000ec7031843b0"
+            "path": "assets/worksheets-DQSfPehr.js",
+            "sha256": "ae9b7c70c79a040d3da393a050d45d30e949bdc955090719dfd37eac5863af05"
           },
           {
             "path": "mac-race-python-kit.zip",
-            "sha256": "b97ccd0d472e00a78488e99de14c16704273d664634c77b81a44e4401a1e3997"
+            "sha256": "e2f1e7be2c07212b8647aabab87a63ed9b1550c4fd589bd790bd34c54f3a4f4f"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -12229,14 +12268,6 @@
           {
             "path": "pyodide/python_stdlib.zip",
             "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
-          },
-          {
-            "path": "worksheets/index.html",
-            "sha256": "95a786aae5efae32f542a9a1bdd4f80dfde0ea0af8b27964d1ee23ef2de9d34f"
-          },
-          {
-            "path": "worksheets/instructor.html",
-            "sha256": "7826f044604c45a8b11ca49dc088bb57f7508f4b9c823859c807b381f4141684"
           }
         ]
       },
@@ -12248,7 +12279,7 @@
         "fullViewActiveSelector": null,
         "exhibitsSelector": null
       },
-      "componentRelease": "2026.12.10.1"
+      "componentRelease": "2026.12.29.1"
     },
     {
       "id": "masked-core",
@@ -12462,7 +12493,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "5d3029960e51fc17eafa1b1f86f9a8dae6333b4a",
+        "commit": "9a0864d8baa95a20432012f40995f4065bb8c70f",
         "assets": [
           {
             "path": "index.html",
@@ -13299,23 +13330,31 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "c1a2f16f9c99e5141ebff643b36be2d3613b643b",
+        "commit": "88fd663286b90b37a6cadfc7ede4dc087c60dc32",
         "assets": [
           {
-            "path": "assets/index-B_PLp3D0.js",
-            "sha256": "2d85f772227d066efff94c7e581f50fd4f974900de2ae42a4120ff98f168cc77"
-          },
-          {
-            "path": "assets/index-DAkntBEk.css",
-            "sha256": "38574f01f15ffa17703acc97c7d6126baa46b5c322abe62c72454e81bd6a71e1"
-          },
-          {
-            "path": "assets/runtime-DBpjSo-_.js",
-            "sha256": "113c6b3be0ad27a7d4df9d3b16e27e10d9af7582a174a5c2720ae2add93ca630"
-          },
-          {
             "path": "index.html",
-            "sha256": "dbfca175d04029ddcfce3e663d59efeb75613f26abf0aded1881501efa906ef1"
+            "sha256": "f4d4c733639fcd4187f4782823e63899546656858b3b61562b221e3e72099f8d"
+          },
+          {
+            "path": "assets/index-B5_H7mDg.js",
+            "sha256": "7057c999b16ee3f2edbe84829dade2aaf616fe42b1c24045125b5613f5777c0f"
+          },
+          {
+            "path": "assets/index-B5_H7mDg.js.map",
+            "sha256": "90af7a472bb955f8b92420d7f8f512543e14e1538de39332404d566f7580b654"
+          },
+          {
+            "path": "assets/index-CrYpLT05.css",
+            "sha256": "156cd3ce8172b7c2d4a05fd60a1298229ddba42635d9e13e923e4b2e70342a4c"
+          },
+          {
+            "path": "assets/runtime-BqnuMxGT.js",
+            "sha256": "3de4d2d8963447676d5ef633447e357ba2851b62e5db546353e9db06f8601ec5"
+          },
+          {
+            "path": "assets/runtime-BqnuMxGT.js.map",
+            "sha256": "84060db36c3f397ddb54aa08189a310814ebd0e79e18a943d47cd4b4e9227ff8"
           },
           {
             "path": "nonce-collision-python-kit.zip",
@@ -13351,7 +13390,7 @@
         "fullViewActiveSelector": null,
         "exhibitsSelector": "main > section"
       },
-      "componentRelease": "2026.12.10.1"
+      "componentRelease": "2026.12.29.1"
     },
     {
       "id": "nonce-guard",
@@ -13973,27 +14012,27 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "319fa924769eda5f013beb3c9272d4b02169ae60",
+        "commit": "bf2b475c02b590061bb01a7828c1c985d577a54a",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "4a33a4f2f816c7e87f2f603dab92702630b8803ba259df13fbd1afe18cbe38ac"
+            "sha256": "568f089676a4767e637707ed673fcf62dbc9d7fd80a3754e3e3b4bebf88de5bc"
+          },
+          {
+            "path": "assets/index-B2j9aGqw.js",
+            "sha256": "795d2dedfb6cc1ea23e070a8bf0dadd60d18bca83cbbbcef9b4f75d7bfa01d89"
           },
           {
             "path": "assets/index-BDtFcNyn.css",
             "sha256": "4031c30baa2cf19dec7ce3043ad627f0063464daa6339c71173e9b5c551f471f"
           },
           {
-            "path": "assets/index-CcABgBze.js",
-            "sha256": "6db565bfb83361ef7e738110aee9bc6803aec56ffcda5b2d4f45122d4f544558"
+            "path": "assets/runtime-CsZ-vhol.js",
+            "sha256": "9064d8f5eb3db0422d73e49355344b1e340f22058621c5c2e059582773efe61c"
           },
           {
-            "path": "assets/runtime-C3sjhWGf.js",
-            "sha256": "df18ba3a69ef07f6d0e0bbac707313a1c00a9c5eaab5f4e6229e1e65024fff47"
-          },
-          {
-            "path": "assets/wire-lk9QP90m.js",
-            "sha256": "358ca81b185ecbef26cf033ce09e3ea6fb63f7036eaa90b6ec88a7413136d116"
+            "path": "assets/wire-p_wSqfLh.js",
+            "sha256": "9aa5cd72e4da43905285bab027587a83c6699f0c5ce3b6551620f4d08fc713b1"
           },
           {
             "path": "order-leak-python-kit.zip",
@@ -14063,23 +14102,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "f2bd13c39c364d422c4f4aaa17aa6756731bed8b",
+        "commit": "dfa03d02b8d60605ced1df083bc65e9d5a15f1cd",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "cff3ad4a8830c0c416d7df08ebef19ada4d38409fc3f1512c5d501a989a7e5ec"
+            "sha256": "5e773e475be8a4b7edfc117145e7aab41de593fa874179a6ba5264b604368d50"
           },
           {
-            "path": "assets/index-BnbdwEvu.js",
-            "sha256": "f73748ae8033ad7a77c2312392b04a8909b2b00f6712b5a76a0db1652204695c"
+            "path": "assets/index-BeIb6ozG.css",
+            "sha256": "2b86cb0e573387847d2613911b91b1d528cb06abec16926cd98286a2a3c87094"
           },
           {
-            "path": "assets/index-DrIIoJJR.css",
-            "sha256": "acfbbf578e2bdc2bb1595f5c67fc6c06a425b5cbe00aff1a82fd59e0f05ca782"
+            "path": "assets/index-CGk52UJD.js",
+            "sha256": "96c47823833885593f495c8e87e245089192d2398edba80e68f75e0b7789d2b4"
           },
           {
-            "path": "assets/runtime-DqckHwv8.js",
-            "sha256": "c9876d26692b11d5f7ae38bd2a6f158d8d03b31470edca7e66deb79e959be715"
+            "path": "assets/runtime-Chm5rmLC.js",
+            "sha256": "555906ee7aec822509902fedcf687ce6f69eb92ce4dd506c8cb7259d9670fdb2"
           },
           {
             "path": "padding-oracle-python-kit.zip",
@@ -14115,7 +14154,7 @@
         "fullViewActiveSelector": null,
         "exhibitsSelector": null
       },
-      "componentRelease": "2026.12.10.1"
+      "componentRelease": "2026.12.29.1"
     },
     {
       "id": "paillier-gate",
@@ -15037,35 +15076,35 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "f30a61ba0193b12af4ec6ac3ed0a094c8cb94fc7",
+        "commit": "59c23b90109608dd59aa233fa8ef2d32c18ce9aa",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "d58b628a72d4e71bed88d366250aa40886c805d3674d222f3b23a651ee3c2913"
+            "sha256": "c9e1f67b6369b295626b1da30115c2879349fd6aa2a3284f87dcc6acfd769073"
           },
           {
-            "path": "assets/index-DkPlaTC0.js",
-            "sha256": "8223e4b5466c54d384fcfbb1a077af161d07627e68cdce263c3258de469e2e09"
+            "path": "assets/index-Be9APcdH.js",
+            "sha256": "ea1a101f0df3cb7a5f70ac936cade1127d6613846229d095b23080cf740009b7"
           },
           {
             "path": "assets/index-p-xjUay7.css",
             "sha256": "c3ed84c7f17da7da711dcd8a0bbc611e261c0354eed5f1a5edafbc847d83ab23"
           },
           {
-            "path": "assets/runtime-ChYM7Z0i.js",
-            "sha256": "4341a1561383e4f9e5199280f4c49606b17dfeb3827a189077887f0d808ba276"
+            "path": "assets/runtime-BT857-cB.js",
+            "sha256": "6204397650ea527ce3fc803e93a3878e7da5d756d835ebfe33da0ecc9821184d"
           },
           {
-            "path": "assets/student-challenge-DlE4Rqsi.js",
-            "sha256": "9a0af249ee7ded6342af09350b26816bca22ba0fcad19971ea749af52339ca04"
+            "path": "assets/student-challenge-DQkvbqKu.js",
+            "sha256": "73d5550d76a7dfbe7dfcd397caab11bda4c8a15dbdc1a57a9d2f29b2f244779f"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
             "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
           },
           {
-            "path": "assets/worker-BFBXeQhK.js",
-            "sha256": "1d96c414d42680b640b06eb5daf2aaa0ad5e8b378e925d40335b50b4861cdbe9"
+            "path": "assets/worker-qSOsrJM1.js",
+            "sha256": "9ca9f05e7ff66ff8a181fbcae108a72efbfa7b3dd13bfa77b1e5f530a6d7c12d"
           },
           {
             "path": "puf-gate-python-kit.zip",
@@ -16047,23 +16086,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "2e12dfe8e266eb2f694cbed1f5c7443cb87e60d9",
+        "commit": "97ee23221b8d6f747b44ee8ea27463716d61f794",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "831598f9536bb0012218873f646cc4315c2f3d62caca8f99a511b20f1aabfe34"
+            "sha256": "00da7033b01ee9001708288abfe452ffda20b79b634ebd0359769efefb5e08b6"
+          },
+          {
+            "path": "assets/index-BbwAAGAx.js",
+            "sha256": "35b6497d1f15d65fc99d7d9cad4986cb9585383ef7d2e4c6c034da960619c9a9"
           },
           {
             "path": "assets/index-DOpc5c_-.css",
             "sha256": "72b1e7918b085b2dc5d34c2b759162340a26001c59a85474d4c9ab94cf66571c"
           },
           {
-            "path": "assets/index-DqJe3v0B.js",
-            "sha256": "afd19d4e34ad1db9c7c554e128b80e85d8faa866252511b6b4f94ecefe8d2bfa"
-          },
-          {
-            "path": "assets/runtime-CHEzAKdb.js",
-            "sha256": "5a7d30ff5a4aca4873eca324d7e2e1c01e929bc3ecf33d86aa4a2d96456ffe82"
+            "path": "assets/runtime-DQC93bPn.js",
+            "sha256": "d14d9f01ca7b42f3160cf6afa6868a5c6f30c512bce28945f7b2fa42f013022e"
           },
           {
             "path": "sm9-forge-python-kit.zip",
@@ -16563,23 +16602,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "b88e319765b159b85f38f9ed613bad35378a9193",
+        "commit": "510904f6ea68955dcd5cdbd40fdd388dc661c8fd",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "56afd83817ece8c6f701999fe7964973a275796202065dacc64ea79b2e48f314"
+            "sha256": "41e217593234a0545f721220f59f49ff4f3c29f82f502ca7ab97c330910e50e4"
+          },
+          {
+            "path": "assets/index-CBzZzfMj.js",
+            "sha256": "328d9b8a23760d1447b633bad8ef8c4613be35c289f23029a2ff730383f276d8"
           },
           {
             "path": "assets/index-DOLGFzQH.css",
             "sha256": "ede0d330065afea66d6bc2a9ef9075d2c9aee4a797f014454affc4b13dedf0c2"
           },
           {
-            "path": "assets/index-loqZ98Di.js",
-            "sha256": "9beb94fee935d38b497c5e63aff21c232c043a26a4f64d3f4775084c6d541f9e"
-          },
-          {
-            "path": "assets/runtime-Bgfw_R_q.js",
-            "sha256": "a45925be9c964af144c4f1882caff0296f58b754afb9f7d4cb6c867b527e904e"
+            "path": "assets/runtime-XadghsUv.js",
+            "sha256": "9d64112f53d65b3085526cc0c7170049f41b4717b64662ee96d45cb03541cd18"
           },
           {
             "path": "syndrome-hints-python-kit.zip",
@@ -17257,23 +17296,35 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "955b0c0ea029a0ca05bca741e3071ba59fc8e21d",
+        "commit": "aaa4b306391c1f283b9f44bc219ccf141af39144",
         "assets": [
           {
-            "path": "assets/index-W4Ouu8Rg.js",
-            "sha256": "317e8aa027bc371f75a82bb94ec3a9c740e0a782b5da408dc54b6b0571796dd4"
-          },
-          {
-            "path": "assets/index-Wk1M-iDB.css",
-            "sha256": "679f00b48b9ae3c204e01ae85472d783e26c42bf9c042aa9c2bcbbd7b89140e9"
-          },
-          {
-            "path": "assets/runtime-4FRKJrnT.js",
-            "sha256": "ecedf311703a598804094308bef22635b667b946a96dd03b83b7a4f462627c5d"
-          },
-          {
             "path": "index.html",
-            "sha256": "a7641363d2f02b4a85303f5cd4c58f18f72bd3249e7bbfcdb456402b0ba2a2d8"
+            "sha256": "60a24d3ed4cb2b64d61e869daa5e1b9824334d681268648a431771af125dd38b"
+          },
+          {
+            "path": "assets/index-62o-5uS7.js",
+            "sha256": "cf09fd95463d477eb12bee83cbc19a818766e33f0c92755d0c4bb04b3553badc"
+          },
+          {
+            "path": "assets/index-62o-5uS7.js.map",
+            "sha256": "c28e72a50c7b0a62340f7f6d21e820fc01e80a0c7fe69b0d8011fc3599e9be74"
+          },
+          {
+            "path": "assets/index-QlHhy5-C.css",
+            "sha256": "85f6244524b5ad1f6ae1558a9a1e317bdff280998354541e1746d26f07d9059d"
+          },
+          {
+            "path": "assets/runtime-BL4cH-11.js",
+            "sha256": "e6e9085475567aa88fd5d8b12376d1a1d6d97c007e003cdc07508c0fa79c4ac2"
+          },
+          {
+            "path": "assets/runtime-BL4cH-11.js.map",
+            "sha256": "ee322c1fd9e3c12a4d3308b72f3394bd62bdda5a69e3e20690d5105d87092681"
+          },
+          {
+            "path": "vigenere-break-python-kit.zip",
+            "sha256": "009ed5ab379d50fcc7018849d853f7e07c354d8135923c93afbca58db3927cac"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -17294,10 +17345,6 @@
           {
             "path": "pyodide/python_stdlib.zip",
             "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
-          },
-          {
-            "path": "vigenere-break-python-kit.zip",
-            "sha256": "009ed5ab379d50fcc7018849d853f7e07c354d8135923c93afbca58db3927cac"
           }
         ]
       },
@@ -17309,7 +17356,7 @@
         "fullViewActiveSelector": null,
         "exhibitsSelector": "#app > section"
       },
-      "componentRelease": "2026.12.10.1"
+      "componentRelease": "2026.12.29.1"
     },
     {
       "id": "vrf-gate",
@@ -17343,23 +17390,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "219cb78a558230d3c5571764789e5a333d607088",
+        "commit": "9cea0fa07b76d1185a26bfdd7c3afe7ecfb8255d",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "45ec76ecce7d9cd137bc788dc552b07175fe1f281007c9631598de5cae88179b"
+            "sha256": "c45274df89cee1743cac257e80731e1026cbbef38abecaa60e0a514e90751837"
+          },
+          {
+            "path": "assets/index-D4HZNja0.js",
+            "sha256": "31d9388cb93d01a40aea2bb5160dbfb1fc18f096410f3d9566eec4babf69e163"
           },
           {
             "path": "assets/index-tlR5GU-a.css",
             "sha256": "14a7c4f2879417545c0f727b8d513ae7d4896f9299d3eb3473fe5c0e91925b3b"
           },
           {
-            "path": "assets/index-x_hKuWar.js",
-            "sha256": "a865b150dab1fbd5940b82ab6193845844b45b7d783adc5a654d6e0089de66ab"
-          },
-          {
-            "path": "assets/runtime-C5_7nQ-O.js",
-            "sha256": "a1cc666cb1a3d790ea999c8fa236a6f700a859a39bd00632808dcd3dd1ae85d0"
+            "path": "assets/runtime-CoN9wDJ4.js",
+            "sha256": "916a8fad86c39c739ed38def31e91d2802e38aa4d2f343809cf6b938782166a2"
           },
           {
             "path": "assets/vdfWorker-CcHNBkHw.js",
@@ -17433,31 +17480,31 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "231933f4900bf55143912a97116346afc78e71ff",
+        "commit": "efaf9926528e204f9221a45980a33bb6f7ebd841",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "a12142452d30bb0cc8b7d36a71ac133901b6b9213f7e1c77aaa6fe68e9430595"
-          },
-          {
-            "path": "assets/index-8tugmvYv.js",
-            "sha256": "0974c269c9aed607bbf1f692acd8c637c59dd1326b834c4ad3b16780f301cc5d"
+            "sha256": "3e13553b5252220cb5ccbe6f73e15e8427b54934c9172eb3ddcfccfe412fb8a4"
           },
           {
             "path": "assets/index-D-REbdIy.css",
             "sha256": "efc601798340c0e6a4fcc7901e5505a6ef5e80ff743bde862cc52fd5d29e2dd0"
           },
           {
-            "path": "assets/runtime-D4krq2az.js",
-            "sha256": "c30dd08ed6f1d37fb5d2acfe5a161044349de2cedc2e09b59a447c67a67b1cbd"
+            "path": "assets/index-n8XJNRdA.js",
+            "sha256": "7820db934f95a8b7f995734934772cb8ffc8ffe09a62e40b1d12d9f2168dcd92"
+          },
+          {
+            "path": "assets/runtime-CHXCLhzN.js",
+            "sha256": "74952d16b8a6003674e74cb65ae9d3300f0b5ef5d44474c264bc9de7e745a6bc"
+          },
+          {
+            "path": "assets/student-challenge-C5kfLrNP.js",
+            "sha256": "23f54156cb872dbbac5f6ac48dd7b2fe29ee199d9c7ea543c43744b97c55738e"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
             "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
-          },
-          {
-            "path": "assets/student-challenge-lbE081pJ.js",
-            "sha256": "5c5ab98522e0f9788d1ce0f3918c1f75c8b8529477a78936aa0fc5c3fcdf4390"
           },
           {
             "path": "weak-curves-python-kit.zip",
@@ -17527,31 +17574,31 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "836638531867c215fe179260c08a2863556ccf0b",
+        "commit": "4085ce42db25a309a92cf2e7b9e2989ef993729b",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "1269bfb29fcd7a91611f15bca69a82f4f40fd1da7a4edc5739fd1881e3f6423c"
+            "sha256": "d48b856efc622c9256fb0c6ea382d1d27414585534d20debf01923d47e40d9e2"
           },
           {
-            "path": "assets/broadcast-worker-DnBKDRAL.js",
-            "sha256": "1e23b54b3ef8f97ddbd8fb0cd5f37b54446a348912cd05049e97a4471f6fefbf"
+            "path": "assets/broadcast-worker-Dlmt_fSH.js",
+            "sha256": "f2ab57c107e66bc1132635b47668422be54b99f2a600779a1ed8c786622c4623"
+          },
+          {
+            "path": "assets/index-VhJ7Gf8H.js",
+            "sha256": "23b5c081306db5c998c12b911cb291d12c7693a67d63b654308503726d7e481f"
           },
           {
             "path": "assets/index-nfnXOu0B.css",
             "sha256": "093adedf4fa89e73c207ebc2e43bc5b1bc250c3be15cea35d4a517cc0287b70b"
           },
           {
-            "path": "assets/index-xe01yVcu.js",
-            "sha256": "209adf2cf5ba604becefa0d8e2886bdca787e508c58ed3c078a68b372e090541"
+            "path": "assets/runtime-BZ9t_lU2.js",
+            "sha256": "d43572bc2c360a9f351b8d3f69d6c5c05119a03b4e818829fdc851523650ac78"
           },
           {
-            "path": "assets/runtime-tNXYPXHV.js",
-            "sha256": "309325c149e90867576bba58e1dad38cf900b130d6a09487aa766f5503399964"
-          },
-          {
-            "path": "assets/worker-Zymntgt3.js",
-            "sha256": "dd426c3deeeb61bb919d9051d173992ef51a0c65beaf3213b406369c5f8f7e8f"
+            "path": "assets/worker--Jbkvw5K.js",
+            "sha256": "26372a29a0da2cbdd392f145b7d9907a6f4ad1e93f91f4c24357707813892117"
           },
           {
             "path": "wep-crack-python-kit.zip",
@@ -20715,35 +20762,35 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "fab1fc87b706d6b9dc9e70a1c206e9701b45f8e7",
+        "commit": "5cbf5e07e32f776b884cd39b8565a70f4589c1d9",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "924fabaabe82933511b46391f04a2960e2337f00db24a9557cec49337af9f00c"
+            "sha256": "a03933eb4cd6bf557954431f1a25d6a44a0ecfb7e2208dbaa94f69ed35f4269d"
           },
           {
             "path": "assets/index-B2hIYsKF.css",
             "sha256": "bf9d58e35aeebdd0cd09198649ba33adb3aa45708b8a10786cc20fd14bf89c4b"
           },
           {
-            "path": "assets/index-BqgiWlD4.js",
-            "sha256": "80e9c2f3529a1b95cddd8032b5594c7d6da1d0020f67a26478ecc328cbe0987e"
+            "path": "assets/index-DxOksNUi.js",
+            "sha256": "7c72190de847a975335f56581b697371ee3735f0ba3502fa8016c9d62bfb56cd"
           },
           {
             "path": "assets/race.worker-DrjzpsMb.js",
             "sha256": "eebaaa89f4c5195e4be0b50f4f5155d17361200065cbf0fe95cd3f9eef06e539"
           },
           {
-            "path": "assets/runtime-DiKuNpxr.js",
-            "sha256": "627971aa2353fa2001686ba86ac967f466a26aa6a43bca0dda3eb4cfe70c04bf"
+            "path": "assets/runtime-BDMIj17O.js",
+            "sha256": "e0146277a1cf17156a0efb7cde024473d27d416296bd69c2a6223a181968f1a3"
+          },
+          {
+            "path": "assets/student-challenge-BLoVwrg-.js",
+            "sha256": "40a4cde8b4bcba912abc6b0e982a9875bc14867a0089898e7cab299bec4507c8"
           },
           {
             "path": "assets/student-challenge-CrbdNxsJ.css",
             "sha256": "2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901"
-          },
-          {
-            "path": "assets/student-challenge-KThbVkDX.js",
-            "sha256": "ec6075962df9e6a7cf4d3b9c37b76b65ab46d875d5e38eb2735220a768cbb22f"
           },
           {
             "path": "consensus-arena-python-kit.zip",
@@ -21170,55 +21217,55 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "9138744d0a84ce818ab6a5cafcef33abdeb6e659",
+        "commit": "12f4b2f591b2fc57ff2a1ed919ba4d0c52b45fcd",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "9c2874c2e50ffca5de5dc45426e70b3619379fe33033ade4d7df18e5ab7a4775"
+            "sha256": "76d4cc8d101488baff1cc94dba8d7b762d5b3edb79b3e1ebd6e25b521b8b8a1e"
           },
           {
-            "path": "assets/dp3t-DtZ2r4x8.js",
-            "sha256": "aedbaf5ce7d1be3e790349ee72aa769e3ffcc2fa50ee8e30f4238094171d5464"
+            "path": "assets/dp3t-BiHJQuem.js",
+            "sha256": "792e11d83cf48ee2026b797a313e2aab79d44f7b20c732f803855e45488d93f9"
           },
           {
-            "path": "assets/exhibit1-schedule-Bv1vW6tp.js",
-            "sha256": "00138b1dd9243aa22c940a19fecf532a2356ed9b38294a337cdd7445daad1b22"
+            "path": "assets/exhibit1-schedule--GvJ1wR9.js",
+            "sha256": "2d56fb8e95b302ba0971557bb32ba2a83e3c922e72a8b3e21df9cd238dd9d623"
           },
           {
-            "path": "assets/exhibit2-chain-LlMpiHvD.js",
-            "sha256": "ea445ea55ca97eada4e8a542c0bb9bb912d346510f9c4a25f0e91fff2c6d5e96"
+            "path": "assets/exhibit2-chain-DPtCXt2i.js",
+            "sha256": "d2512c5be71bc14a1c6e257f9954df33f2e7ab2635fe4836286a4fb68d97c6f2"
           },
           {
-            "path": "assets/exhibit3-matching-BXspHdoU.js",
-            "sha256": "893a1e3d2f95360ee7c68a801c9e1aa7c9308adfdf7fa133ff75b430edd9a2be"
+            "path": "assets/exhibit3-matching-BaHUaYI4.js",
+            "sha256": "57d56ad05779e661eea0ea127f5395e1c32dde0c06fe9fdbce9acd557a1df7ff"
           },
           {
-            "path": "assets/exhibit4-relay-BZhQPxbW.js",
-            "sha256": "8060ccadc0292ff058a58819b106769354e1dd261d139c41c44a08ca4477e975"
+            "path": "assets/exhibit4-relay-CdRST9a4.js",
+            "sha256": "13ab95a91adea499385ec19a4f7429e5271c70f746d1ec0f5be2604eec0d86a4"
           },
           {
-            "path": "assets/exhibit5-linkage-C3BPyfzp.js",
-            "sha256": "0a25d1cb8e87c35781f02fcd46cb9c2209802e700358dddc546f14e5896a6a48"
+            "path": "assets/exhibit5-linkage-V3WqxBk9.js",
+            "sha256": "0e81b0bfd3c49a172c1edf8f91328c8c167437f29079ebce80d40b05429aafca"
           },
           {
-            "path": "assets/exhibit6-metadata-BzVOP6PN.js",
-            "sha256": "1726becf7f6a961a924d2e67e4fccfd6371fe1f7fa25799d7e680accb0cde2f5"
+            "path": "assets/exhibit6-metadata-CDzTDyBy.js",
+            "sha256": "0f388f50ad954d670b64b269ddeb918f08125424398dc20161a3b14f36101c9b"
           },
           {
-            "path": "assets/gaen-CkVC32nA.js",
-            "sha256": "0a5847c40228819f647a450b5ba67529835559cc44990d06144ede47057a318b"
+            "path": "assets/gaen-TEuIuN0g.js",
+            "sha256": "dec31cdf4b80c79cf185dcde25f77d3839833d324dd5e86f9479d538694226fd"
+          },
+          {
+            "path": "assets/index-B7dS0bba.js",
+            "sha256": "50b519d16b3c182a98bf4c205c77b1e7670e7db810d7e8f2588c1ba6eef8f821"
           },
           {
             "path": "assets/index-CNlr6VFc.css",
             "sha256": "460d269a258a635079bc9bdc5acb9bcf2d695620b7c36372b9dd7d97240af713"
           },
           {
-            "path": "assets/index-reTH7tpA.js",
-            "sha256": "ed595c63e345e13174c942f16625f893cc145581c2789bdc3e0f4618ae7c1dee"
-          },
-          {
-            "path": "assets/match-D4thwzWI.js",
-            "sha256": "3670f1c6d2d7c398208ad68744f70479d1937143ab6a5def35173f7e66976608"
+            "path": "assets/match-D6jfPkN9.js",
+            "sha256": "4c0ecf1e4a4f272f2c93c685c373fdc8c98889dbee9340f821533ca0b4de8219"
           },
           {
             "path": "assets/primitives-xpVUw564.js",
@@ -21229,28 +21276,28 @@
             "sha256": "ef9f0add8c6d27fa4ca2feeb7bd80ee6486549b2d3df664a3da1c04b4fbe2b61"
           },
           {
-            "path": "assets/runtime-CQ9zRrgQ.js",
-            "sha256": "5b8e63b05cb1b52d942c14a9859c9741d6884eb109bf5c9b4f2766c6ce25df79"
+            "path": "assets/runtime-2RNZLIXB.js",
+            "sha256": "84c69302caec69263e92afea98faa209970d338d4534774c9f137055c856880b"
           },
           {
-            "path": "assets/scenario-BG3uMoQT.js",
-            "sha256": "9227450d50154ba57c1bdac24556291a6c6aec6e7459663eec2d37a7b9a72e0d"
+            "path": "assets/scenario-Bi_UWfwW.js",
+            "sha256": "4b314b5b3a162aa7a87e39ce60e978a71405aff3f9c33d88c21c130a0d5492dc"
           },
           {
             "path": "assets/student-challenge-CrbdNxsJ.css",
             "sha256": "2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901"
           },
           {
-            "path": "assets/student-challenge-DgKjI_sE.js",
-            "sha256": "61f5b9445b4e2218fc28172098292ded58a6eafefc51508b8def50e85c280a36"
+            "path": "assets/student-challenge-CtFslHw1.js",
+            "sha256": "99fc8d6ea34001e256e6ce2c03caee8855c5d8795efbb4e36a5ce965be11bc6f"
           },
           {
             "path": "assets/vectors-CwOA_tLM.js",
             "sha256": "ab1a80743bdbe0a09b11c1e67b28f02b99ef9d0169732bdc025805562f9ad14c"
           },
           {
-            "path": "assets/world-BnRtN71q.js",
-            "sha256": "bb2c464c60be52541338bebf1603879e0da3b71dbbfe8acf2f833b063551383a"
+            "path": "assets/world-B-fAEgB6.js",
+            "sha256": "2bc503c3ce92882b9fd11ddeb833d1543a0250b397bc1c8d5cafd55e930ea965"
           },
           {
             "path": "exposure-notification-python-kit.zip",
@@ -23370,23 +23417,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "846286a1dccaaf3de88e917623f638d7bc741812",
+        "commit": "f1b4314fbc6b8ef7a8ed9d94de95ea0cff066c3e",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "4b285166eda7adee8a2d59bd0fe30b56f60c16dff87bc61c2a8e0bb013aa33ce"
+            "sha256": "7860ced779804cf491bbb4c34ecdfab46d190ba27e9ba22bc0e374ccce9f4964"
           },
           {
-            "path": "assets/index-3sT1wWaA.js",
-            "sha256": "cc9dd165c66d31e8671b5511e19c65beafdef1befc714438f7f8294faf076070"
+            "path": "assets/index-BB_DlC7C.js",
+            "sha256": "409b9e0ad4c2f73ab0f359a86cd7bb2439d555341f146d7afbc203f8d171cb1b"
           },
           {
             "path": "assets/index-DRNzyzmC.css",
             "sha256": "48af17b1b3535bb2ad9f336582d3310860a905aa36ed1869fffe3cd40bb27944"
           },
           {
-            "path": "assets/runtime-MH-sk2F0.js",
-            "sha256": "b06c2bd5c4a6ceec249923b214c06f73763aba9cbe558e788a569265a89429ad"
+            "path": "assets/runtime-DtXyH1qm.js",
+            "sha256": "c03e93b216380fe5512cdecdb0de7fef7cad3393aaecd09dd9401215a2480185"
           },
           {
             "path": "threshold-decrypt-python-kit.zip",
@@ -23730,31 +23777,31 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "ff8cd07f103264a2d38c17544885a3619a65cc9f",
+        "commit": "cb560d461f0be6fc1ab103fc033e3e1503c264e2",
         "assets": [
           {
             "path": "index.html",
-            "sha256": "f98c1fd400fc9b72f8cf93f4fe4040b79af528cba22a9f0501f9b3e69ef969d2"
-          },
-          {
-            "path": "assets/index-CBEKINTb.js",
-            "sha256": "4a09dab687cfb928560b9e52542136f6b60eb92a7229fefd2398cb543115a12c"
+            "sha256": "a2753946f21d5bea01aabeed91861a86cfcfe3b5b3ae28c4b7c14533a1a63e42"
           },
           {
             "path": "assets/index-DC9AOEx1.css",
             "sha256": "cb092023b1768a14238a66480e3cffe4500e54496f14094094af1b1d85029074"
           },
           {
-            "path": "assets/runtime-DTzpCOPm.js",
-            "sha256": "48c91672b539b1491eb2c447fc2377831f2dad22f0d0637f188f88fb05f1023e"
+            "path": "assets/index-DqoXFVmY.js",
+            "sha256": "2e2e64c189e56f5e2294869045ffaa76a428b317017c45453b91f27ce2d318f3"
           },
           {
-            "path": "assets/student-challenge-7VhY2Hpu.js",
-            "sha256": "4237fce7571988dc319e12edb2f141ffc1e5520c8ef4b5610075d4269678f86f"
+            "path": "assets/runtime-QQYy1KCD.js",
+            "sha256": "ec49c822df4949272d4d8bd523308d38b9b38fc49621b05d9628ec3efa3b4156"
           },
           {
             "path": "assets/student-challenge-CrbdNxsJ.css",
             "sha256": "2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901"
+          },
+          {
+            "path": "assets/student-challenge-Cz2CcLtR.js",
+            "sha256": "c8a98be354e81c3402b0e4407a406a88ea9ac538b596df97bbc27c056a911839"
           },
           {
             "path": "verifiable-ballot-python-kit.zip",

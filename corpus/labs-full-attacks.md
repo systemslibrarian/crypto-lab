@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — ATTACKS
 
-Generated 2026-12-28T21:25:03.834Z from 38 lab record(s).
+Generated 2026-12-29T22:27:46.771Z from 38 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -144,7 +144,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-compression-leak/blo
 - **slug**: `crypto-lab-corrupted-oracle`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-corrupted-oracle
 - **live**: https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/
-- **commit_sha**: `ced36d185074ba51fc1cb726ff45e2672faa5fca` (the commit these bytes were read from)
+- **commit_sha**: `9eddf8334596629b862b8b3183f7aed2b889b0f4` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | RANDOMNESS  ·  **level**: advanced  ·  **--accent**: var(--green-clean)
 - **MISSING FIELDS**: verification
@@ -174,12 +174,14 @@ Full README: https://github.com/systemslibrarian/crypto-lab-compression-leak/blo
 **Spec citations, exactly as written**:
 
 - `10.1007/978-3-032-01901-1_15` — first seen README.md:124 (2×)
+- `10.1007/978-3-540-74143-5_26.` — first seen README.md:117 (2×)
 - `10.1007/978-3-662-46800-5_5` — first seen README.md:120 (2×)
 - `10.1007/978-3-662-49301-4_17` — first seen README.md:118 (2×)
 - `10.1145/2660267.2660377` — first seen README.md:122 (2×)
 - `10.1145/2976749.2978395` — first seen README.md:119 (2×)
 - `10.1145/3133956.3133974` — first seen README.md:121 (2×)
 - `10.6028/NIST.SP.800-90Ar1` — first seen README.md:123 (3×)
+- `CRYPTO 2007` — first seen README.md:117 (2×)
 - `doi.org/10.1007/978-3-032-01901-1_15` — first seen README.md:124 (2×)
 - `doi.org/10.1007/978-3-662-46800-5_5` — first seen README.md:120 (2×)
 - `doi.org/10.1007/978-3-662-49301-4_17` — first seen README.md:118 (2×)
@@ -188,7 +190,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-compression-leak/blo
 - `doi.org/10.1145/3133956.3133974` — first seen README.md:121 (2×)
 - `doi.org/10.6028/NIST.SP.800-90Ar1` — first seen README.md:123 (2×)
 - `eprint.iacr.org/2007/048` — first seen README.md:117 (4×)
-- `eprint.iacr.org/2025/951` — first seen src/ui/panels.ts:1035 (1×)
+- `eprint.iacr.org/2025/951` — first seen src/ui/panels.ts:1037 (1×)
 - `FIPS 186-4` — first seen src/algorithms/dual-ec-drbg.ts:27 (1×)
 - `NIST SP 800-22` — first seen README.md:23 (2×)
 - `NIST SP 800-22 Rev 1a` — first seen src/stats/nist-tests.ts:2 (1×)
@@ -196,7 +198,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-compression-leak/blo
 - `NIST SP 800-90A` — first seen README.md:5 (4×)
 - `NIST SP 800-90A Rev 1` — first seen src/algorithms/hmac-drbg.ts:3 (2×)
 - `NIST SP 800-90A Rev. 1` — first seen README.md:53 (1×)
-- `NIST SP800-90` — first seen src/ui/panels.ts:927 (2×)
+- `NIST SP800-90` — first seen src/ui/panels.ts:929 (2×)
 - `RFC 8439` — first seen README.md:5 (7×)
 - `SP 800-22` — first seen README.md:23 (4×)
 - `SP 800-90A` — first seen README.md:5 (10×)
@@ -367,7 +369,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-compression-leak/blo
 - `mutation-evidence-challenge.json` (3707 bytes)
 - `scripts/check-challenge-mutation.mjs` (8196 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 19681 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 19808 bytes):
 
 ```markdown
 ## What It Is
@@ -384,7 +386,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-corrupted-oracle/blo
 - **slug**: `crypto-lab-misty-lens`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-misty-lens
 - **live**: https://systemslibrarian.github.io/crypto-lab-misty-lens/
-- **commit_sha**: `3122579552401ce531fe76cb54421dc42553ae92` (the commit these bytes were read from)
+- **commit_sha**: `c003a06a51fb76a740739eb6faebbf8dde593ee0` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: mutations, verification
@@ -503,7 +505,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-misty-lens/blob/HEAD
 - **slug**: `crypto-lab-export-grade`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-export-grade
 - **live**: https://systemslibrarian.github.io/crypto-lab-export-grade/
-- **commit_sha**: `b9f50c7b03371450e5f4c8163367491451170dd7` (the commit these bytes were read from)
+- **commit_sha**: `dbe59729272cf50e6a991774fa362702b4bf1a77` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #ff6b7f
 - **MISSING FIELDS**: verification
@@ -532,19 +534,21 @@ Full README: https://github.com/systemslibrarian/crypto-lab-misty-lens/blob/HEAD
 
 **Spec citations, exactly as written**:
 
-- `10.1007/978-3-031-22301-3_1` — first seen README.md:95 (2×)
-- `10.1007/978-3-642-03356-8_14` — first seen README.md:94 (2×)
-- `10.1007/978-3-642-10366-7_1` — first seen README.md:93 (2×)
-- `10.46586/tosc.v2025.i1.309-327` — first seen README.md:89 (2×)
-- `10.6028/NIST.FIPS.197-upd1` — first seen README.md:90 (2×)
-- `ASIACRYPT 2009` — first seen README.md:93 (3×)
-- `ASIACRYPT 2011` — first seen src/data/attacks.ts:50 (1×)
-- `CRYPTO 2009` — first seen README.md:94 (3×)
-- `doi.org/10.1007/978-3-031-22301-3_1` — first seen README.md:95 (2×)
-- `doi.org/10.1007/978-3-642-03356-8_14` — first seen README.md:94 (2×)
-- `doi.org/10.1007/978-3-642-10366-7_1` — first seen README.md:93 (2×)
-- `doi.org/10.46586/tosc.v2025.i1.309-327` — first seen README.md:89 (2×)
-- `doi.org/10.6028/NIST.FIPS.197-upd1` — first seen README.md:90 (2×)
+- `10.1007/978-3-031-22301-3_1` — first seen README.md:96 (2×)
+- `10.1007/978-3-319-15943-0_10.` — first seen README.md:93 (2×)
+- `10.1007/978-3-642-03356-8_14` — first seen README.md:95 (2×)
+- `10.1007/978-3-642-10366-7_1` — first seen README.md:94 (2×)
+- `10.1007/978-3-642-25385-0_19.` — first seen README.md:92 (2×)
+- `10.46586/tosc.v2025.i1.309-327` — first seen README.md:90 (2×)
+- `10.6028/NIST.FIPS.197-upd1` — first seen README.md:91 (2×)
+- `ASIACRYPT 2009` — first seen README.md:94 (3×)
+- `ASIACRYPT 2011` — first seen README.md:92 (3×)
+- `CRYPTO 2009` — first seen README.md:95 (3×)
+- `doi.org/10.1007/978-3-031-22301-3_1` — first seen README.md:96 (2×)
+- `doi.org/10.1007/978-3-642-03356-8_14` — first seen README.md:95 (2×)
+- `doi.org/10.1007/978-3-642-10366-7_1` — first seen README.md:94 (2×)
+- `doi.org/10.46586/tosc.v2025.i1.309-327` — first seen README.md:90 (2×)
+- `doi.org/10.6028/NIST.FIPS.197-upd1` — first seen README.md:91 (2×)
 - `ePrint 2009/241` — first seen src/data/attacks.ts:77 (1×)
 - `ePrint 2009/317` — first seen src/data/attacks.ts:68 (1×)
 - `ePrint 2011/449` — first seen src/data/attacks.ts:50 (1×)
@@ -552,8 +556,8 @@ Full README: https://github.com/systemslibrarian/crypto-lab-misty-lens/blob/HEAD
 - `ePrint 2022/845` — first seen src/data/attacks.ts:86 (1×)
 - `eprint.iacr.org/2009/241` — first seen index.html:532 (2×)
 - `eprint.iacr.org/2009/317` — first seen index.html:531 (2×)
-- `eprint.iacr.org/2011/449` — first seen README.md:91 (4×)
-- `eprint.iacr.org/2014/932` — first seen README.md:92 (4×)
+- `eprint.iacr.org/2011/449` — first seen README.md:92 (4×)
+- `eprint.iacr.org/2014/932` — first seen README.md:93 (4×)
 - `eprint.iacr.org/2022/845` — first seen index.html:533 (2×)
 
 **Stated limitations (page)**:
@@ -569,8 +573,8 @@ Full README: https://github.com/systemslibrarian/crypto-lab-misty-lens/blob/HEAD
 - An all-zero known-plaintext fixture can obscure what is plaintext, ciphertext, and keystream, so the UI rejects it.
 - A browser cannot honestly claim to sweep all $2^{32}$ candidates interactively; the page labels its $2^{16}$ window and reports the exact number tested.
 - A stale recovery is not evidence for changed inputs; changing the key, frame, or known plaintext retires completed and pending verdicts. Cancellation invalidates the request before notifying the worker, so an already queued answer cannot restore it. Key/frame/output-length edits also retire old cipher bytes; invalid keys clear the key-load trace.
-- A rate measured once, in one browser, on one machine is not a cost model; Exhibit 5 labels every projected figure an extrapolation and refuses to render any of them until the learner's own run has produced a rate.
-- A scale-up multiplier is an assumption, not a measurement, so Exhibit 5 makes all three editable, prints the one in force, and labels a multiplier past $10^{21}$ absurd instead of quietly computing it.
+- A rate measured once, in one browser, on one machine is not a cost model; Exhibit 4 labels every projected figure an extrapolation and refuses to render any of them until the learner's own run has produced a rate.
+- A scale-up multiplier is an assumption, not a measurement, so Exhibit 4 makes all three editable, prints the one in force, and labels a multiplier past $10^{21}$ absurd instead of quietly computing it.
 - A timer too coarse for a fast run gives a lower bound on the rate and upper bounds on duration. A measured rate below one candidate per second uses a declared calculation floor of one, giving lower bounds on duration. The formula prints the denominator actually used and the unfloored rate. Finite extreme multipliers do not turn positive durations into zero through intermediate overflow.
 - "Broken" in a paper and "broken" on a radio are different events: the largest relative single-key advantage among the plotted without-SIM rows is 2.49 bits faster than brute force. This is not the global best: the same 2014 paper gives full-codebook SIM times of 2^125.31, 2^189.31 and 2^253.82 with 2^64 memory units, making its AES-128 advantage 2.69 bits under that stated model. The page names the AES variant and makes its assumed TEA1-to-AES cost conversion explicit; it does not benchmark AES.
 - An attack model is part of the result, so every row names it; the related-key figures far below the brute-force line assume keys related by attacker-chosen differences, whose availability depends on the protocol's key derivation and interfaces.
@@ -832,7 +836,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-misty-lens/blob/HEAD
 - `mutation-evidence-challenge.json` (4858 bytes)
 - `scripts/check-challenge-mutations.mjs` (8857 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 18137 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 18405 bytes):
 
 ```markdown
 ## What It Is
@@ -948,7 +952,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-model-breach/blob/HE
 - **slug**: `crypto-lab-biham-lens`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-biham-lens
 - **live**: https://systemslibrarian.github.io/crypto-lab-biham-lens/
-- **commit_sha**: `421e4b5563da3c7af6411e5c337d5cc4d2775434` (the commit these bytes were read from)
+- **commit_sha**: `a93126c07c58e133f4ab10606ea3a408cc66ed2a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: var(--accent-tertiary)
 - **MISSING FIELDS**: verification
@@ -1371,7 +1375,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-biham-lens/blob/HEAD
 - **slug**: `crypto-lab-padding-oracle`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-padding-oracle
 - **live**: https://systemslibrarian.github.io/crypto-lab-padding-oracle/
-- **commit_sha**: `f2bd13c39c364d422c4f4aaa17aa6756731bed8b` (the commit these bytes were read from)
+- **commit_sha**: `dfa03d02b8d60605ced1df083bc65e9d5a15f1cd` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: intermediate  ·  **--accent**: var(--color-primary)
 - **MISSING FIELDS**: claims, verification
@@ -1417,12 +1421,12 @@ Full README: https://github.com/systemslibrarian/crypto-lab-biham-lens/blob/HEAD
 - `FIPS 197` — first seen README.md:138 (2×)
 - `NIST SP 800-38A` — first seen README.md:139 (3×)
 - `RFC 3602` — first seen README.md:91 (1×)
-- `RFC 5652` — first seen src/student-challenge.ts:55 (1×)
-- `RFC 7366` — first seen src/student-challenge.ts:88 (1×)
+- `RFC 5652` — first seen src/student-challenge.ts:56 (1×)
+- `RFC 7366` — first seen src/student-challenge.ts:90 (1×)
 - `RFC 8446` — first seen README.md:103 (4×)
 - `RFC 9846` — first seen README.md:103 (7×)
-- `rfc5652` — first seen src/student-challenge.ts:55 (1×)
-- `rfc7366` — first seen src/student-challenge.ts:88 (1×)
+- `rfc5652` — first seen src/student-challenge.ts:56 (1×)
+- `rfc7366` — first seen src/student-challenge.ts:90 (1×)
 - `rfc9846` — first seen README.md:126 (2×)
 
 **Stated limitations (page)**:
@@ -2491,7 +2495,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-nonce-lattice/blob/H
 - **slug**: `crypto-lab-jwt-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-jwt-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-jwt-forge/
-- **commit_sha**: `180e64315281274e3c5ee0bb13bcd17c7d32e42d` (the commit these bytes were read from)
+- **commit_sha**: `a005d06b7ffd8e66e168bf7131df678757e79540` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | SIGNATURES  ·  **level**: intermediate  ·  **--accent**: #e0a23b
 - **MISSING FIELDS**: verification
@@ -3307,7 +3311,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-syndrome-drain/blob/
 - **slug**: `crypto-lab-broken-trust`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-broken-trust
 - **live**: https://systemslibrarian.github.io/crypto-lab-broken-trust/
-- **commit_sha**: `5a9b5292b88d5fa1bf4a973f7e40ecbbea464a8e` (the commit these bytes were read from)
+- **commit_sha**: `d1d0a855373704a2800168bb2fdeda2f2fa8098c` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #5cc8ff
 - **MISSING FIELDS**: verification
@@ -4139,7 +4143,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-time-trust/blob/HEAD
 - **slug**: `crypto-lab-nonce-collision`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-nonce-collision
 - **live**: https://systemslibrarian.github.io/crypto-lab-nonce-collision/
-- **commit_sha**: `c1a2f16f9c99e5141ebff643b36be2d3613b643b` (the commit these bytes were read from)
+- **commit_sha**: `88fd663286b90b37a6cadfc7ede4dc087c60dc32` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #b91c1c
 - **MISSING FIELDS**: verification
@@ -4240,7 +4244,7 @@ NIST [SP 800-38A §5.3 and Appendix C](https://csrc.nist.gov/pubs/sp/800/38/a/fi
 **Mutation records** (2 file(s)):
 
 - `docs/evidence/student-challenge-mutations.json` (29137 bytes)
-- `evidence/student-challenge-mutations.json` (29137 bytes)
+- `evidence/student-challenge-mutations.json` (28897 bytes)
 
 **README, first section** (full text in `labs.jsonl`, field `readme`; 25394 bytes):
 
@@ -4263,7 +4267,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-nonce-collision/blob
 - **slug**: `crypto-lab-power-trace`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-power-trace
 - **live**: https://systemslibrarian.github.io/crypto-lab-power-trace/
-- **commit_sha**: `43cb0a236673c2bf90c17cf76e1a8be8e1a4f9b2` (the commit these bytes were read from)
+- **commit_sha**: `6e8b0347fded339f4c6b7468a90528575f6859fa` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #ca8a04
 - **MISSING FIELDS**: claims, verification
@@ -4730,7 +4734,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-protocol-checker/blo
 - **slug**: `crypto-lab-syndrome-hints`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-syndrome-hints
 - **live**: https://systemslibrarian.github.io/crypto-lab-syndrome-hints/
-- **commit_sha**: `b88e319765b159b85f38f9ed613bad35378a9193` (the commit these bytes were read from)
+- **commit_sha**: `510904f6ea68955dcd5cdbd40fdd388dc661c8fd` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #d98a2b
 - **MISSING FIELDS**: claims, verification
@@ -5193,7 +5197,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-matsui-line/blob/HEA
 - **slug**: `crypto-lab-context-ward`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-context-ward
 - **live**: https://systemslibrarian.github.io/crypto-lab-context-ward/
-- **commit_sha**: `8b4a285cfdc771c60883d360ef0d91100a026850` (the commit these bytes were read from)
+- **commit_sha**: `07aee3d83a61cfbe7003baabe3b175bd1247c3c9` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #d9a441
 
@@ -5221,29 +5225,29 @@ Full README: https://github.com/systemslibrarian/crypto-lab-matsui-line/blob/HEA
 
 **Spec citations, exactly as written**:
 
-- `10.1109/tse.2026.3694876` — first seen README.md:316 (2×)
-- `10.1145/317087.317089` — first seen README.md:313 (2×)
-- `10.1145/3605764.3623985` — first seen README.md:314 (2×)
-- `10.17487/RFC2104` — first seen README.md:319 (2×)
-- `10.17487/RFC5869` — first seen README.md:318 (2×)
-- `10.17487/RFC8032` — first seen README.md:317 (2×)
-- `10.48550/arxiv.2405.20234` — first seen README.md:315 (2×)
-- `10.6028/NIST.FIPS.180-4` — first seen README.md:320 (2×)
-- `arXiv:2405.20234` — first seen README.md:315 (3×)
-- `arXiv:2506.02040` — first seen README.md:166 (3×)
-- `arXiv:2602.10481` — first seen README.md:160 (1×)
-- `doi.org/10.1109/tse.2026.3694876` — first seen README.md:316 (2×)
-- `doi.org/10.1145/317087.317089` — first seen README.md:313 (3×)
-- `doi.org/10.1145/3605764.3623985` — first seen README.md:314 (3×)
-- `doi.org/10.17487/RFC2104` — first seen README.md:319 (2×)
-- `doi.org/10.17487/RFC5869` — first seen README.md:318 (2×)
-- `doi.org/10.17487/RFC8032` — first seen README.md:317 (2×)
-- `doi.org/10.48550/arxiv.2405.20234` — first seen README.md:315 (2×)
-- `doi.org/10.6028/NIST.FIPS.180-4` — first seen README.md:320 (2×)
-- `FIPS 180-4` — first seen README.md:320 (2×)
-- `RFC 2104` — first seen README.md:319 (2×)
-- `RFC 5869` — first seen README.md:318 (2×)
-- `RFC 8032` — first seen README.md:317 (2×)
+- `10.1109/tse.2026.3694876` — first seen README.md:317 (2×)
+- `10.1145/317087.317089` — first seen README.md:314 (2×)
+- `10.1145/3605764.3623985` — first seen README.md:315 (2×)
+- `10.17487/RFC2104` — first seen README.md:320 (2×)
+- `10.17487/RFC5869` — first seen README.md:319 (2×)
+- `10.17487/RFC8032` — first seen README.md:318 (2×)
+- `10.48550/arxiv.2405.20234` — first seen README.md:316 (2×)
+- `10.6028/NIST.FIPS.180-4` — first seen README.md:321 (2×)
+- `arXiv:2405.20234` — first seen README.md:316 (3×)
+- `arXiv:2506.02040` — first seen README.md:167 (3×)
+- `arXiv:2602.10481` — first seen README.md:161 (1×)
+- `doi.org/10.1109/tse.2026.3694876` — first seen README.md:317 (2×)
+- `doi.org/10.1145/317087.317089` — first seen README.md:314 (3×)
+- `doi.org/10.1145/3605764.3623985` — first seen README.md:315 (3×)
+- `doi.org/10.17487/RFC2104` — first seen README.md:320 (2×)
+- `doi.org/10.17487/RFC5869` — first seen README.md:319 (2×)
+- `doi.org/10.17487/RFC8032` — first seen README.md:318 (2×)
+- `doi.org/10.48550/arxiv.2405.20234` — first seen README.md:316 (2×)
+- `doi.org/10.6028/NIST.FIPS.180-4` — first seen README.md:321 (2×)
+- `FIPS 180-4` — first seen README.md:321 (2×)
+- `RFC 2104` — first seen README.md:320 (2×)
+- `RFC 5869` — first seen README.md:319 (2×)
+- `RFC 8032` — first seen README.md:318 (2×)
 
 **README — What Can Go Wrong**:
 
@@ -5376,7 +5380,7 @@ patched:
 - `verification/requirements.txt` (154 bytes)
 - `verification/verify.py` (23306 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 22829 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 22890 bytes):
 
 ```markdown
 **Context injection + cryptographic context provenance.**
@@ -5787,7 +5791,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-masked-core/blob/HEA
 - **slug**: `crypto-lab-hidden-bit`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hidden-bit
 - **live**: https://systemslibrarian.github.io/crypto-lab-hidden-bit/
-- **commit_sha**: `06889b7e43880db5c1a7498f6bf4465591a86945` (the commit these bytes were read from)
+- **commit_sha**: `a3762b129ab225d22d574a137830244ad31c3b10` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #e4572e
 - **MISSING FIELDS**: verification
@@ -6088,7 +6092,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-masked-core/blob/HEA
     - :763 `toBeVisible` expected _no expected value_ _(none)_
     - :764 `toHaveURL` expected `/#challenge$/` _(regex)_
     - :766 `toHaveText` expected `'Challenge'` _(literal)_
-    - :767 `toHaveAttribute` expected `'data-runner-release', '2026.12.10.1'` _(expression)_
+    - :767 `toHaveAttribute` expected `'data-runner-release', '2026.12.29.1'` _(expression)_
     - :768 `toHaveAttribute` expected `'data-pyodide-version', '314.0.8'` _(expression)_
     - :769 `toEqual` expected `['title', 'goal', 'intro', 'reference', 'editor', 'execution', 'results', 'solution', 'share', 'kit']` _(expression)_
     - :770 `toBe` expected `true` _(expression)_
@@ -6272,7 +6276,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ghost-commit/blob/HE
 - **slug**: `crypto-lab-glass-box`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-glass-box
 - **live**: https://systemslibrarian.github.io/crypto-lab-glass-box/
-- **commit_sha**: `4adc8f6110e9f66a67ff5a060e8a5f501b5928ed` (the commit these bytes were read from)
+- **commit_sha**: `f3076b4de4c6cd209ed8ebdec66505b175d9bc61` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #67e8f9
 - **MISSING FIELDS**: verification
@@ -7870,7 +7874,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-twist-trap/blob/HEAD
 - **slug**: `crypto-lab-weak-curves`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-weak-curves
 - **live**: https://systemslibrarian.github.io/crypto-lab-weak-curves/
-- **commit_sha**: `231933f4900bf55143912a97116346afc78e71ff` (the commit these bytes were read from)
+- **commit_sha**: `efaf9926528e204f9221a45980a33bb6f7ebd841` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: #5fb49c
 - **MISSING FIELDS**: verification
@@ -8049,7 +8053,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-weak-curves/blob/HEA
 - **slug**: `crypto-lab-cold-boot`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-cold-boot
 - **live**: https://systemslibrarian.github.io/crypto-lab-cold-boot/
-- **commit_sha**: `a01acb327b5d5c1326c5fa890e279cf3b009f87d` (the commit these bytes were read from)
+- **commit_sha**: `52997bd4d9ac504885b17b2c1d48ef7d38762cd3` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: intermediate  ·  **--accent**: #e6c229
 - **MISSING FIELDS**: verification
@@ -8253,7 +8257,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-cold-boot/blob/HEAD/
 - **slug**: `crypto-lab-puf-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-puf-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-puf-gate/
-- **commit_sha**: `f30a61ba0193b12af4ec6ac3ed0a094c8cb94fc7` (the commit these bytes were read from)
+- **commit_sha**: `59c23b90109608dd59aa233fa8ef2d32c18ce9aa` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: intermediate  ·  **--accent**: #e495a0
 - **MISSING FIELDS**: verification
@@ -8374,7 +8378,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-puf-gate/blob/HEAD/R
 - **slug**: `crypto-lab-enclave-breach`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-enclave-breach
 - **live**: https://systemslibrarian.github.io/crypto-lab-enclave-breach/
-- **commit_sha**: `ae6dca719ba49709be8e5f36bdc47f65d55e9e29` (the commit these bytes were read from)
+- **commit_sha**: `3f64f74d17a75fee203247fccd0ac54a878c4646` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | PRIVACY  ·  **level**: intermediate  ·  **--accent**: #afe495
 - **MISSING FIELDS**: verification

@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — HASHING & KDFS
 
-Generated 2026-12-28T21:25:03.834Z from 18 lab record(s).
+Generated 2026-12-29T22:27:46.771Z from 19 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -11,7 +11,7 @@ Every finding must cite **commit_sha + lab slug + field**. A field printed as
 - **slug**: `crypto-lab-phantom-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-phantom-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-phantom-vault/
-- **commit_sha**: `9d96629ad4cc50152dc7cc3a064b859a71618ecd` (the commit these bytes were read from)
+- **commit_sha**: `fb167c1f073c0e455e93b9e00d4dfe5bcfe4f3ef` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: advanced  ·  **--accent**: #3d8ef8
 - **MISSING FIELDS**: verification
@@ -202,7 +202,7 @@ Every finding must cite **commit_sha + lab slug + field**. A field printed as
 - `scripts/challenge-mutations.mjs` (14318 bytes)
 - `scripts/check-challenge-mutations.mjs` (7321 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 22268 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 22464 bytes):
 
 ```markdown
 ## What It Is
@@ -485,7 +485,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-babel-hash/blob/HEAD
 - **slug**: `crypto-lab-mac-race`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-mac-race
 - **live**: https://systemslibrarian.github.io/crypto-lab-mac-race/
-- **commit_sha**: `cfa7fd814e2a6dbddcba1f01e0fe8a35aed1c8e5` (the commit these bytes were read from)
+- **commit_sha**: `ba13a5e90144b3427f40d30fe98b5f2123386255` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #19c37d
 - **MISSING FIELDS**: verification
@@ -905,7 +905,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-babel-hash/blob/HEAD
 **Mutation records** (7 file(s)):
 
 - `cbcmac-mutation-evidence.json` (9099 bytes)
-- `docs/evidence/challenge-mutations.json` (21186 bytes)
+- `docs/evidence/challenge-mutations.json` (25438 bytes)
 - `scripts/challenge-mutations.json` (8346 bytes)
 - `scripts/check-cbcmac-mutations.mjs` (4760 bytes)
 - `scripts/check-challenge-mutations.mjs` (9734 bytes)
@@ -1878,7 +1878,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-world-hashes/blob/HE
 - **slug**: `crypto-lab-kdf-arena`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-kdf-arena
 - **live**: https://systemslibrarian.github.io/crypto-lab-kdf-arena/
-- **commit_sha**: `3314ccfa6bf7638c929c1cd35bd08fa5ac21ff49` (the commit these bytes were read from)
+- **commit_sha**: `418ac62603bb9666dc6c26a9225389642ed82897` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #aa3bff
 - **MISSING FIELDS**: verification
@@ -2707,7 +2707,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-bcrypt-forge/blob/HE
 - **slug**: `crypto-lab-bitcoin-wallet`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-bitcoin-wallet
 - **live**: https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/
-- **commit_sha**: `a198ebebae78c4d4b5862d74e6f7ca3734658b88` (the commit these bytes were read from)
+- **commit_sha**: `8b294136560baf19c333c1908600b75e6ba48182` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #000000
 - **MISSING FIELDS**: verification
@@ -3338,7 +3338,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-merkle-proofs/blob/H
 - **slug**: `crypto-lab-kmac-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-kmac-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-kmac-gate/
-- **commit_sha**: `7514380e3355a7e1bc67f926ff174dd28f58978b` (the commit these bytes were read from)
+- **commit_sha**: `b8de16674c45b730f2999bc4d951c8043d9c643f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: advanced  ·  **--accent**: #6e4cb8
 - **MISSING FIELDS**: mutations, verification
@@ -3390,14 +3390,14 @@ Full README: https://github.com/systemslibrarian/crypto-lab-merkle-proofs/blob/H
 - `FIPS 202` — first seen README.md:3 (26×)
 - `FIPS 203` — first seen README.md:136 (2×)
 - `FIPS 204` — first seen README.md:138 (2×)
-- `fips202` — first seen README.md:214 (7×)
+- `fips202` — first seen README.md:215 (7×)
 - `NIST SP 800-108 Rev. 1` — first seen README.md:86 (1×)
 - `NIST SP 800-185` — first seen README.md:125 (3×)
 - `RFC 2104` — first seen README.md:167 (2×)
 - `SP 800-108` — first seen README.md:125 (2×)
 - `SP 800-185` — first seen README.md:3 (35×)
 - `SP 800-208` — first seen README.md:132 (1×)
-- `sp800-185` — first seen README.md:215 (6×)
+- `sp800-185` — first seen README.md:216 (6×)
 
 **README — What Can Go Wrong**:
 
@@ -3602,7 +3602,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-merkle-proofs/blob/H
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 20266 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 20343 bytes):
 
 ```markdown
 **Keyed Keccak · SP 800-185 / FIPS 202**
@@ -3624,7 +3624,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-kmac-gate/blob/HEAD/
 - **slug**: `crypto-lab-drift-key`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-drift-key
 - **live**: https://systemslibrarian.github.io/crypto-lab-drift-key/
-- **commit_sha**: `0b51bd7d7443d345230e9066de0de93c9fea8a7e` (the commit these bytes were read from)
+- **commit_sha**: `ef157917e0a70bbc82124c9e9bb27c03fcd0a6dc` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: advanced  ·  **--accent**: #a3e635
 - **MISSING FIELDS**: verification
@@ -3972,7 +3972,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-kmac-gate/blob/HEAD/
 - `MUTATIONS.md` (1776 bytes)
 - `scripts/check-challenge-mutations.mjs` (8286 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 31927 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 32035 bytes):
 
 ```markdown
 **Fuzzy extractors · code-offset secure sketch · BCH · HKDF-SHA-256**
@@ -3994,7 +3994,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-drift-key/blob/HEAD/
 - **slug**: `crypto-lab-hash-hunt`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hash-hunt
 - **live**: https://systemslibrarian.github.io/crypto-lab-hash-hunt/
-- **commit_sha**: `a6d7e96b40845078c533e57ea4bbc42bf773466d` (the commit these bytes were read from)
+- **commit_sha**: `2949a0a7dac06ba71319f2b2d5e5b60cf1557887` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #f3ca72
 - **MISSING FIELDS**: verification
@@ -4447,5 +4447,289 @@ rolls one there are too many of to search.
 ```
 
 Full README: https://github.com/systemslibrarian/crypto-lab-password-strength/blob/HEAD/README.md
+
+---
+
+## Inside SHA-3
+
+- **slug**: `crypto-lab-inside-sha3`
+- **repo**: https://github.com/systemslibrarian/crypto-lab-inside-sha3
+- **live**: https://systemslibrarian.github.io/crypto-lab-inside-sha3/
+- **commit_sha**: `156f68a35f2527376d7b137f418f3b72d5dc7d2d` (the commit these bytes were read from)
+- **read_from**: working tree (clean)
+- **category**: HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #4cc9f0
+- **MISSING FIELDS**: verification
+
+**Name (H1)**: Inside SHA-3  — _read from index.html_
+
+**Subtitle**: SHA3-256 · Keccak-f[1600] · FIPS 202  — _read from index.html_
+
+**Description**: Opens SHA3-256 as a 5 × 5 × 64 block of bits, flips one bit of the message, and follows the change until it has spread through the whole block.  — _read from index.html_
+
+**Why it matters**: A tiny edit should not produce a tiny, traceable change in a hash. Looking inside the mixing steps shows why diffusion matters—and why a healthy-looking picture still does not prove security.  — _read from index.html_
+
+**Card copy**: Open SHA3-256 as a 3D block of bits. Flip one bit, follow it through a round, then switch a step off and predict whether the result is really mixed before you turn the block.
+
+**Chips**: SHA3-256 · Keccak-f[1600] · Avalanche · 3D State
+
+**Implements**: Keccak `src/experiments.ts:4`, SHA-3 `src/keccak.ts:111`
+
+**Attacks shown**: _none derived_
+
+**References**: KMAC, SHAKE
+
+**Standards body**: NIST
+
+**Implementation**: hand-rolled TypeScript: Keccak-f[1600] on 64-bit BigInt lanes with each step switchable, SHA-3 padding and SHA3-256
+
+**Spec citations, exactly as written**:
+
+- `10.1007/978-3-642-38348-9_19` — first seen README.md:92 (2×)
+- `10.6028/NIST.FIPS.202` — first seen README.md:89 (2×)
+- `doi.org/10.1007/978-3-642-38348-9_19` — first seen README.md:92 (2×)
+- `doi.org/10.6028/NIST.FIPS.202` — first seen README.md:89 (2×)
+- `EUROCRYPT 2013` — first seen README.md:92 (2×)
+- `FIPS 202` — first seen README.md:3 (6×)
+
+**Stated limitations (page)**:
+
+- _(scope-note, index.html)_ Teaching model, not production crypto. The interface handles one-block messages; the engine is also tested on multiple blocks. SHAKE, cSHAKE, KMAC, multi-block editing, collision attacks, speed comparisons and a Python Challenge are deliberately outside this lab. For keyed and extendable-output sponge modes, visit KMAC Gate.
+
+**Claims tested** (e2e/claims.spec.ts, 24 test(s)):
+
+- `the primary path is a real orthographic WebGL instanced mesh, not a labelled fallback` — e2e/claims.spec.ts:56
+    - :59 `toBe` expected `'webgl'` _(literal)_
+    - :60 `toBe` expected `'orthographic'` _(literal)_
+    - :61 `toBe` expected `1600` _(literal)_
+    - :62 `expect` expected _no expected value_ _(none)_
+    - :63 `toBe` expected `1600 * 12` _(expression)_
+    - :64 `toHaveText` expected `'WebGL · 1,600 individual bits'` _(literal)_
+- `the default flip shows the supplied six counts through round one` — e2e/claims.spec.ts:67
+    - :70 `toHaveText` expected `'1'` _(literal)_
+    - :71 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
+    - :74 `toContainText` expected `step` _(expression)_
+    - :75 `toHaveText` expected `count` _(expression)_
+    - :77 `toBeVisible` expected _no expected value_ _(none)_
+    - :78 `toHaveText` expected `'Load: 1 → theta: 11 → rho: 11 → pi: 11 → chi: 23 → iota: 23'` _(literal)_
+- `the two final digests and their 124-bit difference match the supplied known answers` — e2e/claims.spec.ts:81
+    - :85 `toHaveText` expected `'a1caf7b9c87859bc8fe482ff62a38111f4d3239db6877efc558b6e41e19e96c3'` _(literal)_
+    - :86 `toHaveText` expected `'c5bf7c0afd1b6b7da3cc63d2ae5744cb475abf1d5a497e1033e11168b71c0972'` _(literal)_
+    - :87 `toHaveText` expected `'124 of 256 digest bits differ.'` _(literal)_
+    - :88 `toHaveAttribute` expected `'data-state', 'success'` _(expression)_
+- `an arbitrary flip can produce a non-printable byte and reports it in hex` — e2e/claims.spec.ts:91
+    - :96 `toContainText` expected `'Flipped bit 6'` _(literal)_
+    - :97 `toContainText` expected `'to 0x07'` _(literal)_
+    - :98 `toHaveText` expected `'1'` _(literal)_
+    - :100 `toHaveText` expected `'11'` _(literal)_
+- `every switched-off final result is named Not SHA-3 and never earns a match badge` — e2e/claims.spec.ts:103
+    - :110 `toBeHidden` expected _no expected value_ _(none)_
+    - :112 `toHaveText` expected `'Not SHA-3: a step is switched off'` _(literal)_
+    - :113 `toBeHidden` expected _no expected value_ _(none)_
+    - :114 `toHaveText` expected `String(count)` _(expression)_
+- `message, flipped-bit and switch edits retire old counts, answers and digests` — e2e/claims.spec.ts:119
+    - :123 `toContainText` expected `'Recorded: yes'` _(literal)_
+    - :126 `toHaveText` expected `'No answer recorded.'` _(literal)_
+    - :127 `toBeHidden` expected _no expected value_ _(none)_
+    - :128 `toHaveText` expected `'—'` _(literal)_
+    - :132 `toBeVisible` expected _no expected value_ _(none)_
+    - :134 `toBeHidden` expected _no expected value_ _(none)_
+    - :135 `toHaveText` expected `'No steps taken yet.'` _(literal)_
+    - :139 `toHaveText` expected `'—'` _(literal)_
+    - :140 `toBeHidden` expected _no expected value_ _(none)_
+    - :141 `toBeDisabled` expected _no expected value_ _(none)_
+    - :142 `toBeDisabled` expected _no expected value_ _(none)_
+    - :143 `toBeDisabled` expected _no expected value_ _(none)_
+    - :144 `toBeDisabled` expected _no expected value_ _(none)_
+    - :145 `toContainText` expected `'unapplied changes'` _(literal)_
+- `the front projection aligns all depths and actual pixels reveal the rho-off slab only from the side` — e2e/claims.spec.ts:148
+    - :151 `toBe` expected `0` _(literal)_
+    - :154 `toBeCloseTo` expected `near.x, 8` _(expression)_
+    - :155 `toBeCloseTo` expected `near.y, 8` _(expression)_
+    - :159 `toHaveLength` expected `25` _(literal)_
+    - :161 `toBe` expected `0` _(literal)_
+    - :166 `toHaveLength` expected `5` _(literal)_
+    - :167 `toBe` expected `true` _(expression)_
+    - :168 `toBe` expected `false` _(expression)_
+- `theta, chi, iota and pi experiments report their distinct honest outcomes` — e2e/claims.spec.ts:171
+    - :174 `toHaveText` expected `'Theta off · changed bits after rounds 1–5: 2, 4, 8, 16, 31. The change crawls.'` _(literal)_
+    - :176 `toContainText` expected `'1 pattern across 5 messages, all five identical'` _(literal)_
+    - :178 `toContainText` expected `'Real SHA-3: 5 different patterns across 5 messages.'` _(literal)_
+    - :180 `toContainText` expected `'Equal: rotating every lane by 7 before all 24 rounds'` _(literal)_
+    - :182 `toContainText` expected `'Real SHA-3: not equal.'` _(literal)_
+    - :184 `toContainText` expected `'766 changed bits. This view still spreads; it does not show a failure.'` _(literal)_
+- `136 ASCII bytes and a shorter string with over 135 UTF-8 bytes are both refused; empty input is valid` — e2e/claims.spec.ts:187
+    - :191 `toHaveAttribute` expected `'aria-invalid', 'true'` _(expression)_
+    - :192 `toContainText` expected `'Refused: 136 UTF-8 bytes'` _(literal)_
+    - :195 `toHaveText` expected `'200 of 135 UTF-8 bytes'` _(literal)_
+    - :197 `toContainText` expected `'Refused: 200 UTF-8 bytes'` _(literal)_
+    - :198 `toBe` expected `100` _(literal)_
+    - :202 `toHaveText` expected `'Loaded 0 UTF-8 bytes.'` _(literal)_
+    - :203 `toBeDisabled` expected _no expected value_ _(none)_
+    - :204 `toBeDisabled` expected _no expected value_ _(none)_
+    - :205 `toBeDisabled` expected _no expected value_ _(none)_
+- `negative claims, scope, exact citations and all four related labs remain visible` — e2e/claims.spec.ts:208
+    - :210 `toContainText` expected `'Half the bits changing does not prove a hash is secure.'` _(literal)_
+    - :211 `toContainText` expected `'SHA-3 is a hash, not encryption: there is no key'` _(literal)_
+    - :212 `toBeVisible` expected _no expected value_ _(none)_
+    - :213 `toContainText` expected `'The capacity is not secret'` _(literal)_
+    - :214 `toBeVisible` expected _no expected value_ _(none)_
+    - :215 `toContainText` expected `'Teaching model, not production crypto.'` _(literal)_
+    - :217 `toBeVisible` expected _no expected value_ _(none)_
+    - :218 `toBe` expected `'MAIN'` _(literal)_
+    - :219 `toHaveAttribute` expected `'href', 'https://doi.org/10.6028/NIST.FIPS.202'` _(expression)_
+    - :220 `toHaveAttribute` expected `'href', 'https://doi.org/10.1007/978-3-642-38348-9_19'` _(expression)_
+    - :221 `toHaveCount` expected `4` _(literal)_
+- `theta shows four staged geometry guides and the axes follow the actual view` — e2e/claims.spec.ts:224
+    - :228 `toBeVisible` expected _no expected value_ _(none)_
+    - :229 `toContainText` expected `'1 existing flip + 5 changes'` _(literal)_
+    - :230 `toContainText` expected `'= 11'` _(literal)_
+    - :231 `toBe` expected `4` _(literal)_
+    - :232 `expect` expected _no expected value_ _(none)_
+    - :233 `toHaveValue` expected `'none'` _(literal)_
+    - :235 `toHaveText` expected `'Front · x → · y ↓ · z comes toward you'` _(literal)_
+    - :237 `toHaveText` expected `'Side · z ← · y ↓'` _(literal)_
+- `the rho prediction hides every depth-count readout until an answer, then compares real SHA-3` — e2e/claims.spec.ts:240
+    - :243 `toHaveText` expected `'25 / 25'` _(literal)_
+    - :244 `toHaveText` expected `'? / 64'` _(literal)_
+    - :245 `toContainText` expected `'depth count hidden until you answer'` _(literal)_
+    - :246 `toContainText` expected `'depth slices hidden until you record an answer'` _(literal)_
+    - :247 `toContainText` expected `'5 of 64'` _(literal)_
+    - :249 `toBe` expected `0` _(literal)_
+    - :250 `toBe` expected `'yes'` _(literal)_
+    - :251 `toHaveText` expected `'5 / 64'` _(literal)_
+    - :252 `toContainText` expected `'5 of 64 slices changed'` _(literal)_
+    - :253 `toContainText` expected `'Real SHA-3: 64 of 64 slices. Rho off: 5 of 64.'` _(literal)_
+    - :254 `toContainText` expected `'Recorded: yes'` _(literal)_
+    - :255 `toBeVisible` expected _no expected value_ _(none)_
+    - :256 `toContainText` expected `'You said it looks mixed. Now press Side'` _(literal)_
+    - :258 `toContainText` expected `'stuck in 5 of 64 slices'` _(literal)_
+    - :259 `toContainText` expected `'real SHA-3 it reaches 64'` _(literal)_
+- `the rho depth count stays hidden on every step until an answer, not only at round 5` — e2e/claims.spec.ts:262
+    - :266 `toHaveText` expected `'? / 64'` _(literal)_
+    - :267 `toContainText` expected `'depth count hidden until you answer'` _(literal)_
+    - :268 `toContainText` expected `'depth slices hidden until you record an answer'` _(literal)_
+    - :270 `toContainText` expected `'of 64'` _(literal)_
+    - :276 `toBeVisible` expected _no expected value_ _(none)_
+    - :277 `toBeEnabled` expected _no expected value_ _(none)_
+    - :281 `toBeHidden` expected _no expected value_ _(none)_
+    - :282 `toContainText` expected `'Run to round 5'` _(literal)_
+    - :292 `toHaveText` expected `'5 / 64'` _(literal)_
+    - :294 `toHaveText` expected `'6 / 64'` _(literal)_
+    - :295 `toContainText` expected `'Rho off: 6 of 64.'` _(literal)_
+- `the front block, the question and both answers share the screen on tablets, narrow windows and phones` — e2e/claims.spec.ts:298
+    - :324 `expect` expected _no expected value_ _(none)_
+    - :325 `expect` expected _no expected value_ _(none)_
+    - :326 `expect` expected _no expected value_ _(none)_
+    - :327 `expect` expected _no expected value_ _(none)_
+    - :328 `toBe` expected `at.yes.top` _(expression)_
+    - :329 `expect` expected _no expected value_ _(none)_
+    - :330 `toBe` expected `true` _(expression)_
+    - :331 `toBe` expected `0` _(literal)_
+- `the parity pair cancels theta and never presents its state experiment as a digest test` — e2e/claims.spec.ts:335
+    - :338 `toBe` expected `'parity'` _(literal)_
+    - :339 `toBe` expected `1` _(literal)_
+    - :340 `toHaveText` expected `'2'` _(literal)_
+    - :341 `toBeHidden` expected _no expected value_ _(none)_
+    - :342 `toContainText` expected `'2, 42, 534, 822, 791'` _(literal)_
+    - :344 `toHaveText` expected `'2'` _(literal)_
+    - :348 `toHaveText` expected `'42'` _(literal)_
+    - :350 `toBeHidden` expected _no expected value_ _(none)_
+- `the chart draws three distinct series and exposes all 24 rows` — e2e/claims.spec.ts:353
+    - :355 `toBeVisible` expected _no expected value_ _(none)_
+    - :356 `toHaveCount` expected `3` _(literal)_
+    - :357 `toHaveCount` expected `24` _(literal)_
+    - :358 `toHaveText` expected `['1', '23', '2', '2']` _(expression)_
+    - :359 `toHaveText` expected `['2', '367', '4', '42']` _(expression)_
+    - :360 `toHaveText` expected `['3', '811', '8', '534']` _(expression)_
+- `rho answers sit beside their question, phone pinning survives answering, and other experiments replace rho copy` — e2e/claims.spec.ts:363
+    - :367 `toBeVisible` expected _no expected value_ _(none)_
+    - :375 `expect` expected _no expected value_ _(none)_
+    - :376 `expect` expected _no expected value_ _(none)_
+    - :377 `expect` expected _no expected value_ _(none)_
+    - :378 `expect` expected _no expected value_ _(none)_
+    - :379 `expect` expected _no expected value_ _(none)_
+    - :381 `toContainText` expected `'Answer recorded.'` _(literal)_
+    - :384 `toContainText` expected `'Modified run: theta off.'` _(literal)_
+    - :385 `toContainText` expected `'Set up rho off'` _(literal)_
+    - :386 `toBeHidden` expected _no expected value_ _(none)_
+    - :388 `toContainText` expected `'Two bits flipped in one column'` _(literal)_
+    - :389 `toContainText` expected `'Set up rho off'` _(literal)_
+    - :407 `toBe` expected `'sticky'` _(literal)_
+    - :408 `toBeCloseTo` expected `64, 1` _(expression)_
+    - :409 `expect` expected _no expected value_ _(none)_
+    - :410 `expect` expected _no expected value_ _(none)_
+    - :411 `expect` expected _no expected value_ _(none)_
+    - :412 `expect` expected _no expected value_ _(none)_
+    - :418 `toBeCloseTo` expected `64, 1` _(expression)_
+    - :419 `expect` expected _no expected value_ _(none)_
+    - :420 `expect` expected _no expected value_ _(none)_
+- `the workspace keeps controls near the block on a laptop and compacts Side on a phone` — e2e/claims.spec.ts:423
+    - :437 `toBe` expected `'sticky'` _(literal)_
+    - :438 `expect` expected _no expected value_ _(none)_
+    - :440 `expect` expected _no expected value_ _(none)_
+    - :441 `expect` expected _no expected value_ _(none)_
+    - :446 `expect` expected _no expected value_ _(none)_
+    - :453 `toBe` expected `'sticky'` _(literal)_
+    - :454 `toBe` expected `180` _(literal)_
+    - :455 `toBe` expected `mobile.width` _(expression)_
+- `a student arrives at the block with one clear action, and the result of that action is on screen` — e2e/claims.spec.ts:458
+    - :474 `expect` expected _no expected value_ _(none)_
+    - :475 `expect` expected _no expected value_ _(none)_
+    - :476 `expect` expected _no expected value_ _(none)_
+    - :477 `expect` expected _no expected value_ _(none)_
+    - :483 `expect` expected _no expected value_ _(none)_
+    - :484 `expect` expected _no expected value_ _(none)_
+    - :486 `toContainText` expected `'Done'` _(literal)_
+    - :487 `toBeHidden` expected _no expected value_ _(none)_
+    - :490 `expect` expected _no expected value_ _(none)_
+- `nothing on the page gives away the rho answer before the student predicts` — e2e/claims.spec.ts:493
+    - :499 `expect` expected _no expected value_ _(none)_
+    - :501 `toBeVisible` expected _no expected value_ _(none)_
+    - :502 `toBeHidden` expected _no expected value_ _(none)_
+    - :505 `toBeHidden` expected _no expected value_ _(none)_
+    - :506 `toBeVisible` expected _no expected value_ _(none)_
+- `the color key names every color the current view uses` — e2e/claims.spec.ts:509
+    - :512 `toHaveText` expected `['the message can reach these', 'it never touches these directly', 'solid = 1, outline = 0']` _(expression)_
+    - :515 `toBe` expected `'rgb(76, 201, 240)'` _(literal)_
+    - :516 `toBe` expected `'rgb(255, 184, 77)'` _(literal)_
+    - :518 `toHaveText` expected `['differs between the two runs', 'same in both']` _(expression)_
+    - :520 `toHaveText` expected `['differs', 'column theta reads', 'columns it changes']` _(expression)_
+- `each step moves for about a second and can be replayed; reduced motion shows before and after instead` — e2e/claims.spec.ts:523
+    - :530 `toBe` expected `false` _(expression)_
+    - :532 `toBe` expected `true` _(expression)_
+    - :533 `toHaveText` expected `'Before this step'` _(literal)_
+    - :534 `toBeVisible` expected _no expected value_ _(none)_
+    - :535 `toBeHidden` expected _no expected value_ _(none)_
+    - :536 `expect` expected _no expected value_ _(none)_
+    - :541 `expect` expected _no expected value_ _(none)_
+    - :542 `expect` expected _no expected value_ _(none)_
+    - :545 `expect` expected _no expected value_ _(none)_
+    - :547 `expect` expected _no expected value_ _(none)_
+- `every experiment card runs from its own button and brings the block and its result into view` — e2e/claims.spec.ts:550
+    - :554 `toHaveCount` expected `6` _(literal)_
+    - :556 `toHaveCount` expected `1` _(literal)_
+    - :558 `toBeVisible` expected _no expected value_ _(none)_
+    - :563 `expect` expected _no expected value_ _(none)_
+    - :564 `expect` expected _no expected value_ _(none)_
+    - :565 `expect` expected _no expected value_ _(none)_
+    - :567 `toContainText` expected `'2, 4, 8, 16, 31'` _(literal)_
+    - :569 `toBeVisible` expected _no expected value_ _(none)_
+- `a model answer opens only after the student writes one` — e2e/claims.spec.ts:573
+    - :575 `toBeHidden` expected _no expected value_ _(none)_
+    - :576 `toBeDisabled` expected _no expected value_ _(none)_
+    - :578 `toBeDisabled` expected _no expected value_ _(none)_
+    - :581 `toContainText` expected `'changes the same cubes in every message'` _(literal)_
+
+**Mutation records** (1 file(s)):
+
+- `scripts/check-mutations.mjs` (5518 bytes)
+
+**README, first section** (full text in `labs.jsonl`, field `readme`; 11252 bytes):
+
+```markdown
+**SHA3-256 · Keccak-f[1600] · FIPS 202**
+```
+
+Full README: https://github.com/systemslibrarian/crypto-lab-inside-sha3/blob/HEAD/README.md
 
 ---

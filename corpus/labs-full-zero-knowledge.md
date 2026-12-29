@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — ZERO-KNOWLEDGE
 
-Generated 2026-12-28T21:25:03.834Z from 8 lab record(s).
+Generated 2026-12-29T22:27:46.771Z from 8 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -2381,7 +2381,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-polynomial-forge/blo
 - **slug**: `crypto-lab-verifiable-ballot`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-verifiable-ballot
 - **live**: https://systemslibrarian.github.io/crypto-lab-verifiable-ballot/
-- **commit_sha**: `ff8cd07f103264a2d38c17544885a3619a65cc9f` (the commit these bytes were read from)
+- **commit_sha**: `cb560d461f0be6fc1ab103fc033e3e1503c264e2` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ZERO-KNOWLEDGE | HOMOMORPHIC  ·  **level**: advanced  ·  **--accent**: #e881f8
 - **MISSING FIELDS**: verification

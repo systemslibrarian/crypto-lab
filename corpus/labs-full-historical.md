@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — HISTORICAL
 
-Generated 2026-12-28T21:25:03.834Z from 3 lab record(s).
+Generated 2026-12-29T22:27:46.771Z from 3 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -11,7 +11,7 @@ Every finding must cite **commit_sha + lab slug + field**. A field printed as
 - **slug**: `crypto-lab-dead-sea-cipher`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dead-sea-cipher
 - **live**: https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/
-- **commit_sha**: `cddbce12e17b30c319d3fc3aceabf5dc2406e171` (the commit these bytes were read from)
+- **commit_sha**: `708d40c61064fed2572560357aba3e20b58f772e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HISTORICAL  ·  **level**: beginner  ·  **--accent**: #c4956a
 - **MISSING FIELDS**: verification
@@ -768,7 +768,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-enigma-forge/blob/HE
 - **slug**: `crypto-lab-vigenere-break`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-vigenere-break
 - **live**: https://systemslibrarian.github.io/crypto-lab-vigenere-break/
-- **commit_sha**: `955b0c0ea029a0ca05bca741e3071ba59fc8e21d` (the commit these bytes were read from)
+- **commit_sha**: `aaa4b306391c1f283b9f44bc219ccf141af39144` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HISTORICAL | ATTACKS  ·  **level**: beginner  ·  **--accent**: #7e57c2
 - **MISSING FIELDS**: verification
@@ -1012,7 +1012,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-enigma-forge/blob/HE
 
 **Mutation records** (1 file(s)):
 
-- `docs/evidence/student-challenge-mutations.json` (21354 bytes)
+- `docs/evidence/student-challenge-mutations.json` (21312 bytes)
 
 **README, first section** (full text in `labs.jsonl`, field `readme`; 15573 bytes):
 

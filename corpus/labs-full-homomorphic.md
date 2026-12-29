@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — HOMOMORPHIC
 
-Generated 2026-12-28T21:25:03.834Z from 4 lab record(s).
+Generated 2026-12-29T22:27:46.771Z from 4 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.

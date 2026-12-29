@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus — ENCRYPTION
 
-Generated 2026-12-28T21:25:03.834Z from 46 lab record(s).
+Generated 2026-12-29T22:27:46.771Z from 46 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -128,7 +128,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-key-lifecycle/blob/H
 - **slug**: `crypto-lab-air-stream`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-air-stream
 - **live**: https://systemslibrarian.github.io/crypto-lab-air-stream/
-- **commit_sha**: `0070d9033cd1dcbad269597988c383579fd08afd` (the commit these bytes were read from)
+- **commit_sha**: `d989946e02a631447e47d60183311b77f9e145cc` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: verification
@@ -291,7 +291,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-air-stream/blob/HEAD
 - **slug**: `crypto-lab-iron-letter`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-iron-letter
 - **live**: https://systemslibrarian.github.io/crypto-lab-iron-letter/
-- **commit_sha**: `256686bf03f9f7c04dc475139874b087fbe1dc38` (the commit these bytes were read from)
+- **commit_sha**: `993c0ecafd711f01cdaa2c73f7954df2355d411f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | PRIVACY  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, mutations, verification
@@ -416,7 +416,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-iron-letter/blob/HEA
 - **slug**: `crypto-lab-shadow-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-shadow-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-shadow-vault/
-- **commit_sha**: `3b5950133b0c33675ea95e89f4c44a5779942706` (the commit these bytes were read from)
+- **commit_sha**: `c419651a2e81dc3b60c8249730797c4d9d5a0375` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | PRIVACY  ·  **level**: intermediate  ·  **--accent**: #f28b82
 - **MISSING FIELDS**: claims, mutations
@@ -874,7 +874,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-world-ciphers/blob/H
 - **slug**: `crypto-lab-aes-modes`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-aes-modes
 - **live**: https://systemslibrarian.github.io/crypto-lab-aes-modes/
-- **commit_sha**: `0411f9b7090f67ebdce7f01561dc3366c7891486` (the commit these bytes were read from)
+- **commit_sha**: `74cb8c3d6292e7fd38b8e848ebafbe56e8489f7e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #2563eb
 - **MISSING FIELDS**: verification
@@ -1119,7 +1119,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-aes-modes/blob/HEAD/
 - **slug**: `crypto-lab-rsa-educational`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-rsa-educational
 - **live**: https://systemslibrarian.github.io/crypto-lab-rsa-educational/
-- **commit_sha**: `b7834f443d26f4985da046a003523fe0227cf947` (the commit these bytes were read from)
+- **commit_sha**: `efbb3f133dab7f8a1876f58e553e84f012db0b5b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | SIGNATURES  ·  **level**: intermediate  ·  **--accent**: #f59e0b
 - **MISSING FIELDS**: verification
@@ -2844,7 +2844,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-aegis-gate/blob/HEAD
 - **slug**: `crypto-lab-ascon`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ascon
 - **live**: https://systemslibrarian.github.io/crypto-lab-ascon/
-- **commit_sha**: `e9c31601e05060b46763d899601d666389b24e21` (the commit these bytes were read from)
+- **commit_sha**: `a6d6a01bdf71d4b6241773643b7352add77b9e53` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | HASHING & KDFS  ·  **level**: advanced  ·  **--accent**: #00d4ff
 - **MISSING FIELDS**: claims, verification
@@ -6598,7 +6598,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-sector-vault/blob/HE
 - **slug**: `crypto-lab-attribute-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-attribute-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-attribute-gate/
-- **commit_sha**: `50d4c1eff19626b8e1096c8b2766d98ad061be52` (the commit these bytes were read from)
+- **commit_sha**: `35a9ba6a70d12d64a2f00ce2967c691713973937` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #38bdf8
 - **MISSING FIELDS**: verification
@@ -7152,7 +7152,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-attribute-gate/blob/
 - **slug**: `crypto-lab-factor-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-factor-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-factor-forge/
-- **commit_sha**: `89c17d31f4dce4580edea501790009ef8c390d50` (the commit these bytes were read from)
+- **commit_sha**: `e4c08803a0a93b45e8553ffca153233332cfaa07` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: verification
@@ -8763,7 +8763,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-locks-and-keys/blob/
 - **slug**: `crypto-lab-wep-crack`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-wep-crack
 - **live**: https://systemslibrarian.github.io/crypto-lab-wep-crack/
-- **commit_sha**: `836638531867c215fe179260c08a2863556ccf0b` (the commit these bytes were read from)
+- **commit_sha**: `4085ce42db25a309a92cf2e7b9e2989ef993729b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | ATTACKS | HISTORICAL  ·  **level**: intermediate  ·  **--accent**: #a977f0
 - **MISSING FIELDS**: verification
@@ -9578,7 +9578,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lfsr-forge/blob/HEAD
 - **slug**: `crypto-lab-residue-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-residue-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-residue-gate/
-- **commit_sha**: `5587ee1b03478cb5c5ca5739d47e3bb98de5a1b1` (the commit these bytes were read from)
+- **commit_sha**: `d5f2a9e4a98f001b57dc0c13ade7f5c116695056` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | ATTACKS | RANDOMNESS  ·  **level**: intermediate  ·  **--accent**: #d6b4fc
 - **MISSING FIELDS**: verification
@@ -10152,7 +10152,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-aes-anatomy/blob/HEA
 - **slug**: `crypto-lab-dedup-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dedup-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-dedup-vault/
-- **commit_sha**: `82456ee565d99536593b7c34c6080fb7f15f0778` (the commit these bytes were read from)
+- **commit_sha**: `3677c16bcffe31a9383451dc0ffc03abbb4d0928` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | PRIVACY | ATTACKS  ·  **level**: advanced  ·  **--accent**: #53e0b5
 - **MISSING FIELDS**: verification
@@ -10182,6 +10182,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-aes-anatomy/blob/HEA
 **Spec citations, exactly as written**:
 
 - `10.1007/11761679_23` — first seen README.md:155 (2×)
+- `10.1007/978-3-642-38348-9_18.` — first seen README.md:153 (2×)
 - `10.1109/ICDCS.2002.1022312` — first seen README.md:152 (2×)
 - `10.1109/MSP.2010.187` — first seen README.md:156 (2×)
 - `10.1145/2046707.2046765` — first seen README.md:157 (2×)
@@ -10197,7 +10198,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-aes-anatomy/blob/HEA
 - `eprint.iacr.org/2012/631` — first seen README.md:153 (4×)
 - `eprint.iacr.org/2013/429` — first seen README.md:154 (3×)
 - `EUROCRYPT 2006` — first seen README.md:155 (2×)
-- `EUROCRYPT 2013` — first seen src/main.ts:108 (1×)
+- `EUROCRYPT 2013` — first seen README.md:153 (3×)
 - `NIST SP 800-38A` — first seen README.md:63 (3×)
 - `RFC 5297` — first seen README.md:43 (7×)
 - `RFC 9497` — first seen README.md:5 (13×)
@@ -10328,7 +10329,7 @@ See [SECURITY.md](SECURITY.md) and [docs/a-d-01-brief.md](docs/a-d-01-brief.md) 
 - `scripts/challenge-mutations.mjs` (10937 bytes)
 - `scripts/claim-mutations.mjs` (19195 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 22623 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 22817 bytes):
 
 ```markdown
 ## What It Is
@@ -10385,7 +10386,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-dedup-vault/blob/HEA
 - **slug**: `crypto-lab-lattice-ibe`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lattice-ibe
 - **live**: https://systemslibrarian.github.io/crypto-lab-lattice-ibe/
-- **commit_sha**: `514434d3ed6027f676e11e6c636a281528011099` (the commit these bytes were read from)
+- **commit_sha**: `ae49f7dc14a508e1a486769c510516c9e1376bda` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #62e6b4
 - **MISSING FIELDS**: verification
@@ -10556,7 +10557,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lattice-ibe/blob/HEA
 - **slug**: `crypto-lab-anamorphic`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-anamorphic
 - **live**: https://systemslibrarian.github.io/crypto-lab-anamorphic/
-- **commit_sha**: `4f625fc93c61b137a72513a8dcc8ec4fc31843e2` (the commit these bytes were read from)
+- **commit_sha**: `64bf52fb875f551f81a6560faf305d41dab934d2` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | PRIVACY  ·  **level**: advanced  ·  **--accent**: #7bdff2
 - **MISSING FIELDS**: verification
@@ -11002,7 +11003,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-honey-encryption/blo
 - **slug**: `crypto-lab-subverted-cipher`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-subverted-cipher
 - **live**: https://systemslibrarian.github.io/crypto-lab-subverted-cipher/
-- **commit_sha**: `195a3dc906980d7f98a8ae5ba4336cfa33fe42db` (the commit these bytes were read from)
+- **commit_sha**: `e186a75d6b1a95b1fb61d5699782f20f85f8014d` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #a3c4bc
 - **MISSING FIELDS**: verification
@@ -11210,7 +11211,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-subverted-cipher/blo
 - **slug**: `crypto-lab-lightweight-bench`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lightweight-bench
 - **live**: https://systemslibrarian.github.io/crypto-lab-lightweight-bench/
-- **commit_sha**: `798dc69b915e032789f3a839a06dc0246f937a56` (the commit these bytes were read from)
+- **commit_sha**: `0f32cbf1327ae7ce556c93680034298c1f6e4e04` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #7fb7a4
 - **MISSING FIELDS**: verification
@@ -11511,7 +11512,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lightweight-bench/bl
 - **slug**: `crypto-lab-boolean-bench`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-boolean-bench
 - **live**: https://systemslibrarian.github.io/crypto-lab-boolean-bench/
-- **commit_sha**: `7cec2178f694c2ddd3efc2d42e6c60d1a07c62c5` (the commit these bytes were read from)
+- **commit_sha**: `b30c2cc9d0dfaef3723404a62ddb3e54bda627a7` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #f764e3
 - **MISSING FIELDS**: mutations, verification

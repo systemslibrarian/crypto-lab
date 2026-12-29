@@ -158,6 +158,25 @@ test('the level and Challenge labels hold one place on every card at every colum
     }
   }
 });
+test('path cards line up after a search that hid them is cleared, and no card draws a line above its arrow', { timeout: 30000 }, async () => {
+  const page = await pageAt('/fixture-three/#q=KDF%20Chain');
+  assert.equal(await page.locator('#path-band-grid').isVisible(), false, 'a search link must open with the path cards hidden');
+  // The page measures the cards again once its fonts settle, still hidden here.
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('#results-clear').click();
+  assert.equal(await page.locator('#path-band-grid').isVisible(), true);
+  const rows = await page.locator('#path-band-grid > li').evaluateAll((cards) => {
+    const byTop = {};
+    cards.forEach((card) => {
+      const top = Math.round(card.getBoundingClientRect().top);
+      (byTop[top] = byTop[top] || []).push(card.querySelector('.path-band-meta').getBoundingClientRect().top - top);
+    });
+    return Object.values(byTop);
+  });
+  assert.ok(rows.some((row) => row.length > 1), 'the check needs cards side by side');
+  for (const row of rows) assert.ok(Math.max(...row) - Math.min(...row) <= 1.5, 'the steps lines in a row must share a height');
+  assert.deepEqual(await page.locator('.project-card .arrow').evaluateAll((arrows) => [...new Set(arrows.map((arrow) => getComputedStyle(arrow).borderTopWidth))]), ['0px']);
+});
 test('teaching discovery groups only the supplied owners and every link goes directly to Challenge', { timeout: 30000 }, async () => {
   for (const width of [1365, 390]) {
     const page = await pageAt('/fixture-teach/', width);

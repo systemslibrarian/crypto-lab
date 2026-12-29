@@ -313,10 +313,10 @@
       line-height: 1.5;
     }
 
-    /* One fixed position on every card. It used to sit inside the chip row with
-       `justify-content: space-between`, so its height moved with the number of
-       chip lines and no two cards in a row agreed on where it was. */
-    .project-card > .project-meta > .arrow,
+    /* The bottom of the chip row on every card, however many lines the chips
+       take. This selector once ran on into .project-meta below, so the arrow
+       took that rule's top border and drew a stray dash above itself. */
+    .project-card > .project-meta > .arrow { align-self: flex-end; }
 
     .project-meta {
       /* Pins the whole footer block -- chips, dates, level -- to the bottom, so
@@ -23562,6 +23562,8 @@
        (#path-jumps) instead of a second copy of every list. */
     var pathCards = {};
     var pathsHolder = document.createElement('div');
+    /* Set where the homepage path cards are built; filter() calls it. */
+    var resizePathBand = null;
     if (pathsContainer) {
       LEARNING_PATHS.forEach(function (path) {
         var details = document.createElement('details');
@@ -23806,7 +23808,11 @@
         });
 
         // Match natural header heights without truncating text at any viewport.
+        // A search hides this band, and hidden cards measure zero, which left
+        // them out of line once the search was cleared. So nothing is measured
+        // while hidden, and filter() measures again when the band comes back.
         function sizePathSummaries() {
+          if (!bandGrid.getClientRects().length) return;
           ['summary', 'name', 'meta'].forEach(function (part) {
             bandGrid.style.removeProperty('--path-' + part + '-height');
           });
@@ -23817,6 +23823,7 @@
             bandGrid.style.setProperty('--path-' + part + '-height', Math.ceil(height) + 'px');
           });
         }
+        resizePathBand = sizePathSummaries;
         sizePathSummaries();
         window.addEventListener('resize', sizePathSummaries);
         if (document.fonts) document.fonts.ready.then(sizePathSummaries);
@@ -23924,7 +23931,9 @@
       /* Only a typed search clears the way to its results. A category or level
          is chosen from the filter panel, where the visitor is browsing on purpose,
          and the bands below stay where they were. */
+      var wasSearching = document.body.classList.contains('searching');
       document.body.classList.toggle('searching', !!q);
+      if (wasSearching && !q && resizePathBand) resizePathBand();
       if (sectionControls) sectionControls.hidden = !browsing;
 
       cardData.forEach(function (d) {

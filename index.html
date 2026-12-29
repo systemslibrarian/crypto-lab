@@ -243,7 +243,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 4px;
       margin-bottom: 14px;
     }
     .card-level,
@@ -264,8 +264,9 @@
        Intermediate have a colour each, and the word carries the meaning, so
        colour is never the only signal. One border style for all three: solid,
        dashed and dotted made them look like different KINDS of thing. The
-       tracking is 0.08em because the narrowest card (four columns at 1121px)
-       has 195px for both labels. */
+       tracking is 0.08em, and the row's gap 4px, because the narrowest card
+       (four columns at 1121px, with a scrollbar) has 195px for both labels and
+       the target emoji is up to 6px wider on some systems than on others. */
     .card-level {
       color: var(--text);
       letter-spacing: 0.08em;

@@ -12,6 +12,8 @@ The homepage builds `.path-band-card` entries containing native `details` / `sum
 
 Course-linked catalog cards live in `.card-cell` wrappers. The card stays in normal layout and fills the wrapper; only its sibling `.module-links` footer is absolutely positioned. Making the card absolute collapses the wrapper and makes cards overlap section headings.
 
+Every catalog card opens with one `.card-labels` row: level at the left edge, Challenge at the right, in the same place whatever the kicker or title length. It is drawn first with `order: -1` but follows the title in the DOM, so the link's accessible name still starts with the topic and title. Challenge is violet on every card because no level uses that color. Path cards show no level box; their metadata line gives the step count and level range.
+
 Homepage path summaries share measured heading, metadata, and total heights, recalculated after fonts load and on resize. This aligns the collapsed cards and their controls without clipping text. Expanded lists grow independently.
 
 Lattice Builder stays in the Post-Quantum section as a learning game. Its `data-level="beginner"` describes the opening puzzle; the visible “Beginner entry · Advanced exploration” line distinguishes its optional deeper modes. The editorial judgement lives in `tools/lab-levels.json`, so `level-sync` preserves it. `data-format="learning-game"` styles its format badge and play action without changing topic filters or algorithm evidence.

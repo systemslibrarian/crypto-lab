@@ -229,28 +229,59 @@
       line-height: 1.75;
     }
 
-    .card-title-row {
+    /* The card's two labels, on one line at the very top of every card: level at
+       the left edge, Challenge at the right. They used to share lines with the
+       kicker and the title, so a long kicker or title pushed them onto lines of
+       their own: at 1366px, 186 of 277 levels dropped a line and 134 of 211
+       Challenge labels fell below the title. Nothing variable is above or beside
+       them here, so they cannot move.
+       The row comes AFTER the title in the DOM and is only drawn first, because
+       the card is one link and its accessible name is read in DOM order: 277
+       links should not all begin with "Advanced Challenge". */
+    .card-labels {
+      order: -1;
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px 12px;
-      margin: 14px 0 12px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
-    .card-title-row > .project-title { margin: 0; }
+    .card-level,
     .challenge-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       flex: 0 0 auto;
-      padding: 3px 7px;
-      border: 1px solid var(--accent, #35d6bb);
-      color: var(--accent, #35d6bb);
+      height: 24px;
+      padding: 0 7px;
+      border: 1px solid var(--border-strong);
       font-family: var(--mono);
       font-size: 10px;
-      line-height: 1.4;
+      line-height: 1;
       white-space: nowrap;
     }
+    /* Audience level: metadata, not a claim about the cryptography. Beginner and
+       Intermediate have a colour each, and the word carries the meaning, so
+       colour is never the only signal. One border style for all three: solid,
+       dashed and dotted made them look like different KINDS of thing. The
+       tracking is 0.08em because the narrowest card (four columns at 1121px)
+       has 195px for both labels. */
+    .card-level {
+      color: var(--text);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .card-level[data-level="beginner"] { color: var(--teal); border-color: var(--teal); }
+    .card-level[data-level="intermediate"] { color: var(--amber); border-color: var(--amber); }
+    /* Violet on every card, because no level uses it. In the card's own accent,
+       an amber Challenge looked like Intermediate and a teal one like Beginner.
+       margin-left keeps it on the right even on a card with no level. */
+    .challenge-badge {
+      margin-left: auto;
+      color: var(--violet);
+      border-color: var(--violet);
+    }
+    .project-card > .card-kicker { align-self: flex-start; }
 
     /* Games are reached through Menu → Learn through play for now. */
     .project-card[data-format="learning-game"] { display: none !important; }
@@ -305,9 +336,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      /* The level badge belongs on the dates line. It used to wrap onto a row of
-         its own on narrower cards, which is most of what made the footers look
-         ragged even when they were bottom-aligned. */
+      /* Dates on the left, the New badge on the right, on one line. */
       flex-wrap: nowrap;
       min-width: 0;
       justify-content: space-between;
@@ -337,8 +366,7 @@
        -- which is what 178 of 218 footers did at 1280px and above. */
     .card-date-text > span { white-space: nowrap; }
 
-    .card-level, .card-new { flex: 0 0 auto; margin-left: auto; }
-    .card-new + .card-level, .card-level + .card-new { margin-left: 6px; }
+    .card-new { flex: 0 0 auto; margin-left: auto; }
 
     /* The badge is the part that actually answers "what is new?" without anyone
        changing the sort, so it carries the accent rather than the dim colour. */
@@ -349,47 +377,6 @@
       font-size: 8.5px;
       letter-spacing: 0.12em;
     }
-
-    /* Audience level. The badge is quiet on the card -- it is metadata, not a
-       claim about the cryptography -- and the three values are visually distinct
-       without relying on colour alone, since colour is the one channel a
-       colour-blind reader may not have. */
-    .card-level {
-      padding: 2px 6px;
-      border: 1px solid var(--border-strong);
-      color: var(--text-dim);
-      font-size: 8.5px;
-      letter-spacing: 0.12em;
-      white-space: nowrap;
-    }
-
-    /* The kicker and the level share the card's top line. The level is larger
-       here than it was in the footer, and Beginner and Intermediate take the
-       same colours the path cards give them; the word still carries the
-       meaning, so the colour is never the only signal. */
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px 10px;
-    }
-    .card-top .card-kicker { min-width: 0; }
-    .card-top .card-level {
-      margin-left: auto;
-      padding: 3px 8px;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-    .card-top .card-level[data-level="beginner"] { color: var(--teal); border-color: var(--teal); }
-    .card-top .card-level[data-level="intermediate"] { color: var(--amber); border-color: var(--amber); }
-
-    /* ONE style for all three. The border-style variants (solid/dashed/dotted)
-       made the three levels look like different KINDS of thing rather than three
-       points on one scale, and a dotted 1px border is close to invisible. */
 
     .level-bar {
       display: flex;
@@ -1250,22 +1237,6 @@
       color: var(--text);
       flex: 1 1 auto;
     }
-
-    /* Reuses the chip chrome the level buttons already use, so the badge reads
-       as the same vocabulary as the Level control above the catalog. */
-    .path-band-badge {
-      align-self: start;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border: 1px solid var(--border-strong);
-      color: var(--text-dim);
-    }
-
-    .path-band-badge[data-level-badge="beginner"] { color: var(--teal); border-color: var(--teal); }
-    .path-band-badge[data-level-badge="intermediate"] { color: var(--amber, #ffb84d); border-color: var(--amber, #ffb84d); }
 
     .path-band-meta {
       min-height: var(--path-meta-height, 0px);
@@ -23182,29 +23153,11 @@
       };
     });
 
-    /* Only the generator's live-verified owning set receives this badge. */
+    /* Only the generator's live-verified owning set receives a Challenge badge
+       (drawn with the level, under "Card labels" below). */
     var verifiedChallengeCount = cardData.filter(function (d) { return !!d.challenge; }).length;
     var challengeCount = document.getElementById('challenge-count');
     if (challengeCount) challengeCount.textContent = String(verifiedChallengeCount);
-    cardData.forEach(function (d) {
-      if (!d.challenge) return;
-      var title = d.el.querySelector('.project-title');
-      if (!title) return;
-      var row = document.createElement('div');
-      row.className = 'card-title-row';
-      title.parentNode.insertBefore(row, title);
-      row.appendChild(title);
-      var badge = document.createElement('span');
-      badge.className = 'challenge-badge';
-      badge.title = d.challenge.kind + ' Challenge';
-      var icon = document.createElement('span');
-      icon.setAttribute('aria-hidden', 'true');
-      icon.textContent = '🎯';
-      badge.appendChild(icon);
-      badge.appendChild(document.createTextNode('Challenge'));
-      row.appendChild(badge);
-    });
-
     var conceptMap = new Map();
     var conceptKindPriority = { Primitive: 7, Attack: 6, Standard: 5, Reference: 4, Topic: 3, Category: 2, Implementation: 1 };
     cardData.forEach(function (d) {
@@ -23257,6 +23210,36 @@
       'advanced': 'Advanced',
     };
 
+    /* Card labels: level and Challenge, one row on every card (.card-labels has
+       the layout and why). Rendered here so the card source gains no new DOM. */
+    cardData.forEach(function (d) {
+      var title = d.el.querySelector('.project-title');
+      if (!title) return;
+      var labels = document.createElement('div');
+      labels.className = 'card-labels';
+      if (d.level && LEVEL_LABEL[d.level]) {
+        var lvl = document.createElement('span');
+        lvl.className = 'card-level';
+        lvl.setAttribute('data-level', d.level);
+        lvl.textContent = LEVEL_LABEL[d.level];
+        labels.appendChild(lvl);
+      }
+      if (d.challenge) {
+        var badge = document.createElement('span');
+        badge.className = 'challenge-badge';
+        badge.title = d.challenge.kind + ' Challenge';
+        var icon = document.createElement('span');
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = '🎯';
+        badge.appendChild(icon);
+        badge.appendChild(document.createTextNode('Challenge'));
+        /* A space between two inline boxes, so the names do not run together. */
+        if (labels.firstChild) labels.appendChild(document.createTextNode(' '));
+        labels.appendChild(badge);
+      }
+      if (labels.firstChild) title.parentNode.insertBefore(labels, title.nextSibling);
+    });
+
     function monthLabel(ym) {
       var m = /^(\d{4})-(\d{2})$/.exec(ym || '');
       if (!m) return '';
@@ -23287,7 +23270,7 @@
       var row = document.createElement('div');
       row.className = 'card-dates';
       /* The dates go in their own wrapper so they can wrap onto a second line
-         when a card is narrow, while the level badge stays beside them instead
+         when a card is narrow, while the New badge stays beside them instead
          of dropping to a row of its own. Truncating the dates was tried first
          and was worse: it hid the month. */
       var dateText = document.createElement('span');
@@ -23321,29 +23304,6 @@
         dateText.appendChild(u);
       }
       row.appendChild(dateText);
-      /* The level sits in the same footer row as the dates: both are metadata
-         about the lab rather than claims about its cryptography, and one row
-         keeps the card from growing a second strip. */
-      /* The level used to sit in this footer row, in 8.5px type in the bottom
-         corner -- the last thing on the card, when it is the first thing a
-         newcomer needs. It now shares the top line with the kicker, above the
-         title. Only the rendered card moves; the card's source is untouched. */
-      if (d.level && LEVEL_LABEL[d.level]) {
-        var lvl = document.createElement('span');
-        lvl.className = 'card-level';
-        lvl.setAttribute('data-level', d.level);
-        lvl.textContent = LEVEL_LABEL[d.level];
-        var kicker = d.el.querySelector('.card-kicker');
-        if (kicker) {
-          var top = document.createElement('div');
-          top.className = 'card-top';
-          kicker.parentNode.insertBefore(top, kicker);
-          top.appendChild(kicker);
-          top.appendChild(lvl);
-        } else {
-          row.appendChild(lvl);
-        }
-      }
       if (daysAgo(d.addedOn) <= NEW_WINDOW_DAYS) {
         var badge = document.createElement('span');
         badge.className = 'card-new';
@@ -23723,7 +23683,9 @@
          from its own DOM and cannot require a module -- and
          tests/path-level.test.cjs fails if the two ever disagree on any
          journey. Steps with no level stay in the denominator, so a journey
-         nobody has classified cannot be labelled by its one levelled lab. */
+         nobody has classified cannot be labelled by its one levelled lab.
+         The path cards no longer show it (they give the range), but catalog.json
+         and the README table still do, and this copy stays pinned to theirs. */
       var LEVEL_BADGE_THRESHOLD = 0.75;
       function pathLevelBadge(path) {
         var n = path.steps.length;
@@ -23765,19 +23727,8 @@
           focus.textContent = path.focus || path.blurb;
           summary.appendChild(focus);
 
-          /* The Intermediate journey is named for its level, so a badge beside
-             it would read "Intermediate Intermediate". Suppressed where the two
-             are the same word; the badge still exists in catalog.json and the
-             README table, which are read rather than skimmed. */
-          var badgeText = pathLevelBadge(path);
-          if (badgeText && badgeText !== path.label) {
-            var badge = document.createElement('span');
-            badge.className = 'path-band-badge';
-            badge.setAttribute('data-level-badge', badgeText.toLowerCase());
-            badge.textContent = badgeText;
-            summary.appendChild(badge);
-          }
-
+          /* No boxed level here: the meta line below already gives the range, and
+             a box as well said one card two different things. */
           var meta = document.createElement('span');
           meta.className = 'path-band-meta';
           var steps = document.createElement('span');

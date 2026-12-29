@@ -135,6 +135,29 @@ test('the mobile filter is reachable with the keyboard and the badge preserves t
   assert.equal((await hidden.locator('.challenge-badge').innerText()).replace('🎯', '').trim(), 'Challenge');
   await noHorizontalOverflow(page);
 });
+test('the level and Challenge labels hold one place on every card at every column count', { timeout: 30000 }, async () => {
+  /* AES Modes, Hidden Bit and MAC Race have kickers and titles of different
+     lengths. The labels used to wrap with them, so they landed in different
+     places from card to card. 1121px is the narrowest four-column card. */
+  for (const width of [1365, 1121, 1024, 390, 320]) {
+    const page = await pageAt('/fixture-three/#challenge=1', width);
+    const spots = await page.locator('.project-card:visible').evaluateAll((cards) => cards.map((card) => {
+      const box = card.getBoundingClientRect();
+      const level = card.querySelector('.card-level').getBoundingClientRect();
+      const challenge = card.querySelector('.challenge-badge').getBoundingClientRect();
+      return { left: Math.round(level.left - box.left), levelTop: Math.round(level.top - box.top),
+        right: Math.round(box.right - challenge.right), challengeTop: Math.round(challenge.top - box.top),
+        gap: challenge.left - level.right };
+    }));
+    assert.equal(spots.length, 3);
+    for (const spot of spots) {
+      assert.ok(spot.gap >= 4, `${width}px: the two labels must not touch`);
+      assert.equal(spot.left, spot.right, `${width}px: each label sits on its own edge of the card`);
+      assert.equal(spot.levelTop, spot.challengeTop, `${width}px: both labels share one line`);
+      assert.deepEqual([spot.left, spot.levelTop], [spots[0].left, spots[0].levelTop], `${width}px: the labels must not move from card to card`);
+    }
+  }
+});
 test('teaching discovery groups only the supplied owners and every link goes directly to Challenge', { timeout: 30000 }, async () => {
   for (const width of [1365, 390]) {
     const page = await pageAt('/fixture-teach/', width);

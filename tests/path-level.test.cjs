@@ -77,7 +77,7 @@ test('an unknown level stays in the denominator rather than being dropped', () =
 test('next-steps is every-step intermediate, as the journey claims', () => {
   const p = catalog.paths.find((x) => x.id === 'next-steps');
   assert.ok(p, 'the next-steps journey must exist');
-  assert.equal(p.steps.length, 14);
+  assert.equal(p.steps.length, 15, 'the blurb says fifteen steps');
   for (const s of p.steps) assert.equal(levelOf[s.title ?? s], 'intermediate', String(s.title ?? s));
   assert.equal(p.level, 'Intermediate');
 });

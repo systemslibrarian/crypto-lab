@@ -35,7 +35,7 @@ For a first visit, with no cryptography assumed: ciphers you can do on paper, th
 
 ### Intermediate
 
-For the visit after Start Here: the clock arithmetic everything else rests on, the block cipher and the two keystreams beside it, the modes that carry them, the tag that proves a message was not changed, the hash behind both tag and signature, textbook RSA and then RSA as attackers actually meet it, agreeing on a secret in the open and the man in the middle of it, the same agreement on a curve, the two signature schemes in current use, what one reused nonce costs, and the handshake that assembles the whole set. Fourteen steps, every one an Intermediate lab — comfortable with algebra and basic modular arithmetic.
+For the visit after Start Here: the clock arithmetic everything else rests on, the block cipher and the two keystreams beside it, the modes that carry them, the tag that proves a message was not changed, the hash behind both tag and signature, one of those hashes opened up bit by bit, textbook RSA and then RSA as attackers actually meet it, agreeing on a secret in the open and the man in the middle of it, the same agreement on a curve, the two signature schemes in current use, what one reused nonce costs, and the handshake that assembles the whole set. Fifteen steps, every one an Intermediate lab — comfortable with algebra and basic modular arithmetic.
 
 1. [Clock Arithmetic](https://systemslibrarian.github.io/crypto-lab-clock-arithmetic/)
 2. [AES Anatomy](https://systemslibrarian.github.io/crypto-lab-aes-anatomy/)
@@ -43,14 +43,15 @@ For the visit after Start Here: the clock arithmetic everything else rests on, t
 4. [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/)
 5. [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
 6. [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/)
-7. [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/)
-8. [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/)
-9. [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/)
-10. [Curve Lens](https://systemslibrarian.github.io/crypto-lab-curve-lens/)
-11. [ECDSA Forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/)
-12. [Schnorr Forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/)
-13. [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
-14. [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/)
+7. [Inside SHA-3](https://systemslibrarian.github.io/crypto-lab-inside-sha3/)
+8. [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/)
+9. [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/)
+10. [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/)
+11. [Curve Lens](https://systemslibrarian.github.io/crypto-lab-curve-lens/)
+12. [ECDSA Forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/)
+13. [Schnorr Forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/)
+14. [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
+15. [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/)
 
 ### Developer Path
 

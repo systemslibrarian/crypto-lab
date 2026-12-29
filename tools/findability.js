@@ -5,7 +5,7 @@
  *
  * Run: node tools/findability.js check
  * Prevents: the catalog's title, description, structured data or machine-readable copies going stale as labs are added — a page that says 260 labs, a sitemap missing the newest companion, a Markdown twin that no longer says what its page says
- * Reads: index.html (cards through tools/card-reader.js, and its SECTIONS, TITLE_TO_SECTION, SECTION_BLURB and LEARNING_PATHS literals), learn/index.html, each learn/<book>/index.html and teach/index.html (their <main>), and tools/site-header.js's page list
+ * Reads: index.html (cards through tools/card-reader.js, and its SECTIONS, TITLE_TO_SECTION, SECTION_BLURB and LEARNING_PATHS literals), learn/index.html, each learn/<book>/index.html, challenges/index.html and teach/index.html (their <main>), and tools/site-header.js's page list
  *
  *   node tools/findability.js          write every output below
  *   node tools/findability.js check    exit 1 if any output differs from what this would write
@@ -17,7 +17,7 @@
  *                              (WebSite with SearchAction; ItemList of every lab
  *                              as a LearningResource)
  *   index.md                   the catalog as Markdown, every lab by section
- *   learn/index.md, learn/<book>/index.md, teach/index.md
+ *   learn/index.md, learn/<book>/index.md, challenges/index.md, teach/index.md
  *                              each page's <main> converted to Markdown
  *   llms-full.txt              every lab with its level, section, topics,
  *                              implemented algorithms and standards
@@ -184,6 +184,7 @@ function catalogMd(cat) {
   out.push(`- [Start here](${SITE}#path-band-start-here) — Beginner labs in order, with no background needed and no maths beyond arithmetic.`);
   out.push(`- [Browse labs by topic](${SITE}#catalog) — eight sections, from foundations to cryptanalysis.`);
   out.push(`- [Reading companions](${SITE}learn/) — chapter-by-chapter guides that connect five cryptography textbooks to the labs.`);
+  out.push(`- [Challenges](${SITE}challenges/) — write short Python programs that recover, forge or distinguish, with an ordered sequence for newcomers.`);
   out.push(`- [Teach with Crypto Lab](${SITE}teach/) — course modules: learning outcomes, ordered labs, worksheets and instructor notes.`);
   out.push(`- [Games](${SITE}games/) · [Learning map](${SITE}knowledge-map/) · [Evidence explorer](${SITE}evidence/) · [What's new](${SITE}news/)`, '');
   out.push('## Learning paths', '');
@@ -395,6 +396,7 @@ function outputs() {
   files.push(['llms-full.txt', llmsFull(cat)]);
   files.push(['learn/index.md', pageMd('learn/index.html')]);
   for (const book of BOOK_PAGES) files.push([`learn/${book}/index.md`, pageMd(`learn/${book}/index.html`)]);
+  files.push(['challenges/index.md', pageMd('challenges/index.html')]);
   files.push(['teach/index.md', pageMd('teach/index.html')]);
   files.push(['sitemap.xml', sitemap()]);
   files.push(['robots.txt', ROBOTS]);

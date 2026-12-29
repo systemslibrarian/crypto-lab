@@ -4,7 +4,7 @@
  *
  * Run: node tools/site-header.js check
  * Prevents: a hub page carrying a different header from the rest — the catalog, a reading companion and a teaching page each looking like a different site, which a visitor reads as having left Crypto Lab
- * Reads: this file's PAGES list, every index.html tools/teach-build.js writes under teach/, the six learn/<book>/index.html pages their build.mjs writes, and each listed page's head and marker blocks
+ * Reads: this file's PAGES list, every index.html tools/teach-build.js writes under teach/ and challenges/, the six learn/<book>/index.html pages their build.mjs writes, and each listed page's head and marker blocks
  *
  *   node tools/site-header.js          rewrite the marked header block in every hand-written page
  *   node tools/site-header.js check    exit 1 if any hub page's header differs from what this file renders
@@ -82,6 +82,7 @@ const GENERATED_BOOKS = BOOKS.map((b) => b.slug).concat(['applied-cryptography']
 const PRIMARY = [
   { key: 'labs', label: 'Labs', href: '#catalog' },
   { key: 'learn', label: 'Learn', href: 'learn/' },
+  { key: 'challenges', label: 'Challenges', href: 'challenges/' },
   { key: 'teach', label: 'Teach', href: 'teach/' },
   { key: 'games', label: 'Games', href: 'games/' },
   { key: 'news', label: "What's new", href: 'news/' },
@@ -95,6 +96,7 @@ const SITEMAP = [
      page. On the catalog it jumps to the companions section; elsewhere it goes
      to learn/, which lists every companion. */
   { label: 'Reading companions', href: 'learn/', hubHref: '#reading-companions' },
+  { label: 'Challenges · Write Python', href: 'challenges/' },
   { label: 'Teach with Crypto Lab', href: 'teach/' },
   { label: 'Games · Learn through play', href: 'games/' },
   { label: 'Learning map', href: 'knowledge-map/' },
@@ -118,7 +120,7 @@ function dirOf(file) {
 function sectionOf(file) {
   const top = file.split('/')[0];
   if (file === 'index.html') return 'home';
-  return { learn: 'learn', teach: 'teach', games: 'games', news: 'news', 'knowledge-map': 'map', evidence: 'evidence', about: 'about' }[top] || '';
+  return { learn: 'learn', challenges: 'challenges', teach: 'teach', games: 'games', news: 'news', 'knowledge-map': 'map', evidence: 'evidence', about: 'about' }[top] || '';
 }
 function hrefFrom(root, target) {
   if (/^https?:/.test(target)) return target;
@@ -222,14 +224,17 @@ function headExtrasFor(file, name) {
 function optionsFor(file) {
   const listed = PAGES.find((p) => p.file === file);
   if (listed) return listed;
-  if (file === 'teach/index.html') return { file, md: 'index.md' };
+  if (file === 'teach/index.html' || file === 'challenges/index.html') return { file, md: 'index.md' };
   const m = /^learn\/([^/]+)\/index\.html$/.exec(file);
   if (m && GENERATED_BOOKS.includes(m[1])) return { file, md: 'index.md' };
   return { file };
 }
 
+const hasMarkdown = (file) => Boolean(optionsFor(file).md);
+
 function generatedPages() {
   const out = GENERATED_BOOKS.map((s) => `learn/${s}/index.html`);
+  out.push('challenges/index.html');
   const walk = (dir) => {
     for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
       const rel = dir + '/' + e.name;
@@ -311,7 +316,7 @@ function check() {
   console.log('Every hub page carries the one site header.');
 }
 
-module.exports = { headExtrasFor, blockFor, sitemapBlockFor, assetsFor, renderHeader, renderPanel, renderSitemap, rootFor, allPages, PAGES, BOOKS, BEGIN, END };
+module.exports = { hasMarkdown, headExtrasFor, blockFor, sitemapBlockFor, assetsFor, renderHeader, renderPanel, renderSitemap, rootFor, allPages, PAGES, BOOKS, BEGIN, END };
 
 if (require.main === module) {
   const cmd = process.argv[2];

@@ -96,8 +96,9 @@
   gap: 4px;
   margin: 0;
   padding: 0;
-  flex: 1 1 auto;
-  min-width: 0;
+  /* The links keep their width and the search field gives way, so a longer
+     list can never run underneath it. */
+  flex: 0 0 auto;
 }
 .clh-nav a {
   display: inline-block;

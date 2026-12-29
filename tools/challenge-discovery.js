@@ -1,5 +1,5 @@
 /*
- * challenge-discovery.js — the verified own-Challenge set used by catalog and /teach/.
+ * challenge-discovery.js — the verified own-Challenge set used by the catalog, /challenges/ and /teach/.
  * Not runnable. Imported by teach-build.js and its focused tests.
  * Reads: the current full snapshot through challenge-check.js; docs/challenge-verification.json when an owner is claimed complete; the checker source fingerprint
  *
@@ -85,14 +85,49 @@ function catalogScript(owners) {
   return JSON.stringify(catalogData(owners)).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 }
 
+const EMPTY = '<p class="t-pending">The Challenge rollout is in progress. Verified Challenges will appear here as they are added.</p>';
+const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
+const kindId = (kind) => `challenge-kind-${kind.toLowerCase()}`;
+
+/* The kinds that have a verified owner, each with its members from the easiest
+   level up. Sorting is stable, so map order holds within a level. */
+function byKind(owners) {
+  for (const lab of owners) insist(LEVELS.includes(lab.level), `${lab.id}: unknown level ${lab.level}.`);
+  return checker.KINDS.map((kind) => ({
+    kind,
+    members: owners.filter((lab) => lab.kind === kind).sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)),
+  })).filter((group) => group.members.length);
+}
+
+/* The full list, on /challenges/. */
 function groupedMarkup(owners) {
-  if (!owners.length) return '<p class="t-pending">The Challenge rollout is in progress. Verified Challenges will appear here as they are added.</p>';
-  return checker.KINDS.flatMap((kind) => {
-    const members = owners.filter((lab) => lab.kind === kind);
-    if (!members.length) return [];
-    const id = `challenge-kind-${kind.toLowerCase()}`;
-    return [`<section class="t-challenge-group" aria-labelledby="${id}"><h3 id="${id}">${kind}</h3><p>${DESCRIPTION[kind]}</p><ul class="t-challenge-links">${members.map((lab) => `<li><a href="${esc(lab.url)}#challenge">${esc(lab.title)}</a> <span class="t-tag">${esc(lab.level)}</span></li>`).join('\n')}</ul></section>`];
+  if (!owners.length) return EMPTY;
+  return byKind(owners).map(({ kind, members }) => {
+    const id = kindId(kind);
+    return `<section class="t-challenge-group" aria-labelledby="${id}"><h3 id="${id}">${kind}</h3><p>${DESCRIPTION[kind]}</p><ul class="t-challenge-links">${members.map((lab) => `<li data-level="${esc(lab.level)}"><a href="${esc(lab.url)}#challenge">${esc(lab.title)}</a> <span class="t-tag">${esc(lab.level)}</span></li>`).join('\n')}</ul></section>`;
   }).join('\n');
+}
+
+/* The short form, on /teach/: one line per kind, linking to its list. The ids
+   are the ones the full list had when it was on that page, so old links land. */
+function kindSummary(owners) {
+  if (!owners.length) return EMPTY;
+  return `<ul class="t-challenge-kinds">${byKind(owners).map(({ kind, members }) => `<li id="${kindId(kind)}"><a href="../challenges/#${kindId(kind)}">${kind}</a> (${members.length}): ${DESCRIPTION[kind]}</li>`).join('\n')}</ul>`;
+}
+
+/* The ordered Start here sequence. An id outside the manifest is a mistake in
+   the source; a real lab that is not verified right now is only left out. */
+function startMarkup(owners, steps, knownIds) {
+  const seen = new Set();
+  for (const step of steps) {
+    insist(knownIds.has(step.id), `teach/_src/challenge-start.json: ${step.id} is not in the Challenge manifest.`);
+    insist(!seen.has(step.id), `teach/_src/challenge-start.json: ${step.id} is listed twice.`);
+    insist(step.task && step.practice, `teach/_src/challenge-start.json: ${step.id} needs a task and a practice line.`);
+    seen.add(step.id);
+  }
+  const live = steps.map((step) => ({ step, lab: owners.find((owner) => owner.id === step.id) })).filter(({ lab }) => lab);
+  if (!live.length) return EMPTY;
+  return `<ol class="ch-start">${live.map(({ step, lab }) => `<li><h3><a href="${esc(lab.url)}#challenge">${esc(lab.title)}</a> <span class="t-tag">${esc(lab.level)}</span></h3><p>${esc(step.task)}</p><p class="t-meta"><strong>${esc(lab.kind)}.</strong> You practice ${esc(step.practice)}.</p></li>`).join('\n')}</ol>`;
 }
 
 function exerciseLabLink(owners, id, existingUrl) {
@@ -100,4 +135,4 @@ function exerciseLabLink(owners, id, existingUrl) {
   return `<a href="${esc(owner ? `${owner.url}#challenge` : existingUrl)}">the lab</a>`;
 }
 
-module.exports = { REPORT, isDirectChallengeUrl, selectVerifiedOwn, readDiscovery, catalogData, catalogScript, groupedMarkup, exerciseLabLink };
+module.exports = { REPORT, isDirectChallengeUrl, selectVerifiedOwn, readDiscovery, catalogData, catalogScript, byKind, groupedMarkup, kindSummary, startMarkup, exerciseLabLink };

@@ -5,12 +5,14 @@
  *
  * Run: node tools/teach-build.js check
  * Prevents: a generated teach page drifting from its source, and a hardcoded catalog count going stale
- * Reads: teach/_src — module JSON, worksheet Markdown, landing.html, site.json, evidence.json — plus index.html's cards, CITATION.cff, teach/LICENSE, the Challenge manifest/current coverage snapshot through challenge-discovery.js, and docs/challenge-verification.json for completed own Challenges
+ * Reads: teach/_src — module JSON, worksheet Markdown, landing.html, challenges.html, challenge-start.json, site.json, evidence.json — plus index.html's cards, CITATION.cff, teach/LICENSE, the Challenge manifest/current coverage snapshot through challenge-discovery.js, and docs/challenge-verification.json for completed own Challenges
  *
  * Sources (hand-edited):
  *   teach/_src/modules/<id>.json            one file per course module
  *   teach/_src/worksheets/<id>/<name>.md    worksheet sources: front matter + a small Markdown subset
  *   teach/_src/landing.html                 the /teach/ prose, with <!-- teach:slot --> markers
+ *   teach/_src/challenges.html              the /challenges/ prose, with <!-- challenges:slot --> markers
+ *   teach/_src/challenge-start.json         the ordered Start here sequence on /challenges/
  *   teach/_src/site.json                    strings every page shares (the syllabus line, the hub URL)
  *   teach/_src/evidence.json                dated observations the privacy section is built from
  *   CITATION.cff                            author, version and date for every citation
@@ -19,7 +21,7 @@
  *
  * Generated (never hand-edit; rerun this instead):
  *   teach/index.html, teach/<id>/index.html, teach/<id>/<name>/index.html,
- *   teach/<id>/anchors.json, the COURSE_MODULES / VERIFIED_CHALLENGES block and the hero band's module
+ *   teach/<id>/anchors.json, challenges/index.html, the COURSE_MODULES / VERIFIED_CHALLENGES block and the hero band's module
  *   links in index.html, and the three
  *   issue forms in .github/ISSUE_TEMPLATE/ (so their module dropdowns match the modules).
  *
@@ -49,6 +51,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const TEACH = path.join(ROOT, 'teach');
 const SRC = path.join(TEACH, '_src');
+const CHALLENGES = path.join(ROOT, 'challenges');
 const INDEX = path.join(ROOT, 'index.html');
 const CFF = path.join(ROOT, 'CITATION.cff');
 const TEACH_LICENSE = path.join(ROOT, 'teach', 'LICENSE');
@@ -552,8 +555,8 @@ function licenceFoot(cff, site) {
 
 const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23162b2a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' text-anchor='middle' fill='%234dcfb0'%3ECL%3C/text%3E%3C/svg%3E";
 
-function page({ depth, title, description, canonical, date, author, crumbs, main, jsonld, licence }) {
-  const up = depth ? '../'.repeat(depth) : './';
+function page({ depth, title, description, canonical, date, author, crumbs, main, jsonld, licence, teachBase, head = [], scripts = [] }) {
+  const up = teachBase || (depth ? '../'.repeat(depth) : './');
   const hub = '../'.repeat(depth + 1);
   const slash = date.replace(/-/g, '/');
   const meta = [
@@ -581,14 +584,14 @@ function page({ depth, title, description, canonical, date, author, crumbs, main
      the shared header, so the crumb bar no longer repeats it. */
   const file = new URL(canonical).pathname.replace(/^\//, '') + 'index.html';
   const assets = siteHeader.assetsFor(file);
-  if (file === 'teach/index.html') meta.push('<link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown (for LLMs)">');
+  if (siteHeader.hasMarkdown(file)) meta.push('<link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown (for LLMs)">');
   const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: crumbs.map((c, k) => ({ '@type': 'ListItem', position: k + 1, name: c.label, item: c.href ? new URL(c.href, canonical).href : canonical })),
   };
   meta.push(`<script type="application/ld+json">${JSON.stringify(breadcrumb).replace(/</g, '\\u003c')}</script>`);
-  meta.push(assets.css, assets.js);
+  meta.push(assets.css, assets.js, ...head);
   const trail = crumbs.map((c, k) => (k === crumbs.length - 1
     ? `<li><span aria-current="page">${esc(c.label)}</span></li>`
     : `<li><a href="${c.href}">${esc(c.label)}</a></li>`)).join('');
@@ -615,7 +618,7 @@ ${main}
   <blockquote class="t-quote"><p>So whether you eat or drink or whatever you do, do it all for the glory of God.</p><cite>1 Corinthians 10:31</cite></blockquote>
 </footer>
 <script src="${up}teach.js"></script>
-</body>
+${scripts.map((s) => `${s}\n`).join('')}</body>
 </html>
 `;
 }
@@ -1154,7 +1157,7 @@ function landingPage(modules, worksheets, cards, cff, site, evidence, discovery)
 <p class="t-meta"><strong>Audience:</strong> ${esc(m.audience)}<br><strong>Exhibits:</strong> ${names}<br><strong>Class time:</strong> about ${core} minutes for the core sequence<br><strong>Worksheets:</strong> ${written.length ? written.join(' · ') : 'in preparation'}</p>
 </li>`;
     }).join('\n'),
-    challenges: () => challengeDiscovery.groupedMarkup(discovery.owners),
+    challenges: () => challengeDiscovery.kindSummary(discovery.owners),
     'hidden-bit-lab-link': () => challengeDiscovery.exerciseLabLink(discovery.owners, 'hidden-bit', 'https://systemslibrarian.github.io/crypto-lab-hidden-bit/#student-adversary'),
     'mac-race-lab-link': () => challengeDiscovery.exerciseLabLink(discovery.owners, 'mac-race', 'https://systemslibrarian.github.io/crypto-lab-mac-race/#attack-challenge'),
     syllabus: () => syllabusBlock(site, 'syllabus-line', `${site.hub_url}teach/`),
@@ -1232,6 +1235,47 @@ function landingPage(modules, worksheets, cards, cff, site, evidence, discovery)
     crumbs: [{ label: 'Crypto Lab', href: '../' }, { label: 'Teach' }],
     main: src.trimEnd(),
     licence: licenceFoot(cff, site),
+  });
+}
+
+/* /challenges/: the learner's page. It lives outside teach/ because it is not
+   for instructors, and is built here because the verified set, the page shell
+   and the /teach/ summary that links to it are all here. */
+function challengesPage(cff, site, discovery) {
+  const { owners, manifest } = discovery;
+  const start = readJson(path.join(SRC, 'challenge-start.json')) || { steps: [] };
+  const groups = challengeDiscovery.byKind(owners);
+  const levels = ['Beginner', 'Intermediate', 'Advanced'].filter((level) => owners.some((lab) => lab.level === level));
+  const slots = {
+    total: () => (owners.length ? `There are ${owners.length} to choose from.` : ''),
+    toc: () => groups.map(({ kind }) => `    <li><a href="#challenge-kind-${kind.toLowerCase()}">${kind}</a></li>`).join('\n'),
+    start: () => challengeDiscovery.startMarkup(owners, start.steps, new Set(manifest.labs.map((lab) => lab.id))),
+    /* Hidden until challenges.js runs: without script the whole list shows. */
+    filter: () => `<div class="ch-filter" role="group" aria-label="Filter Challenges by level" data-level-filter hidden>
+<button type="button" data-level="" aria-pressed="true">All levels (${owners.length})</button>
+${levels.map((level) => `<button type="button" data-level="${level}" aria-pressed="false">${level} (${owners.filter((lab) => lab.level === level).length})</button>`).join('\n')}
+</div>
+<p class="visually-hidden" role="status" data-level-status></p>`,
+    list: () => challengeDiscovery.groupedMarkup(owners),
+  };
+  const used = new Set();
+  let main;
+  try {
+    main = read(path.join(SRC, 'challenges.html')).replace(/<!-- challenges:([a-z-]+) -->/g, (all, name) => {
+      if (!slots[name]) { fail(`teach/_src/challenges.html: unknown slot ${name}`); return all; }
+      used.add(name);
+      return slots[name]();
+    });
+  } catch (error) { fail(error.message); return ''; }
+  for (const k of Object.keys(slots)) if (!used.has(k)) fail(`teach/_src/challenges.html: slot <!-- challenges:${k} --> is missing`);
+  return page({
+    depth: 0, teachBase: '../teach/', title: 'Challenges',
+    description: 'Write short Python programs in your browser that recover secrets, forge messages and tell ciphers from random bytes. Start with a short ordered sequence, or pick by task and level.',
+    canonical: `${site.hub_url}challenges/`, date: cff.date, author: authorName(cff),
+    crumbs: [{ label: 'Crypto Lab', href: '../' }, { label: 'Challenges' }],
+    main: main.trimEnd(),
+    head: ['<link rel="stylesheet" href="challenges.css">'],
+    scripts: ['<script src="challenges.js"></script>'],
   });
 }
 
@@ -1478,6 +1522,7 @@ function build() {
   const files = new Map();
   if (errors.length) return { files, modules };
   files.set(path.join(TEACH, 'index.html'), landingPage(modules, worksheets, cards, cff, site, evidence, discovery));
+  files.set(path.join(CHALLENGES, 'index.html'), challengesPage(cff, site, discovery));
   for (const m of modules) {
     files.set(path.join(TEACH, m.id, 'index.html'), modulePage(m, cff, site, worksheets));
     files.set(path.join(TEACH, m.id, 'print', 'index.html'), modulePrintPage(m, cff, site, worksheets));

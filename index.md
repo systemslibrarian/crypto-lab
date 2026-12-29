@@ -9,6 +9,7 @@ This is the Markdown form of https://crypto-lab.systemslibrarian.dev/, generated
 - [Start here](https://crypto-lab.systemslibrarian.dev/#path-band-start-here) — Beginner labs in order, with no background needed and no maths beyond arithmetic.
 - [Browse labs by topic](https://crypto-lab.systemslibrarian.dev/#catalog) — eight sections, from foundations to cryptanalysis.
 - [Reading companions](https://crypto-lab.systemslibrarian.dev/learn/) — chapter-by-chapter guides that connect five cryptography textbooks to the labs.
+- [Challenges](https://crypto-lab.systemslibrarian.dev/challenges/) — write short Python programs that recover, forge or distinguish, with an ordered sequence for newcomers.
 - [Teach with Crypto Lab](https://crypto-lab.systemslibrarian.dev/teach/) — course modules: learning outcomes, ordered labs, worksheets and instructor notes.
 - [Games](https://crypto-lab.systemslibrarian.dev/games/) · [Learning map](https://crypto-lab.systemslibrarian.dev/knowledge-map/) · [Evidence explorer](https://crypto-lab.systemslibrarian.dev/evidence/) · [What's new](https://crypto-lab.systemslibrarian.dev/news/)
 

@@ -140,6 +140,22 @@ test('catalog and teaching use the same verified set, ordered by map then groupe
   const markup = d.groupedMarkup(owners); assert.ok(markup.indexOf('challenge-kind-distinguish') < markup.indexOf('challenge-kind-forge'));
   assert.equal((markup.match(/href="[^"]+#challenge"/g) || []).length, 3); assert.doesNotMatch(markup, /challenge-kind-recover/);
 });
+test('each kind runs from the easiest level up, and the teaching summary counts the same groups', () => {
+  const lab = (id, kind, level) => ({ id, title: id, url: `https://example.test/${id}/`, kind, level });
+  const owners = [lab('a', 'Forge', 'Advanced'), lab('b', 'Forge', 'Beginner'), lab('c', 'Forge', 'Intermediate'), lab('d', 'Forge', 'Beginner')];
+  assert.deepEqual(d.byKind(owners).map((group) => group.members.map((x) => x.id)), [['b', 'd', 'c', 'a']]);
+  assert.match(d.kindSummary(owners), /id="challenge-kind-forge"><a href="..\/challenges\/#challenge-kind-forge">Forge<\/a> \(4\)/);
+  assert.throws(() => d.byKind([lab('e', 'Forge', 'Expert')]), /unknown level/);
+});
+test('Start here keeps its order, leaves out an unverified lab and refuses an unknown one', () => {
+  const owners = [{ id: 'a', title: 'A', url: 'https://example.test/a/', kind: 'Recover', level: 'Beginner' }, { id: 'b', title: 'B', url: 'https://example.test/b/', kind: 'Forge', level: 'Beginner' }];
+  const step = (id) => ({ id, task: 'Task.', practice: 'a loop' });
+  const known = new Set(['a', 'b', 'c']);
+  const markup = d.startMarkup(owners, [step('b'), step('c'), step('a')], known);
+  assert.deepEqual([...markup.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['https://example.test/b/#challenge', 'https://example.test/a/#challenge']);
+  assert.throws(() => d.startMarkup(owners, [step('nope')], known), /not in the Challenge manifest/);
+  assert.throws(() => d.startMarkup(owners, [step('a'), step('a')], known), /listed twice/);
+});
 test('HTML and script data escape text; paper/source strings cannot become markup', () => {
   const owners = [{ id: 'test', title: '<script>bad</script>', url: 'https://example.test/<x>/', kind: 'Build', level: 'Beginner' }];
   assert.doesNotMatch(d.catalogScript(owners), /</); const markup = d.groupedMarkup(owners);

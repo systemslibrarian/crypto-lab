@@ -1,0 +1,14 @@
+{
+  "about": "The Start here sequence on /challenges/, in order. id is the lab's id in tools/challenge-manifest.json; titles, links, kinds and levels come from the manifest. An unknown id fails tools/teach-build.js. A listed lab whose Challenge is not currently verified is left off the page until it is again.",
+  "steps": [
+    { "id": "good-randomness", "task": "A generator started from a four-digit PIN. Find the PIN.", "practice": "a loop, and comparing bytes" },
+    { "id": "dead-sea-cipher", "task": "Find the two-number key of an affine cipher from its ciphertext alone.", "practice": "scoring which decryption looks most like English" },
+    { "id": "vigenere-break", "task": "Find the key of a Vigenère cipher from 300 letters of ciphertext.", "practice": "counting letters to find a pattern" },
+    { "id": "stego-suite", "task": "Tell an untouched picture from one whose last bits were all replaced.", "practice": "a yes-or-no guessing game, and measuring how often you are right" },
+    { "id": "aes-modes", "task": "Tell real AES-ECB output from random bytes.", "practice": "choosing what to ask the oracle" },
+    { "id": "nonce-collision", "task": "Tell real AES-CTR output from random bytes when the counter restarts for every message.", "practice": "comparing the answers to several queries" },
+    { "id": "jwt-forge", "task": "Turn a normal user’s token into an admin token that a weak checker accepts.", "practice": "forging: making a message instead of reading one" },
+    { "id": "padding-oracle", "task": "Recover a secret message from yes-or-no answers about its padding.", "practice": "working byte by byte within a query limit" },
+    { "id": "ecdsa-forge", "task": "Find a signer’s private key when it uses the same nonce twice.", "practice": "modular arithmetic in Python" }
+  ]
+}

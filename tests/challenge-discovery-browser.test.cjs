@@ -27,9 +27,9 @@ function catalogFixture(owners) {
   assert.equal([...html.matchAll(marker)].length, 1, 'Run the real teach generator before browser tests.');
   return html.replace(marker, () => `    var VERIFIED_CHALLENGES = ${discovery.catalogScript(owners)};`);
 }
-function teachingFixture() {
-  const html = fs.readFileSync(path.join(ROOT, 'teach/index.html'), 'utf8');
-  const start = html.indexOf('<section aria-labelledby="challenges">');
+function sectionFixture(file, id, content) {
+  const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const start = html.indexOf(`<section aria-labelledby="${id}">`);
   assert.ok(start >= 0);
   const tags = /<\/?section\b[^>]*>/g; tags.lastIndex = start;
   let depth = 0, end = -1;
@@ -38,12 +38,12 @@ function teachingFixture() {
     if (depth === 0) { end = tags.lastIndex; break; }
   }
   assert.ok(end > start);
-  const section = '<section aria-labelledby="challenges"><h2 id="challenges">Challenges</h2>' + discovery.groupedMarkup(OWNERS) + '</section>';
+  const section = `<section aria-labelledby="${id}"><h2 id="${id}">Challenges</h2>${content}</section>`;
   return html.slice(0, start) + section + html.slice(end);
 }
 
 before(async () => {
-  const empty = catalogFixture([]), populated = catalogFixture(OWNERS), teaching = teachingFixture();
+  const empty = catalogFixture([]), populated = catalogFixture(OWNERS), teaching = sectionFixture('teach/index.html', 'challenges', discovery.kindSummary(OWNERS));
   server = http.createServer((request, response) => {
     const pathname = new URL(request.url, 'http://127.0.0.1').pathname;
     let body, relative;
@@ -177,16 +177,58 @@ test('path cards line up after a search that hid them is cleared, and no card dr
   for (const row of rows) assert.ok(Math.max(...row) - Math.min(...row) <= 1.5, 'the steps lines in a row must share a height');
   assert.deepEqual(await page.locator('.project-card .arrow').evaluateAll((arrows) => [...new Set(arrows.map((arrow) => getComputedStyle(arrow).borderTopWidth))]), ['0px']);
 });
-test('teaching discovery groups only the supplied owners and every link goes directly to Challenge', { timeout: 30000 }, async () => {
+test('teaching names each kind of the supplied owners and links to its list on the Challenges page', { timeout: 30000 }, async () => {
   for (const width of [1365, 390]) {
     const page = await pageAt('/fixture-teach/', width);
-    const section = page.locator('section[aria-labelledby="challenges"]');
-    assert.deepEqual(await section.locator('h3').allTextContents(), ['Distinguish', 'Forge']);
-    assert.deepEqual(await section.locator('a').evaluateAll((links) => links.map((link) => link.href)), [
-      'https://systemslibrarian.github.io/crypto-lab-aes-modes/#challenge',
-      'https://systemslibrarian.github.io/crypto-lab-hidden-bit/#challenge',
-      'https://systemslibrarian.github.io/crypto-lab-mac-race/#challenge',
+    const items = page.locator('section[aria-labelledby="challenges"] li');
+    assert.deepEqual(await items.evaluateAll((all) => all.map((item) => [item.id, item.querySelector('a').getAttribute('href')])), [
+      ['challenge-kind-distinguish', '../challenges/#challenge-kind-distinguish'],
+      ['challenge-kind-forge', '../challenges/#challenge-kind-forge'],
     ]);
+    assert.match(await items.first().innerText(), /^Distinguish \(2\)/);
     await noHorizontalOverflow(page);
   }
+});
+
+/* The real generated page, against the real verified set. */
+const verified = discovery.readDiscovery(ROOT).owners;
+test('the Challenges page lists every verified owner once, and every link opens its Challenge', { timeout: 30000 }, async () => {
+  for (const width of [1365, 390, 320]) {
+    const page = await pageAt('/challenges/index.html', width);
+    const links = await page.locator('.t-challenge-links a').evaluateAll((all) => all.map((link) => link.href));
+    assert.deepEqual([...links].sort(), verified.map((lab) => `${lab.url}#challenge`).sort());
+    const start = await page.locator('.ch-start a').evaluateAll((all) => all.map((link) => link.href));
+    assert.ok(start.length > 0 && start.every((href) => links.includes(href)), 'Start here may only use listed Challenges');
+    assert.equal(await page.locator('.clh-nav a[aria-current="page"]').textContent(), 'Challenges');
+    await noHorizontalOverflow(page);
+  }
+});
+test('the level filter shows only that level, and a link to a hidden kind brings it back', { timeout: 30000 }, async () => {
+  const page = await pageAt('/challenges/index.html');
+  const shown = () => page.locator('.t-challenge-links li:visible .t-tag').allTextContents();
+  await page.getByRole('button', { name: /^Beginner/ }).press('Enter');
+  const beginners = verified.filter((lab) => lab.level === 'Beginner');
+  assert.deepEqual(await shown(), beginners.map(() => 'Beginner'));
+  assert.match(await page.locator('[data-level-status]').textContent(), new RegExp(`Showing ${beginners.length} Beginner`));
+  const empty = await page.locator('.t-challenge-group').evaluateAll((all) => all.filter((group) => group.hidden).map((group) => group.getAttribute('aria-labelledby')));
+  assert.ok(empty.length > 0, 'this check needs a kind with no Beginner Challenge');
+  await page.locator(`.t-toc a[href="#${empty[0]}"]`).click();
+  await page.locator(`#${empty[0]}`).waitFor({ state: 'visible' });
+  assert.equal((await shown()).length, verified.length);
+});
+test('the header links never run under the search field at any width that shows them', { timeout: 30000 }, async () => {
+  for (const width of [1280, 1100, 1024, 981, 901]) {
+    const page = await pageAt('/challenges/index.html', width);
+    const box = await page.evaluate(() => ({ nav: document.querySelector('.clh-nav a:last-child').getBoundingClientRect().right, search: document.querySelector('.clh-search').getBoundingClientRect() }));
+    assert.ok(box.nav <= box.search.left, `${width}px: the last link ends at ${box.nav}, the search field starts at ${box.search.left}`);
+    assert.ok(box.search.width >= 100, `${width}px: the search field is still usable`);
+    await noHorizontalOverflow(page);
+  }
+});
+test('without script the whole list shows and the filter that needs script does not', { timeout: 30000 }, async () => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage(); pages.push(page);
+  await page.goto(origin + '/challenges/index.html');
+  assert.equal(await page.locator('.ch-filter').isVisible(), false);
+  assert.equal(await page.locator('.t-challenge-links li:visible').count(), verified.length);
 });

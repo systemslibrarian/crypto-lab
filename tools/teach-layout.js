@@ -3,7 +3,7 @@
 //
 // Run: node tools/teach-layout.js
 // Prevents: a teach page scrolling sideways, overflowing its container, or crushing prose into a column
-// Reads: the generated pages under teach/ (index, module, exhibit) as local file:// URLs in Chromium — never teach/_src
+// Reads: the generated pages under teach/ (index, module, exhibit) and challenges/index.html as local file:// URLs in Chromium — never teach/_src
 //   node tools/teach-layout.js          check every page at 1280x720 and 390x720
 //   node tools/teach-layout.js --json   the same, as JSON
 //
@@ -34,7 +34,7 @@ const MIN_CHARS = 35;          // below this a line is a column, not a sentence
 const MEASURE_RATIO = 0.5;     // and only when the page itself is offering much more room
 
 function pages() {
-  const out = [path.join(TEACH, 'index.html')];
+  const out = [path.join(TEACH, 'index.html'), path.join(ROOT, 'challenges', 'index.html')];
   for (const mod of fs.readdirSync(TEACH, { withFileTypes: true })) {
     if (!mod.isDirectory() || mod.name.startsWith('_')) continue;
     const modIndex = path.join(TEACH, mod.name, 'index.html');

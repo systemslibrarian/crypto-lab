@@ -51,12 +51,13 @@ test('unreadable review corrections remain unapplied instead of authorizing an e
 
 test('TC26 excludes the coverage adjective while preserving its compiled-source limits', () => {
   const review = reviews['crypto-lab-tc26-pair'];
-  assert.deepEqual(review.removeReferences, ['OPAQUE']);
+  assert.deepEqual(review.removeReferences, ['OPAQUE', 'Shamir secret sharing']);
   assert.match(review.note, /original compiler remains unknown/i);
   const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
   const card = html.match(/<a class="project-card"[^>]*href="https:\/\/systemslibrarian\.github\.io\/crypto-lab-tc26-pair\/"[\s\S]*?<\/a>/)[0];
   const references = card.match(/data-references="([^"]*)"/)[1].split(' | ');
   assert.ok(!references.includes('OPAQUE'));
+  assert.ok(!references.includes('Shamir secret sharing')); // Adi Shamir, the Fiat-Shamir author
   assert.ok(references.includes('Merkle tree'));
   assert.match(card, /data-unscanned="WebAssembly:2"/);
 });

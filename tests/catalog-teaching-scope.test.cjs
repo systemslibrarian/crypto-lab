@@ -627,8 +627,8 @@ function checkClockArithmeticScope(source, manifest = exhibitManifest, reviewed 
   assert.ok(chipsFor(source, slug).includes('Montgomery REDC'));
 
   const sourceReview = reviewed[slug];
-  assert.equal(sourceReview.reviewedCommit || sourceReview.commit, 'b97b515033e235b05f55cc461bb454cf88c003b5');
-  assert.equal(sourceReview.reviewed, '2026-10-27');
+  assert.equal(sourceReview.reviewedCommit || sourceReview.commit, '0b8dfc6eed988b5b923a48f0673fc47c2fa2faa5');
+  assert.equal(sourceReview.reviewed, '2026-12-29');
   assert.deepEqual(sourceReview.add, [
     'Diffie-Hellman@src/nt/toyDh.ts:26',
     'Montgomery multiplication@src/nt/montgomery.ts:96',
@@ -639,6 +639,8 @@ function checkClockArithmeticScope(source, manifest = exhibitManifest, reviewed 
     'Factoring',
     'Fault injection',
     'Man-in-the-middle',
+    'Key recovery',
+    'Side-channel (unspecified)',
   ]);
   assert.equal(sourceReview.implementation,
     'hand-rolled exact BigInt arithmetic, including power-of-two Montgomery REDC');
@@ -652,8 +654,8 @@ function checkClockArithmeticScope(source, manifest = exhibitManifest, reviewed 
     /software CRT faults and adjacent algorithms occur only in historical handoff prose or related links/);
 
   const review = manifest.labs[slug];
-  assert.equal(review.reviewedCommit || review.commit, 'b97b515033e235b05f55cc461bb454cf88c003b5');
-  assert.equal(review.reviewed, '2026-10-25');
+  assert.equal(review.reviewedCommit || review.commit, '0b8dfc6eed988b5b923a48f0673fc47c2fa2faa5');
+  assert.equal(review.reviewed, '2026-12-29');
   assert.equal(review.reviewScope, 'complete');
   assert.equal(review.exhibits.length, 7);
 
@@ -663,7 +665,7 @@ function checkClockArithmeticScope(source, manifest = exhibitManifest, reviewed 
       'src/main.ts:29',
       'src/ui/act1.ts:10',
       'src/ui/act1.ts:25',
-      'src/main.ts:323',
+      'src/main.ts:331',
       'src/worker.ts:12',
     ],
     'inverse-euclid': [
@@ -673,7 +675,7 @@ function checkClockArithmeticScope(source, manifest = exhibitManifest, reviewed 
       'src/ui/act2.ts:9',
       'src/ui/act2.ts:19',
       'src/ui/act2.ts:32',
-      'src/main.ts:323',
+      'src/main.ts:331',
     ],
     'euler-units': [
       'src/main.ts:51',
@@ -681,7 +683,7 @@ function checkClockArithmeticScope(source, manifest = exhibitManifest, reviewed 
       'src/ui/act3.ts:9',
       'src/ui/act3.ts:15',
       'src/ui/act3.ts:17',
-      'src/main.ts:323',
+      'src/main.ts:331',
     ],
     'power-cycles': [
       'src/main.ts:70',
@@ -692,7 +694,7 @@ function checkClockArithmeticScope(source, manifest = exhibitManifest, reviewed 
       'src/ui/act4.ts:44',
       'src/ui/act4.ts:49',
       'src/ui/clock.ts:41',
-      'src/main.ts:323',
+      'src/main.ts:331',
     ],
     'subgroups-dh': [
       'src/nt/toyDh.ts:26',
@@ -708,7 +710,7 @@ function checkClockArithmeticScope(source, manifest = exhibitManifest, reviewed 
       'src/ui/act5.ts:31',
       'src/ui/act5.ts:35',
       'src/ui/act5.ts:36',
-      'src/main.ts:323',
+      'src/main.ts:331',
     ],
     'crt-recombine': [
       'src/main.ts:123',
@@ -718,7 +720,7 @@ function checkClockArithmeticScope(source, manifest = exhibitManifest, reviewed 
       'src/ui/act6.ts:24',
       'src/ui/act6.ts:52',
       'src/ui/act6.ts:62',
-      'src/main.ts:323',
+      'src/main.ts:331',
       'src/ui/act6.ts:80',
     ],
   };
@@ -3850,13 +3852,13 @@ function checkRankMetricReview(source, manifests = exhibitManifest, reviewed = c
   assert.match(opening, /no encryption, KEM, production parameter set, efficient algebraic decoder or security reduction/);
 
   const review = reviewed[slug];
-  assert.equal(review.reviewedCommit || review.commit, '5e867fd42282a180bc0b5983e2cc16ce3683ae1a');
-  assert.equal(review.reviewed, '2026-10-27');
+  assert.equal(review.reviewedCommit || review.commit, 'f60f0b31a1f1f49b283f7a6f89b848e5b2ed628e');
+  assert.equal(review.reviewed, '2026-12-29');
   assert.deepEqual(review.remove, ['Key recovery', 'Side-channel (unspecified)']);
   assert.match(review.implementation, /binary-matrix rank and exhaustive Gabidulin-code teaching implementation/);
 
   const mapped = manifests.labs[slug];
-  assert.equal(mapped.commit, '5e867fd42282a180bc0b5983e2cc16ce3683ae1a');
+  assert.equal(mapped.commit, 'f60f0b31a1f1f49b283f7a6f89b848e5b2ed628e');
   assert.equal(mapped.reviewScope, 'complete');
   assert.deepEqual(mapped.exhibits.map((item) => item.id), [
     'metric-weights',

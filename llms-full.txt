@@ -279,7 +279,7 @@ What a Merkle inclusion proof does and does not establish: RFC 9162 index checks
 - Categories: ENCRYPTION
 - Topic: RSW Time-Lock
 - Tags: RSW, Sequential Squaring, AES-256-GCM, Trapdoor
-- Implements: AES, AES-GCM
+- Implements: AES, AES-GCM, Miller–Rabin, SHA-256
 - Standards bodies: NIST
 - Added: 2026-06-28
 
@@ -726,8 +726,8 @@ Compare disk-encryption modes XTS and historical EME2 with AES-GCM under ciphert
 - Categories: ENCRYPTION
 - Topic: S-Box Provenance
 - Tags: Kuznyechik, Streebog, TKlog, AES S-Box
-- Implements: AES, Kuznyechik
-- Standards bodies: GOST, NIST
+- Implements: Kuznyechik
+- Standards bodies: GOST
 - Added: 2026-09-20
 
 GOST published a 256-byte S-box as a bare table. It falls out of four small constants and field arithmetic — evidence about how it was designed, which is not by itself an attack.
@@ -1996,7 +1996,7 @@ Several parties sign with one ECDSA key that none of them ever holds in full: GG
 - Categories: PROTOCOLS, MPC & THRESHOLD
 - Topic: Threshold Decryption
 - Tags: ElGamal, P-256, NIZK Proofs, t-of-n
-- Implements: AES, AES-GCM, ElGamal, P-256, SHA-256, Shamir secret sharing
+- Implements: AES, AES-GCM, ElGamal, Feldman VSS, Fiat-Shamir, P-256, SHA-256, Shamir secret sharing
 - Standards bodies: NIST
 - Added: 2026-04-13
 
@@ -2719,7 +2719,7 @@ China's cautious LWE-based key exchange with small ternary secrets and BW32 latt
 - Categories: POST-QUANTUM, SIGNATURES, MPC & THRESHOLD
 - Topic: Threshold Signatures
 - Tags: Threshold ML-DSA, Distributed Signing, Two-Party, Post-Quantum
-- Implements: ML-DSA, SHAKE
+- Implements: Fiat-Shamir, ML-DSA, SHAKE
 - Standards bodies: NIST
 - Added: 2026-04-19
 
@@ -2856,7 +2856,7 @@ The lattice picture underneath ML-KEM and ML-DSA: drag basis vectors through SVP
 - Categories: POST-QUANTUM, ATTACKS
 - Topic: Post-Quantum Cryptanalysis
 - Tags: Simon's Algorithm, Period Finding, Even-Mansour, CBC-MAC Forgery
-- Implements: SHA-256, Simon
+- Implements: SHA-256
 - Standards bodies: NIST
 - Added: 2026-08-01
 
@@ -3281,8 +3281,8 @@ Recover a hidden secret one byte at a time from an early-exit comparison, then w
 - Categories: ATTACKS, PROTOCOLS
 - Topic: Clock-Dependent Security
 - Tags: Ed25519, X.509, JWT, TOTP
-- Implements: Ed25519, HMAC, HOTP, TOTP
-- Standards bodies: IETF
+- Implements: Ed25519, HMAC, HOTP, SHA-1, SHA-256, TOTP
+- Standards bodies: IETF, NIST
 - Added: 2026-07-15
 
 Move a simulated clock and watch certificate expiry, JWT expiry and the TOTP code window change. New submissions use the current clock; earlier results keep the clock used for their verdict.
@@ -3690,7 +3690,7 @@ Run the Grigoriev-Shpilrain tropical matrix exchange at its designers' parameter
 - Categories: ENCRYPTION, ATTACKS
 - Topic: Algorithm-Substitution Attacks
 - Tags: AES-CTR, Algorithm-Substitution Attack, IV Replacement, Biased Ciphertext, Unique Ciphertexts
-- Implements: AES, AES-GCM, HMAC, SHA-256
+- Implements: AES, AES-CTR, AES-GCM, HMAC, SHA-256
 - Standards bodies: IETF, NIST
 - Added: 2026-11-15
 

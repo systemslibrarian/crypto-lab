@@ -9862,11 +9862,14 @@
           </a>
 
           <a class="project-card" data-category="PROTOCOLS | MPC & THRESHOLD" href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/" data-added="2026-04" data-added-on="2026-04-13" data-updated="2026-12"
-            data-implements="AES@src/elgamal.ts:119 | AES-GCM@src/elgamal.ts:140 | ElGamal@src/election.ts:4 | P-256@src/election.ts:3 | SHA-256@src/elgamal.ts:98 | Shamir secret sharing@src/main.ts:324"
-            data-comment-only="EC point arithmetic@src/elgamal.ts:209 | Fiat-Shamir@src/elgamal.ts:225"
-            data-references="Diffie-Hellman | FROST | Feldman VSS | Fiat-Shamir | HMAC | Paillier | Pedersen commitment | Sum-check"
+            data-implements="AES@src/elgamal.ts:119 | AES-GCM@src/elgamal.ts:140 | ElGamal@src/elgamal.ts:131 | Feldman VSS@src/threshold.ts:149 | Fiat-Shamir@src/elgamal.ts:115 | P-256@src/elgamal.ts:3 | SHA-256@src/elgamal.ts:98 | Shamir secret sharing@src/threshold.ts:137"
+            data-comment-only="EC point arithmetic@src/elgamal.ts:209"
+            data-references="Diffie-Hellman | FROST | HMAC | Paillier | Pedersen commitment"
+            data-attacks="Replay attack@src/electionPanel.ts:62"
             data-standards="NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript with @noble/curves and WebCrypto: joint-Feldman DKG on P-256, hashed-ElGamal with AES-GCM, Chaum-Pedersen partial-decryption proofs, and exponential-ElGamal ballots with disjunctive proofs; standard-library Python kit over a 256-bit prime field"
+            data-review-commit="f1b4314fbc6b8ef7a8ed9d94de95ea0cff066c3e"
+            data-review-note="src/threshold.ts runs a joint-Feldman distributed key generation on P-256 with @noble/curves (every party deals a polynomial with public coefficient commitments), Lagrange combination at zero and threshold failure analysis; src/elgamal.ts encrypts to the group key with a hashed-ElGamal KEM and WebCrypto AES-GCM, and proves each partial decryption with a Fiat-Shamir Chaum-Pedersen proof over SHA-256; src/election.ts adds exponential-ElGamal ballots with disjunctive 0-or-1 proofs bound to voter and election, homomorphic tallying, replay and receipt demonstrations. Implementation credits are re-anchored to the code that does the work: ElGamal to encryptToGroupPublicKey, P-256 to the group order constant, Shamir secret sharing to the DKG, and Feldman VSS and Fiat-Shamir are added for the commitment dealing and the hashed challenge. Replay attack is credited to Exhibit 6's ballot replay, which the voter-bound challenge rejects. Removed as false credits: Discrete log (the ElGamal paper title) and the Sum-check reference (matched on a challenge-sum check). Not checked: Helios, which the reading list cites."
             data-level="advanced"
            
            
@@ -12543,12 +12546,13 @@
           </a>
 
           <a class="project-card" data-category="POST-QUANTUM | SIGNATURES | MPC & THRESHOLD" href="https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/" data-added="2026-04" data-added-on="2026-04-19" data-updated="2026-12"
-            data-implements="ML-DSA@src/threshold-sign.ts:114 | SHAKE@src/toy-threshold.ts:58"
+            data-implements="Fiat-Shamir@src/toy-threshold.ts:267 | ML-DSA@src/threshold-sign.ts:181 | SHAKE@src/toy-threshold.ts:228"
             data-comment-only="Garbled circuits@src/sharing.ts:68 | LWE@src/toy-threshold.ts:22 | NTT@src/toy-threshold.ts:127 | Shamir secret sharing@src/toy-threshold.ts:15"
-            data-references="BLS signatures | Dilithium | ECDSA | Ed25519 | FROST | SHA-3 | Schnorr | Shamir secret sharing"
-            data-attacks="Timing side-channel@README.md:67"
+            data-references="BLS signatures | Dilithium | ECDSA | FROST | LWE | RSA | SHA-3 | Schnorr | Shamir secret sharing"
             data-standards="NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript with @noble/post-quantum and @noble/hashes: reconstruct-then-sign ML-DSA-65 with a standard verifier, and a toy two-party never-combine lattice signature with SHAKE256 challenges and rejection sampling"
+            data-review-commit="e1b980f089dddd22630bfdcaef8dc8773e3759af"
+            data-review-note="src/threshold-sign.ts signs with ML-DSA-65 from @noble/post-quantum after combining two additive key shares in one place (split custody, as the page says), and checks the result with the unmodified FIPS 204 verifier; src/toy-threshold.ts runs a real two-party never-combine lattice protocol at toy parameters (n = 64, k = l = 2, eta = 2, tau = 8, gamma1 = 4096) with SHAKE256 SampleInBall challenges, per-party rejection sampling and a matching verifier. The predicted acceptance rate (8159/8191)^256 = 0.3671, a mean of 2.72 attempts, was recomputed from those parameters. Removed as false credits: Timing side-channel (a README pitfall list), and Fault injection, Key recovery, Nonce reuse and Side-channel (unspecified) (reading titles). ML-DSA is re-anchored from the verifier to the signing call, and SHAKE from an import to SampleInBall; Fiat-Shamir is added for the toy challenge. Not checked: the 2024 to 2026 research schemes in the comparison table."
             data-level="advanced"
            
            
@@ -15583,12 +15587,13 @@
           </a>
 
           <a class="project-card" data-category="ENCRYPTION" href="https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/" data-added="2026-06" data-added-on="2026-06-28" data-updated="2026-12"
-            data-implements="AES@src/crypto/aes.ts:48 | AES-GCM@src/crypto/aes.ts:48"
-            data-comment-only="Miller–Rabin@src/crypto/primes.ts:1 | RSA@src/crypto/primes.ts:55 | SHA-256@src/crypto/aes.ts:2 | Shamir secret sharing@src/crypto/timelock.ts:1"
-            data-references="RSA | SHA-256 | Shamir secret sharing"
-            data-attacks="Factoring@README.md:7"
+            data-implements="AES@src/crypto/aes.ts:46 | AES-GCM@src/crypto/aes.ts:46 | Miller–Rabin@src/crypto/primes.ts:20 | SHA-256@src/crypto/aes.ts:32"
+            data-comment-only="RSA@src/crypto/primes.ts:55 | Shamir secret sharing@src/crypto/timelock.ts:1"
+            data-references="HMAC | RSA | SHA-512"
             data-standards="NIST"
-            data-implementation="hand-rolled"
+            data-implementation="TypeScript with BigInt and WebCrypto: the RSW time-lock puzzle with sequential squaring, the phi(N) trapdoor, Miller-Rabin prime generation and AES-256-GCM sealing under SHA-256; standard-library Python kit"
+            data-review-commit="e2a775f607a04266c98f6ea8fb23d8bf0431fbe6"
+            data-review-note="src/crypto/timelock.ts implements the Rivest-Shamir-Wagner time-lock puzzle with BigInt: t sequential squarings for the solver, the creator's trapdoor e = 2^t mod phi(N), and sealing under AES-256-GCM keyed with SHA-256(b) through WebCrypto; src/crypto/primes.ts generates the primes with Miller-Rabin; a Web Worker runs the squaring chain. SHA-256 and Miller-Rabin are added as implements credits for the key derivation and the prime test. Removed as false credits: Factoring (a reading-list label; the trapdoor uses the creator's own factors) and the Shamir secret sharing reference (matched on Rivest-Shamir-Wagner). The exhibit map now follows the page's revised application and VDF wording. Not checked: the cited faster-squaring results."
             data-level="advanced"
            
            
@@ -16103,11 +16108,14 @@
           </a>
 
           <a class="project-card" data-category="ATTACKS | PROTOCOLS" href="https://systemslibrarian.github.io/crypto-lab-time-trust/" data-added="2026-07" data-added-on="2026-07-15" data-updated="2026-12"
-            data-implements="Ed25519@src/crypto/ed25519.ts:9 | HMAC@src/crypto/hmac.ts:10 | HOTP@src/otp/hotp.ts:28 | TOTP@src/otp/totp.ts:14"
-            data-comment-only="Kerberos@src/replay/replay.ts:2 | SHA-1@src/ui/totpPanel.ts:4 | SHA-256@src/jwt/jwt.ts:2"
-            data-references="Kerberos | SHA-1 | SHA-256 | SHA-512"
-            data-standards="IETF"
-            data-implementation="WebCrypto"
+            data-implements="Ed25519@src/crypto/ed25519.ts:25 | HMAC@src/crypto/hmac.ts:10 | HOTP@src/otp/hotp.ts:28 | SHA-1@src/otp/hotp.ts:32 | SHA-256@src/jwt/jwt.ts:27 | TOTP@src/otp/totp.ts:18"
+            data-comment-only="Kerberos@src/replay/replay.ts:2"
+            data-references="Kerberos | SHA-512 | WebAuthn"
+            data-attacks="Replay attack@src/replay/replay.ts:37"
+            data-standards="IETF | NIST"
+            data-implementation="TypeScript with @noble/curves and WebCrypto: Ed25519 X.509 and tokens, HMAC JWT and signed URLs, hand-written HOTP and TOTP, and replay caches, all judged against a simulated clock; standard-library Python kit"
+            data-review-commit="d53aa6b51233572dfaf4a2d0b19fa3da9e22a304"
+            data-review-note="src/crypto/ signs with Ed25519 from @noble/curves and MACs with WebCrypto HMAC (SHA-1, SHA-256, SHA-512); src/otp/ hand-writes HOTP dynamic truncation and TOTP over it, checked against the RFC 4226 and RFC 6238 vectors; src/x509/ and src/der/ encode, sign and strictly parse an Ed25519 X.509 certificate; src/jwt/ does HS256; src/replay/ models per-server replay caches under clock skew; every decision takes a simulated clock. Ed25519 is re-anchored from an import to sign() and TOTP to totp(); SHA-1 (HOTP's default) and SHA-256 (HS256) are added. Replay attack is credited to the replay-cache check, where a captured request passes the server whose slow clock still calls it fresh. Not checked: Roughtime, which the closing table describes."
             data-level="intermediate"
            
            
@@ -18842,12 +18850,14 @@
           </a>
 
           <a class="project-card" data-category="POST-QUANTUM | ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-simon-period/" data-added="2026-08" data-added-on="2026-08-01" data-updated="2026-12"
-            data-implements="SHA-256@src/crypto/prp.ts:36 | Simon@src/quantum/simon.ts:66"
+            data-implements="SHA-256@src/crypto/prp.ts:36"
             data-comment-only="AES@src/crypto/prp.ts:7"
             data-references="AES | Diffie-Hellman | Grover's algorithm | HMAC | PMAC | RSA | Shor's algorithm | TLS 1.3"
-            data-attacks="Birthday bound@src/classical/race.ts:166 | Brute force@src/crypto/targets.ts:123 | Key recovery@src/crypto/targets.ts:231"
+            data-attacks="Birthday bound@src/classical/race.ts:51 | Key recovery@src/crypto/targets.ts:192"
             data-standards="NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript with WebCrypto SHA-256: a real-amplitude statevector simulation of Simon's algorithm, GF(2) elimination, Even-Mansour key recovery and a CBC-MAC forgery; standard-library Python kit for two Challenges"
+            data-review-commit="00ee59ee4542937b65c39b45ef1605df09b6c605"
+            data-review-note="src/quantum/ is a real-amplitude statevector simulator (Hadamards and a unitary XOR oracle over 2^(n+m) amplitudes) running Simon's algorithm on 4-to-6-bit targets; src/math/gf2.ts row-reduces the measurements; src/crypto/ builds a SHA-256-seeded toy permutation, Even-Mansour with k2 = E(0) xor P(k1) recovery and prediction, and a toy CBC-MAC with a period-based forgery; src/classical/race.ts runs a real birthday collision search for the query race. Removed as false credits: Simon (the catalogue's Simon is the NSA block cipher; this lab runs Simon's algorithm, which has no vocabulary entry), Brute force (a sentence saying nothing was brute-forced) and Factoring (the reading list). Birthday bound is re-anchored from a result field to the classical collision search, and Key recovery from a headline to the Even-Mansour target that recovers k2. Not checked: the 3-round Feistel and slide attacks the page describes but does not run."
             data-level="advanced"
            
            
@@ -18935,10 +18945,11 @@
 
           <a class="project-card" data-category="ENCRYPTION" href="https://systemslibrarian.github.io/crypto-lab-stream-ward/" data-added="2026-07" data-added-on="2026-07-31" data-updated="2026-12"
             data-implements="ChaCha20@src/stream/chained.ts:120 | Poly1305@src/stream/chained.ts:120 | SHA-256@src/stream/chained.ts:81 | XChaCha20-Poly1305@src/stream/chained.ts:120"
-            data-references="AES | AES-CTR | AES-GCM | AES-XTS | ChaCha20-Poly1305 | HKDF | HMAC | HPKE | MLS | Merkle tree | TLS 1.3"
-            data-attacks="Nonce reuse@README.md:150"
+            data-references="AES | AES-CTR | AES-GCM | ChaCha20-Poly1305 | HKDF | HMAC | HPKE | MLS | Merkle tree | RSA | TLS 1.3"
             data-standards="IETF | NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript with @noble/ciphers and @noble/hashes: a chained XChaCha20-Poly1305 streaming construction with SHA-256 chain states, an unchained control, truncation, reorder and drop attacks, and an allocation model; standard-library Python kit for two Challenges"
+            data-review-commit="4ee4b1a95f6134b9cb658e10e71f4d53080f7774"
+            data-review-note="src/stream/chained.ts is a secretstream-style chained construction over XChaCha20-Poly1305 from @noble/ciphers: per-segment nonces and associated data derived with SHA-256 from a rolling chain state, the sequence number and the previous ciphertext, with an encrypted FINAL flag; src/stream/naive.ts is the unchained control; src/stream/attacks.ts truncates, reorders and drops frames; src/stream/memory.ts models allocation peaks. Removed as a false credit: Nonce reuse (a README design note, not an attack the lab runs). The truncation, reordering and deletion attacks it does run have no vocabulary entries. Not checked: libsodium's secretstream wire format, which the lab says it does not follow."
             data-level="intermediate"
            
            
@@ -20168,12 +20179,14 @@
           </a>
 
           <a class="project-card" data-category="PRIVACY" href="https://systemslibrarian.github.io/crypto-lab-sphinx-mix/" data-added="2026-08" data-added-on="2026-08-21" data-updated="2026-12"
-            data-implements="ChaCha20@src/sphinx/kat/vectors.ts:57 | HMAC@src/sphinx/kdf.ts:19 | ristretto255@src/sphinx/kat/vectors.ts:23 | SHA-256@src/sphinx/kdf.ts:14 | SHA-512@src/sphinx/kat/vectors.ts:138"
-            data-comment-only="Diffie-Hellman@src/sphinx/group.ts:6 | EC point arithmetic@src/sphinx/group.ts:30 | Hellman chains@src/sphinx/header.ts:70 | X25519@src/sphinx/group.ts:4"
-            data-references="DES | Diffie-Hellman | EC point arithmetic | Ed25519 | FF1 | Schnorr | X25519"
-            data-attacks="Ciphertext malleability@README.md:58"
+            data-implements="ChaCha20@src/sphinx/prg.ts:17 | HMAC@src/sphinx/kdf.ts:19 | ristretto255@src/sphinx/group.ts:92 | SHA-256@src/sphinx/kdf.ts:19 | SHA-512@src/sphinx/group.ts:114"
+            data-comment-only="Diffie-Hellman@src/sphinx/group.ts:6 | EC point arithmetic@src/sphinx/group.ts:21 | Hellman chains@src/sphinx/header.ts:70 | X25519@src/sphinx/group.ts:4"
+            data-references="ChaCha20-Poly1305 | Diffie-Hellman | EC point arithmetic | Ed25519 | Poly1305 | SHAKE | Schnorr | X25519"
+            data-attacks="Ciphertext malleability@src/sphinx/pathleak.ts:235"
             data-standards="IETF | NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript with @noble/curves, @noble/hashes and @noble/ciphers: Sphinx packets over ristretto255 with HMAC-SHA-256, ChaCha20 and LIONESS, replay tags, a payload-tagging experiment and a timing model; standard-library Python kit"
+            data-review-commit="a3a1990177b66b4eaf1c1f17e6dd87f44f4a5483"
+            data-review-note="src/sphinx/ builds Sphinx packets (Danezis and Goldberg 2009) over ristretto255 with @noble/curves: per-hop blinding with SHA-512 reduced mod l, HMAC-SHA-256 header MACs truncated to 16 bytes, a ChaCha20 routing-block PRG and filler, LIONESS from ChaCha20 and HMAC-SHA-256, replay tags and a three-mix network; src/sphinx/pathleak.ts runs the Kuhn, Beck and Strufe payload-tagging experiment and src/sphinx/traffic.ts the timing-correlation model; primitive KATs are in src/sphinx/kat/. Implementation credits are re-anchored from the KAT constants and imports to the code that uses them: ChaCha20 to rho, ristretto255 to point multiplication, SHA-512 to blinding-factor derivation and SHA-256 to the HMAC call. Ciphertext malleability is re-anchored from a README sentence to the tagging experiment. The exhibit map now follows the page: the over-limit path note, the payload-format disclosure, the Simulated deliveries table and the X25519 clamping explanation. Not checked: Nym's and Katzenpost's formats."
             data-level="advanced"
            
            
@@ -21200,12 +21213,13 @@
           </a>
 
           <a class="project-card" data-category="ENCRYPTION" href="https://systemslibrarian.github.io/crypto-lab-sleeve-check/" data-added="2026-09" data-added-on="2026-09-20" data-updated="2026-12"
-            data-implements="AES@src/gost/aes.ts:32 | Kuznyechik@src/gost/kuznyechik.ts:18"
+            data-implements="Kuznyechik@src/gost/kuznyechik.ts:176"
             data-comment-only="Streebog@src/gost/aes.ts:10"
-            data-references="Camellia | Kupyna | SHA-256 | SHA-3 | Streebog"
-            data-attacks="Discrete log@src/ui/tablePane.ts:258 | Side-channel (unspecified)@README.md:78"
-            data-standards="GOST | NIST"
-            data-implementation="hand-rolled"
+            data-references="Streebog"
+            data-standards="GOST"
+            data-implementation="TypeScript, hand-written: Kuznyechik with its RFC 7801 vectors, the TKlog reconstruction of pi, its coset partition, and the AES S-box as a control"
+            data-review-commit="b080f9ef4a13b8f15ed7c1af7962717446c48b3f"
+            data-review-note="src/gost/kuznyechik.ts implements Kuznyechik (GOST R 34.12-2015) from RFC 7801: S, L and X transforms, the key schedule, and block encryption and decryption, checked against every RFC 7801 section 5 example; src/gost/tklog.ts ports Perrin's TKlog SAGE script and rebuilds pi from s, four lambda vectors and cstt without importing the published table, and src/gost/cosets.ts partitions it; src/gost/aes.ts builds the AES S-box as a control. Removed as false credits: AES (only its S-box is built, as a control), Discrete log (the TKlog uses a discrete logarithm in GF(256) as a construction step, not an attack) and Side-channel (unspecified) (a README disclaimer). Kuznyechik is re-anchored from an import to encryptBlock. The published pi bytes at the start of src/gost/reference.ts were compared with the RFC 7801 table. No Python kit. Not checked: Streebog, which shares the table but is not implemented."
             data-level="intermediate"
            
            
@@ -22383,12 +22397,14 @@
             <div class="project-meta"><div class="stack"><span class="chip">Tropical (Min-Plus) Algebra</span><span class="chip">Stickel-Style Exchange</span><span class="chip">Kotov-Ushakov Heuristic</span><span class="chip">Cover-and-Inequalities Attack</span></div><span class="arrow">&rarr;</span></div>
           </a>
           <a class="project-card" data-category="ENCRYPTION | ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-subverted-cipher/" data-added="2026-11" data-added-on="2026-11-15" data-updated="2026-12"
-            data-implements="AES@src/subverted/block.ts:56 | AES-GCM@src/subverted/unique.ts:60 | HMAC@src/subverted/prf.ts:21 | SHA-256@src/subverted/prf.ts:32"
-            data-comment-only="AES-CBC@src/subverted/block.ts:4 | AES-CTR@src/subverted/block.ts:4 | GHASH@src/subverted/unique.ts:23"
-            data-references="AES-CTR | AES-SIV | DSA | ECDSA | GHASH"
-            data-attacks="Key recovery@src/ui/budgetPanel.ts:216"
+            data-implements="AES@src/subverted/block.ts:87 | AES-CTR@src/subverted/ctr.ts:34 | AES-GCM@src/subverted/unique.ts:60 | HMAC@src/subverted/prf.ts:21 | SHA-256@src/subverted/prf.ts:32"
+            data-comment-only="AES-CBC@src/subverted/block.ts:4 | GHASH@src/subverted/unique.ts:23"
+            data-references="DSA | ECDSA | GHASH"
+            data-attacks="Key recovery@src/subverted/bigbrother.ts:20"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript: hand-written AES-128 and CTR$, the IV-replacement and biased-ciphertext subversions, key extraction, and a counter-nonce AES-GCM scheme through WebCrypto; standard-library Python kit for two Challenges"
+            data-review-commit="e186a75d6b1a95b1fb61d5699782f20f85f8014d"
+            data-review-note="src/subverted/block.ts is a hand-written AES-128 checked against FIPS-197; src/subverted/ctr.ts writes CTR$ out by hand (a random 16-byte IV as the first counter block, full 128-bit increment); subvert-iv.ts and subvert-bias.ts are the IV-replacement and biased-ciphertext algorithm-substitution attacks of Bellare, Paterson and Rogaway (CRYPTO 2014), with the bias PRF from WebCrypto HMAC-SHA-256; bigbrother.ts recovers the key; unique.ts is the counter-nonce AES-GCM unique-ciphertext scheme from the paper's section 5. AES-CTR is added as an implements credit for the hand-written CTR$ mode, and Key recovery is re-anchored from a caption to recoverKeyFromIv. Removed as false credits: Known-plaintext attack (the Challenge's check message), the AES-SIV reference (matched on AES-GCM-SIV) and the AES-CBC reference (a test's raw-block helper). No exhibit map. Not checked: the paper's theorems beyond the page's statements of them."
             data-level="intermediate"
             target="_blank" rel="noopener" style="--accent: #9f88ff;">
             <div class="card-kicker">Algorithm-Substitution Attacks</div>

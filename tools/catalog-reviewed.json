@@ -3809,5 +3809,59 @@
     ],
     "implementation": "TypeScript: hand-written RFC 9458 encapsulation and Binary HTTP over the HPKE (DHKEM X25519, HKDF-SHA-256, AES-128-GCM or ChaCha20-Poly1305) of crypto-lab-hpke-envelope; standard-library Python kit",
     "note": "src/ohttp/ hand-writes RFC 9458 around the HPKE of crypto-lab-hpke-envelope: the key configuration, the 7-byte header, the info string message/bhttp request || 0x00 || hdr with empty AAD, the wire format hdr || enc || ct, and the response schedule (export of max(Nn, Nk) bytes, salt enc || response_nonce, HKDF-SHA-256 Extract, then Expand with the labels key and nonce), which match the RFC and are tested against its Appendix A vector; src/ohttp/bhttp.ts is a known-length Binary HTTP codec for the demo's messages; src/relay/ builds the relay and gateway logs and the size and timing joins. With the Python kit, the worked program won 40 of 40 games in each of the joined, size and timing constructions, and in the equalized construction a share whose 95% interval of 31% to 60% contains the predicted 1/2; the kit's tests pass. No fault was found. All seven implementation credits had been anchored on import lines; HPKE and DHKEM are re-anchored to the sender setup, HKDF and SHA-256 to the response Extract, and ChaCha20-Poly1305, ChaCha20 and Poly1305 to the response seal, beside AES-GCM, the default AEAD, which is added. Not checked: the deployment descriptions, which were not opened."
+  },
+  "crypto-lab-corrupted-oracle": {
+    "commit": "25143273aeb7131ed612d7b4da9f9440300c5a93",
+    "range": "25143273aeb7131ed612d7b4da9f9440300c5a93..25143273aeb7131ed612d7b4da9f9440300c5a93",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "25143273aeb7131ed612d7b4da9f9440300c5a93",
+    "reason": "First catalog pin, at the deployed main commit 25143273aeb7131ed612d7b4da9f9440300c5a93. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/trapdoor_prediction.py, python/starters/predict.py, src/algorithms/chacha20-drbg.ts, src/algorithms/dual-ec-drbg.ts, src/algorithms/hmac-drbg.ts, src/attack/state-recovery.ts, src/challenge/prediction-challenge.ts, src/entropy/harvester.ts, src/kat/hmac-drbg-vectors.ts, src/kat/runner.ts, src/main.ts, src/reading.json, src/reading.ts, src/related.json, src/stats/nist-tests.ts, src/student-challenge.ts, src/types/drbg.ts, src/ui/attack-theater.ts, src/ui/panels.ts, src/ui/strip.ts, src/ui/visualizer.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "HMAC-DRBG@src/algorithms/hmac-drbg.ts:186"
+    ],
+    "addAttacks": [
+      "Brute force@src/attack/state-recovery.ts:66"
+    ],
+    "remove": [
+      "Discrete log",
+      "Side-channel (unspecified)"
+    ],
+    "removeReferences": [
+      "P-384",
+      "RSA"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: HMAC-DRBG over WebCrypto HMAC-SHA-256, hand-written ChaCha20 block, hand-written BigInt P-256 with the Dual_EC-style model and its trapdoor recovery, four SP 800-22 tests; standard-library Python kit",
+    "note": "src/algorithms/hmac-drbg.ts follows SP 800-90A HMAC_DRBG Update, Instantiate, Reseed and Generate over WebCrypto HMAC-SHA-256 and reproduces five CAVS 14.3 vectors; src/algorithms/chacha20-drbg.ts hand-writes the RFC 8439 block function under a classroom state and reseed rule; src/algorithms/dual-ec-drbg.ts hand-writes P-256 in affine and Jacobian coordinates (the doubling and mixed-addition formulas were checked against dbl-2001-b and madd-2007-bl) with fixed-base combs, and the model's round is s = x(s*P), output = x(s*Q) without its top two bytes. src/attack/state-recovery.ts tries all 2^16 prefixes, lifts each on-curve x, computes d*R = s*P and keeps the candidate that reproduces block 2; d*(-R) has the same x, so one y suffices. The published Q coordinates match the archived standard as remembered, and the four SP 800-22 tests' constants, thresholds and category tables were checked against the specification. The python/ kit passed its own tests; the worked solution won 10 of 10 games and the starter 0 of 10. The README's control figure is not tested here. Fixed in the lab before this pin (2514327, comments only): the Jacobian comment said the search finishes well under a second, but one BigInt d*R measured about 1.1 ms under Node 22, so the full search takes tens of seconds as the page says; the ChaCha20 Instantiate comment, the HMAC-DRBG reseed-interval comment (10,000 is the lab's own choice; Table 2 allows 2^48) and the harvester's touch-delta comment were also corrected. Removed as false credits: Discrete log (the page says computing d*R without d needs the discrete log; nothing solves one), Side-channel (unspecified) (a reading-list note on what a cited proof leaves out), and the P-384 and RSA references (a field that does not select P-384, and RSA Security as a company). Brute force is re-anchored from a progress-bar label to the 2^16 prefix loop, and HMAC-DRBG to the Generate algorithm. Not checked: the Reuters and New York Times reports, the 2007 rump-session talk, and the Ye et al., Cornejo-Ruhault and Chung et al. papers beyond what the page quotes."
+  },
+  "crypto-lab-cold-boot": {
+    "commit": "68821219878845d3301e48bdaa0b79854869a0d4",
+    "range": "68821219878845d3301e48bdaa0b79854869a0d4..68821219878845d3301e48bdaa0b79854869a0d4",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "68821219878845d3301e48bdaa0b79854869a0d4",
+    "reason": "First catalog pin, at the deployed main commit 68821219878845d3301e48bdaa0b79854869a0d4. Read on 2026-12-30 (AI-assisted) at that exact commit: MUTATIONS.md, README.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/schedule_recover.py, python/starters/recover.py, src/challenge/recover-challenge.ts, src/cold/aes-schedule.ts, src/cold/decay.ts, src/cold/fixtures.ts, src/cold/naive.ts, src/cold/reconstruct.ts, src/cold/sha256.ts, src/cold/slice.ts, src/cold/stitch.ts, src/cold/trials.ts, src/cold/types.ts, src/cold/worker.ts, src/main.ts, src/reading.json, src/reading.ts, src/related.json, src/student-challenge.ts, src/ui/byte-grid.ts, src/ui/decay-panel.ts, src/ui/defends-panel.ts, src/ui/dom.ts, src/ui/naive-panel.ts, src/ui/recover-panel.ts, src/ui/schedule-panel.ts, src/ui/search-worker.ts, src/ui/slice-panel.ts, src/ui/state.ts, src/ui/tabs.ts, src/ui/trials-panel.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "AES@src/cold/aes-schedule.ts:128"
+    ],
+    "addAttacks": [
+      "Key recovery@src/cold/reconstruct.ts:101"
+    ],
+    "remove": [
+      "Timing side-channel",
+      "Side-channel (unspecified)"
+    ],
+    "removeReferences": [
+      "DES",
+      "Feldman VSS",
+      "RSA",
+      "Repetition code"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: hand-written AES-128 key expansion and S-box, hand-written SHA-256, slice search and full-schedule certificate in a Web Worker; standard-library Python kit",
+    "note": "src/cold/aes-schedule.ts builds the AES S-box from the GF(2^8) inverse and the affine map and expands AES-128 keys per FIPS 197; src/cold/decay.ts applies the one-ground-state decay model (d0 for ones, d1 for zeros) with crypto.getRandomValues, and builds the two fixed images. Those fixed images were reproduced independently in Python from the README rule: 96 and 217 cleared bits, the image key bytes, both image SHA-256 values, 14 and 25 lost key bits and 77 and 88 zero key bits all match, as do w43 = b6630ca6 and the 720-one schedule. src/cold/slice.ts enumerates one slice's four key bytes and chains them through all ten round keys with the hard or budgeted wrong-way test; src/cold/stitch.ts joins slices on nine d-chain bytes per neighbour and certifies the full 176-byte expansion; src/cold/reconstruct.ts climbs the wrong-way ladder within a time budget. Counts recomputed: C(77,14) = 2^49.6, C(88,25) = 2^72.4, C(140,12) = 2^56.02, 0.9^128 = 1 in about 719,000, about half of images with at least one wrong-way flip at d1 = 0.001 and about 0.6% with four or more. The python/ kit passed its 20 tests; the worked solution won 20 of 20 games and the starter 0 of 5. Fixed in the lab before this pin (6882121, comments only): the slice comment claimed the measured 512-then-16 medians follow from a 2^-9 per-round rate, which they do not; and the naive-search comment called the paper's example image 128-zero where it has 140 zero bits. Removed as false credits: Timing side-channel and Side-channel (unspecified) (a related-lab link), and the DES, Feldman VSS, RSA and Repetition code references (author names, and future-work notes about other schedules). AES is re-anchored from an import line to the key expansion, and Key recovery from the Challenge id to the reconstruction. Not checked: the 2008 paper's measurements and countermeasure text beyond what the page quotes, and the README's timing tables."
   }
 }

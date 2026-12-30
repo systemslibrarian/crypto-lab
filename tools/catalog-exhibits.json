@@ -7196,8 +7196,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 0d1d536f5f1e..30d84c75431b. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-corrupted-oracle": {
-      "commit": "3f6f2f4a2a5a0647054fe20f51d5f42df38def5d",
-      "reviewed": "2026-10-22",
+      "commit": "25143273aeb7131ed612d7b4da9f9440300c5a93",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -7216,10 +7216,10 @@
             "reseed state"
           ],
           "evidence": [
-            "src/ui/panels.ts:105",
-            "src/ui/panels.ts:140",
-            "src/ui/panels.ts:236",
-            "src/ui/panels.ts:304",
+            "src/ui/panels.ts:101",
+            "src/ui/panels.ts:157",
+            "src/ui/panels.ts:340",
+            "src/ui/panels.ts:408",
             "src/algorithms/hmac-drbg.ts:1",
             "src/algorithms/chacha20-drbg.ts:1"
           ],
@@ -7241,10 +7241,10 @@
             "predictability"
           ],
           "evidence": [
-            "src/ui/panels.ts:176",
-            "src/ui/panels.ts:181",
-            "src/ui/panels.ts:188",
-            "src/ui/panels.ts:427",
+            "src/ui/panels.ts:211",
+            "src/ui/panels.ts:216",
+            "src/ui/panels.ts:223",
+            "src/ui/panels.ts:531",
             "src/stats/nist-tests.ts:1"
           ],
           "limits": "Four tests on a sample cannot certify cryptographic security or standard conformance; repeat without new Generate or Reseed reuses the same state snapshot."
@@ -7264,10 +7264,10 @@
             "DRBG prediction"
           ],
           "evidence": [
-            "src/ui/panels.ts:510",
-            "src/ui/panels.ts:336",
-            "src/ui/panels.ts:358",
-            "src/ui/panels.ts:381",
+            "src/ui/panels.ts:614",
+            "src/ui/panels.ts:440",
+            "src/ui/panels.ts:462",
+            "src/ui/panels.ts:485",
             "src/attack/state-recovery.ts:1",
             "src/algorithms/dual-ec-drbg.ts:1"
           ],
@@ -7288,15 +7288,16 @@
             "P-256"
           ],
           "evidence": [
-            "src/ui/panels.ts:62",
-            "src/ui/panels.ts:114",
-            "src/ui/panels.ts:667",
-            "src/ui/panels.ts:733",
+            "src/ui/panels.ts:145",
+            "src/ui/panels.ts:110",
+            "src/ui/panels.ts:771",
+            "src/ui/panels.ts:837",
             "src/kat/runner.ts:1"
           ],
           "limits": "KAT results check specific HMAC-DRBG vectors; they do not validate the security of the Dual_EC model or other deployments."
         }
-      ]
+      ],
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-covert-channel-studio": {
       "commit": "e4122567dc0a52f76bd7624af9ddef35528632d1",

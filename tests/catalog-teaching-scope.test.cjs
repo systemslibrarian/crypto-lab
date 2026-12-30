@@ -3342,8 +3342,8 @@ function checkHostilePathsLr10Scope(source, manifests = exhibitManifest, reviews
   ]);
 
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, '56f34b0b0fee5005cc6657f6175f8bd8bc360059');
-  assert.equal(review.reviewed, '2026-11-06');
+  assert.equal(review.reviewedCommit || review.commit, '226fa046eaa9b096d43f91f5360bc02cc9f16428');
+  assert.equal(review.reviewed, '2026-12-29');
   assert.deepEqual(review.add, [
     'Reed-Solomon@src/psmt/decoder.ts:37',
     'Shamir secret sharing@src/psmt/protocol.ts:131',
@@ -3370,7 +3370,7 @@ function checkHostilePathsLr10Scope(source, manifests = exhibitManifest, reviews
 
   const transcript = mapped.exhibits.find((item) => item.id === 'one-round-transcript');
   assert.equal(transcript.execution, 'real-operation');
-  assert.ok(transcript.evidence.includes('src/psmt/protocol.ts:230'));
+  assert.ok(transcript.evidence.includes('src/psmt/protocol.ts:232'));
   assert.ok(transcript.evidence.includes('src/psmt/decoder.ts:37'));
   assert.ok(transcript.evidence.includes('src/psmt/decoder.ts:91'));
   assert.match(transcript.limits, /does not implement the source paper's optimal multi-symbol transmission rate/);

@@ -8531,13 +8531,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — be9d4ad49dc4..c695f7581605. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-diffie-hellman-mitm": {
-      "commit": "a9a35994831ff3cf350c5466f1a14ac312810b94",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "634e7ec8bb24344eddfe3318f173074e728462de",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "af3f57d9e0a271114c491f5b9ffa35ecda89ea30",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "passive-dh",
@@ -8552,11 +8547,11 @@
             "passive eavesdropping"
           ],
           "evidence": [
-            "src/ui.ts:227",
-            "src/ui.ts:249",
-            "src/ui.ts:328",
-            "src/engine.ts:117",
-            "src/engine.ts:195"
+            "src/ui.ts:247",
+            "src/ui.ts:270",
+            "src/ui.ts:356",
+            "src/engine.ts:118",
+            "src/engine.ts:196"
           ],
           "section": "Eve is watching — and it doesn't help her",
           "execution": "real-crypto",
@@ -8574,11 +8569,11 @@
             "AES-GCM relay"
           ],
           "evidence": [
-            "src/ui.ts:389",
-            "src/ui.ts:407",
-            "src/ui.ts:424",
-            "src/engine.ts:235",
-            "src/engine.ts:434"
+            "src/ui.ts:417",
+            "src/ui.ts:435",
+            "src/ui.ts:453",
+            "src/engine.ts:236",
+            "src/engine.ts:437"
           ],
           "section": "Mallory in the middle",
           "execution": "real-crypto"
@@ -8587,7 +8582,7 @@
           "id": "signed-handshake",
           "title": "ECDSA Authenticated DH",
           "kind": "comparison",
-          "action": "Run a clean signed handshake and one where Mallory substitutes an ephemeral share.",
+          "action": "Run the signed exchange honestly and with Mallory substituting an ephemeral share.",
           "outcome": "WebCrypto P-256 ECDSA validates the honest transcript and rejects the swapped one.",
           "concepts": [
             "authenticated key exchange",
@@ -8596,14 +8591,14 @@
             "fail closed"
           ],
           "evidence": [
-            "src/ui.ts:647",
-            "src/ui.ts:676",
-            "src/ui.ts:677",
-            "src/engine.ts:290",
-            "src/engine.ts:302",
-            "src/engine.ts:324"
+            "src/ui.ts:680",
+            "src/ui.ts:711",
+            "src/ui.ts:712",
+            "src/engine.ts:292",
+            "src/engine.ts:304",
+            "src/engine.ts:326"
           ],
-          "section": "Sign the handshake",
+          "section": "One-way signed-share demonstration",
           "execution": "real-crypto",
           "limits": "A full SIGMA-like AKE also MACs the transcript and binds negotiated parameters."
         },
@@ -8621,11 +8616,11 @@
             "prime reuse"
           ],
           "evidence": [
-            "src/ui.ts:767",
-            "src/ui.ts:772",
-            "src/ui.ts:786",
-            "src/ui.ts:787",
-            "src/ui.ts:791"
+            "src/ui.ts:802",
+            "src/ui.ts:808",
+            "src/ui.ts:823",
+            "src/ui.ts:824",
+            "src/ui.ts:828"
           ],
           "section": "Go deeper",
           "execution": "conceptual",
@@ -8645,13 +8640,13 @@
             "identity binding"
           ],
           "evidence": [
-            "src/ui.ts:683",
-            "src/ui.ts:684",
-            "src/ui.ts:685",
-            "src/ui.ts:686",
-            "src/ui.ts:687",
-            "src/ui.ts:688",
-            "src/ui.ts:690"
+            "src/ui.ts:718",
+            "src/ui.ts:719",
+            "src/ui.ts:720",
+            "src/ui.ts:721",
+            "src/ui.ts:722",
+            "src/ui.ts:723",
+            "src/ui.ts:725"
           ],
           "section": "How real protocols authenticate DH",
           "execution": "conceptual",
@@ -8659,11 +8654,11 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 6db092e950d9..a9a35994831f. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-dilithium-reject": {
-      "commit": "b2330cd44dc54747196b9ad0fbfc4abc07792e9f",
-      "reviewed": "2026-11-15",
+      "commit": "f65dabc5a0771708637a16b030aff7762e499aba",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -8682,10 +8677,10 @@
             "norm bounds"
           ],
           "evidence": [
-            "src/main.ts:129",
-            "src/main.ts:136",
             "src/main.ts:151",
-            "src/main.ts:530",
+            "src/main.ts:158",
+            "src/main.ts:174",
+            "src/main.ts:558",
             "src/instrumented-sign.ts:1",
             "src/real-sign.ts:1"
           ],
@@ -8705,10 +8700,10 @@
             "iteration histogram"
           ],
           "evidence": [
-            "src/main.ts:158",
-            "src/main.ts:169",
-            "src/main.ts:189",
-            "src/main.ts:864",
+            "src/main.ts:181",
+            "src/main.ts:192",
+            "src/main.ts:212",
+            "src/main.ts:892",
             "src/distributions.ts:1"
           ],
           "limits": "Finite batches fluctuate and should not be read as timing leakage or key recovery."
@@ -8727,9 +8722,9 @@
             "measurement noise"
           ],
           "evidence": [
-            "src/main.ts:196",
-            "src/main.ts:200",
-            "src/main.ts:207",
+            "src/main.ts:219",
+            "src/main.ts:223",
+            "src/main.ts:230",
             "src/real-timing.ts:1"
           ],
           "limits": "Browser timing includes scheduling and environment noise; a distribution alone does not establish exploitable key-dependent leakage."
@@ -8750,11 +8745,11 @@
             "rejection rationale"
           ],
           "evidence": [
-            "src/main.ts:213",
-            "src/main.ts:976",
-            "src/main.ts:982",
-            "src/main.ts:988",
-            "src/main.ts:994"
+            "src/main.ts:236",
+            "src/main.ts:1004",
+            "src/main.ts:1010",
+            "src/main.ts:1016",
+            "src/main.ts:1022"
           ],
           "limits": "Examples explain checks; they do not prove the full security reduction."
         },
@@ -8772,8 +8767,8 @@
             "signature size"
           ],
           "evidence": [
-            "src/main.ts:220",
-            "src/main.ts:231"
+            "src/main.ts:243",
+            "src/main.ts:254"
           ],
           "limits": "Comparison values are informational and can depend on selected parameterization and implementation."
         },
@@ -8792,9 +8787,9 @@
             "constant-time mitigation"
           ],
           "evidence": [
-            "src/main.ts:241",
-            "src/main.ts:250",
-            "src/main.ts:256",
+            "src/main.ts:264",
+            "src/main.ts:273",
+            "src/main.ts:279",
             "src/timing-analysis.ts:1"
           ],
           "limits": "The leaky population is constructed for teaching; the test does not prove real ML-DSA secret recovery."
@@ -8812,13 +8807,13 @@
             "rejection-sampling references"
           ],
           "evidence": [
-            "src/main.ts:276",
-            "src/main.ts:297"
+            "src/main.ts:299",
+            "src/main.ts:320"
           ],
           "limits": "A reference glossary rather than a separate cryptographic experiment."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — f20f206e7112..b2330cd44dc5. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (23 anchors re-pointed, 0 by unique text match and 23 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-dilithium-seal": {
       "commit": "e152a41a4fa8e948d3e23864d18f9c56e97514c0",
@@ -9096,13 +9091,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-dnssec-chain": {
-      "commit": "d5c398c4bea23a864676f89a6bacffb9cd5ac173",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "6d25629347bd2f4212d0d141c967c93b2617ef0c",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "c3ede77eb6cdfe24f24fed4f1acd71638ed19c11",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "chain",
@@ -9118,7 +9108,7 @@
             "signature validity"
           ],
           "evidence": [
-            "src/ui/app.ts:23",
+            "src/ui/app.ts:26",
             "src/ui/panels/chain.ts:55",
             "src/ui/panels/chain.ts:74",
             "src/ui/panels/chain.ts:93",
@@ -9142,7 +9132,7 @@
             "operational DNSSEC failure"
           ],
           "evidence": [
-            "src/ui/app.ts:24",
+            "src/ui/app.ts:27",
             "src/ui/panels/break.ts:33",
             "src/ui/panels/break.ts:208",
             "src/ui/panels/break.ts:256",
@@ -9165,7 +9155,7 @@
             "NSEC3 opt-out"
           ],
           "evidence": [
-            "src/ui/app.ts:29",
+            "src/ui/app.ts:32",
             "src/ui/panels/insecure.ts:47",
             "src/ui/panels/insecure.ts:99",
             "src/ui/panels/insecure.ts:100"
@@ -9186,7 +9176,7 @@
             "DNSSEC signature verification"
           ],
           "evidence": [
-            "src/ui/app.ts:26",
+            "src/ui/app.ts:29",
             "src/ui/panels/walk.ts:163",
             "src/ui/panels/walk.ts:244",
             "src/ui/panels/walk.ts:299",
@@ -9208,7 +9198,7 @@
             "DNS label entropy"
           ],
           "evidence": [
-            "src/ui/app.ts:27",
+            "src/ui/app.ts:30",
             "src/ui/panels/nsec3.ts:142",
             "src/ui/panels/nsec3.ts:264",
             "src/ui/panels/nsec3.ts:274",
@@ -9231,7 +9221,7 @@
             "denial privacy"
           ],
           "evidence": [
-            "src/ui/app.ts:28",
+            "src/ui/app.ts:31",
             "src/ui/panels/online.ts:41",
             "src/ui/panels/online.ts:109",
             "src/ui/panels/online.ts:124"
@@ -9253,7 +9243,7 @@
             "trust-anchor rollover"
           ],
           "evidence": [
-            "src/ui/app.ts:29",
+            "src/ui/app.ts:32",
             "src/ui/panels/rollover.ts:143",
             "src/ui/panels/rollover.ts:194",
             "src/ui/panels/rollover.ts:207",
@@ -9264,16 +9254,11 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — fe881bdcdc99..d5c398c4bea2. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (3 anchors re-pointed, 0 by unique text match and 3 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-downgrade-wire": {
-      "commit": "1023652cce1966cd6defd5e67d5456d117565f17",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "98494e442ef2555507afff60b487ca1993c3870a",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "fb2d765e580c22415eb708f5498cc25b9ba5ee6e",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -9317,7 +9302,7 @@
           "evidence": [
             "src/ui/panels.ts:374",
             "src/ui/panels.ts:379",
-            "src/ui/panels.ts:396",
+            "src/ui/panels.ts:407",
             "src/negotiation/handshake.ts:1"
           ],
           "limits": "The comparison isolates one policy under the same scripted strip and deliberately unbound transcript."
@@ -9337,9 +9322,9 @@
             "client-side check"
           ],
           "evidence": [
-            "src/ui/panels.ts:423",
-            "src/ui/panels.ts:430",
-            "src/ui/panels.ts:466",
+            "src/ui/panels.ts:434",
+            "src/ui/panels.ts:441",
+            "src/ui/panels.ts:477",
             "src/negotiation/sentinel.ts:1"
           ],
           "limits": "A marker only covers version rollback, not a group strip inside TLS 1.3; the panel models the TLS 1.2 case."
@@ -9350,7 +9335,7 @@
           "section": "Downgrade by denial of service",
           "kind": "interactive",
           "execution": "real-crypto",
-          "action": "Choose a fail-open or fail-closed retry policy and run two broken handshakes.",
+          "action": "Choose a fail-open or fail-closed retry policy, then run the stripped handshake and the client retry that follows it.",
           "outcome": "A retry that drops PQ can yield a classical-only connection despite prior transcript protection.",
           "concepts": [
             "fail-open retry",
@@ -9359,9 +9344,9 @@
             "client policy"
           ],
           "evidence": [
-            "src/ui/panels.ts:483",
-            "src/ui/panels.ts:488",
-            "src/ui/panels.ts:516",
+            "src/ui/panels.ts:494",
+            "src/ui/panels.ts:499",
+            "src/ui/panels.ts:556",
             "src/negotiation/failopen.ts:1"
           ],
           "limits": "Scripted retry policy rather than an actual network client; failure does not imply TLS 1.3 itself accepted a stripped transcript."
@@ -9381,14 +9366,14 @@
             "TLS downgrade"
           ],
           "evidence": [
-            "src/ui/panels.ts:504",
-            "src/ui/panels.ts:508",
-            "src/ui/panels.ts:513"
+            "src/ui/panels.ts:515",
+            "src/ui/panels.ts:519",
+            "src/ui/panels.ts:553"
           ],
           "limits": "Historical cards do not reproduce these attacks."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 33796bd71152..1023652cce19. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-dp-noise": {
       "commit": "e4443eab8e77eebc16278ff76ee2f5c462f27785",

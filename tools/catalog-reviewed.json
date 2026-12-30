@@ -3970,5 +3970,104 @@
     ],
     "implementation": "TypeScript: hand-written small-field curve arithmetic; @noble/curves ECDH on P-256, secp256k1, X25519 and an RFC-validated brainpoolP256r1; standard-library Python kit",
     "note": "src/curve.ts does exact small-field point addition, doubling, scalar multiplication with a step trace and a brute-force discrete log on the 17-element teaching curve; src/realcurve.ts runs ECDH on P-256, secp256k1 and X25519 through @noble/curves (the Curve25519 subgroup order 2^252 + 27742317777372353535851937790883648493 is right), and src/brainpool.ts builds brainpoolP256r1 from the RFC 5639 section 3.4 integers and withholds it unless both directions of the RFC 7027 A.1 exchange reproduce the published shared point. The Challenge's curves were checked: G has order 599 and 64,621 on the two curves; the walk finds k up to 601 (0.93%) in the medium game; the worked baby-step giant-step uses m = 255 and at most 254 + 14 + 253 = 521 additions, and with 64 additions m = 16 covers k up to 46 times 16 = 736 (1.1%), below 64^2/64,621, about 6%. With the Python kit, the walk won 20 of 20 small games, baby-step giant-step 20 of 20 medium games and none of 20 starved games, and the starter none of 20; the kit's tests pass. No fault was found. Removed as false credits: Timing side-channel and Side-channel (unspecified) (a README warning), and the Merkle tree, Pollard kangaroo, BLS signatures and SHA-256 references (an author named Merkle, Pollard's rho paper, and matches outside the page's own text). Brute force and Discrete log are re-anchored from a mutation script to the toy-curve discrete-log search. Not checked: the December 2026 advisories, reports and preprints the page quotes, and the cited papers."
+  },
+  "crypto-lab-diffie-hellman-mitm": {
+    "commit": "af3f57d9e0a271114c491f5b9ffa35ecda89ea30",
+    "range": "af3f57d9e0a271114c491f5b9ffa35ecda89ea30..af3f57d9e0a271114c491f5b9ffa35ecda89ea30",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "af3f57d9e0a271114c491f5b9ffa35ecda89ea30",
+    "reason": "First catalog pin, at the deployed main commit af3f57d9e0a271114c491f5b9ffa35ecda89ea30. Read on 2026-12-30 (AI-assisted) at that exact commit: BUILD-TEMPLATE(1).md, PROMPT-standardize-parts-A-D(2).md, README.md, crypto-lab-diffie-hellman-mitm-prompt.md, index.html, package.json, python/README.md, python/labkit/aes_gcm.py, python/oracle.py, python/solutions/exponent.py, python/solutions/relay.py, python/starters/exponent.py, python/starters/relay.py, src/challenge/dh-attacks.ts, src/engine.ts, src/main.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "addAttacks": [
+      "Discrete log@src/engine.ts:136"
+    ],
+    "removeReferences": [
+      "OPAQUE",
+      "ElGamal",
+      "HMAC"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript BigInt: finite-field Diffie-Hellman, baby-step giant-step and the man-in-the-middle relay; WebCrypto AES-GCM, SHA-256 and ECDSA P-256; standard-library Python kit with its own AES-GCM",
+    "note": "src/engine.ts runs finite-field Diffie-Hellman with BigInt square-and-multiply, a baby-step giant-step discrete log with a step cap, Mallory's two separate exchanges, an AES-GCM message relay keyed by SHA-256 of the shared value (labelled demo-only), and a one-way signed-share check with WebCrypto ECDSA P-256 over a delimited transcript that binds both shares, failing closed. src/challenge/dh-attacks.ts uses the 52-bit and 34-bit groups; both moduli were checked to be safe primes with 2 as a primitive root, below 2^52 and 2^34. The README's odds were rederived: a uniform exponent from 1 to p - 2 gives 1 in about 17 billion for the starter, and m = isqrt(p) + 1 = 2^17 gives 1 in about 131,000 for an answer without the giant steps. With the Python kit, the worked programs won 10 of 10 games in each exercise and the starters none; the kit's tests pass, and the 21 engine and 15 Challenge unit tests pass. No fault was found; the repository root still carries three build-prompt markdown files, which the page does not use. Removed as false references: OPAQUE (a related-lab link), ElGamal (a handbook citation) and HMAC. Discrete log is re-anchored from an import line to the baby-step giant-step search. Not checked: the cited papers and the Logjam figures beyond what the page quotes."
+  },
+  "crypto-lab-dilithium-reject": {
+    "commit": "f65dabc5a0771708637a16b030aff7762e499aba",
+    "range": "f65dabc5a0771708637a16b030aff7762e499aba..f65dabc5a0771708637a16b030aff7762e499aba",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "f65dabc5a0771708637a16b030aff7762e499aba",
+    "reason": "First catalog pin, at the deployed main commit f65dabc5a0771708637a16b030aff7762e499aba. Read on 2026-12-30 (AI-assisted) at that exact commit: .prettierignore, .prettierrc.json, README.md, eslint.config.js, index.html, package.json, python/README.md, python/oracle.py, python/solutions/leaky_signer.py, python/solutions/repaired_signer.py, python/starters/leaky_signer.py, python/starters/repaired_signer.py, src/challenge/which-signer.ts, src/chart-export.ts, src/distributions.ts, src/further-reading.ts, src/instrumented-sign.ts, src/main.ts, src/mldsa-primitives.ts, src/reading.json, src/real-sign.ts, src/real-timing.ts, src/related.json, src/simulated-signer.ts, src/student-challenge.ts, src/timing-analysis.ts, src/tour.ts, src/url-state.ts, src/worker.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Dilithium@src/real-sign.ts:582"
+    ],
+    "addAttacks": [
+      "Timing side-channel@src/timing-analysis.ts:46"
+    ],
+    "remove": [
+      "Factoring",
+      "Key recovery",
+      "Side-channel (unspecified)"
+    ],
+    "removeReferences": [
+      "Shamir secret sharing",
+      "Kyber",
+      "ML-KEM",
+      "RSA"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: ML-DSA signing internals vendored from @noble/post-quantum with an iteration probe; @noble/hashes SHAKE; geometric and KS statistics; standard-library Python kit",
+    "note": "src/real-sign.ts vendors the ML-DSA signing internals of @noble/post-quantum with one per-iteration probe and is tested to give byte-identical signatures to the library for all three parameter sets; the four rejection checks (z, r0, c times t0, hint weight) are reported in the algorithm's own order. src/distributions.ts implements the geometric PMF, CDF and mean, histogram, empirical CDF, quantiles and the KS gap; src/simulated-signer.ts is the labelled leaky positive control. The reference probabilities 0.229, 0.195 and 0.256 are the reciprocals of 4.36, 5.14 and 3.91. The Challenge figures were rederived: the likelihood ratio depends only on the difference of the totals; the expected difference is 1000/0.13455 - 1000/0.19455, about 2,292, with standard deviation about 263, so Cantelli's bound gives at least 98.7%. With the Python kit, the worked program won 20 of 20 leaky games and 7 of 20 repaired games (interval 18% to 57%, around the expected half), and the starter 13 of 20; the kit's tests pass, and the 102 Vitest tests pass. No fault was found. Removed as false credits: Factoring and Key recovery (paper titles in the reading list), Side-channel (unspecified) (covered by the Timing side-channel credit), and the Shamir secret sharing (Fiat-Shamir), Kyber, ML-KEM (a related-lab link and a URL) and RSA references. Dilithium is re-anchored from the Challenge mount to the instrumented signer, and Timing side-channel from a table caption to the KS distinguishability test. Not checked: the cited papers, the 16 October 2026 preprint and NIST's errata page beyond what the page quotes."
+  },
+  "crypto-lab-dnssec-chain": {
+    "commit": "c3ede77eb6cdfe24f24fed4f1acd71638ed19c11",
+    "range": "c3ede77eb6cdfe24f24fed4f1acd71638ed19c11..c3ede77eb6cdfe24f24fed4f1acd71638ed19c11",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "c3ede77eb6cdfe24f24fed4f1acd71638ed19c11",
+    "reason": "First catalog pin, at the deployed main commit c3ede77eb6cdfe24f24fed4f1acd71638ed19c11. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/candidates.txt, python/oracle.py, python/solutions/nsec3_guessing.py, python/starters/nsec3_guessing.py, src/attack/dictionary.ts, src/attack/walk.ts, src/attack/wordlist.ts, src/challenge/nsec3-guessing.ts, src/dns/codec.ts, src/dns/name.ts, src/dns/rdata.ts, src/dns/types.ts, src/dns/zonefile.ts, src/dnssec/canonical.ts, src/dnssec/chain.ts, src/dnssec/crypto.ts, src/dnssec/failures.ts, src/dnssec/keytag.ts, src/dnssec/nsec.ts, src/dnssec/nsec3.ts, src/dnssec/realworld.ts, src/dnssec/verify.ts, src/main.ts, src/reading.json, src/related.json, src/shared-component.d.ts, src/student-challenge.ts, src/ui/app.ts, src/ui/chainview.ts, src/ui/dom.ts, src/ui/format.ts, src/ui/panels/break.ts, src/ui/panels/chain.ts, src/ui/panels/insecure.ts, src/ui/panels/nsec3.ts, src/ui/panels/online.ts, src/ui/panels/rollover.ts, src/ui/panels/walk.ts, src/vectors/demo-keys.ts, src/vectors/pinned-chain.txt, src/vectors/pinned.ts, src/vectors/rfc.ts, src/vectors/root-anchors.xml, src/vectors/root-rollover-2026.txt, src/vectors/root-rollover.ts, src/zone/demo.ts, src/zone/resolve.ts, src/zone/sign.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "addAttacks": [
+      "Dictionary attack@src/attack/dictionary.ts:66"
+    ],
+    "remove": [
+      "Ed448"
+    ],
+    "removeReferences": [
+      "Kerberos",
+      "SAML 2.0",
+      "RSA-OAEP",
+      "Merkle tree"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: hand-written DNS codec, canonical form, key tags, DS digests, NSEC and NSEC3 validation and zone signing; WebCrypto RSASHA256 and ECDSAP256SHA256, @noble/curves Ed25519, @noble/hashes SHA-1, SHA-256 and SHA-384; standard-library Python kit",
+    "note": "src/dnssec/ implements DNSSEC validation by hand: canonical form and ordering, the RFC 4034 key tag with the Errata 4552 fold, DS digests in SHA-1, SHA-256 and SHA-384, RRSIG verification for algorithms 8 and 13 over WebCrypto and 15 over @noble/curves, NSEC and NSEC3 coverage including wrap-around and the wildcard half of NXDOMAIN, Opt-Out, and the Secure, Insecure, Bogus and Indeterminate outcomes; src/zone/ signs an in-page hierarchy and src/attack/ runs the NSEC walk and the NSEC3 dictionary. The 38 known-answer tests against RFC 4034, 5155, 6605 and 8080 (with Errata 4935) pass, as do all 167 Vitest tests. Checked by hand: C(1329,12) is about 6.0 x 10^28, as the README says, and 1,329 candidates at 150 extra iterations is 200,679 hashes. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass. Fixed in the lab before this pin (c3ede77, comment only): the key-tag accumulator stays 33,023 below 2^31 at the maximum RDATA length, so the division is a margin, not an overflow fix. Removed as false credits: Ed448 (an RFC 8080 vector this validator reports as unsupported), and the Kerberos and SAML 2.0 references (words in the NSEC3 wordlist), RSA-OAEP (letters inside an RFC 5155 hash) and Merkle tree (a related-lab link). Dictionary attack is re-anchored from a progress region to the dictionary run. Not checked: the pinned capture's freshness, IANA's rollover status page and the cited papers beyond what the page quotes."
+  },
+  "crypto-lab-downgrade-wire": {
+    "commit": "fb2d765e580c22415eb708f5498cc25b9ba5ee6e",
+    "range": "fb2d765e580c22415eb708f5498cc25b9ba5ee6e..fb2d765e580c22415eb708f5498cc25b9ba5ee6e",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "fb2d765e580c22415eb708f5498cc25b9ba5ee6e",
+    "reason": "First catalog pin, at the deployed main commit fb2d765e580c22415eb708f5498cc25b9ba5ee6e. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/x25519.py, python/oracle.py, python/solutions/strip_offer.py, python/starters/strip_offer.py, src/challenge/strip-offer.ts, src/kex/mlkem768.ts, src/kex/x25519.ts, src/main.ts, src/negotiation/bytes.ts, src/negotiation/failopen.ts, src/negotiation/groups.ts, src/negotiation/handshake.ts, src/negotiation/sentinel.ts, src/negotiation/transcript.ts, src/negotiation/types.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui/dom.ts, src/ui/links.ts, src/ui/panels.ts, src/ui/render.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "X25519@src/kex/x25519.ts:74",
+      "TLS 1.3@src/negotiation/transcript.ts:117"
+    ],
+    "addAttacks": [
+      "Downgrade attack@src/negotiation/handshake.ts:127",
+      "Man-in-the-middle@src/negotiation/handshake.ts:127"
+    ],
+    "remove": [
+      "Discrete log"
+    ],
+    "removeReferences": [
+      "Ed25519"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: TLS 1.3 negotiation model with a hand-written key schedule and Finished over @noble/hashes; X25519 and ML-KEM-768 from crypto-lab-hybrid-wire; standard-library Python kit with its own X25519",
+    "note": "src/negotiation/ models a TLS 1.3 supported_groups negotiation with real IANA codepoints (X25519MLKEM768 0x11EC, x25519 0x001D), real key shares, a hand-written RFC 9846 key schedule (HKDF-Extract, HKDF-Expand-Label, Derive-Secret) and Finished MAC over @noble/hashes SHA-256 and HMAC, the strip, the preferred and required policies, the DOWNGRD sentinel (RFC 9846 section 4.2.3, checked against the RFC page) and fail-open retry; src/kex/ consumes X25519 and ML-KEM-768 from the sibling hybrid-wire lab. The Vitest suite reproduces the RFC 8448 client Finished and the RFC 5869, 4231 and FIPS 180-4 vectors. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 47 Vitest tests pass. Fixed in the lab before this pin (fb2d765): the fail-open panel, its verdict chip, the failopen.ts comment and the README said the attacker breaks the connection twice, while the lab's own model shows one strip and then a client that downgrades itself; the a11y gate that asserts that chip passes with the corrected copy. Removed as false credits: Discrete log (an explanation of what confidentiality rests on after the strip) and the Ed25519 reference (an import path). X25519 is re-anchored from a capability probe to key generation, TLS 1.3 from a message-type constant to the Finished MAC, and Downgrade attack and Man-in-the-middle from a legend and a history card to the strip in the handshake. The exhibit map's fail-open action no longer says two handshakes break. Not checked: RFC 10024, the erratum and the 2019 and 2020 studies beyond what the page quotes."
   }
 }

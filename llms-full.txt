@@ -1610,7 +1610,7 @@ Compare honest SPAKE2 and SPAKE2+ exchanges on the same password. Each profile d
 - Categories: PROTOCOLS
 - Topic: Authenticated Denial
 - Tags: DNSSEC, NSEC3, RRSIG, Zone Walking
-- Implements: ECDSA, Ed25519, Ed448, P-256, RSA, SHA-1, SHA-256, SHA-384
+- Implements: ECDSA, Ed25519, P-256, RSA, SHA-1, SHA-256, SHA-384
 - Standards bodies: IETF, NIST
 - Added: 2026-08-21
 
@@ -2608,7 +2608,7 @@ Build post-quantum signatures by running a secure computation 'in the head': sec
 - Categories: POST-QUANTUM, SIGNATURES
 - Topic: ML-DSA Internals
 - Tags: ML-DSA, Rejection Sampling, FIPS 204, Timing Tradeoffs
-- Implements: ML-DSA, NTT, SHA-256, SHAKE
+- Implements: Dilithium, ML-DSA, NTT, SHA-256, SHAKE
 - Standards bodies: NIST
 - Added: 2026-04-19
 

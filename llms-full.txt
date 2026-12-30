@@ -362,7 +362,7 @@ Step through the Keccak permutation shared by SHA3-256, SHAKE, cSHAKE and KMAC. 
 - Categories: PROTOCOLS, MPC & THRESHOLD
 - Topic: Function Secret Sharing
 - Tags: DPF, 2-Server PIR, AES-128-CTR, FSS
-- Implements: AES, Private information retrieval
+- Implements: AES, AES-CTR, Private information retrieval
 - Standards bodies: NIST
 - Added: 2026-09-11
 
@@ -1914,8 +1914,8 @@ Several parties create one shared t-of-n key with no trusted dealer, and nobody 
 - Categories: PROTOCOLS, MPC & THRESHOLD
 - Topic: Secure MPC
 - Tags: Garbled Circuits, Oblivious Transfer, Free XOR, Two-Party MPC
-- Implements: AES, AES-GCM, Ed25519, Garbled circuits, SHA-256
-- Standards bodies: IETF, NIST
+- Implements: AES, AES-GCM, Garbled circuits, Oblivious transfer, SHA-256
+- Standards bodies: NIST
 - Added: 2026-04-12
 
 Trace a real AES-GCM teaching garbling flow, then write Python to recover Alice's hidden bit from reused output labels. The attack intentionally violates a one-time encoding; it does not break fresh garbling.

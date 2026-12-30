@@ -101,12 +101,12 @@ A lab in *italics* references the algorithm without implementing it.
 #### AES-GCM
 
 - **Implemented by:** [Quantum Vault KpqC](https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/) `web-demo/src/crypto/aes.ts:10`; [Key Lifecycle](https://systemslibrarian.github.io/crypto-lab-key-lifecycle/) `src/crypto/aead.ts:14`; [Compression Leak](https://systemslibrarian.github.io/crypto-lab-compression-leak/) `src/crypto/oracle.ts:20`; [BB84](https://systemslibrarian.github.io/crypto-lab-bb84/) `src/encrypt.ts:37`; [Iron Letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/) `src/crypto/ecies.ts:142`; [Garbled Gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/) `src/yao.ts:240`; [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) `ratchet-wire/src/crypto/double-ratchet.ts:300`; [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) `demos/kyber-vault/src/crypto/hybrid.ts:63`; [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) `demos/iron-serpent/src/benchmark.ts:82`; [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/) `demos/shamir-gate/src/crypto.ts:72`; [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) `demos/dead-sea-cipher/src/ciphers/aes.ts:80`; [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/) `demos/hybrid-wire/src/crypto/security.ts:52`; [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) `src/compare.ts:134`; [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) `src/hybrid.ts:67`; [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) `src/x3dh.ts:190`; [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/) `src/crypto.ts:103`; [IPsec / IKE](https://systemslibrarian.github.io/crypto-lab-ipsec-ike/) `src/protocol/primitives.ts:45`; [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/) `src/reidentification.ts:62`; [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/) `src/ui.ts:982`; [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) `src/mceliece.ts:182`; [BIKE Vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/) `src/bike.ts:797`; [HQC Vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) `src/hqc.ts:409`; [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/) `src/ot.ts:133`; [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) `src/crypto.ts:28`; [Stego Suite](https://systemslibrarian.github.io/crypto-lab-stego-suite/) `src/lib/crypto.ts:24`; [Protocol Compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/) `src/compose.ts:57`; [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) `src/elgamal.ts:140`; [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) `src/transcript.ts:230`; [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) `src/kdf.ts:320`; [AEGIS Gate](https://systemslibrarian.github.io/crypto-lab-aegis-gate/) `src/benchmark.ts:116`; [Ascon](https://systemslibrarian.github.io/crypto-lab-ascon/) `src/ui/benchmark.ts:103`; [Harvest Timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) `src/rekey.ts:215`; [ORAM Vault](https://systemslibrarian.github.io/crypto-lab-oram-vault/) `src/client/encryption.ts:103`; [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/) `src/crypto/aead.ts:9`; [MLS Group](https://systemslibrarian.github.io/crypto-lab-mls-group/) `src/crypto/hpke.ts:32`; [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) `src/engine.ts:181`; [Hybrid Guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/) `src/engine.ts:115`; [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/) `src/engine.ts:399`; [Time-Lock Puzzle](https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/) `src/crypto/aes.ts:48`; [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) `src/primitives.ts:241`; [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) `src/crypto/aes.ts:157`; [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) `src/hpke/aead.ts:54`; [Key Mirror](https://systemslibrarian.github.io/crypto-lab-key-mirror/) `src/e2ee/box.ts:63`; [Salamander](https://systemslibrarian.github.io/crypto-lab-salamander/) `src/crypto/aes.ts:83`; [Traitor Trace](https://systemslibrarian.github.io/crypto-lab-traitor-trace/) `src/core/primitives.ts:64`; [Encrochat](https://systemslibrarian.github.io/crypto-lab-encrochat/) `src/crypto/primitives.ts:111`; [Ablation Wire](https://systemslibrarian.github.io/crypto-lab-ablation-wire/) `codetalker-core/src/aead.rs:5`; [Beacon Lock](https://systemslibrarian.github.io/crypto-lab-beacon-lock/) `src/core/envelope.ts:46`; [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/) `src/core/aead.ts:65`; [Rekey Relay](https://systemslibrarian.github.io/crypto-lab-rekey-relay/) `src/crypto/kem.ts:76`; [Sector Vault](https://systemslibrarian.github.io/crypto-lab-sector-vault/) `src/crypto/gcm.ts:78`; [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/) `src/fame/kem.ts:107`; [Order Leak](https://systemslibrarian.github.io/crypto-lab-order-leak/) `src/ppe/control.ts:9`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/schemes/aes-modes.ts:59`; [PQXDH Wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/) `src/crypto/aead.ts:20`; [Good Randomness](https://systemslibrarian.github.io/crypto-lab-good-randomness/) `src/crypto/cipher.ts:38`; [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/) `src/crypto.ts:13`; [Honey Encryption](https://systemslibrarian.github.io/crypto-lab-honey-encryption/) `src/he/pbe.ts:78`; [Subverted Cipher](https://systemslibrarian.github.io/crypto-lab-subverted-cipher/) `src/subverted/unique.ts:60`; [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) `src/quic/aead.ts:45`; [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) `src/crypto/record.ts:40`; [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) `src/record.ts:39`; [Who Can Read This](https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/) `src/crypto/lock.ts:72`
-- **Also referenced by:** *Dilithium Seal*, *MAC Race*, *Timing Oracle*, *ChaCha20 Stream*, *Poly1305 MAC*, *SSH Handshake*, *Vigenère Break*, *OTP Vault*, *Stream Ward*, *Feistel Forge*, *MGM Mode*, *What Is PQC*, *WEP Crack*, *Lattice IBE*, *Exposure Notification*
+- **Also referenced by:** *Dilithium Seal*, *MAC Race*, *Timing Oracle*, *SSH Handshake*, *Vigenère Break*, *OTP Vault*, *Stream Ward*, *Feistel Forge*, *MGM Mode*, *What Is PQC*, *WEP Crack*, *Lattice IBE*, *Exposure Notification*
 
 #### AES-SIV
 
 - **Implemented by:** [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) `src/crypto.ts:48`; [Dedup Vault](https://systemslibrarian.github.io/crypto-lab-dedup-vault/) `src/crypto/aes.ts:115`
-- **Also referenced by:** *Format Ward*, *Padding Oracle*, *ChaCha20 Stream*, *Nonce Collision*, *Salamander*, *Order Leak*, *Subverted Cipher*
+- **Also referenced by:** *Format Ward*, *Padding Oracle*, *Nonce Collision*, *Salamander*, *Order Leak*, *Subverted Cipher*
 
 #### Ascon
 
@@ -116,7 +116,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### ChaCha20-Poly1305
 
 - **Implemented by:** [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/) `crate/src/lib.rs:13`; [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) `src/bpp/chachapoly.ts:40`; [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) `src/crypto/aead.ts:70`; [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) `src/hpke/aead.ts:51`; [Blind Relay](https://systemslibrarian.github.io/crypto-lab-blind-relay/) `src/main.ts:3`; [Ablation Wire](https://systemslibrarian.github.io/crypto-lab-ablation-wire/) `codetalker-core/src/aead.rs:6`; [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) `src/quic/aead.ts:187`
-- **Also referenced by:** *AES Modes*, *RSA Forge*, *Noise Pipe*, *MAC Race*, *KDF Chain*, *Format Ward*, *Padding Oracle*, *ChaCha20 Stream*, *KDF Arena*, *Poly1305 MAC*, *Nonce Guard*, *Bcrypt Forge*, *Protocol Compose*, *Harvest Vault*, *AEGIS Gate*, *Ascon*, *MLS Group*, *Vigenère Break*, *Blind Hello*, *Salamander*, *Beacon Lock*, *Stream Ward*, *HTTPS Padlock*, *Exposure Notification*
+- **Also referenced by:** *AES Modes*, *RSA Forge*, *Noise Pipe*, *MAC Race*, *Format Ward*, *Padding Oracle*, *ChaCha20 Stream*, *KDF Arena*, *Poly1305 MAC*, *Nonce Guard*, *Bcrypt Forge*, *Protocol Compose*, *Harvest Vault*, *AEGIS Gate*, *Ascon*, *MLS Group*, *Vigenère Break*, *Blind Hello*, *Salamander*, *Beacon Lock*, *Stream Ward*, *HTTPS Padlock*, *Exposure Notification*
 
 #### MGM
 
@@ -181,12 +181,12 @@ A lab in *italics* references the algorithm without implementing it.
 #### CMAC
 
 - **Implemented by:** [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/) `src/challenge/lecture/primitives.ts:63`
-- **Also referenced by:** *Hash Zoo*, *World Hashes*, *Poly1305 MAC*, *Protocol Compose*, *Hidden Bit*, *TESLA Broadcast*, *Dedup Vault*
+- **Also referenced by:** *Hash Zoo*, *World Hashes*, *Protocol Compose*, *Hidden Bit*, *TESLA Broadcast*, *Dedup Vault*
 
 #### GHASH
 
 - **Implemented by:** [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) `demos/dead-sea-cipher/src/ciphers/ghash.ts:82`; [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) `src/forbidden.ts:99`; [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/) `src/ghash.ts:97`; [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) `src/crypto.ts:302`; [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) `src/crypto/aes.ts:204`; [Salamander](https://systemslibrarian.github.io/crypto-lab-salamander/) `src/crypto/cau.ts:31`
-- **Also referenced by:** *Hash Zoo*, *World Hashes*, *Poly1305 MAC*, *Protocol Compose*, *AEGIS Gate*, *Ascon*, *MGM Mode*, *WEP Crack*, *Subverted Cipher*
+- **Also referenced by:** *Hash Zoo*, *World Hashes*, *Protocol Compose*, *AEGIS Gate*, *Ascon*, *MGM Mode*, *WEP Crack*, *Subverted Cipher*
 
 #### HMAC
 
@@ -206,24 +206,24 @@ A lab in *italics* references the algorithm without implementing it.
 #### Poly1305
 
 - **Implemented by:** [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/) `src/poly1305.ts:110`; [Poly1305 MAC](https://systemslibrarian.github.io/crypto-lab-poly1305-mac/) `src/poly-math.ts:43`; [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) `src/bpp/chachapoly.ts:40`; [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) `src/crypto/aead.ts:48`; [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) `src/hpke/aead.ts:51`; [Blind Relay](https://systemslibrarian.github.io/crypto-lab-blind-relay/) `src/main.ts:3`; [Stream Ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/) `src/stream/chained.ts:120`; [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) `src/quic/aead.ts:103`
-- **Also referenced by:** *Quantum Vault KpqC*, *Shadow Vault*, *AES Modes*, *RSA Forge*, *Noise Pipe*, *KDF Chain*, *Format Ward*, *Padding Oracle*, *ChaCha20 Stream*, *Hash Zoo*, *World Hashes*, *KDF Arena*, *Nonce Guard*, *Bcrypt Forge*, *Protocol Compose*, *Harvest Vault*, *AEGIS Gate*, *Ascon*, *MLS Group*, *Vigenère Break*, *OTP Vault*, *Blind Hello*, *Salamander*, *Ablation Wire*, *Beacon Lock*, *Shelf Oracle*, *HTTPS Padlock*, *Exposure Notification*
+- **Also referenced by:** *Quantum Vault KpqC*, *Shadow Vault*, *AES Modes*, *RSA Forge*, *Noise Pipe*, *Format Ward*, *Padding Oracle*, *ChaCha20 Stream*, *Hash Zoo*, *World Hashes*, *KDF Arena*, *Nonce Guard*, *Bcrypt Forge*, *Protocol Compose*, *Harvest Vault*, *AEGIS Gate*, *Ascon*, *MLS Group*, *Vigenère Break*, *OTP Vault*, *Blind Hello*, *Salamander*, *Ablation Wire*, *Beacon Lock*, *Shelf Oracle*, *HTTPS Padlock*, *Exposure Notification*
 
 ### MPC
 
 #### Garbled circuits
 
-- **Implemented by:** [Garbled Gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/) `src/challenge/reuse-recovery.ts:16`
+- **Implemented by:** [Garbled Gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/) `src/yao.ts:260`
 - **Also referenced by:** *OT Gate*, *Scloud+ Vault*, *SPDZ Forge*, *Card Trick*, *Circuit Gate*
 
 #### Oblivious transfer
 
-- **Implemented by:** [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/) `src/andos.ts:2`
-- **Also referenced by:** *Garbled Gate*, *Commit Gate*, *ORAM Vault*, *PSI Gate*, *SPDZ Forge*, *Card Trick*
+- **Implemented by:** [Garbled Gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/) `src/yao.ts:425`; [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/) `src/andos.ts:2`
+- **Also referenced by:** *Commit Gate*, *ORAM Vault*, *PSI Gate*, *SPDZ Forge*, *Card Trick*
 
 #### Private set intersection
 
 - **Implemented by:** [PSI Gate](https://systemslibrarian.github.io/crypto-lab-psi-gate/) `src/oprf-psi.ts:92`
-- **Also referenced by:** *Patron Shield*, *Garbled Gate*, *OT Gate*, *Oblivious Shelf*, *ORAM Vault*, *Card Trick*, *Search Vault*, *Shelf Oracle*, *Exposure Notification*
+- **Also referenced by:** *Garbled Gate*, *OT Gate*, *Oblivious Shelf*, *ORAM Vault*, *Card Trick*, *Search Vault*, *Shelf Oracle*, *Exposure Notification*
 
 ### PAKE
 
@@ -256,7 +256,7 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### Private information retrieval
 
-- **Implemented by:** [Patron Shield](https://systemslibrarian.github.io/crypto-lab-patron-shield/) `src/pir.ts:256`; [Oblivious Shelf](https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/) `src/pir.ts:160`; [Shelf Oracle](https://systemslibrarian.github.io/crypto-lab-shelf-oracle/) `src/pir/pir.ts:191`; [Split Point](https://systemslibrarian.github.io/crypto-lab-split-point/) `src/ui/app.ts:9`
+- **Implemented by:** [Patron Shield](https://systemslibrarian.github.io/crypto-lab-patron-shield/) `src/pir.ts:256`; [Oblivious Shelf](https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/) `src/pir.ts:160`; [Shelf Oracle](https://systemslibrarian.github.io/crypto-lab-shelf-oracle/) `src/pir/pir.ts:191`; [Split Point](https://systemslibrarian.github.io/crypto-lab-split-point/) `src/pir/server.ts:5`
 - **Also referenced by:** *CKKS Lab*, *FHE Arena*, *Garbled Gate*, *OT Gate*, *J-UNIWARD*, *ORAM Vault*, *PSI Gate*, *Blind Relay*, *Credential Veil*, *Search Vault*
 
 ### PQ KEM
@@ -416,7 +416,7 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### AES
 
-- **Implemented by:** [Quantum Vault KpqC](https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/) `web-demo/src/crypto/aes.ts:9`; [Key Lifecycle](https://systemslibrarian.github.io/crypto-lab-key-lifecycle/) `src/crypto/aead.ts:14`; [Compression Leak](https://systemslibrarian.github.io/crypto-lab-compression-leak/) `src/crypto/oracle.ts:20`; [Air Stream](https://systemslibrarian.github.io/crypto-lab-air-stream/) `src/aes/eea2.ts:18`; [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/) `src/crypto/utils.ts:56`; [BB84](https://systemslibrarian.github.io/crypto-lab-bb84/) `src/encrypt.ts:37`; [Grover](https://systemslibrarian.github.io/crypto-lab-grover/) `src/aes-impact.ts:71`; [Iron Letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/) `src/crypto/ecies.ts:153`; [Garbled Gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/) `src/yao.ts:236`; [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) `ratchet-wire/src/crypto/double-ratchet.ts:309`; [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) `demos/kyber-vault/src/crypto/hybrid.ts:47`; [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) `demos/iron-serpent/src/benchmark.ts:86`; [World Ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/) `src/main.ts:128`; [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/) `demos/shamir-gate/src/crypto.ts:55`; [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) `demos/dead-sea-cipher/src/ciphers/aes.ts:74`; [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/) `demos/hybrid-wire/src/crypto/security.ts:50`; [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) `src/attack-challenge/game.ts:36`; [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) `src/hybrid.ts:74`; [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) `src/x3dh.ts:179`; [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/) `src/crypto.ts:103`; [IPsec / IKE](https://systemslibrarian.github.io/crypto-lab-ipsec-ike/) `src/protocol/primitives.ts:45`; [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/) `src/cmac.ts:39`; [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/) `src/ff1.ts:47`; [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/) `src/oracle.ts:96`; [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) `src/mceliece.ts:173`; [BIKE Vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/) `src/bike.ts:780`; [HQC Vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) `src/main.ts:731`; [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) `src/blockcipher/dm.ts:21`; [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/) `src/ext/prf.ts:9`; [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) `src/crypto.ts:28`; [Stego Suite](https://systemslibrarian.github.io/crypto-lab-stego-suite/) `src/lib/crypto.ts:12`; [Protocol Compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/) `src/compose.ts:47`; [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) `src/elgamal.ts:119`; [J-UNIWARD](https://systemslibrarian.github.io/crypto-lab-j-uniward/) `src/stc-keys.ts:37`; [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) `src/transcript.ts:230`; [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) `src/kdf.ts:320`; [AEGIS Gate](https://systemslibrarian.github.io/crypto-lab-aegis-gate/) `src/aes-round-vis.ts:32`; [Ascon](https://systemslibrarian.github.io/crypto-lab-ascon/) `src/ui/benchmark.ts:105`; [Harvest Timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) `src/rekey.ts:197`; [ORAM Vault](https://systemslibrarian.github.io/crypto-lab-oram-vault/) `src/multiclient/envelope.ts:176`; [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/) `src/crypto/aead.ts:9`; [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/) `src/crypto/cts.ts:21`; [MLS Group](https://systemslibrarian.github.io/crypto-lab-mls-group/) `src/crypto/hpke.ts:32`; [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) `src/engine.ts:181`; [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) `src/bpp/cbc-and-mac.ts:49`; [Hybrid Guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/) `src/engine.ts:99`; [MAYO Seal](https://systemslibrarian.github.io/crypto-lab-mayo-seal/) `src/mayo/prf.ts:27`; [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/) `src/engine.ts:399`; [Time-Lock Puzzle](https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/) `src/crypto/aes.ts:48`; [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) `src/primitives.ts:241`; [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) `src/crypto/aes.ts:78`; [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) `src/hpke/aead.ts:35`; [Key Mirror](https://systemslibrarian.github.io/crypto-lab-key-mirror/) `src/e2ee/box.ts:63`; [Salamander](https://systemslibrarian.github.io/crypto-lab-salamander/) `src/crypto/aes.ts:25`; [Power Trace](https://systemslibrarian.github.io/crypto-lab-power-trace/) `src/aes/aes.ts:123`; [Traitor Trace](https://systemslibrarian.github.io/crypto-lab-traitor-trace/) `src/core/primitives.ts:17`; [Encrochat](https://systemslibrarian.github.io/crypto-lab-encrochat/) `src/crypto/primitives.ts:111`; [Beacon Lock](https://systemslibrarian.github.io/crypto-lab-beacon-lock/) `src/core/envelope.ts:46`; [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/) `src/core/aead.ts:14`; [Regex Veil — FTE](https://systemslibrarian.github.io/crypto-lab-fte/) `src/ff1.ts:86`; [Rekey Relay](https://systemslibrarian.github.io/crypto-lab-rekey-relay/) `src/crypto/kem.ts:76`; [Masked Core](https://systemslibrarian.github.io/crypto-lab-masked-core/) `src/attack/cpa.ts:23`; [Sector Vault](https://systemslibrarian.github.io/crypto-lab-sector-vault/) `src/crypto/eme2.ts:75`; [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/) `src/fabesa/kem.ts:119`; [Attestation Gate](https://systemslibrarian.github.io/crypto-lab-attestation-gate/) `src/acts/sealing.ts:95`; [Order Leak](https://systemslibrarian.github.io/crypto-lab-order-leak/) `src/ppe/dte.ts:28`; [Split Point](https://systemslibrarian.github.io/crypto-lab-split-point/) `src/dpf/prg.ts:1`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/game/lecture/primitives.ts:12`; [PQXDH Wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/) `src/crypto/aead.ts:20`; [Sleeve Check](https://systemslibrarian.github.io/crypto-lab-sleeve-check/) `src/gost/aes.ts:32`; [Glass Box](https://systemslibrarian.github.io/crypto-lab-glass-box/) `src/aes/aes-ref.ts:162`; [Good Randomness](https://systemslibrarian.github.io/crypto-lab-good-randomness/) `src/crypto/cipher.ts:29`; [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/) `src/crypto.ts:13`; [AES Anatomy](https://systemslibrarian.github.io/crypto-lab-aes-anatomy/) `src/aes/cipher.ts:6`; [Dedup Vault](https://systemslibrarian.github.io/crypto-lab-dedup-vault/) `src/crypto/aes.ts:74`; [Honey Encryption](https://systemslibrarian.github.io/crypto-lab-honey-encryption/) `src/he/pbe.ts:77`; [Subverted Cipher](https://systemslibrarian.github.io/crypto-lab-subverted-cipher/) `src/subverted/block.ts:56`; [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) `src/quic/aead.ts:45`; [Exposure Notification](https://systemslibrarian.github.io/crypto-lab-exposure-notification/) `src/crypto/primitives.ts:38`; [Cold Boot](https://systemslibrarian.github.io/crypto-lab-cold-boot/) `src/cold/decay.ts:20`; [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) `src/crypto/record.ts:40`; [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) `src/record.ts:39`; [Who Can Read This](https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/) `src/crypto/lock.ts:63`
+- **Implemented by:** [Quantum Vault KpqC](https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/) `web-demo/src/crypto/aes.ts:9`; [Key Lifecycle](https://systemslibrarian.github.io/crypto-lab-key-lifecycle/) `src/crypto/aead.ts:14`; [Compression Leak](https://systemslibrarian.github.io/crypto-lab-compression-leak/) `src/crypto/oracle.ts:20`; [Air Stream](https://systemslibrarian.github.io/crypto-lab-air-stream/) `src/aes/eea2.ts:18`; [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/) `src/crypto/utils.ts:56`; [BB84](https://systemslibrarian.github.io/crypto-lab-bb84/) `src/encrypt.ts:37`; [Grover](https://systemslibrarian.github.io/crypto-lab-grover/) `src/aes-impact.ts:71`; [Iron Letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/) `src/crypto/ecies.ts:153`; [Garbled Gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/) `src/yao.ts:236`; [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) `ratchet-wire/src/crypto/double-ratchet.ts:309`; [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) `demos/kyber-vault/src/crypto/hybrid.ts:47`; [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) `demos/iron-serpent/src/benchmark.ts:86`; [World Ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/) `src/main.ts:128`; [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/) `demos/shamir-gate/src/crypto.ts:55`; [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) `demos/dead-sea-cipher/src/ciphers/aes.ts:74`; [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/) `demos/hybrid-wire/src/crypto/security.ts:50`; [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) `src/attack-challenge/game.ts:36`; [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) `src/hybrid.ts:74`; [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) `src/x3dh.ts:179`; [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/) `src/crypto.ts:103`; [IPsec / IKE](https://systemslibrarian.github.io/crypto-lab-ipsec-ike/) `src/protocol/primitives.ts:45`; [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/) `src/cmac.ts:39`; [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/) `src/ff1.ts:47`; [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/) `src/oracle.ts:96`; [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) `src/mceliece.ts:173`; [BIKE Vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/) `src/bike.ts:780`; [HQC Vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) `src/main.ts:731`; [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) `src/blockcipher/dm.ts:21`; [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/) `src/ext/prf.ts:9`; [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) `src/crypto.ts:28`; [Stego Suite](https://systemslibrarian.github.io/crypto-lab-stego-suite/) `src/lib/crypto.ts:12`; [Protocol Compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/) `src/compose.ts:47`; [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) `src/elgamal.ts:119`; [J-UNIWARD](https://systemslibrarian.github.io/crypto-lab-j-uniward/) `src/stc-keys.ts:37`; [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) `src/transcript.ts:230`; [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) `src/kdf.ts:320`; [AEGIS Gate](https://systemslibrarian.github.io/crypto-lab-aegis-gate/) `src/aes-round-vis.ts:32`; [Ascon](https://systemslibrarian.github.io/crypto-lab-ascon/) `src/ui/benchmark.ts:105`; [Harvest Timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) `src/rekey.ts:197`; [ORAM Vault](https://systemslibrarian.github.io/crypto-lab-oram-vault/) `src/multiclient/envelope.ts:176`; [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/) `src/crypto/aead.ts:9`; [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/) `src/crypto/cts.ts:21`; [MLS Group](https://systemslibrarian.github.io/crypto-lab-mls-group/) `src/crypto/hpke.ts:32`; [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) `src/engine.ts:181`; [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) `src/bpp/cbc-and-mac.ts:49`; [Hybrid Guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/) `src/engine.ts:99`; [MAYO Seal](https://systemslibrarian.github.io/crypto-lab-mayo-seal/) `src/mayo/prf.ts:27`; [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/) `src/engine.ts:399`; [Time-Lock Puzzle](https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/) `src/crypto/aes.ts:48`; [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) `src/primitives.ts:241`; [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) `src/crypto/aes.ts:78`; [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) `src/hpke/aead.ts:35`; [Key Mirror](https://systemslibrarian.github.io/crypto-lab-key-mirror/) `src/e2ee/box.ts:63`; [Salamander](https://systemslibrarian.github.io/crypto-lab-salamander/) `src/crypto/aes.ts:25`; [Power Trace](https://systemslibrarian.github.io/crypto-lab-power-trace/) `src/aes/aes.ts:123`; [Traitor Trace](https://systemslibrarian.github.io/crypto-lab-traitor-trace/) `src/core/primitives.ts:17`; [Encrochat](https://systemslibrarian.github.io/crypto-lab-encrochat/) `src/crypto/primitives.ts:111`; [Beacon Lock](https://systemslibrarian.github.io/crypto-lab-beacon-lock/) `src/core/envelope.ts:46`; [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/) `src/core/aead.ts:14`; [Regex Veil — FTE](https://systemslibrarian.github.io/crypto-lab-fte/) `src/ff1.ts:86`; [Rekey Relay](https://systemslibrarian.github.io/crypto-lab-rekey-relay/) `src/crypto/kem.ts:76`; [Masked Core](https://systemslibrarian.github.io/crypto-lab-masked-core/) `src/attack/cpa.ts:23`; [Sector Vault](https://systemslibrarian.github.io/crypto-lab-sector-vault/) `src/crypto/eme2.ts:75`; [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/) `src/fabesa/kem.ts:119`; [Attestation Gate](https://systemslibrarian.github.io/crypto-lab-attestation-gate/) `src/acts/sealing.ts:95`; [Order Leak](https://systemslibrarian.github.io/crypto-lab-order-leak/) `src/ppe/dte.ts:28`; [Split Point](https://systemslibrarian.github.io/crypto-lab-split-point/) `src/dpf/prg.ts:18`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/game/lecture/primitives.ts:12`; [PQXDH Wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/) `src/crypto/aead.ts:20`; [Sleeve Check](https://systemslibrarian.github.io/crypto-lab-sleeve-check/) `src/gost/aes.ts:32`; [Glass Box](https://systemslibrarian.github.io/crypto-lab-glass-box/) `src/aes/aes-ref.ts:162`; [Good Randomness](https://systemslibrarian.github.io/crypto-lab-good-randomness/) `src/crypto/cipher.ts:29`; [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/) `src/crypto.ts:13`; [AES Anatomy](https://systemslibrarian.github.io/crypto-lab-aes-anatomy/) `src/aes/cipher.ts:6`; [Dedup Vault](https://systemslibrarian.github.io/crypto-lab-dedup-vault/) `src/crypto/aes.ts:74`; [Honey Encryption](https://systemslibrarian.github.io/crypto-lab-honey-encryption/) `src/he/pbe.ts:77`; [Subverted Cipher](https://systemslibrarian.github.io/crypto-lab-subverted-cipher/) `src/subverted/block.ts:56`; [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) `src/quic/aead.ts:45`; [Exposure Notification](https://systemslibrarian.github.io/crypto-lab-exposure-notification/) `src/crypto/primitives.ts:38`; [Cold Boot](https://systemslibrarian.github.io/crypto-lab-cold-boot/) `src/cold/decay.ts:20`; [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) `src/crypto/record.ts:40`; [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) `src/record.ts:39`; [Who Can Read This](https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/) `src/crypto/lock.ts:63`
 - **Also referenced by:** *Export Grade*, *Shor*, *Model Breach*, *Shadow Vault*, *Patron Shield*, *Dilithium Seal*, *Biham Lens*, *Curve Lens*, *Timing Oracle*, *Frodo Vault*, *ChaCha20 Stream*, *World Hashes*, *Poly1305 MAC*, *Bcrypt Forge*, *MPCitH Sign*, *HAWK*, *PQ Rotation*, *Scloud+ Vault*, *PQ Families*, *Vigenère Break*, *OTP Vault*, *Multivariate UOV*, *Syndrome Drain*, *Timing Side-Channel*, *Blind Hello*, *Blind Relay*, *Ablation Wire*, *Matsui Line*, *Simon's Period*, *Stream Ward*, *Context Ward*, *Feistel Forge*, *Lattice Builder*, *Covert Channel Studio*, *MGM Mode*, *Return Path*, *SAT Break*, *What Is PQC*, *WEP Crack*, *TESLA Broadcast*, *Clock Arithmetic*, *Lattice IBE*, *Lightweight Bench*, *Passport Key*, *Structured vs Unstructured Lattices*
 
 #### ARIA
@@ -477,7 +477,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Simon
 
 - **Implemented by:** [Simon's Period](https://systemslibrarian.github.io/crypto-lab-simon-period/) `src/quantum/simon.ts:66`; [Lightweight Bench](https://systemslibrarian.github.io/crypto-lab-lightweight-bench/) `src/ciphers/simon.ts:75`
-- **Also referenced by:** *Patron Shield*, *Biham Lens*, *MAC Race*, *Feistel Forge*
+- **Also referenced by:** *Biham Lens*, *MAC Race*, *Feistel Forge*
 
 #### Speck
 
@@ -498,7 +498,7 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### AES-CTR
 
-- **Implemented by:** [Iron Letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/) `src/crypto/suci.ts:104`; [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) `demos/dead-sea-cipher/src/ciphers/ghash.ts:118`; [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) `src/compare.ts:124`; [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/) `src/ext/prf.ts:27`; [J-UNIWARD](https://systemslibrarian.github.io/crypto-lab-j-uniward/) `src/stc-keys.ts:37`; [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/) `src/security/properties.ts:90`; [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) `src/bpp/ctr.ts:5`; [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) `src/crypto/aes.ts:78`; [Salamander](https://systemslibrarian.github.io/crypto-lab-salamander/) `src/crypto/aes.ts:28`; [Regex Veil — FTE](https://systemslibrarian.github.io/crypto-lab-fte/) `src/keys.ts:106`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/schemes/aes-modes.ts:47`; [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/) `src/pke/eeg-ctr.ts:14`; [Dedup Vault](https://systemslibrarian.github.io/crypto-lab-dedup-vault/) `src/crypto/aes.ts:74`; [Honey Encryption](https://systemslibrarian.github.io/crypto-lab-honey-encryption/) `src/he/pbe.ts:77`; [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) `src/quic/hp.ts:49`; [Exposure Notification](https://systemslibrarian.github.io/crypto-lab-exposure-notification/) `src/crypto/primitives.ts:38`
+- **Implemented by:** [Iron Letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/) `src/crypto/suci.ts:104`; [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) `demos/dead-sea-cipher/src/ciphers/ghash.ts:118`; [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) `src/compare.ts:124`; [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/) `src/ext/prf.ts:27`; [J-UNIWARD](https://systemslibrarian.github.io/crypto-lab-j-uniward/) `src/stc-keys.ts:37`; [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/) `src/security/properties.ts:90`; [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) `src/bpp/ctr.ts:5`; [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) `src/crypto/aes.ts:78`; [Salamander](https://systemslibrarian.github.io/crypto-lab-salamander/) `src/crypto/aes.ts:28`; [Regex Veil — FTE](https://systemslibrarian.github.io/crypto-lab-fte/) `src/keys.ts:106`; [Split Point](https://systemslibrarian.github.io/crypto-lab-split-point/) `src/dpf/prg.ts:18`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/schemes/aes-modes.ts:47`; [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/) `src/pke/eeg-ctr.ts:14`; [Dedup Vault](https://systemslibrarian.github.io/crypto-lab-dedup-vault/) `src/crypto/aes.ts:74`; [Honey Encryption](https://systemslibrarian.github.io/crypto-lab-honey-encryption/) `src/he/pbe.ts:77`; [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) `src/quic/hp.ts:49`; [Exposure Notification](https://systemslibrarian.github.io/crypto-lab-exposure-notification/) `src/crypto/primitives.ts:38`
 - **Also referenced by:** *Air Stream*, *Patron Shield*, *Nonce Guard*, *OTP Vault*, *Stream Ward*, *Subverted Cipher*
 
 #### AES-ECB
@@ -530,7 +530,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### One-time pad
 
 - **Implemented by:** [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) `demos/dead-sea-cipher/src/ciphers/otp.ts:8`; [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/) `src/otp/challenges.ts:22`; [Quantum Link](https://systemslibrarian.github.io/crypto-lab-quantum-link/) `engine.mjs:271`
-- **Also referenced by:** *ChaCha20 Stream*, *Poly1305 MAC*, *Commit Gate*, *Vigenère Break*, *Quantum Entropy*, *SPDZ Forge*, *Beacon Lock*, *Card Trick*, *Noise to Numbers*, *SM9 Forge*, *Honey Encryption*, *Random Planes*
+- **Also referenced by:** *Poly1305 MAC*, *Commit Gate*, *Vigenère Break*, *Quantum Entropy*, *SPDZ Forge*, *Beacon Lock*, *Card Trick*, *Noise to Numbers*, *SM9 Forge*, *Honey Encryption*, *Random Planes*
 
 ### code attack
 
@@ -555,7 +555,7 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### Pedersen commitment
 
-- **Implemented by:** [VSS Gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/) `src/main.ts:1410`; [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/) `src/dkg/pedersen.ts:29`; [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/) `src/pedersen.ts:219`; [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) `src/app.ts:16`; [Reshare Circle](https://systemslibrarian.github.io/crypto-lab-reshare-circle/) `src/reuse/vss.ts:261`; [Credential Veil](https://systemslibrarian.github.io/crypto-lab-credential-veil/) `src/predicate/ageProof.ts:127`; [Fold Gate](https://systemslibrarian.github.io/crypto-lab-fold-gate/) `src/attack/r-first.ts:1`
+- **Implemented by:** [VSS Gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/) `src/main.ts:1410`; [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/) `src/dkg/pedersen.ts:29`; [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/) `src/pedersen.ts:219`; [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) `src/app.ts:16`; [Reshare Circle](https://systemslibrarian.github.io/crypto-lab-reshare-circle/) `src/reuse/vss.ts:261`; [Credential Veil](https://systemslibrarian.github.io/crypto-lab-credential-veil/) `src/predicate/ageProof.ts:127`; [Fold Gate](https://systemslibrarian.github.io/crypto-lab-fold-gate/) `src/commit/pedersen.ts:13`
 - **Also referenced by:** *ZK Proof Lab*, *Silent Tally*, *FROST Threshold*, *Shamir Gate*, *GG20 Wallet*, *Threshold Decrypt*, *ZK Arena*, *Salamander*, *Polynomial Forge*, *Pulse Chain*, *Signature Gate*
 
 ### cycle finding
@@ -645,7 +645,7 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### ristretto255
 
-- **Implemented by:** [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/) `src/dkg/group.ts:13`; [PSI Gate](https://systemslibrarian.github.io/crypto-lab-psi-gate/) `src/attacks.ts:353`; [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) `src/crypto/ristretto.ts:53`; [PAKE Gate](https://systemslibrarian.github.io/crypto-lab-pake-gate/) `src/pake/factories.ts:131`; [Frozen Heart](https://systemslibrarian.github.io/crypto-lab-frozen-heart/) `src/schnorr/group.ts:77`; [Icy DVRF](https://systemslibrarian.github.io/crypto-lab-icy-dvrf/) `src/dvrf/group.ts:13`; [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/) `src/oxt/core.ts:22`; [Sphinx Mix](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/) `src/sphinx/kat/vectors.ts:23`; [Fold Gate](https://systemslibrarian.github.io/crypto-lab-fold-gate/) `src/commit/pedersen.ts:1`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/schemes/elgamal.ts:50`; [Function Key](https://systemslibrarian.github.io/crypto-lab-function-key/) `src/crypto/dlog.ts:25`; [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/) `src/ake/ake1.ts:1`; [Anamorphic Channel](https://systemslibrarian.github.io/crypto-lab-anamorphic/) `src/anamorphic.ts:1`
+- **Implemented by:** [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/) `src/dkg/group.ts:13`; [PSI Gate](https://systemslibrarian.github.io/crypto-lab-psi-gate/) `src/attacks.ts:353`; [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) `src/crypto/ristretto.ts:53`; [PAKE Gate](https://systemslibrarian.github.io/crypto-lab-pake-gate/) `src/pake/factories.ts:131`; [Frozen Heart](https://systemslibrarian.github.io/crypto-lab-frozen-heart/) `src/schnorr/group.ts:77`; [Icy DVRF](https://systemslibrarian.github.io/crypto-lab-icy-dvrf/) `src/dvrf/group.ts:13`; [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/) `src/oxt/core.ts:22`; [Sphinx Mix](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/) `src/sphinx/kat/vectors.ts:23`; [Fold Gate](https://systemslibrarian.github.io/crypto-lab-fold-gate/) `src/challenge/fold-forgery.ts:12`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/schemes/elgamal.ts:50`; [Function Key](https://systemslibrarian.github.io/crypto-lab-function-key/) `src/crypto/dlog.ts:25`; [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/) `src/ake/ake1.ts:1`; [Anamorphic Channel](https://systemslibrarian.github.io/crypto-lab-anamorphic/) `src/anamorphic.ts:1`
 - **Also referenced by:** *Garbled Gate*, *Blind Sign*, *OPAQUE Gate*, *ElGamal Plain*, *Log Forge*
 
 #### secp256k1
@@ -713,7 +713,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### BLAKE3
 
 - **Implemented by:** [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/) `demos/babel-hash/src/crypto/hash.ts:127`; [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) `src/hasher.ts:175`
-- **Also referenced by:** *STARK Tower*, *World Hashes*, *Poly1305 MAC*, *Merkle Vault*, *Bitcoin Wallet*, *LtHash*
+- **Also referenced by:** *STARK Tower*, *World Hashes*, *Merkle Vault*, *Bitcoin Wallet*, *LtHash*
 
 #### Kupyna
 
@@ -943,7 +943,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### LWE
 
 - **Implemented by:** [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) `demos/kyber-vault/src/crypto/lwe.ts:141`; [Frodo Vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/) `src/math.ts:173`; [LLL Break](https://systemslibrarian.github.io/crypto-lab-lll-break/) `src/bkz.ts:224`; [Scloud+ Vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) `src/crypto/kem.ts:422`; [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) `src/ui.ts:1917`; [LWE Hints](https://systemslibrarian.github.io/crypto-lab-lwe-hints/) `src/attack.ts:103`; [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/) `src/fq/lwe.ts:51`; [Lattice IBE](https://systemslibrarian.github.io/crypto-lab-lattice-ibe/) `src/ibe.ts:41`; [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) `src/abe/bgg.ts:113`
-- **Also referenced by:** *CKKS Lab*, *FHE Arena*, *Dilithium Seal*, *SPHINCS+ Ledger*, *McEliece Gate*, *BIKE Vault*, *HQC Vault*, *Falcon Seal*, *OT Gate*, *Oblivious Shelf*, *Harvest Vault*, *Harvest Timeline*, *HAWK*, *Hybrid Sign*, *NTRU Classic*, *Nonce Lattice*, *PQ Families*, *Broken Trust*, *Hybrid PQC*, *KEM Trap*, *Shelf Oracle*, *Lattice Builder*, *Function Key*, *What Is PQC*, *Predicate Gate*, *Structured vs Unstructured Lattices*, *Structure Lens*
+- **Also referenced by:** *CKKS Lab*, *FHE Arena*, *Garbled Gate*, *Dilithium Seal*, *SPHINCS+ Ledger*, *McEliece Gate*, *BIKE Vault*, *HQC Vault*, *Falcon Seal*, *OT Gate*, *Oblivious Shelf*, *Harvest Vault*, *Harvest Timeline*, *HAWK*, *Hybrid Sign*, *NTRU Classic*, *Nonce Lattice*, *PQ Families*, *Broken Trust*, *Hybrid PQC*, *KEM Trap*, *Shelf Oracle*, *Lattice Builder*, *Function Key*, *What Is PQC*, *Predicate Gate*, *Structured vs Unstructured Lattices*, *Structure Lens*
 
 #### Ring-LWE
 
@@ -1015,8 +1015,8 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### Argon2
 
-- **Implemented by:** [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/) `public/shadow_vault_crypto.js:12`; [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) `demos/iron-serpent/src/kdf.ts:48`; [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) `src/argon2.ts:13`; [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) `src/bench.ts:133`
-- **Also referenced by:** *Quantum Vault KpqC*, *Phantom Vault*, *DRBG Arena*, *Babel Hash*, *Timing Oracle*, *ChaCha20 Stream*, *Hash Zoo*, *Bcrypt Forge*, *Harvest Timeline*, *Merkle Proofs*, *Key Mirror*, *Exposure Notification*
+- **Implemented by:** [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/) `public/shadow_vault_crypto.js:12`; [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) `demos/iron-serpent/src/kdf.ts:48`; [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) `src/argon2.ts:32`; [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) `src/bench.ts:133`
+- **Also referenced by:** *Quantum Vault KpqC*, *Phantom Vault*, *DRBG Arena*, *Babel Hash*, *Timing Oracle*, *Hash Zoo*, *Bcrypt Forge*, *Harvest Timeline*, *Merkle Proofs*, *Key Mirror*, *Exposure Notification*
 
 #### PBKDF2
 
@@ -1026,11 +1026,11 @@ A lab in *italics* references the algorithm without implementing it.
 #### bcrypt
 
 - **Implemented by:** [Bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/) `src/lib.ts:20`
-- **Also referenced by:** *Phantom Vault*, *Babel Hash*, *KDF Chain*, *Timing Oracle*, *KDF Arena*, *OPAQUE Gate*, *Hash Hunt*, *Honey Encryption*, *Passport Key*, *How Strong Is a Password*
+- **Also referenced by:** *Phantom Vault*, *Babel Hash*, *Timing Oracle*, *KDF Arena*, *OPAQUE Gate*, *Hash Hunt*, *Honey Encryption*, *Passport Key*, *How Strong Is a Password*
 
 #### scrypt
 
-- **Implemented by:** [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) `src/scrypt.ts:43`; [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) `src/bench.ts:114`; [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) `src/kdf.ts:193`
+- **Implemented by:** [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) `src/scrypt.ts:51`; [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) `src/bench.ts:114`; [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) `src/kdf.ts:193`
 - **Also referenced by:** *Phantom Vault*, *DRBG Arena*, *Shadow Vault*, *Babel Hash*, *Timing Oracle*, *Hash Zoo*, *Bcrypt Forge*, *Exposure Notification*
 
 ### permutation
@@ -1256,7 +1256,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Shamir secret sharing
 
 - **Implemented by:** [Quantum Vault KpqC](https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/) `web-demo/src/crypto/pipeline.ts:16`; [VSS Gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/) `src/main.ts:695`; [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/) `src/lib.rs:123`; [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) `src/exhibits/attacks.ts:105`; [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/) `demos/shamir-gate/index.html:118`; [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) `src/main.ts:324`; [Shamir vs FROST](https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/) `src/frost/field.ts:80`; [Reshare Circle](https://systemslibrarian.github.io/crypto-lab-reshare-circle/) `src/reuse/vss.ts:370`; [Icy DVRF](https://systemslibrarian.github.io/crypto-lab-icy-dvrf/) `src/dvrf/shamir.ts:25`; [Hostile Paths](https://systemslibrarian.github.io/crypto-lab-hostile-paths/) `src/psmt/protocol.ts:131`
-- **Also referenced by:** *ZK Proof Lab*, *Patron Shield*, *DKG Gate*, *Garbled Gate*, *Iron Serpent*, *Babel Hash*, *RSA Forge*, *OT Gate*, *Oblivious Shelf*, *Ring Sign*, *Lattice Fault*, *Schnorr Forge*, *ORAM Vault*, *Paillier Gate*, *Threshold ML-DSA*, *Bulletproofs*, *ZK Arena*, *Jevil*, *PQ Families*, *Multivariate UOV*, *Time-Lock Puzzle*, *Frozen Heart*, *Credential Veil*, *SPDZ Forge*, *Traitor Trace*, *Lattice Gentle*, *Beacon Lock*, *Card Trick*, *Attribute Gate*, *Fold Gate*, *Covert Channel Studio*, *Return Path*, *Function Key*, *Locks and Keys*, *WEP Crack*, *Signature Gate*
+- **Also referenced by:** *ZK Proof Lab*, *DKG Gate*, *Iron Serpent*, *Babel Hash*, *RSA Forge*, *OT Gate*, *Oblivious Shelf*, *Ring Sign*, *Lattice Fault*, *Schnorr Forge*, *ORAM Vault*, *Paillier Gate*, *Threshold ML-DSA*, *Bulletproofs*, *ZK Arena*, *Jevil*, *PQ Families*, *Multivariate UOV*, *Time-Lock Puzzle*, *Frozen Heart*, *Credential Veil*, *SPDZ Forge*, *Traitor Trace*, *Lattice Gentle*, *Beacon Lock*, *Card Trick*, *Attribute Gate*, *Covert Channel Studio*, *Return Path*, *Function Key*, *Locks and Keys*, *WEP Crack*, *Signature Gate*
 
 ### signature
 
@@ -1277,8 +1277,8 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### Ed25519
 
-- **Implemented by:** [Garbled Gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/) `src/yao.ts:1`; [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) `src/challenge/frost-share-recovery.ts:27`; [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) `src/bench/runner.ts:111`; [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) `ratchet-wire/src/crypto/ed25519.ts:25`; [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) `src/xeddsa.ts:43`; [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/) `src/ecdsa.ts:193`; [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/) `src/ext/base.ts:10`; [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/) `src/ecblind.ts:1`; [Protocol Compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/) `src/signcrypt.ts:26`; [Ring Sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/) `src/ring.ts:436`; [Curve448](https://systemslibrarian.github.io/crypto-lab-curve448/) `src/main.ts:874`; [Hybrid Sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/) `src/primitives.ts:49`; [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) `src/engine.ts:24`; [Web of Trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/) `src/engine.ts:24`; [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) `src/bpp/kex.ts:95`; [Hybrid PQC](https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/) `src/crypto/sign.ts:13`; [Shamir vs FROST](https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/) `src/frost/verify.ts:14`; [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) `src/primitives.ts:124`; [Time Trust](https://systemslibrarian.github.io/crypto-lab-time-trust/) `src/crypto/ed25519.ts:9`; [Signed Bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/) `src/crypto/ed25519.ts:16`; [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) `src/signcryption/ste.ts:325`; [Key Mirror](https://systemslibrarian.github.io/crypto-lab-key-mirror/) `src/directory/client.ts:35`; [Credential Veil](https://systemslibrarian.github.io/crypto-lab-credential-veil/) `src/baseline/ed25519.ts:27`; [Ablation Wire](https://systemslibrarian.github.io/crypto-lab-ablation-wire/) `codetalker-core/src/identity.rs:172`; [Context Ward](https://systemslibrarian.github.io/crypto-lab-context-ward/) `src/primitives.ts:43`; [DNSSEC Chain](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/) `src/dnssec/crypto.ts:244`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/schemes/ed25519.ts:8`; [PQXDH Wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/) `src/pqxdh/bundle.ts:1`; [Vector Gate](https://systemslibrarian.github.io/crypto-lab-vector-gate/) `src/crypto/ed25519.ts:81`; [TESLA Broadcast](https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/) `src/crypto/anchor.ts:9`; [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/) `src/ake/ake1.ts:2`
-- **Also referenced by:** *Quantum Vault KpqC*, *DKG Gate*, *Silent Tally*, *Shamir Gate*, *SPHINCS+ Ledger*, *Hybrid Wire*, *Downgrade Wire*, *Educational RSA*, *RSA Forge*, *Curve Lens*, *Point Arithmetic*, *Noise Pipe*, *Hash Zoo*, *LMS Ledger*, *Pairing Gate*, *Dilithium Reject*, *ECDSA Forge*, *Harvest Timeline*, *HAWK*, *PQ Rotation*, *PSI Gate*, *Threshold ML-DSA*, *Bulletproofs*, *MLS Group*, *WebAuthn*, *JWT Forge*, *Broken Trust*, *Bitcoin Script*, *PAKE Gate*, *Frozen Heart*, *Encrochat*, *Sphinx Mix*, *Fold Gate*, *Function Key*, *Locks and Keys*, *What Is PQC*, *Agreeing in Public*, *Anamorphic Channel*, *Who Can Read This*
+- **Implemented by:** [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) `src/challenge/frost-share-recovery.ts:27`; [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) `src/bench/runner.ts:111`; [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) `ratchet-wire/src/crypto/ed25519.ts:25`; [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) `src/xeddsa.ts:43`; [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/) `src/ecdsa.ts:193`; [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/) `src/ext/base.ts:10`; [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/) `src/ecblind.ts:1`; [Protocol Compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/) `src/signcrypt.ts:26`; [Ring Sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/) `src/ring.ts:436`; [Curve448](https://systemslibrarian.github.io/crypto-lab-curve448/) `src/main.ts:874`; [Hybrid Sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/) `src/primitives.ts:49`; [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) `src/engine.ts:24`; [Web of Trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/) `src/engine.ts:24`; [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) `src/bpp/kex.ts:95`; [Hybrid PQC](https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/) `src/crypto/sign.ts:13`; [Shamir vs FROST](https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/) `src/frost/verify.ts:14`; [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) `src/primitives.ts:124`; [Time Trust](https://systemslibrarian.github.io/crypto-lab-time-trust/) `src/crypto/ed25519.ts:9`; [Signed Bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/) `src/crypto/ed25519.ts:16`; [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) `src/signcryption/ste.ts:325`; [Key Mirror](https://systemslibrarian.github.io/crypto-lab-key-mirror/) `src/directory/client.ts:35`; [Credential Veil](https://systemslibrarian.github.io/crypto-lab-credential-veil/) `src/baseline/ed25519.ts:27`; [Ablation Wire](https://systemslibrarian.github.io/crypto-lab-ablation-wire/) `codetalker-core/src/identity.rs:172`; [Context Ward](https://systemslibrarian.github.io/crypto-lab-context-ward/) `src/primitives.ts:43`; [DNSSEC Chain](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/) `src/dnssec/crypto.ts:244`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/schemes/ed25519.ts:8`; [PQXDH Wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/) `src/pqxdh/bundle.ts:1`; [Vector Gate](https://systemslibrarian.github.io/crypto-lab-vector-gate/) `src/crypto/ed25519.ts:81`; [TESLA Broadcast](https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/) `src/crypto/anchor.ts:9`; [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/) `src/ake/ake1.ts:2`
+- **Also referenced by:** *Quantum Vault KpqC*, *DKG Gate*, *Garbled Gate*, *Silent Tally*, *Shamir Gate*, *SPHINCS+ Ledger*, *Hybrid Wire*, *Downgrade Wire*, *Educational RSA*, *RSA Forge*, *Curve Lens*, *Point Arithmetic*, *Noise Pipe*, *Hash Zoo*, *LMS Ledger*, *Pairing Gate*, *Dilithium Reject*, *ECDSA Forge*, *Harvest Timeline*, *HAWK*, *PQ Rotation*, *PSI Gate*, *Threshold ML-DSA*, *Bulletproofs*, *MLS Group*, *WebAuthn*, *JWT Forge*, *Broken Trust*, *Bitcoin Script*, *PAKE Gate*, *Frozen Heart*, *Encrochat*, *Sphinx Mix*, *Function Key*, *Locks and Keys*, *What Is PQC*, *Agreeing in Public*, *Anamorphic Channel*, *Who Can Read This*
 
 #### Ed448
 
@@ -1298,7 +1298,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Schnorr
 
 - **Implemented by:** [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) `js/schnorr.js:46`; [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/) `src/main.ts:1188`; [Schnorr Forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/) `src/ui/attackPanel.ts:2`; [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) `src/app.ts:807`; [ZK Arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/) `src/ui.ts:1064`; [PAKE Gate](https://systemslibrarian.github.io/crypto-lab-pake-gate/) `src/pake/schnorr-nizk.ts:27`; [Frozen Heart](https://systemslibrarian.github.io/crypto-lab-frozen-heart/) `src/schnorr/verify.ts:49`; [MuSig Gate](https://systemslibrarian.github.io/crypto-lab-musig-gate/) `src/musig/bip340.ts:14`; [Adaptor Gate](https://systemslibrarian.github.io/crypto-lab-adaptor-gate/) `src/crypto/attacks.ts:8`
-- **Also referenced by:** *Quantum Vault KpqC*, *STARK Tower*, *SNARK Arena*, *DKG Gate*, *Garbled Gate*, *FROST Threshold*, *Dilithium Seal*, *Shamir Gate*, *RSA Forge*, *Curve Lens*, *Pairing Gate*, *GG20 Wallet*, *ECDSA Forge*, *IBE Gate*, *Threshold ML-DSA*, *PQ Families*, *Web of Trust*, *SSH Handshake*, *Bitcoin Script*, *Shamir vs FROST*, *Credential Veil*, *Rekey Relay*, *Sphinx Mix*, *Pulse Chain*, *Function Key*, *Locks and Keys*, *RSA Small Roots*, *Signature Gate*, *AKE Ladder*, *Exposure Notification*, *Boolean Function Bench*, *Consensus Arena*
+- **Also referenced by:** *Quantum Vault KpqC*, *STARK Tower*, *SNARK Arena*, *DKG Gate*, *FROST Threshold*, *Dilithium Seal*, *Shamir Gate*, *RSA Forge*, *Curve Lens*, *Pairing Gate*, *GG20 Wallet*, *ECDSA Forge*, *IBE Gate*, *Threshold ML-DSA*, *PQ Families*, *Web of Trust*, *SSH Handshake*, *Bitcoin Script*, *Shamir vs FROST*, *Credential Veil*, *Rekey Relay*, *Sphinx Mix*, *Pulse Chain*, *Function Key*, *Locks and Keys*, *RSA Small Roots*, *Signature Gate*, *AKE Ladder*, *Exposure Notification*, *Boolean Function Bench*, *Consensus Arena*
 
 ### signature format
 
@@ -1326,7 +1326,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### ChaCha20
 
 - **Implemented by:** [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) `src/algorithms/chacha20-drbg.ts:58`; [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/) `src/cipher.ts:14`; [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) `src/bpp/chachapoly.ts:40`; [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) `src/crypto/chacha20.ts:44`; [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) `src/hpke/aead.ts:51`; [Blind Relay](https://systemslibrarian.github.io/crypto-lab-blind-relay/) `src/main.ts:3`; [Stream Ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/) `src/stream/chained.ts:120`; [Shelf Oracle](https://systemslibrarian.github.io/crypto-lab-shelf-oracle/) `src/pir/chacha20.ts:123`; [Sphinx Mix](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/) `src/sphinx/kat/vectors.ts:57`; [Good Randomness](https://systemslibrarian.github.io/crypto-lab-good-randomness/) `src/crypto/chacha20.ts:86`; [Next Number](https://systemslibrarian.github.io/crypto-lab-next-number/) `src/gen/chacha.ts:5`; [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) `src/quic/chacha20.ts:48`
-- **Also referenced by:** *Quantum Vault KpqC*, *Air Stream*, *Shadow Vault*, *Iron Serpent*, *World Ciphers*, *Biham Lens*, *AES Modes*, *RSA Forge*, *Curve Lens*, *Noise Pipe*, *MAC Race*, *KDF Chain*, *Format Ward*, *Padding Oracle*, *KDF Arena*, *Poly1305 MAC*, *Nonce Guard*, *Bcrypt Forge*, *Protocol Compose*, *Harvest Vault*, *AEGIS Gate*, *Ascon*, *MLS Group*, *Vigenère Break*, *OTP Vault*, *Blind Hello*, *Salamander*, *Ablation Wire*, *Beacon Lock*, *Matsui Line*, *HTTPS Padlock*, *WEP Crack*, *LFSR Forge*, *Exposure Notification*
+- **Also referenced by:** *Quantum Vault KpqC*, *Air Stream*, *Shadow Vault*, *Iron Serpent*, *World Ciphers*, *Biham Lens*, *AES Modes*, *RSA Forge*, *Curve Lens*, *Noise Pipe*, *MAC Race*, *Format Ward*, *Padding Oracle*, *KDF Arena*, *Poly1305 MAC*, *Nonce Guard*, *Bcrypt Forge*, *Protocol Compose*, *Harvest Vault*, *AEGIS Gate*, *Ascon*, *MLS Group*, *Vigenère Break*, *OTP Vault*, *Blind Hello*, *Salamander*, *Ablation Wire*, *Beacon Lock*, *Matsui Line*, *HTTPS Padlock*, *WEP Crack*, *LFSR Forge*, *Exposure Notification*
 
 #### RC4
 
@@ -1379,7 +1379,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### FROST
 
 - **Implemented by:** [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) `crate/src/round2.rs:54`; [Shamir vs FROST](https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/) `src/frost/round2.ts:84`
-- **Also referenced by:** *VSS Gate*, *DKG Gate*, *Garbled Gate*, *Silent Tally*, *Shamir Gate*, *Ed25519 Forge*, *OT Gate*, *Pairing Gate*, *GG20 Wallet*, *Commit Gate*, *Ring Sign*, *Threshold Decrypt*, *Schnorr Forge*, *Threshold ML-DSA*, *Bitcoin Wallet*, *Reshare Circle*, *Frozen Heart*, *Icy DVRF*, *MuSig Gate*, *Adaptor Gate*, *Function Key*
+- **Also referenced by:** *VSS Gate*, *DKG Gate*, *Silent Tally*, *Shamir Gate*, *Ed25519 Forge*, *OT Gate*, *Pairing Gate*, *GG20 Wallet*, *Commit Gate*, *Ring Sign*, *Threshold Decrypt*, *Schnorr Forge*, *Threshold ML-DSA*, *Bitcoin Wallet*, *Reshare Circle*, *Frozen Heart*, *Icy DVRF*, *MuSig Gate*, *Adaptor Gate*, *Function Key*
 
 ### wide-block cipher mode
 
@@ -1393,7 +1393,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### STARK
 
 - **Implemented by:** [STARK Tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/) `src/stark.ts:189`
-- **Also referenced by:** *ZK Proof Lab*, *SNARK Arena*, *HQC Timing Break*, *Bulletproofs*, *ZK Arena*, *Jevil*, *HQC Timing*, *Frozen Heart*, *Polynomial Forge*, *Fold Gate*, *Point Ledger*
+- **Also referenced by:** *ZK Proof Lab*, *SNARK Arena*, *HQC Timing Break*, *Bulletproofs*, *ZK Arena*, *Jevil*, *HQC Timing*, *Frozen Heart*, *Polynomial Forge*, *Point Ledger*
 
 ### zk-SNARK
 
@@ -1457,7 +1457,7 @@ disagree about who owns SHA-256.
 | DHKEM | RFC 9180 | 3 |
 | Diffie-Hellman | RFC 2631 | 19 |
 | Dragonfly | RFC 7664 | 1 |
-| Ed25519 | RFC 8032 | 31 |
+| Ed25519 | RFC 8032 | 30 |
 | Ed448 | RFC 8032 | 2 |
 | EdDSA | RFC 8032 | 1 |
 | Encrypted Client Hello | draft-ietf-tls-esni | 1 |
@@ -1514,7 +1514,7 @@ disagree about who owns SHA-256.
 | AES-CBC | SP 800-38A | 12 |
 | AES-CCM | SP 800-38C | 1 |
 | AES-CFB | SP 800-38A | 1 |
-| AES-CTR | SP 800-38A | 16 |
+| AES-CTR | SP 800-38A | 17 |
 | AES-ECB | SP 800-38A | 1 |
 | AES-GCM | SP 800-38D | 63 |
 | AES-KW | SP 800-38F | 1 |
@@ -1641,7 +1641,7 @@ disagree about who owns SHA-256.
 | NTRU | — | 3 |
 | NTRU+ | — | 1 |
 | NTT | — | 9 |
-| Oblivious transfer | — | 1 |
+| Oblivious transfer | — | 2 |
 | One-time pad | — | 3 |
 | OXT | — | 1 |
 | Paillier | — | 3 |
@@ -1698,7 +1698,7 @@ may teach the same primitive from different angles — but an overlap **with no 
 difference** is a question nobody has answered, and a visitor choosing between the
 two has nothing to go on.
 
-73 pairs: 12 with a stated difference, **0 examined and found to be duplication**, 61 nobody has looked at.
+74 pairs: 12 with a stated difference, **0 examined and found to be duplication**, 62 nobody has looked at.
 
 A pair marked DUPLICATION is a finding, not a description: someone read both and
 found no difference worth having. It is listed first because it is the only row here
@@ -1789,14 +1789,19 @@ that asks for a decision.
 - **Shared:** HMAC, P-256, Schnorr identification, SHA-256
 - **Stated difference:** **none stated**
 
+**Falcon Seal / HAWK**
+
+- **Shared:** Babai rounding, Falcon, SHA-256
+- **Stated difference:** **none stated**
+
 **Regex Veil — FTE / Hidden Bit**
 
 - **Shared:** AES, AES-CBC, AES-CTR, FF1, HMAC, P-256, SHA-256
 - **Stated difference:** **none stated**
 
-**Falcon Seal / HAWK**
+**Garbled Gate / OT Gate**
 
-- **Shared:** Babai rounding, Falcon, SHA-256
+- **Shared:** AES, AES-GCM, Oblivious transfer, SHA-256
 - **Stated difference:** **none stated**
 
 **Curve448 / DNSSEC Chain**
@@ -1824,11 +1829,6 @@ that asks for a decision.
 - **Shared:** AES, AES-SIV
 - **Stated difference:** **none stated**
 
-**SSH Handshake / Nonce Collision**
-
-- **Shared:** AES, AES-CBC, AES-CTR, ChaCha20, ChaCha20-Poly1305, Poly1305
-- **Stated difference:** **none stated**
-
 **Harvest Vault / Shelf Oracle**
 
 - **Shared:** Ring-LWE, SHA-256
@@ -1852,6 +1852,11 @@ that asks for a decision.
 **TC26 Pair / World Hashes**
 
 - **Shared:** SHA-256, Streebog
+- **Stated difference:** **none stated**
+
+**SSH Handshake / Nonce Collision**
+
+- **Shared:** AES, AES-CBC, AES-CTR, ChaCha20, ChaCha20-Poly1305, Poly1305
 - **Stated difference:** **none stated**
 
 **Downgrade Wire / PQ TLS Handshake**
@@ -1879,14 +1884,14 @@ that asks for a decision.
 - **Shared:** Falcon, ML-DSA, SHA-256
 - **Stated difference:** **none stated**
 
-**SSH Handshake / QUIC Packet**
-
-- **Shared:** AES, AES-CTR, ChaCha20, ChaCha20-Poly1305, HMAC, Poly1305, SHA-256
-- **Stated difference:** **none stated**
-
 **Ciphertext Mirror / Lattice Builder**
 
 - **Shared:** Keccak, ML-KEM, NTT, SHA-3, SHAKE
+- **Stated difference:** **none stated**
+
+**SSH Handshake / QUIC Packet**
+
+- **Shared:** AES, AES-CTR, ChaCha20, ChaCha20-Poly1305, HMAC, Poly1305, SHA-256
 - **Stated difference:** **none stated**
 
 **Format Ward / Hidden Bit**
@@ -2014,11 +2019,6 @@ that asks for a decision.
 - **Shared:** AES, AES-CBC, AES-CTR, ECDH, HMAC, P-256, SHA-256, X25519
 - **Stated difference:** **none stated**
 
-**Iron Letter / Hidden Bit**
-
-- **Shared:** AES, AES-CTR, AES-GCM, ECDSA, HMAC, P-256, RSA, RSA-OAEP, SHA-256
-- **Stated difference:** **none stated**
-
 **Blind Relay / QUIC Packet**
 
 - **Shared:** ChaCha20, ChaCha20-Poly1305, HKDF, Poly1305, SHA-256
@@ -2032,6 +2032,11 @@ that asks for a decision.
 **Nonce Collision / HPKE Envelope**
 
 - **Shared:** AES, AES-GCM, ChaCha20, ChaCha20-Poly1305, Poly1305
+- **Stated difference:** **none stated**
+
+**Iron Letter / Hidden Bit**
+
+- **Shared:** AES, AES-CTR, AES-GCM, ECDSA, HMAC, P-256, RSA, RSA-OAEP, SHA-256
 - **Stated difference:** **none stated**
 
 **Hidden Bit / Locks and Keys**
@@ -2086,7 +2091,7 @@ scanner does not read, so there is no finding either way. `could not look` is no
 `nothing there`, and collapsing the two would publish "implements nothing" about source
 nobody opened. `crypto-lab-enclave-breach` (Python:9)
 
-**Partially unread (72)** — some bundled source or binary remains opaque
+**Partially unread (71)** — some bundled source or binary remains opaque
 to this index; the algorithm list is a floor rather than a total.
 
 ### Ablation Wire
@@ -3983,53 +3988,54 @@ Step through ChaCha20's quarter-round, watch its keystream, break it by reusing 
 
 - **Card topics (discovery only):** ChaCha20, ARX, Nonce Reuse, Keystream — labels do not establish what any section runs.
 - **Implements:** ChaCha20 `src/cipher.ts:14`
-- **References:** AES, AES-GCM, AES-SIV, Argon2, ChaCha20-Poly1305, One-time pad, Poly1305, SHA-256, Salsa20, TLS 1.3, XChaCha20-Poly1305
-- **Attacks shown:** Ciphertext malleability `README.md:30`, Nonce reuse `src/cipher.ts:41`, Side-channel (unspecified) `index.html:357`
+- **Source review:** [7377578f8e00](https://github.com/systemslibrarian/crypto-lab-chacha20-stream/commit/7377578f8e00eea24bddc64b7a21fa77b487a1c3) — src/quarterround.ts hand-writes the ChaCha20 block function for the stepper and the keystream grid, and src/cipher.ts encrypts with @noble/ciphers; the 80-step stepper, the avalanche counts, the nonce-reuse XOR and the crib-drag were read against the code, and the research trace stops before feed-forward except at 20 rounds. No fault was found. One wording is loose: the README says the Section A XOR row comes from the hand-rolled engine, but ui.ts takes it from @noble/ciphers; the bytes are the same, which the unit tests and the browser claims test check. With the Python kit, the worked program won 40 of 40 reused-nonce games and 0 of 40 fresh-nonce games; the kit's 25 tests pass. The stated bound for a guessing program, about 1 game in 3 million, was recomputed: 11 possible message lengths over 32^5 messages. The deployment notes (TLS 1.3, QUIC, WireGuard, OpenSSH) were not checked. Side-channel and fault-injection attacks came from reading notes, and malleability is only a warning, so none of them is credited; Falcon and Simon were a word in the game's list and an author's first name.
+- **References:** AES, ChaCha20-Poly1305, Poly1305, SHA-256, Salsa20, TLS 1.3, XChaCha20-Poly1305
+- **Attacks shown:** Chosen-plaintext attack `src/reuse-challenge.ts:82`, Nonce reuse `src/cipher.ts:52`
 - **Standards body:** IETF
-- **Implementation:** @noble
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [6a6883c61440](https://github.com/systemslibrarian/crypto-lab-chacha20-stream/commit/6a6883c61440196ce7c14a1efb76e770f6cbf724) reviewed 2026-11-15; 6 mapped sections.
+- **Implementation:** TypeScript: hand-written ChaCha20 block function for the visuals, @noble/ciphers ChaCha20 for encryption; standard-library Python kit with its own ChaCha20
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [7377578f8e00](https://github.com/systemslibrarian/crypto-lab-chacha20-stream/commit/7377578f8e00eea24bddc64b7a21fa77b487a1c3) reviewed 2026-12-30; 6 mapped sections.
   - **Keystream and nonce change** (`keystream`; interactive; real-crypto)
     - **Visible section:** Keystream Visualizer
     - **Learner action:** Generate a 64-byte block, regenerate a nonce or flip one nonce bit.
     - **Observed result:** Compares keystream grids and changed bytes after a nonce change.
     - **Concepts taught:** ChaCha20 keystream; nonce separation; avalanche effect
     - **Limits:** An avalanche display is an example, not a proof of security or an authentication property.
-    - **Evidence at pinned commit:** `index.html:239`, `index.html:241`, `index.html:243`, `src/cipher.ts:93`
+    - **Evidence at pinned commit:** `index.html:251`, `index.html:253`, `index.html:255`, `src/cipher.ts:93`
   - **ChaCha20 design and safety notes** (`learn-more`; explanation; conceptual)
     - **Visible section:** Learn More
     - **Learner action:** Open comparison, state-matrix and safe-usage tabs.
     - **Observed result:** Explains ARX design, 4×4 state layout and key/nonce safety rules.
     - **Concepts taught:** ChaCha20 versus AES; ARX; state matrix; nonce uniqueness
     - **Limits:** These tabs explain design constraints; they are not experiments or security proofs.
-    - **Evidence at pinned commit:** `index.html:339`, `index.html:342`, `index.html:356`, `index.html:362`, `index.html:388`
+    - **Evidence at pinned commit:** `index.html:351`, `index.html:354`, `index.html:368`, `index.html:374`, `index.html:400`
   - **Two-message nonce reuse** (`nonce-reuse`; interactive; real-crypto)
     - **Visible section:** Nonce Reuse Attack Demo
     - **Learner action:** Encrypt two messages under one key and nonce, then guess a crib in one message.
     - **Observed result:** Shows ciphertext XOR cancelling the repeated keystream and recovers corresponding guessed bytes of the other message.
     - **Concepts taught:** nonce reuse; two-time pad; crib dragging; stream-cipher misuse
     - **Limits:** The plaintext recovery requires a correct guess and aligned bytes; it is not automatic full decryption.
-    - **Evidence at pinned commit:** `index.html:299`, `index.html:310`, `index.html:324`, `src/cipher.ts:52`, `src/cipher.ts:82`
+    - **Evidence at pinned commit:** `index.html:311`, `index.html:322`, `index.html:336`, `src/cipher.ts:52`, `src/cipher.ts:82`
   - **Encrypt and decrypt** (`playground`; interactive; real-crypto)
     - **Visible section:** Encrypt / Decrypt Playground
     - **Learner action:** Enter text and a 256-bit key and 96-bit nonce, then encrypt, copy ciphertext and decrypt.
     - **Observed result:** Shows plaintext XOR keystream bytes and recovered text.
     - **Concepts taught:** ChaCha20; stream cipher; XOR keystream; nonce; counter
     - **Limits:** ChaCha20 here provides confidentiality only; no Poly1305 tag or tamper detection.
-    - **Evidence at pinned commit:** `index.html:185`, `index.html:222`, `src/cipher.ts:8`, `src/cipher.ts:18`
+    - **Evidence at pinned commit:** `index.html:196`, `index.html:234`, `src/cipher.ts:8`, `src/cipher.ts:18`
   - **ChaCha20 quarter-round stepper** (`quarter-round`; interactive; real-crypto)
     - **Visible section:** Quarter-Round Stepper
     - **Learner action:** Initialize a block and step or play through quarter-round operations.
     - **Observed result:** Displays the 4×4 state and add-rotate-XOR updates across 20 rounds.
     - **Concepts taught:** quarter round; ARX; ChaCha20 state; column rounds; diagonal rounds
     - **Limits:** The stepper traces one block; it does not expose a practical attack on full ChaCha20.
-    - **Evidence at pinned commit:** `index.html:274`, `index.html:277`, `index.html:294`, `src/quarterround.ts:20`, `src/quarterround.ts:85`
+    - **Evidence at pinned commit:** `index.html:286`, `index.html:289`, `index.html:306`, `src/quarterround.ts:20`, `src/quarterround.ts:85`
   - **Reduced-round research trace** (`reduced-trace`; interactive; real-values)
     - **Visible section:** Research context: reduced-round ChaCha
     - **Learner action:** Select a reduced prefix and step its public-input round function trace.
     - **Observed result:** Shows intermediate state without changing the full-round cipher playground.
     - **Concepts taught:** reduced-round ChaCha; round function; research context; state trace
     - **Limits:** It does not implement the cited bit-puncturing attack, attack-cost measurement or fractional-round cipher.
-    - **Evidence at pinned commit:** `index.html:419`, `src/research-trace.ts:20`, `src/research-trace.ts:29`, `src/research-trace.ts:5`
+    - **Evidence at pinned commit:** `index.html:423`, `src/research-trace.ts:20`, `src/research-trace.ts:29`, `src/research-trace.ts:5`
 
 ### Chain of Trust
 
@@ -6828,46 +6834,47 @@ Add and multiply encrypted integers with a toy BFV scheme and watch the noise bu
 Fold two proofs into one: combining two satisfying R1CS instances leaves a computable cross term, and relaxing the system with a slack scalar and an error vector absorbs it, so one folded instance stands in for all of them.
 
 - **Card topics (discovery only):** Nova NIFS, Relaxed R1CS, Pedersen Commitment, ristretto255 — labels do not establish what any section runs.
-- **Implements:** Hash-to-curve `src/commit/pedersen.ts:10`, Pedersen commitment `src/attack/r-first.ts:1`, ristretto255 `src/commit/pedersen.ts:1`, SHA-512 `src/nifs/transcript.ts:26`
-- **References:** EC point arithmetic, Ed25519, Fiat-Shamir, STARK, Shamir secret sharing
+- **Implements:** Hash-to-curve `src/commit/pedersen.ts:10`, Pedersen commitment `src/commit/pedersen.ts:13`, ristretto255 `src/challenge/fold-forgery.ts:12`, SHA-512 `src/nifs/transcript.ts:26`
+- **Source review:** [e7d4f4e95b90](https://github.com/systemslibrarian/crypto-lab-fold-gate/commit/e7d4f4e95b9019ef10f480fb87f3c5ee6e94ed02) — src/r1cs/ holds the two-row R1CS for y = x^3 + 3 and the relaxed residual, cross term and fold; src/nifs/ the SHA-512 transcript, the prover, the public fold and the operation counter that measures six group operations per fold; src/commit/pedersen.ts unblinded Pedersen vector commitments over ristretto255 with generators from RFC 9380 hash-to-group; src/open/final-check.ts the opening; src/attack/r-first.ts the forgery when r comes before Com(T). The algebra was checked by hand: an honest cross term leaves r^2(0, -delta) from a false step, and solving E' = E1 + rT + r^2E2 for T makes the broken order accept. No fault was found. src/ui/app.ts was read for its rendered claims. With the Python kit, the worked program won 20 of 20 games and the starter 0 of 10; the kit's 19 tests pass. Nova's own security and the cited papers were not checked. The malleability attack and the STARK, PLONK, Bulletproofs, Ed25519 and Shamir mentions came from paper titles, notes, related links, an import path and the name Fiat-Shamir.
+- **References:** EC point arithmetic, Fiat-Shamir
 - **Standards body:** IETF, NIST
-- **Implementation:** @noble
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [685ebde29ead](https://github.com/systemslibrarian/crypto-lab-fold-gate/commit/685ebde29ead1d18e9efea9bae9457a298f2d875) reviewed 2026-11-15; 5 mapped sections.
+- **Implementation:** TypeScript over @noble/curves ristretto255 and hash-to-curve; hand-written relaxed R1CS, Nova NIFS, transcript and Pedersen commitments; standard-library Python kit with its own ristretto255
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [e7d4f4e95b90](https://github.com/systemslibrarian/crypto-lab-fold-gate/commit/e7d4f4e95b9019ef10f480fb87f3c5ee6e94ed02) reviewed 2026-12-30; 5 mapped sections.
   - **Watch the missing term appear** (`cross-term-walkthrough`; interactive; real-crypto)
     - **Visible section:** Watch the missing term appear
     - **Learner action:** Advance from two satisfying instances through a naive fold, cross-term commitment and corrected relaxed fold.
     - **Observed result:** The residual shows r·T for the naive combination and zero after E′ absorbs the cross term.
     - **Concepts taught:** relaxed R1CS; Nova NIFS; folding cross term; error vector; Fiat-Shamir transcript
     - **Limits:** Uses a small demonstration circuit over the ristretto255 scalar field; no recursive circuit or complete proof system is built.
-    - **Evidence at pinned commit:** `src/ui/app.ts:142`, `src/ui/app.ts:223`, `src/ui/app.ts:202`, `src/nifs/prove.ts:24`, `src/r1cs/relaxed.ts:1`
+    - **Evidence at pinned commit:** `src/ui/app.ts:153`, `src/ui/app.ts:234`, `src/ui/app.ts:213`, `src/nifs/prove.ts:24`, `src/r1cs/relaxed.ts:1`
   - **Change the history, not the verifier’s per-fold work** (`fold-history`; interactive; real-crypto)
     - **Visible section:** Change the history, not the verifier’s per-fold work
     - **Learner action:** Choose 2 to 64 steps of y = x³ + 3, run the fold and open final W′ and E′.
     - **Observed result:** The transcript and per-fold work display update, while the final opening checks one step-wide instance.
     - **Concepts taught:** incremental verifiable computation; folded accumulator; final opening; R1CS
     - **Limits:** UI caps history at 64 steps; one final opening is not a succinct SNARK or zero-knowledge proof.
-    - **Evidence at pinned commit:** `src/ui/app.ts:254`, `src/ui/app.ts:275`, `src/ui/app.ts:517`, `src/open/final-check.ts:12`
+    - **Evidence at pinned commit:** `src/ui/app.ts:265`, `src/ui/app.ts:286`, `src/ui/app.ts:572`, `src/open/final-check.ts:12`
   - **Nothing hidden behind the diagram** (`inspect-scope`; explanation; real-values)
     - **Visible section:** Nothing hidden behind the diagram
     - **Learner action:** Open R1CS matrices, transcript and commitment details, edge-case notes and the scope disclosure.
     - **Observed result:** Inspect concrete witness layout, hash-to-group and challenge inputs, and boundaries of recursion and zero knowledge.
     - **Concepts taught:** R1CS matrices; ristretto255 Pedersen commitment; SHA-512 transcript; Nova boundaries
     - **Limits:** Commitments here are unblinded; no curve cycle, recursive verifier, compressing SNARK or zero-knowledge proof is implemented.
-    - **Evidence at pinned commit:** `src/ui/app.ts:327`, `src/ui/app.ts:337`, `src/ui/app.ts:348`, `src/ui/app.ts:355`, `src/ui/app.ts:369`
+    - **Evidence at pinned commit:** `src/ui/app.ts:349`, `src/ui/app.ts:359`, `src/ui/app.ts:370`, `src/ui/app.ts:377`, `src/ui/app.ts:391`
   - **Three attacks, one ordering mistake that wins** (`tamper-and-order`; comparison; real-crypto)
     - **Visible section:** Three attacks, one ordering mistake that wins
     - **Learner action:** Tamper a folded witness or Com(T), then reveal r before committing T in the broken mode.
     - **Observed result:** The first two are caught; early challenge exposure permits a backward-selected correction accepted by the altered protocol.
     - **Concepts taught:** commitment binding; transcript ordering; Fiat-Shamir challenge; adaptive forgery
     - **Limits:** The successful attack changes the protocol ordering; it is not a forgery against the correctly ordered transcript.
-    - **Evidence at pinned commit:** `src/ui/app.ts:294`, `src/ui/app.ts:307`, `src/ui/app.ts:313`, `src/ui/app.ts:319`, `src/attack/r-first.ts:16`
+    - **Evidence at pinned commit:** `src/ui/app.ts:305`, `src/ui/app.ts:318`, `src/ui/app.ts:324`, `src/ui/app.ts:330`, `src/attack/r-first.ts:16`
   - **The large values stay out of this lane** (`verifier-lane`; explanation; real-operation)
     - **Visible section:** The large values stay out of this lane
     - **Learner action:** Inspect the public inputs and opaque commitments accepted by the per-fold verifier.
     - **Observed result:** The panel counts group operations while private W and E stay out of that verifier lane.
     - **Concepts taught:** NIFS verifier; Pedersen commitment; public folded instance; verifier work
     - **Limits:** This public verifier is not embedded in a recursive augmented step circuit.
-    - **Evidence at pinned commit:** `src/ui/app.ts:229`, `src/ui/app.ts:233`, `src/ui/app.ts:247`, `src/nifs/verify.ts:15`, `src/nifs/cost.ts:1`
+    - **Evidence at pinned commit:** `src/ui/app.ts:240`, `src/ui/app.ts:244`, `src/ui/app.ts:258`, `src/nifs/verify.ts:15`, `src/nifs/cost.ts:1`
 
 ### Format Ward
 
@@ -7208,54 +7215,54 @@ Encrypt a vector, issue keys that release weighted sums, then write Python basis
 Trace a real AES-GCM teaching garbling flow, then write Python to recover Alice's hidden bit from reused output labels. The attack intentionally violates a one-time encoding; it does not break fresh garbling.
 
 - **Card topics (discovery only):** Garbled Circuits, Oblivious Transfer, Free XOR, Two-Party MPC — labels do not establish what any section runs.
-- **Implements:** AES `src/yao.ts:236`, AES-GCM `src/yao.ts:240`, Ed25519 `src/yao.ts:1`, Garbled circuits `src/challenge/reuse-recovery.ts:16`, SHA-256 `src/yao.ts:255`
-- **Partially unread:** Python:4 — source or compiled binary not fully available for review here.
-- **References:** Diffie-Hellman, ECDSA, FROST, Oblivious transfer, Paillier, Private information retrieval, Private set intersection, Schnorr, Shamir secret sharing, ristretto255
-- **Standards body:** IETF, NIST
-- **Implementation:** WebCrypto
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [ed9d62ba47ef](https://github.com/systemslibrarian/crypto-lab-garbled-gate/commit/ed9d62ba47ef0eaaa3b712f941efdd4ad559a36c) reviewed 2026-10-22; 6 mapped sections.
+- **Implements:** AES `src/yao.ts:236`, AES-GCM `src/yao.ts:240`, Garbled circuits `src/yao.ts:260`, Oblivious transfer `src/yao.ts:425`, SHA-256 `src/yao.ts:255`
+- **Source review:** [7c9de028fe41](https://github.com/systemslibrarian/crypto-lab-garbled-gate/commit/7c9de028fe416e7f3928d898628035388a9b3b02) — A fault was found and fixed in the lab first (commit 7c9de02): the comparison table gave secret-sharing MPC a communication cost of O(parties x depth), but depth decides its rounds, which the row above already says, and its messages grow with every multiplication gate and with the parties. src/yao.ts was read in full: random 128-bit labels with a Free-XOR offset whose low bit is 1, point-and-permute rows encrypted with WebCrypto AES-128-GCM under SHA-256(label A, label B, gate id), the Chou-Orlandi OT in the raw ed25519 group (k0 = H(aB), k1 = H(a(B - A)), receiver H(rA)), the 3-bit comparator (gt = g2 or e2 g1 or e2 e1 g0, eq = e2 e1 e0) and the label-reuse attack. src/main.ts was read for its rendered claims. With the Python kit, the worked program won 40 of 40 games; the kit's tests and the 43 unit tests pass. The ed25519 group is used for OT, not for Ed25519 signatures, so that credit is replaced by oblivious transfer. The invalid-curve attack and the Shamir, FROST and Schnorr mentions came from a paper title and related-lab links.
+- **References:** Diffie-Hellman, ECDSA, Ed25519, LWE, Paillier, Private information retrieval, Private set intersection, ristretto255
+- **Standards body:** NIST
+- **Implementation:** TypeScript over WebCrypto AES-128-GCM, @noble/hashes SHA-256 and the @noble/curves ed25519 group; hand-written garbling, Free XOR, point-and-permute and Chou-Orlandi OT; standard-library Python kit
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [7c9de028fe41](https://github.com/systemslibrarian/crypto-lab-garbled-gate/commit/7c9de028fe416e7f3928d898628035388a9b3b02) reviewed 2026-12-30; 6 mapped sections.
   - **Step through the garbled comparator** (`full-circuit`; interactive; real-crypto)
     - **Visible section:** Exhibit 4 — The full protocol, gate by gate
     - **Learner action:** Set 3-bit values, garble, then step or autoplay evaluation and toggle God view.
     - **Observed result:** Tracks label propagation across XOR, AND and OR gates until the output verdict.
     - **Concepts taught:** boolean circuit; garbled evaluation; free XOR; constant-round communication
     - **Limits:** The revealed God view is outside Bob’s protocol view; this is a small fixed comparator.
-    - **Evidence at pinned commit:** `src/main.ts:349`, `src/main.ts:363`, `src/main.ts:366`, `src/main.ts:369`, `src/yao.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:390`, `src/main.ts:404`, `src/main.ts:407`, `src/main.ts:410`, `src/yao.ts:1`
   - **Garble and evaluate one AND gate** (`garbled-and`; interactive; real-crypto)
     - **Visible section:** Exhibit 2 — Anatomy of one garbled gate
     - **Learner action:** Garble a gate, choose two inputs, evaluate and reveal the output mapping.
     - **Observed result:** Shows opaque wire labels, point-and-permute row choice and one decrypted row.
     - **Concepts taught:** garbled truth table; wire labels; point-and-permute; AND gate
     - **Limits:** Labels and secrets are shown for pedagogy; real evaluator visibility is restricted.
-    - **Evidence at pinned commit:** `src/main.ts:278`, `src/main.ts:292`, `src/main.ts:301`, `src/main.ts:302`, `src/yao.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:319`, `src/main.ts:333`, `src/main.ts:342`, `src/main.ts:343`, `src/yao.ts:1`
   - **Show a single-use rule violation** (`label-reuse`; interactive; real-crypto)
     - **Visible section:** Exhibit 5 — Security model & the cost of privacy
     - **Learner action:** Garble a gate and run the label-reuse attack.
     - **Observed result:** Bob obtains both labels for his wire, decrypts two rows, and infers Alice’s hidden bit.
     - **Concepts taught:** wire-label reuse; single-use garbled circuit; semi-honest model; input leakage
     - **Limits:** The lab does not implement malicious-party protections such as cut-and-choose.
-    - **Evidence at pinned commit:** `src/main.ts:384`, `src/main.ts:398`, `src/main.ts:426`, `src/main.ts:429`, `src/yao.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:425`, `src/main.ts:439`, `src/main.ts:467`, `src/main.ts:470`, `src/yao.ts:1`
   - **Solve a private 3-bit wealth comparison** (`millionaire`; interactive; real-crypto)
     - **Visible section:** Exhibit 1 — The Millionaire's Problem
     - **Learner action:** Set Alice and Bob values and run the comparator.
     - **Observed result:** Returns only the greater-than/equal verdict while displaying the garbled-circuit framing.
     - **Concepts taught:** Yao millionaire problem; secure two-party computation; private comparison
     - **Limits:** Tiny 3-bit example and semi-honest participants; private values are available within one local browser for teaching.
-    - **Evidence at pinned commit:** `src/main.ts:228`, `src/main.ts:262`, `src/main.ts:349`, `src/yao.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:269`, `src/main.ts:303`, `src/main.ts:390`, `src/yao.ts:1`
   - **Deliver one selected input label by oblivious transfer** (`oblivious-transfer`; interactive; real-crypto)
     - **Visible section:** Exhibit 3 — Oblivious Transfer for Bob's inputs
     - **Learner action:** Select Bob’s bit and run one Chou–Orlandi OT.
     - **Observed result:** Shows only the chosen label box opening while Alice’s view does not identify Bob’s choice.
     - **Concepts taught:** 1-of-2 oblivious transfer; Chou–Orlandi OT; ed25519; input privacy
     - **Limits:** One browser simulates both parties and exposes internal steps for learning.
-    - **Evidence at pinned commit:** `src/main.ts:320`, `src/main.ts:330`, `src/yao.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:361`, `src/main.ts:371`, `src/yao.ts:1`
   - **Explore garbled-circuit application families** (`production-applications`; explanation; conceptual)
     - **Visible section:** Exhibit 6 — Garbled circuits in production
     - **Learner action:** Inspect application cards and the MPC family tree.
     - **Observed result:** Maps private set intersection, private inference, sealed-bid auctions and threshold signature techniques to related protocols.
     - **Concepts taught:** private set intersection; secure inference; sealed-bid auctions; multiparty computation
     - **Limits:** Application cards are explanatory; they do not implement those systems or prove deployment properties.
-    - **Evidence at pinned commit:** `src/main.ts:440`, `src/main.ts:444`, `src/main.ts:446`, `src/main.ts:449`
+    - **Evidence at pinned commit:** `src/main.ts:481`, `src/main.ts:485`, `src/main.ts:487`, `src/main.ts:490`
 
 ### GG20 Wallet
 
@@ -9399,80 +9406,80 @@ Compare how long HKDF, PBKDF2, scrypt and Argon2id take and how much memory they
 Turn passwords and secrets into keys with HKDF, PBKDF2, scrypt and Argon2id side by side. Tune the settings, time them for real, and use a decision tree to choose one.
 
 - **Card topics (discovery only):** HKDF, PBKDF2, scrypt, Argon2id — labels do not establish what any section runs.
-- **Implements:** Argon2 `src/argon2.ts:13`, HKDF `src/hkdf.ts:14`, HMAC `src/pbkdf2.ts:105`, PBKDF2 `src/pbkdf2.ts:20`, scrypt `src/scrypt.ts:43`, SHA-256 `src/pbkdf2.ts:41`, SHA-512 `src/pbkdf2.ts:48`
-- **References:** BLAKE2, ChaCha20, ChaCha20-Poly1305, Diffie-Hellman, Double Ratchet, MD5, Noise protocol, Poly1305, Salsa20, TLS 1.3, bcrypt
-- **Attacks shown:** Side-channel (unspecified) `src/decision.ts:59`
+- **Implements:** Argon2 `src/argon2.ts:32`, HKDF `src/hkdf.ts:14`, HMAC `src/pbkdf2.ts:105`, PBKDF2 `src/pbkdf2.ts:20`, scrypt `src/scrypt.ts:51`, SHA-256 `src/pbkdf2.ts:41`, SHA-512 `src/pbkdf2.ts:48`
+- **Source review:** [780d4fcd42b7](https://github.com/systemslibrarian/crypto-lab-kdf-chain/commit/780d4fcd42b7bee4a895453993b23214a4504146) — A fault was found and fixed in the lab first (commit 780d4fc). The attacker-cost text divided a count of millennia by 1e3 before calling it millions, so every estimate past a million millennia read a thousand times too large: the strong 95^12 password against PBKDF2 at 600,000 iterations on one GPU showed 4.7e+5 million millennia instead of about 467 million. A new test, which fails without the change, pins that case; the 13 unit tests and the build pass. The two dark-theme accessibility tests fail here on a 404 console error with and without the change, and passed in the lab's own CI. The rest was read: HKDF and PBKDF2 through WebCrypto with the RFC 5869 length limit, the PBKDF2 U-chain, scrypt and Argon2id from @noble/hashes, the Argon2id-to-HKDF-Expand chain with its duplicate-label check, the decision tree, the salt demos and the RFC 5869 and RFC 7914 vectors. The GPU and ASIC figures are stated assumptions and were not checked. The side-channel and dictionary attacks were a disclaimer and a paper title, and bcrypt and Balloon a related-lab link and a paper title.
+- **References:** BLAKE2, Diffie-Hellman, Double Ratchet, MD5, Noise protocol, Salsa20, TLS 1.3
 - **Standards body:** IETF, NIST
-- **Implementation:** WebCrypto
+- **Implementation:** TypeScript over WebCrypto HKDF, PBKDF2 and HMAC-SHA-256, and @noble/hashes scrypt and Argon2id
 - **Overlaps:** `crypto-lab-kdf-arena` — kdf-chain teaches what problem each KDF solves and walks a decision tree for choosing one; kdf-arena benchmarks the same four side by side and reports attacker cost against wall-clock time
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [4a5b6391ed29](https://github.com/systemslibrarian/crypto-lab-kdf-chain/commit/4a5b6391ed29bf6234aafb785140564df35a5c44) reviewed 2026-11-15; 10 mapped sections.
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [780d4fcd42b7](https://github.com/systemslibrarian/crypto-lab-kdf-chain/commit/780d4fcd42b7bee4a895453993b23214a4504146) reviewed 2026-12-30; 10 mapped sections.
   - **One Password Across Four KDF Settings** (`cost-comparison`; interactive; real-crypto)
     - **Visible section:** Cost Comparison: One Password, Every KDF
     - **Learner action:** Run PBKDF2 at two costs, scrypt and Argon2id on one password, then select an attack target.
     - **Observed result:** The panel plots local derivation time alongside modeled attacker cost.
     - **Concepts taught:** PBKDF2; scrypt; Argon2id; memory-hardness; attacker cost
-    - **Limits:** Attack-cost estimates are modeled and timing is browser-specific.
-    - **Evidence at pinned commit:** `src/ui.ts:931`, `src/ui.ts:944`, `src/ui.ts:950`, `src/ui.ts:960`, `src/ui.ts:976`
+    - **Limits:** Attack-cost figures come from a stated one-GPU bandwidth model and illustrative ASIC factors; timing is browser-specific.
+    - **Evidence at pinned commit:** `src/ui.ts:1024`, `src/ui.ts:1042`, `src/ui.ts:1040`, `src/ui.ts:1059`, `src/ui.ts:1073`
   - **KDF Decision Tree and Comparison** (`decision-tree`; interactive; conceptual)
     - **Visible section:** KDF Decision Tree
     - **Learner action:** Choose entropy source, key fan-out need and legacy constraints, then request a recommendation.
     - **Observed result:** A table compares password and high-entropy KDF roles, memory hardness, GPU resistance and parameters.
     - **Concepts taught:** KDF selection; HKDF; Argon2id; scrypt; PBKDF2
-    - **Evidence at pinned commit:** `src/ui.ts:703`, `src/ui.ts:706`, `src/ui.ts:716`, `src/ui.ts:726`, `src/ui.ts:744`
+    - **Evidence at pinned commit:** `src/ui.ts:763`, `src/ui.ts:766`, `src/ui.ts:776`, `src/ui.ts:786`, `src/ui.ts:804`
   - **Argon2id: Modern Password Hashing** (`panel-argon2`; interactive; real-crypto)
     - **Visible section:** Argon2id: Modern Password Hashing
     - **Learner action:** Set password, salt, time, memory, parallelism and tag length, then derive an Argon2id output.
     - **Observed result:** Read the output, browser runtime, selected memory cost and estimated password-guessing attack cost.
     - **Concepts taught:** Argon2id; password hashing; memory hardness; time-memory tradeoff; side-channel model
     - **Limits:** Browser timing and attacker-cost estimates are illustrative; memory-hardness does not guarantee a side-channel-free implementation or make GPU and ASIC attacks impossible.
-    - **Evidence at pinned commit:** `src/ui.ts:637`, `src/ui.ts:640`, `src/ui.ts:653`, `src/ui.ts:662`, `src/ui.ts:675`
+    - **Evidence at pinned commit:** `src/ui.ts:691`, `src/ui.ts:694`, `src/ui.ts:711`, `src/ui.ts:721`, `src/ui.ts:735`
   - **Stretch then Fan Out** (`panel-chain`; interactive; real-crypto)
     - **Visible section:** The KDF Chain: Stretch then Fan Out
     - **Learner action:** Supply one password and salt, edit three context strings, then run Argon2id followed by HKDF expansion.
     - **Observed result:** See one derived root and separately labelled context-specific output keys in a fan-out diagram, including the total runtime.
     - **Concepts taught:** password-to-key derivation; Argon2id plus HKDF; key hierarchy; HKDF info; key separation
     - **Limits:** A teaching composition with fixed Argon2id parameters; this does not model a whole TLS, Signal or vault key schedule.
-    - **Evidence at pinned commit:** `src/ui.ts:850`, `src/ui.ts:853`, `src/ui.ts:865`, `src/ui.ts:874`, `src/ui.ts:879`
+    - **Evidence at pinned commit:** `src/ui.ts:910`, `src/ui.ts:913`, `src/ui.ts:932`, `src/ui.ts:942`, `src/ui.ts:956`
   - **HKDF: Extract and Expand** (`panel-hkdf`; interactive; real-crypto)
     - **Visible section:** HKDF: Extract and Expand
     - **Learner action:** Change input key material, salt, context info and output length, then derive.
     - **Observed result:** Show computed PRK, OKM, expansion blocks and a two-phase diagram populated with the actual derived bytes.
     - **Concepts taught:** HKDF-Extract; HKDF-Expand; context binding; domain separation; HMAC
     - **Limits:** HKDF expects high-entropy input key material; it is not a password-stretching function.
-    - **Evidence at pinned commit:** `src/ui.ts:268`, `src/ui.ts:284`, `src/ui.ts:295`, `src/ui.ts:313`, `src/ui.ts:395`
+    - **Evidence at pinned commit:** `src/ui.ts:285`, `src/ui.ts:315`, `src/ui.ts:336`, `src/ui.ts:354`, `src/ui.ts:436`
   - **Why Memory Hardness Beats GPUs** (`panel-memory`; interactive; simulation)
     - **Visible section:** Why Memory Hardness Beats GPUs
     - **Learner action:** Move among labelled memory-cost settings and animate the access grid.
     - **Observed result:** See a teaching visualization where a one-MiB cell scale and waiting cores illustrate greater per-guess memory demand.
     - **Concepts taught:** memory hardness; parallel password guessing; scrypt memory cost; Argon2id memory cost
     - **Limits:** A single-bus visualization, not an instrumented GPU trace or measured attack cost.
-    - **Evidence at pinned commit:** `src/ui.ts:1122`, `src/ui.ts:1126`, `src/ui.ts:1138`, `src/ui.ts:1232`
+    - **Evidence at pinned commit:** `src/ui.ts:1270`, `src/ui.ts:1274`, `src/ui.ts:1286`, `src/ui.ts:1380`
   - **PBKDF2 Password Stretching** (`panel-pbkdf2`; interactive; real-crypto)
     - **Visible section:** PBKDF2: Password Stretching
     - **Learner action:** Set password, salt, iterations and length; derive or benchmark 100k, 600k and 1M iterations.
     - **Observed result:** Compare HMAC-SHA-256 and HMAC-SHA-512 output and measured browser time plus an attack-cost estimate.
     - **Concepts taught:** PBKDF2; password stretching; iteration count; HMAC; offline guessing
     - **Limits:** Browser benchmark measures this device; offline-attack cost is an estimate. PBKDF2 is CPU-hard, not memory-hard.
-    - **Evidence at pinned commit:** `src/ui.ts:409`, `src/ui.ts:425`, `src/ui.ts:437`, `src/ui.ts:449`, `src/ui.ts:458`
+    - **Evidence at pinned commit:** `src/ui.ts:450`, `src/ui.ts:466`, `src/ui.ts:478`, `src/ui.ts:490`, `src/ui.ts:499`
   - **scrypt Memory-Hard Stretching** (`panel-scrypt`; interactive; real-crypto)
     - **Visible section:** scrypt: Memory-Hard Stretching
     - **Learner action:** Adjust N, r, p, salt and password; derive a key or compare three N values.
     - **Observed result:** See output bytes, measured runtime and estimated memory consumption; very large settings may exceed browser memory.
     - **Concepts taught:** scrypt; ROMix; memory-hard password KDF; password guessing cost
     - **Limits:** Benchmarks depend on the device and may fail under browser memory limits; they do not directly measure GPU attack throughput.
-    - **Evidence at pinned commit:** `src/ui.ts:556`, `src/ui.ts:572`, `src/ui.ts:581`, `src/ui.ts:592`, `src/ui.ts:603`
+    - **Evidence at pinned commit:** `src/ui.ts:597`, `src/ui.ts:625`, `src/ui.ts:634`, `src/ui.ts:646`, `src/ui.ts:656`
   - **Published RFC Known-Answer Checks** (`rfc-vectors`; interactive; real-crypto)
     - **Visible section:** Proof: RFC Known-Answer Tests
     - **Learner action:** Run bundled RFC test vectors and inspect expected and actual bytes.
     - **Observed result:** The panel reports per-vector pass or failure for the implemented KDF paths.
     - **Concepts taught:** known-answer test; RFC 5869; RFC 7914; KDF conformance
-    - **Evidence at pinned commit:** `src/ui.ts:1005`, `src/ui.ts:1011`, `src/ui.ts:1015`, `src/ui.ts:1033`
+    - **Evidence at pinned commit:** `src/ui.ts:1102`, `src/ui.ts:1108`, `src/ui.ts:1112`, `src/ui.ts:1130`
   - **Salt and Domain Separation** (`salt-context`; interactive; real-crypto)
     - **Visible section:** Salt and Context Binding
     - **Learner action:** Run the no-salt, random-salt, context-binding and domain-separation buttons.
     - **Observed result:** Outputs show repeated unsalted passwords match while different salts or HKDF info strings separate derivations.
     - **Concepts taught:** salt; rainbow table; HKDF info; domain separation
-    - **Evidence at pinned commit:** `src/ui.ts:784`, `src/ui.ts:790`, `src/ui.ts:798`, `src/ui.ts:808`, `src/ui.ts:818`
+    - **Evidence at pinned commit:** `src/ui.ts:844`, `src/ui.ts:850`, `src/ui.ts:858`, `src/ui.ts:868`, `src/ui.ts:878`
 
 ### KEM Trap
 
@@ -12714,38 +12721,39 @@ Look up a library catalog record without any single server learning which one yo
 
 - **Card topics (discovery only):** IT-PIR, XOR Secret Sharing, Chor et al. 1995 — labels do not establish what any section runs.
 - **Implements:** Private information retrieval `src/pir.ts:256`
-- **References:** AES, AES-CTR, Private set intersection, Shamir secret sharing, Simon
+- **Source review:** [ccc73f406e8e](https://github.com/systemslibrarian/crypto-lab-patron-shield/commit/ccc73f406e8eac954d088a3529e2e11e2d8738bc) — src/pir.ts implements two-server Chor et al. PIR over an eight-record catalog: S from crypto.getRandomValues, S' = S xor (1 << i), each server XORs the records its mask selects, and the client XORs the two answers; inputs that are not integers or that set bits outside the database are refused, and recoverByCollusion handles bit 31. The correctness cases and the collusion XOR were checked. src/main.ts was read for its rendered claims, including the square-root grid, whose side is rounded up. No fault was found. With the Python kit, the worked program won 102 of 200 server games and 200 of 200 colluding games; on the biased mask it won 773 of 1,000 and, run in one process, 75,000 of 100,000, matching the stated 3/4 (15/16 and 9/16), which I also derived as the best possible. The kit's tests pass. The deployment notes (RAID-PIR, Percy++, PIR-Tor, Checklist) were not checked. SHA-256 and Simon came from mutation evidence and an author's name.
+- **References:** AES, AES-CTR
 - **Standards body:** —
-- **Implementation:** hand-rolled
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [f2019eeca225](https://github.com/systemslibrarian/crypto-lab-patron-shield/commit/f2019eeca22545cf7e4ad25513bf24b84aeb007f) reviewed 2026-11-15; 4 mapped sections.
+- **Implementation:** TypeScript: hand-written two-server XOR PIR over a WebCrypto-sampled mask; standard-library Python kit
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [ccc73f406e8e](https://github.com/systemslibrarian/crypto-lab-patron-shield/commit/ccc73f406e8eac954d088a3529e2e11e2d8738bc) reviewed 2026-12-30; 4 mapped sections.
   - **Join both query masks** (`collusion`; interactive; simulation)
     - **Visible section:** Protocol Visualizer
     - **Learner action:** Make the two simulated servers collude after a retrieval.
     - **Observed result:** XORing their query masks reveals the selected book index.
     - **Concepts taught:** PIR collusion; one-hot mask; non-colluding servers; privacy boundary
     - **Limits:** The privacy property requires separate operators and delivery paths; the tab itself knows the selected index.
-    - **Evidence at pinned commit:** `index.html:493`, `src/main.ts:370`, `src/pir.ts:286`
+    - **Evidence at pinned commit:** `index.html:490`, `src/main.ts:385`, `src/pir.ts:289`
   - **Naive versus private query** (`naive-compare`; comparison; simulation)
     - **Visible section:** Naive vs. Private Query
     - **Learner action:** Toggle ordinary direct query and two-server PIR query views.
     - **Observed result:** Compares which server can identify the requested record.
     - **Concepts taught:** direct database query; PIR; query visibility
     - **Limits:** Conceptual comparison of locally simulated servers, not an external privacy service.
-    - **Evidence at pinned commit:** `index.html:536`, `index.html:538`, `index.html:539`, `src/main.ts:476`
+    - **Evidence at pinned commit:** `index.html:533`, `index.html:535`, `index.html:536`, `src/main.ts:498`
   - **Square-root matrix PIR scaling** (`sqrt-scaling`; interactive; conceptual)
     - **Visible section:** How PIR scales — the √N trick
     - **Learner action:** Move catalog-size slider and inspect linear-mask versus matrix-layout communication estimates.
     - **Observed result:** Displays O(N) mask length versus an illustrative O(√N) column-mask and row-response layout.
     - **Concepts taught:** PIR communication; square-root decomposition; matrix query; catalog scaling
     - **Limits:** The live eight-book protocol still sends an N-bit mask; the square-root scheme is explained and projected, not executed.
-    - **Evidence at pinned commit:** `index.html:571`, `index.html:589`, `src/main.ts:400`, `src/main.ts:414`
+    - **Evidence at pinned commit:** `index.html:568`, `index.html:586`, `src/main.ts:415`, `src/main.ts:429`
   - **Select and retrieve a book privately** (`two-server-pir`; interactive; simulation)
     - **Visible section:** Protocol Visualizer
     - **Learner action:** Choose a book, create two XOR-related query masks, inspect each server’s XOR response and reconstruct the record.
     - **Observed result:** Shows correct target recovery while each individual uniform mask hides the index.
     - **Concepts taught:** two-server IT-PIR; XOR mask; query privacy; record reconstruction; non-collusion
     - **Limits:** Both servers and the whole database live in the same tab; there is no actual privacy trust boundary or network.
-    - **Evidence at pinned commit:** `index.html:273`, `index.html:286`, `index.html:296`, `index.html:316`, `src/main.ts:231`, `src/pir.ts:89`, `src/pir.ts:253`
+    - **Evidence at pinned commit:** `index.html:268`, `index.html:281`, `index.html:291`, `index.html:311`, `src/main.ts:246`, `src/pir.ts:92`, `src/pir.ts:256`
 
 ### Phantom Vault
 
@@ -13026,39 +13034,40 @@ Compute Poly1305 one-time authentication tags step by step, compare all 16 tag b
 
 - **Card topics (discovery only):** Poly1305, GF(2¹³⁰−5), Key-Reuse Attack, Polynomial Stepper — labels do not establish what any section runs.
 - **Implements:** Poly1305 `src/poly-math.ts:43`
-- **References:** AES, AES-GCM, BLAKE3, CMAC, ChaCha20, ChaCha20-Poly1305, Double Ratchet, GHASH, HMAC, Noise protocol, One-time pad, SHA-256, Salsa20, TLS 1.3
-- **Attacks shown:** Nonce reuse `README.md:29`, Side-channel (unspecified) `src/ui.ts:388`, Timing side-channel `src/ui.ts:388`
+- **Source review:** [860b06d3d520](https://github.com/systemslibrarian/crypto-lab-poly1305-mac/commit/860b06d3d520027ed3319ca0c8b5bb9aaa8a0e1c) — src/mac.ts tags and checks with @noble/ciphers' Poly1305; src/poly-math.ts redoes the arithmetic with BigInt for the stepper and the key-reuse attack, which tries the nine wrap values, keeps only candidates that pass the clamp mask and fit below 2^124, and refuses to forge unless exactly one key explains both tags. Clamping clears 22 bits, so r takes 2^106 values, which the page ties correctly to the 8*ceil(L/16)/2^106 forgery bound (2^-103 for one block). No fault was found. With the Python kit, the worked program won 50 of 50 reused-key games and 0 of 50 one-time-key games; the kit's tests pass. The deployment notes were not checked. The page warns about nonce misuse in ChaCha20-Poly1305 and about timing, but demonstrates key reuse only, so the nonce-reuse and side-channel credits are removed and key recovery now points at the recovery code.
+- **References:** AES, ChaCha20, ChaCha20-Poly1305, Double Ratchet, HMAC, Noise protocol, One-time pad, SHA-256, Salsa20, TLS 1.3
+- **Attacks shown:** Key recovery `src/poly-math.ts:250`
 - **Standards body:** IETF
-- **Implementation:** @noble
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [d1e94792b06b](https://github.com/systemslibrarian/crypto-lab-poly1305-mac/commit/d1e94792b06b8f592c2d9ec68a2cff428053990c) reviewed 2026-11-15; 4 mapped sections.
+- **Implementation:** TypeScript over @noble/ciphers Poly1305, with a BigInt re-computation and key-reuse recovery; standard-library Python kit
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [860b06d3d520](https://github.com/systemslibrarian/crypto-lab-poly1305-mac/commit/860b06d3d520027ed3319ca0c8b5bb9aaa8a0e1c) reviewed 2026-12-30; 4 mapped sections.
   - **Forge a Tag by Reusing One Key** (`key-reuse-forgery`; interactive; real-crypto)
     - **Visible section:** Forge a Tag by Reusing One Key
     - **Learner action:** Authenticate two chosen short messages with one key, recover candidate one-time key values and forge a tag on a third message.
     - **Observed result:** The forged tag passes verification under the reused key once a valid candidate is recovered.
     - **Concepts taught:** Poly1305 key reuse; MAC forgery; modular root candidates; one-time-key requirement
     - **Limits:** The worked algebra constrains message shape; reuse is the vulnerability, not a general attack with properly unique keys.
-    - **Evidence at pinned commit:** `src/ui.ts:272`, `src/ui.ts:278`, `src/ui.ts:318`, `src/ui.ts:321`, `src/poly-math.ts:246`, `src/poly-math.ts:300`
+    - **Evidence at pinned commit:** `src/ui.ts:306`, `src/ui.ts:312`, `src/ui.ts:352`, `src/ui.ts:355`, `src/poly-math.ts:250`, `src/poly-math.ts:304`
   - **MAC Playground** (`mac-playground`; interactive; real-crypto)
     - **Visible section:** MAC Playground
     - **Learner action:** Generate a one-time key, enter a message, compute its Poly1305 tag and verify the original or altered message or tag.
     - **Observed result:** The original passes while message or tag tampering fails.
     - **Concepts taught:** Poly1305; message authentication code; one-time key; tag verification; integrity
     - **Limits:** Poly1305 requires a fresh one-time (r,s) key per message; standalone MACs do not encrypt data.
-    - **Evidence at pinned commit:** `src/ui.ts:115`, `src/ui.ts:121`, `src/ui.ts:137`, `src/ui.ts:163`, `src/ui.ts:173`, `src/mac.ts:34`, `src/mac.ts:51`
+    - **Evidence at pinned commit:** `src/ui.ts:134`, `src/ui.ts:140`, `src/ui.ts:159`, `src/ui.ts:187`, `src/ui.ts:199`, `src/mac.ts:34`, `src/mac.ts:51`
   - **Poly1305 Notes** (`poly-notes`; explanation; conceptual)
     - **Visible section:** Poly1305 Notes
     - **Learner action:** Switch among what Poly1305 is, the math and constant-time verification notes.
     - **Observed result:** Explains MAC scope, field arithmetic and timing-safe tag comparison.
     - **Concepts taught:** Poly1305 design; constant-time comparison; MAC versus encryption
     - **Limits:** Narrative notes do not measure timing behavior.
-    - **Evidence at pinned commit:** `src/ui.ts:360`, `src/ui.ts:369`, `src/ui.ts:393`, `src/ui.ts:411`
+    - **Evidence at pinned commit:** `src/ui.ts:399`, `src/ui.ts:408`, `src/ui.ts:437`, `src/ui.ts:457`
   - **Polynomial Stepper** (`polynomial-stepper`; interactive; real-operation)
     - **Visible section:** Polynomial Stepper
     - **Learner action:** Show the per-block polynomial arithmetic and clamped r for the current message and key.
     - **Observed result:** Inspect 16-byte blocks, appended bit, modular accumulator and final tag construction.
     - **Concepts taught:** Poly1305 clamping; mod 2^130-5; block polynomial; little-endian encoding
     - **Limits:** A readable arithmetic trace, not a constant-time implementation audit.
-    - **Evidence at pinned commit:** `src/ui.ts:187`, `src/ui.ts:193`, `src/ui.ts:207`, `src/ui.ts:228`, `src/poly-math.ts:50`, `src/poly-math.ts:67`
+    - **Evidence at pinned commit:** `src/ui.ts:214`, `src/ui.ts:220`, `src/ui.ts:235`, `src/ui.ts:258`, `src/poly-math.ts:50`, `src/poly-math.ts:67`
 
 ### Polynomial Forge
 
@@ -16477,42 +16486,43 @@ Peel a real Sphinx packet across three mix servers, with per-hop blinding and a 
 Secret-share a function, not a value: two DPF keys evaluate to shares of a function that is one at a single point and zero elsewhere. Two non-colluding servers scan 65,536 records and neither learns which one you read.
 
 - **Card topics (discovery only):** DPF, 2-Server PIR, AES-128-CTR, FSS — labels do not establish what any section runs.
-- **Implements:** AES `src/dpf/prg.ts:1`, Private information retrieval `src/ui/app.ts:9`
+- **Implements:** AES `src/dpf/prg.ts:18`, AES-CTR `src/dpf/prg.ts:18`, Private information retrieval `src/pir/server.ts:5`
+- **Source review:** [36f446897cc4](https://github.com/systemslibrarian/crypto-lab-split-point/commit/36f446897cc495babbd2907a61a19c816617ac89) — src/dpf/ builds the two-party BGI tree DPF over 2^4 to 2^16 points: AES-128-CTR from @noble/ciphers expands each seed into two seeds and two control bits, gen.ts makes the correction words, eval.ts walks one point or the whole domain, and serialize.ts and validate.ts refuse malformed keys. The correction words and the final bit were checked against the BGI construction, and the serialized size 18 + 17 log2 N (290 bytes at 65,536 points) against the code. src/pir/ folds the selected records into one answer per server and XORs the two answers; src/attack/ joins both keys, counts one share's lit leaves and flips one answer bit. src/ui/app.ts was read for its rendered claims. No fault was found. With the Python kit, the worked program found the target in 40 of 40 both-key games, the fixed guess won 52 of 100 one-key games, and a program of mine that compared the one share at indices 3 and 12 won 154 of 300, all in line with the stated halves; the kit's 19 tests pass. The SHA-256 mention was a hash in a mutation-test script.
 - **Standards body:** NIST
-- **Implementation:** @noble
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [cde0be5bd701](https://github.com/systemslibrarian/crypto-lab-split-point/commit/cde0be5bd7012ccba2a46e8bbd2c720bef35fa52) reviewed 2026-11-15; 5 mapped sections.
+- **Implementation:** TypeScript over @noble/ciphers AES-128-CTR; hand-written BGI tree DPF, key encoding and two-server XOR PIR; standard-library Python kit with its own AES and DPF
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [36f446897cc4](https://github.com/systemslibrarian/crypto-lab-split-point/commit/36f446897cc495babbd2907a61a19c816617ac89) reviewed 2026-12-30; 5 mapped sections.
   - **Server Answer Tampering** (`answer-tamper`; interactive; simulation)
     - **Visible section:** PRIVACY IS NOT INTEGRITY
     - **Learner action:** Enable one-server bit flip and fetch again.
     - **Observed result:** Shows corrupted returned record and the outside teaching oracle detects its difference from shelf[alpha].
     - **Concepts taught:** PIR integrity; malicious server; unauthenticated answer
     - **Limits:** The protocol itself has no verifier for malicious answers.
-    - **Evidence at pinned commit:** `index.html:137`, `index.html:157`, `index.html:160`, `index.html:162`, `src/attack/tamper.ts:1`
+    - **Evidence at pinned commit:** `index.html:148`, `index.html:168`, `index.html:171`, `index.html:173`, `src/attack/tamper.ts:1`
   - **Two-Key Collusion Break** (`collusion`; interactive; real-values)
     - **Visible section:** Break the non-collusion assumption
     - **Learner action:** Give one server both DPF keys.
     - **Observed result:** Shows combined evaluations expose the chosen point.
     - **Concepts taught:** non-collusion assumption; DPF privacy; key-share reconstruction
-    - **Evidence at pinned commit:** `index.html:183`, `index.html:185`, `index.html:186`, `src/attack/collude.ts:1`
+    - **Evidence at pinned commit:** `index.html:195`, `index.html:197`, `index.html:198`, `src/attack/collude.ts:1`
   - **Distributed Point Function Tree Microscope** (`dpf-tree`; interactive; real-crypto)
     - **Visible section:** One point, split across two trees
     - **Learner action:** Choose secret point alpha, step levels, and regenerate the two DPF keys.
     - **Observed result:** Shows each key’s tree share and a one-hot point after XOR reconstruction.
     - **Concepts taught:** DPF; function secret sharing; BGI tree; correction words; AES-128-CTR PRG
-    - **Evidence at pinned commit:** `index.html:93`, `index.html:98`, `index.html:101`, `index.html:103`, `index.html:107`, `src/dpf/gen.ts:1`
+    - **Evidence at pinned commit:** `index.html:104`, `index.html:109`, `index.html:112`, `index.html:114`, `index.html:118`, `src/dpf/gen.ts:1`
   - **Two-Server XOR Private Shelf** (`private-shelf`; interactive; real-crypto)
     - **Visible section:** Fetch one of 65,536 records
     - **Learner action:** Pick one of 65,536 records and fetch it from two full-domain scans.
     - **Observed result:** Reconstructs the selected record from answer shares without sending alpha to either server.
     - **Concepts taught:** two-server PIR; DPF query; XOR reconstruction; index privacy
     - **Limits:** Requires two non-colluding servers; there is no answer authentication.
-    - **Evidence at pinned commit:** `index.html:130`, `index.html:136`, `index.html:138`, `index.html:141`, `index.html:154`, `src/pir/server.ts:1`
+    - **Evidence at pinned commit:** `index.html:141`, `index.html:147`, `index.html:149`, `index.html:152`, `index.html:165`, `src/pir/server.ts:1`
   - **Logarithmic Key Size Meter** (`query-scale`; comparison; real-values)
     - **Visible section:** Logarithmic keys, full-length baseline
     - **Learner action:** Change domain size and compare a serialized DPF key to a full-length Chor XOR query.
     - **Observed result:** Displays key component bytes and the logarithmic versus linear traffic gap.
     - **Concepts taught:** DPF key size; communication complexity; Chor PIR
-    - **Evidence at pinned commit:** `index.html:167`, `index.html:169`, `index.html:171`, `index.html:172`, `index.html:178`, `src/dpf/serialize.ts:1`
+    - **Evidence at pinned commit:** `index.html:178`, `index.html:180`, `index.html:182`, `index.html:183`, `index.html:190`, `src/dpf/serialize.ts:1`
 
 ### SSH Handshake
 

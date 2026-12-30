@@ -4772,8 +4772,10 @@
 
           <a class="project-card" data-category="PRIVACY" href="https://systemslibrarian.github.io/crypto-lab-patron-shield/" data-added="2026-04" data-added-on="2026-04-02" data-updated="2026-12"
             data-implements="Private information retrieval@src/pir.ts:256"
-            data-references="AES | AES-CTR | Private set intersection | Shamir secret sharing | Simon"
-            data-implementation="hand-rolled"
+            data-references="AES | AES-CTR"
+            data-implementation="TypeScript: hand-written two-server XOR PIR over a WebCrypto-sampled mask; standard-library Python kit"
+            data-review-commit="ccc73f406e8eac954d088a3529e2e11e2d8738bc"
+            data-review-note="src/pir.ts implements two-server Chor et al. PIR over an eight-record catalog: S from crypto.getRandomValues, S' = S xor (1 << i), each server XORs the records its mask selects, and the client XORs the two answers; inputs that are not integers or that set bits outside the database are refused, and recoverByCollusion handles bit 31. The correctness cases and the collusion XOR were checked. src/main.ts was read for its rendered claims, including the square-root grid, whose side is rounded up. No fault was found. With the Python kit, the worked program won 102 of 200 server games and 200 of 200 colluding games; on the biased mask it won 773 of 1,000 and, run in one process, 75,000 of 100,000, matching the stated 3/4 (15/16 and 9/16), which I also derived as the best possible. The kit's tests pass. The deployment notes (RAID-PIR, Percy++, PIR-Tor, Checklist) were not checked. SHA-256 and Simon came from mutation evidence and an author's name."
             data-level="advanced"
            
            
@@ -5002,11 +5004,12 @@
           </a>
 
           <a class="project-card" data-category="PROTOCOLS | MPC & THRESHOLD" href="https://systemslibrarian.github.io/crypto-lab-garbled-gate/" data-added="2026-04" data-added-on="2026-04-12" data-updated="2026-12"
-            data-implements="AES@src/yao.ts:236 | AES-GCM@src/yao.ts:240 | Ed25519@src/yao.ts:1 | Garbled circuits@src/challenge/reuse-recovery.ts:16 | SHA-256@src/yao.ts:255"
-            data-unscanned="Python:4"
-            data-references="Diffie-Hellman | ECDSA | FROST | Oblivious transfer | Paillier | Private information retrieval | Private set intersection | Schnorr | Shamir secret sharing | ristretto255"
-            data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implements="AES@src/yao.ts:236 | AES-GCM@src/yao.ts:240 | Garbled circuits@src/yao.ts:260 | Oblivious transfer@src/yao.ts:425 | SHA-256@src/yao.ts:255"
+            data-references="Diffie-Hellman | ECDSA | Ed25519 | LWE | Paillier | Private information retrieval | Private set intersection | ristretto255"
+            data-standards="NIST"
+            data-implementation="TypeScript over WebCrypto AES-128-GCM, @noble/hashes SHA-256 and the @noble/curves ed25519 group; hand-written garbling, Free XOR, point-and-permute and Chou-Orlandi OT; standard-library Python kit"
+            data-review-commit="7c9de028fe416e7f3928d898628035388a9b3b02"
+            data-review-note="A fault was found and fixed in the lab first (commit 7c9de02): the comparison table gave secret-sharing MPC a communication cost of O(parties x depth), but depth decides its rounds, which the row above already says, and its messages grow with every multiplication gate and with the parties. src/yao.ts was read in full: random 128-bit labels with a Free-XOR offset whose low bit is 1, point-and-permute rows encrypted with WebCrypto AES-128-GCM under SHA-256(label A, label B, gate id), the Chou-Orlandi OT in the raw ed25519 group (k0 = H(aB), k1 = H(a(B - A)), receiver H(rA)), the 3-bit comparator (gt = g2 or e2 g1 or e2 e1 g0, eq = e2 e1 e0) and the label-reuse attack. src/main.ts was read for its rendered claims. With the Python kit, the worked program won 40 of 40 games; the kit's tests and the 43 unit tests pass. The ed25519 group is used for OT, not for Ed25519 signatures, so that credit is replaced by oblivious transfer. The invalid-curve attack and the Shamir, FROST and Schnorr mentions came from a paper title and related-lab links."
             data-level="advanced"
            
            
@@ -7174,11 +7177,12 @@
           </a>
 
           <a class="project-card" data-category="HASHING & KDFS" href="https://systemslibrarian.github.io/crypto-lab-kdf-chain/" data-added="2026-04" data-added-on="2026-04-07" data-updated="2026-12"
-            data-implements="Argon2@src/argon2.ts:13 | HKDF@src/hkdf.ts:14 | HMAC@src/pbkdf2.ts:105 | PBKDF2@src/pbkdf2.ts:20 | scrypt@src/scrypt.ts:43 | SHA-256@src/pbkdf2.ts:41 | SHA-512@src/pbkdf2.ts:48"
-            data-references="BLAKE2 | ChaCha20 | ChaCha20-Poly1305 | Diffie-Hellman | Double Ratchet | MD5 | Noise protocol | Poly1305 | Salsa20 | TLS 1.3 | bcrypt"
-            data-attacks="Side-channel (unspecified)@src/decision.ts:59"
+            data-implements="Argon2@src/argon2.ts:32 | HKDF@src/hkdf.ts:14 | HMAC@src/pbkdf2.ts:105 | PBKDF2@src/pbkdf2.ts:20 | scrypt@src/scrypt.ts:51 | SHA-256@src/pbkdf2.ts:41 | SHA-512@src/pbkdf2.ts:48"
+            data-references="BLAKE2 | Diffie-Hellman | Double Ratchet | MD5 | Noise protocol | Salsa20 | TLS 1.3"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript over WebCrypto HKDF, PBKDF2 and HMAC-SHA-256, and @noble/hashes scrypt and Argon2id"
+            data-review-commit="780d4fcd42b7bee4a895453993b23214a4504146"
+            data-review-note="A fault was found and fixed in the lab first (commit 780d4fc). The attacker-cost text divided a count of millennia by 1e3 before calling it millions, so every estimate past a million millennia read a thousand times too large: the strong 95^12 password against PBKDF2 at 600,000 iterations on one GPU showed 4.7e+5 million millennia instead of about 467 million. A new test, which fails without the change, pins that case; the 13 unit tests and the build pass. The two dark-theme accessibility tests fail here on a 404 console error with and without the change, and passed in the lab's own CI. The rest was read: HKDF and PBKDF2 through WebCrypto with the RFC 5869 length limit, the PBKDF2 U-chain, scrypt and Argon2id from @noble/hashes, the Argon2id-to-HKDF-Expand chain with its duplicate-label check, the decision tree, the salt demos and the RFC 5869 and RFC 7914 vectors. The GPU and ASIC figures are stated assumptions and were not checked. The side-channel and dictionary attacks were a disclaimer and a paper title, and bcrypt and Balloon a related-lab link and a paper title."
             data-level="intermediate"
            
            
@@ -8018,10 +8022,12 @@
 
           <a class="project-card" data-category="ENCRYPTION" href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/" data-added="2026-04" data-added-on="2026-04-08" data-updated="2026-12"
             data-implements="ChaCha20@src/cipher.ts:14"
-            data-references="AES | AES-GCM | AES-SIV | Argon2 | ChaCha20-Poly1305 | One-time pad | Poly1305 | SHA-256 | Salsa20 | TLS 1.3 | XChaCha20-Poly1305"
-            data-attacks="Ciphertext malleability@README.md:30 | Nonce reuse@src/cipher.ts:41 | Side-channel (unspecified)@index.html:357"
+            data-references="AES | ChaCha20-Poly1305 | Poly1305 | SHA-256 | Salsa20 | TLS 1.3 | XChaCha20-Poly1305"
+            data-attacks="Chosen-plaintext attack@src/reuse-challenge.ts:82 | Nonce reuse@src/cipher.ts:52"
             data-standards="IETF"
-            data-implementation="@noble"
+            data-implementation="TypeScript: hand-written ChaCha20 block function for the visuals, @noble/ciphers ChaCha20 for encryption; standard-library Python kit with its own ChaCha20"
+            data-review-commit="7377578f8e00eea24bddc64b7a21fa77b487a1c3"
+            data-review-note="src/quarterround.ts hand-writes the ChaCha20 block function for the stepper and the keystream grid, and src/cipher.ts encrypts with @noble/ciphers; the 80-step stepper, the avalanche counts, the nonce-reuse XOR and the crib-drag were read against the code, and the research trace stops before feed-forward except at 20 rounds. No fault was found. One wording is loose: the README says the Section A XOR row comes from the hand-rolled engine, but ui.ts takes it from @noble/ciphers; the bytes are the same, which the unit tests and the browser claims test check. With the Python kit, the worked program won 40 of 40 reused-nonce games and 0 of 40 fresh-nonce games; the kit's 25 tests pass. The stated bound for a guessing program, about 1 game in 3 million, was recomputed: 11 possible message lengths over 32^5 messages. The deployment notes (TLS 1.3, QUIC, WireGuard, OpenSSH) were not checked. Side-channel and fault-injection attacks came from reading notes, and malleability is only a warning, so none of them is credited; Falcon and Simon were a word in the game's list and an author's first name."
             data-level="intermediate"
            
            
@@ -8482,10 +8488,12 @@
 
           <a class="project-card" data-category="HASHING & KDFS" href="https://systemslibrarian.github.io/crypto-lab-poly1305-mac/" data-added="2026-04" data-added-on="2026-04-08" data-updated="2026-12"
             data-implements="Poly1305@src/poly-math.ts:43"
-            data-references="AES | AES-GCM | BLAKE3 | CMAC | ChaCha20 | ChaCha20-Poly1305 | Double Ratchet | GHASH | HMAC | Noise protocol | One-time pad | SHA-256 | Salsa20 | TLS 1.3"
-            data-attacks="Nonce reuse@README.md:29 | Side-channel (unspecified)@src/ui.ts:388 | Timing side-channel@src/ui.ts:388"
+            data-references="AES | ChaCha20 | ChaCha20-Poly1305 | Double Ratchet | HMAC | Noise protocol | One-time pad | SHA-256 | Salsa20 | TLS 1.3"
+            data-attacks="Key recovery@src/poly-math.ts:250"
             data-standards="IETF"
-            data-implementation="@noble"
+            data-implementation="TypeScript over @noble/ciphers Poly1305, with a BigInt re-computation and key-reuse recovery; standard-library Python kit"
+            data-review-commit="860b06d3d520027ed3319ca0c8b5bb9aaa8a0e1c"
+            data-review-note="src/mac.ts tags and checks with @noble/ciphers' Poly1305; src/poly-math.ts redoes the arithmetic with BigInt for the stepper and the key-reuse attack, which tries the nine wrap values, keeps only candidates that pass the clamp mask and fit below 2^124, and refuses to forge unless exactly one key explains both tags. Clamping clears 22 bits, so r takes 2^106 values, which the page ties correctly to the 8*ceil(L/16)/2^106 forgery bound (2^-103 for one block). No fault was found. With the Python kit, the worked program won 50 of 50 reused-key games and 0 of 50 one-time-key games; the kit's tests pass. The deployment notes were not checked. The page warns about nonce misuse in ChaCha20-Poly1305 and about timing, but demonstrates key reuse only, so the nonce-reuse and side-channel credits are removed and key recovery now points at the recovery code."
             data-level="advanced"
            
            
@@ -20615,10 +20623,11 @@
           </a>
 
           <a class="project-card" data-category="PROTOCOLS | MPC & THRESHOLD" href="https://systemslibrarian.github.io/crypto-lab-split-point/" data-added="2026-09" data-added-on="2026-09-11" data-updated="2026-12"
-            data-implements="AES@src/dpf/prg.ts:1 | Private information retrieval@src/ui/app.ts:9"
-            data-comment-only="AES-CTR@src/dpf/prg.ts:27"
+            data-implements="AES@src/dpf/prg.ts:18 | AES-CTR@src/dpf/prg.ts:18 | Private information retrieval@src/pir/server.ts:5"
             data-standards="NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript over @noble/ciphers AES-128-CTR; hand-written BGI tree DPF, key encoding and two-server XOR PIR; standard-library Python kit with its own AES and DPF"
+            data-review-commit="36f446897cc495babbd2907a61a19c816617ac89"
+            data-review-note="src/dpf/ builds the two-party BGI tree DPF over 2^4 to 2^16 points: AES-128-CTR from @noble/ciphers expands each seed into two seeds and two control bits, gen.ts makes the correction words, eval.ts walks one point or the whole domain, and serialize.ts and validate.ts refuse malformed keys. The correction words and the final bit were checked against the BGI construction, and the serialized size 18 + 17 log2 N (290 bytes at 65,536 points) against the code. src/pir/ folds the selected records into one answer per server and XORs the two answers; src/attack/ joins both keys, counts one share's lit leaves and flips one answer bit. src/ui/app.ts was read for its rendered claims. No fault was found. With the Python kit, the worked program found the target in 40 of 40 both-key games, the fixed guess won 52 of 100 one-key games, and a program of mine that compared the one share at indices 3 and 12 won 154 of 300, all in line with the stated halves; the kit's 19 tests pass. The SHA-256 mention was a hash in a mutation-test script."
             data-level="advanced"
            
            
@@ -20801,10 +20810,12 @@
           </a>
 
           <a class="project-card" data-category="PROTOCOLS | ZERO-KNOWLEDGE" href="https://systemslibrarian.github.io/crypto-lab-fold-gate/" data-added="2026-09" data-added-on="2026-09-11" data-updated="2026-12"
-            data-implements="Hash-to-curve@src/commit/pedersen.ts:10 | Pedersen commitment@src/attack/r-first.ts:1 | ristretto255@src/commit/pedersen.ts:1 | SHA-512@src/nifs/transcript.ts:26"
-            data-references="EC point arithmetic | Ed25519 | Fiat-Shamir | STARK | Shamir secret sharing"
+            data-implements="Hash-to-curve@src/commit/pedersen.ts:10 | Pedersen commitment@src/commit/pedersen.ts:13 | ristretto255@src/challenge/fold-forgery.ts:12 | SHA-512@src/nifs/transcript.ts:26"
+            data-references="EC point arithmetic | Fiat-Shamir"
             data-standards="IETF | NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript over @noble/curves ristretto255 and hash-to-curve; hand-written relaxed R1CS, Nova NIFS, transcript and Pedersen commitments; standard-library Python kit with its own ristretto255"
+            data-review-commit="e7d4f4e95b9019ef10f480fb87f3c5ee6e94ed02"
+            data-review-note="src/r1cs/ holds the two-row R1CS for y = x^3 + 3 and the relaxed residual, cross term and fold; src/nifs/ the SHA-512 transcript, the prover, the public fold and the operation counter that measures six group operations per fold; src/commit/pedersen.ts unblinded Pedersen vector commitments over ristretto255 with generators from RFC 9380 hash-to-group; src/open/final-check.ts the opening; src/attack/r-first.ts the forgery when r comes before Com(T). The algebra was checked by hand: an honest cross term leaves r^2(0, -delta) from a false step, and solving E' = E1 + rT + r^2E2 for T makes the broken order accept. No fault was found. src/ui/app.ts was read for its rendered claims. With the Python kit, the worked program won 20 of 20 games and the starter 0 of 10; the kit's 19 tests pass. Nova's own security and the cited papers were not checked. The malleability attack and the STARK, PLONK, Bulletproofs, Ed25519 and Shamir mentions came from paper titles, notes, related links, an import path and the name Fiat-Shamir."
             data-level="advanced"
            
            

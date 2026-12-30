@@ -3397,5 +3397,161 @@
     ],
     "implementation": "TypeScript over @noble/ciphers AES-GCM-SIV, @noble/hashes HMAC-SHA-256 and WebCrypto AES-GCM; hand-written BCLO OPE, CLWW ORE and recovery attacks; standard-library Python kit with its own AES-GCM and AES-GCM-SIV",
     "note": "src/ppe/ holds deterministic AES-GCM-SIV from @noble/ciphers with one nonce per session, a BCLO OPE over 8 bits built by exact hypergeometric splitting seeded by HMAC-SHA-256, binary CLWW ORE with HMAC-derived trits, and a WebCrypto AES-GCM control with a fresh nonce per row; src/attack/ holds the frequency, sorting, CDF-boundary and MSDB-tree recoveries, and the database query module holds no key. No fault was found. With the Python kit, the worked programs won 30 of 30 department games and 20 of 20 salary games; the kit's 22 tests pass. The stated chance that two department counts come out in the wrong order, under 6 in 100 million, was recomputed as 5.8 in 100 million, and the other predictions (25%, 1 in 24, 1 in 40,320, (2/3)^7, under 1 in 10^28) were recomputed as stated. AES-GCM-SIV (RFC 8452) is not AES-SIV (RFC 5297), so that credit is removed and AES-GCM now points at the randomized control. FF1 is not named: the README lists format-preserving encryption as a non-goal."
+  },
+  "crypto-lab-chacha20-stream": {
+    "commit": "7377578f8e00eea24bddc64b7a21fa77b487a1c3",
+    "range": "7377578f8e00eea24bddc64b7a21fa77b487a1c3..7377578f8e00eea24bddc64b7a21fa77b487a1c3",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "7377578f8e00eea24bddc64b7a21fa77b487a1c3",
+    "reason": "First catalog pin, at the deployed main commit 7377578f8e00eea24bddc64b7a21fa77b487a1c3. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/game.py, python/labkit/words.py, python/oracle.py, python/solutions/keystream.py, python/starters/recover.py, src/cipher.ts, src/main.ts, src/quarterround.ts, src/reading.json, src/reading.ts, src/related.json, src/research-trace.ts, src/reuse-challenge.ts, src/student-challenge.ts, src/ui.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "addAttacks": [
+      "Nonce reuse@src/cipher.ts:52",
+      "Chosen-plaintext attack@src/reuse-challenge.ts:82"
+    ],
+    "remove": [
+      "Side-channel (unspecified)",
+      "Fault injection",
+      "Ciphertext malleability",
+      "Malleability (unspecified)"
+    ],
+    "removeReferences": [
+      "Falcon",
+      "Simon"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: hand-written ChaCha20 block function for the visuals, @noble/ciphers ChaCha20 for encryption; standard-library Python kit with its own ChaCha20",
+    "note": "src/quarterround.ts hand-writes the ChaCha20 block function for the stepper and the keystream grid, and src/cipher.ts encrypts with @noble/ciphers; the 80-step stepper, the avalanche counts, the nonce-reuse XOR and the crib-drag were read against the code, and the research trace stops before feed-forward except at 20 rounds. No fault was found. One wording is loose: the README says the Section A XOR row comes from the hand-rolled engine, but ui.ts takes it from @noble/ciphers; the bytes are the same, which the unit tests and the browser claims test check. With the Python kit, the worked program won 40 of 40 reused-nonce games and 0 of 40 fresh-nonce games; the kit's 25 tests pass. The stated bound for a guessing program, about 1 game in 3 million, was recomputed: 11 possible message lengths over 32^5 messages. The deployment notes (TLS 1.3, QUIC, WireGuard, OpenSSH) were not checked. Side-channel and fault-injection attacks came from reading notes, and malleability is only a warning, so none of them is credited; Falcon and Simon were a word in the game's list and an author's first name."
+  },
+  "crypto-lab-kdf-chain": {
+    "commit": "780d4fcd42b7bee4a895453993b23214a4504146",
+    "range": "780d4fcd42b7bee4a895453993b23214a4504146..780d4fcd42b7bee4a895453993b23214a4504146",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "780d4fcd42b7bee4a895453993b23214a4504146",
+    "reason": "First catalog pin, at the deployed main commit 780d4fcd42b7bee4a895453993b23214a4504146. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, src/argon2.ts, src/attack.ts, src/chain.ts, src/decision.ts, src/hkdf.ts, src/main.ts, src/pbkdf2.ts, src/reading.json, src/related.json, src/salt.ts, src/scrypt.ts, src/ui.ts, src/vectors.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Argon2@src/argon2.ts:32",
+      "scrypt@src/scrypt.ts:51"
+    ],
+    "remove": [
+      "Side-channel (unspecified)",
+      "Dictionary attack"
+    ],
+    "removeReferences": [
+      "bcrypt",
+      "Balloon"
+    ],
+    "implementation": "TypeScript over WebCrypto HKDF, PBKDF2 and HMAC-SHA-256, and @noble/hashes scrypt and Argon2id",
+    "note": "A fault was found and fixed in the lab first (commit 780d4fc). The attacker-cost text divided a count of millennia by 1e3 before calling it millions, so every estimate past a million millennia read a thousand times too large: the strong 95^12 password against PBKDF2 at 600,000 iterations on one GPU showed 4.7e+5 million millennia instead of about 467 million. A new test, which fails without the change, pins that case; the 13 unit tests and the build pass. The two dark-theme accessibility tests fail here on a 404 console error with and without the change, and passed in the lab's own CI. The rest was read: HKDF and PBKDF2 through WebCrypto with the RFC 5869 length limit, the PBKDF2 U-chain, scrypt and Argon2id from @noble/hashes, the Argon2id-to-HKDF-Expand chain with its duplicate-label check, the decision tree, the salt demos and the RFC 5869 and RFC 7914 vectors. The GPU and ASIC figures are stated assumptions and were not checked. The side-channel and dictionary attacks were a disclaimer and a paper title, and bcrypt and Balloon a related-lab link and a paper title."
+  },
+  "crypto-lab-fold-gate": {
+    "commit": "e7d4f4e95b9019ef10f480fb87f3c5ee6e94ed02",
+    "range": "e7d4f4e95b9019ef10f480fb87f3c5ee6e94ed02..e7d4f4e95b9019ef10f480fb87f3c5ee6e94ed02",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "e7d4f4e95b9019ef10f480fb87f3c5ee6e94ed02",
+    "reason": "First catalog pin, at the deployed main commit e7d4f4e95b9019ef10f480fb87f3c5ee6e94ed02. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/ristretto.py, python/oracle.py, python/solutions/r_first_fold.py, python/starters/r_first_fold.py, src/attack/r-first.ts, src/challenge/fold-forgery.ts, src/commit/pedersen.ts, src/main.ts, src/math/field.ts, src/nifs/cost.ts, src/nifs/prove.ts, src/nifs/transcript.ts, src/nifs/verify.ts, src/open/final-check.ts, src/r1cs/matrices.ts, src/r1cs/relaxed.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui/app.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Pedersen commitment@src/commit/pedersen.ts:13"
+    ],
+    "remove": [
+      "Malleability (unspecified)"
+    ],
+    "removeReferences": [
+      "Ed25519",
+      "Shamir secret sharing",
+      "STARK",
+      "PLONK",
+      "Bulletproofs"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript over @noble/curves ristretto255 and hash-to-curve; hand-written relaxed R1CS, Nova NIFS, transcript and Pedersen commitments; standard-library Python kit with its own ristretto255",
+    "note": "src/r1cs/ holds the two-row R1CS for y = x^3 + 3 and the relaxed residual, cross term and fold; src/nifs/ the SHA-512 transcript, the prover, the public fold and the operation counter that measures six group operations per fold; src/commit/pedersen.ts unblinded Pedersen vector commitments over ristretto255 with generators from RFC 9380 hash-to-group; src/open/final-check.ts the opening; src/attack/r-first.ts the forgery when r comes before Com(T). The algebra was checked by hand: an honest cross term leaves r^2(0, -delta) from a false step, and solving E' = E1 + rT + r^2E2 for T makes the broken order accept. No fault was found. src/ui/app.ts was read for its rendered claims. With the Python kit, the worked program won 20 of 20 games and the starter 0 of 10; the kit's 19 tests pass. Nova's own security and the cited papers were not checked. The malleability attack and the STARK, PLONK, Bulletproofs, Ed25519 and Shamir mentions came from paper titles, notes, related links, an import path and the name Fiat-Shamir."
+  },
+  "crypto-lab-split-point": {
+    "commit": "36f446897cc495babbd2907a61a19c816617ac89",
+    "range": "36f446897cc495babbd2907a61a19c816617ac89..36f446897cc495babbd2907a61a19c816617ac89",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "36f446897cc495babbd2907a61a19c816617ac89",
+    "reason": "First catalog pin, at the deployed main commit 36f446897cc495babbd2907a61a19c816617ac89. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/aes.py, python/labkit/dpf.py, python/labkit/game.py, python/oracle.py, python/solutions/one_key_baseline.py, python/solutions/recover_target.py, python/starters/both_keys.py, python/starters/one_key.py, src/attack/collude.ts, src/attack/single-view.ts, src/attack/tamper.ts, src/dpf/eval.ts, src/dpf/gen.ts, src/dpf/prg.ts, src/dpf/serialize.ts, src/dpf/types.ts, src/dpf/uniform.ts, src/dpf/validate.ts, src/main.ts, src/pir/client.ts, src/pir/server.ts, src/pir/shelf.ts, src/reading.json, src/reading.ts, src/related.json, src/split-challenge.ts, src/student-challenge.ts, src/ui/app.ts, src/ui/strip.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "AES@src/dpf/prg.ts:18",
+      "AES-CTR@src/dpf/prg.ts:18",
+      "Private information retrieval@src/pir/server.ts:5"
+    ],
+    "removeReferences": [
+      "SHA-256"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript over @noble/ciphers AES-128-CTR; hand-written BGI tree DPF, key encoding and two-server XOR PIR; standard-library Python kit with its own AES and DPF",
+    "note": "src/dpf/ builds the two-party BGI tree DPF over 2^4 to 2^16 points: AES-128-CTR from @noble/ciphers expands each seed into two seeds and two control bits, gen.ts makes the correction words, eval.ts walks one point or the whole domain, and serialize.ts and validate.ts refuse malformed keys. The correction words and the final bit were checked against the BGI construction, and the serialized size 18 + 17 log2 N (290 bytes at 65,536 points) against the code. src/pir/ folds the selected records into one answer per server and XORs the two answers; src/attack/ joins both keys, counts one share's lit leaves and flips one answer bit. src/ui/app.ts was read for its rendered claims. No fault was found. With the Python kit, the worked program found the target in 40 of 40 both-key games, the fixed guess won 52 of 100 one-key games, and a program of mine that compared the one share at indices 3 and 12 won 154 of 300, all in line with the stated halves; the kit's 19 tests pass. The SHA-256 mention was a hash in a mutation-test script."
+  },
+  "crypto-lab-poly1305-mac": {
+    "commit": "860b06d3d520027ed3319ca0c8b5bb9aaa8a0e1c",
+    "range": "860b06d3d520027ed3319ca0c8b5bb9aaa8a0e1c..860b06d3d520027ed3319ca0c8b5bb9aaa8a0e1c",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "860b06d3d520027ed3319ca0c8b5bb9aaa8a0e1c",
+    "reason": "First catalog pin, at the deployed main commit 860b06d3d520027ed3319ca0c8b5bb9aaa8a0e1c. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/reused_key.py, python/starters/reused_key.py, src/challenge/reused-key-forgery.ts, src/exhibit-strip.ts, src/mac.ts, src/main.ts, src/native-kit-notice.ts, src/poly-math.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "addAttacks": [
+      "Key recovery@src/poly-math.ts:250"
+    ],
+    "remove": [
+      "Nonce reuse",
+      "Side-channel (unspecified)",
+      "Timing side-channel"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript over @noble/ciphers Poly1305, with a BigInt re-computation and key-reuse recovery; standard-library Python kit",
+    "note": "src/mac.ts tags and checks with @noble/ciphers' Poly1305; src/poly-math.ts redoes the arithmetic with BigInt for the stepper and the key-reuse attack, which tries the nine wrap values, keeps only candidates that pass the clamp mask and fit below 2^124, and refuses to forge unless exactly one key explains both tags. Clamping clears 22 bits, so r takes 2^106 values, which the page ties correctly to the 8*ceil(L/16)/2^106 forgery bound (2^-103 for one block). No fault was found. With the Python kit, the worked program won 50 of 50 reused-key games and 0 of 50 one-time-key games; the kit's tests pass. The deployment notes were not checked. The page warns about nonce misuse in ChaCha20-Poly1305 and about timing, but demonstrates key reuse only, so the nonce-reuse and side-channel credits are removed and key recovery now points at the recovery code."
+  },
+  "crypto-lab-garbled-gate": {
+    "commit": "7c9de028fe416e7f3928d898628035388a9b3b02",
+    "range": "7c9de028fe416e7f3928d898628035388a9b3b02..7c9de028fe416e7f3928d898628035388a9b3b02",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "7c9de028fe416e7f3928d898628035388a9b3b02",
+    "reason": "First catalog pin, at the deployed main commit 7c9de028fe416e7f3928d898628035388a9b3b02. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/label_equality.py, python/starters/recover.py, src/challenge/reuse-recovery.ts, src/main.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/yao.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Garbled circuits@src/yao.ts:260",
+      "Oblivious transfer@src/yao.ts:425"
+    ],
+    "remove": [
+      "Ed25519",
+      "Invalid curve attack"
+    ],
+    "removeReferences": [
+      "Shamir secret sharing",
+      "FROST",
+      "Schnorr"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript over WebCrypto AES-128-GCM, @noble/hashes SHA-256 and the @noble/curves ed25519 group; hand-written garbling, Free XOR, point-and-permute and Chou-Orlandi OT; standard-library Python kit",
+    "note": "A fault was found and fixed in the lab first (commit 7c9de02): the comparison table gave secret-sharing MPC a communication cost of O(parties x depth), but depth decides its rounds, which the row above already says, and its messages grow with every multiplication gate and with the parties. src/yao.ts was read in full: random 128-bit labels with a Free-XOR offset whose low bit is 1, point-and-permute rows encrypted with WebCrypto AES-128-GCM under SHA-256(label A, label B, gate id), the Chou-Orlandi OT in the raw ed25519 group (k0 = H(aB), k1 = H(a(B - A)), receiver H(rA)), the 3-bit comparator (gt = g2 or e2 g1 or e2 e1 g0, eq = e2 e1 e0) and the label-reuse attack. src/main.ts was read for its rendered claims. With the Python kit, the worked program won 40 of 40 games; the kit's tests and the 43 unit tests pass. The ed25519 group is used for OT, not for Ed25519 signatures, so that credit is replaced by oblivious transfer. The invalid-curve attack and the Shamir, FROST and Schnorr mentions came from a paper title and related-lab links."
+  },
+  "crypto-lab-patron-shield": {
+    "commit": "ccc73f406e8eac954d088a3529e2e11e2d8738bc",
+    "range": "ccc73f406e8eac954d088a3529e2e11e2d8738bc..ccc73f406e8eac954d088a3529e2e11e2d8738bc",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "ccc73f406e8eac954d088a3529e2e11e2d8738bc",
+    "reason": "First catalog pin, at the deployed main commit ccc73f406e8eac954d088a3529e2e11e2d8738bc. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/game.py, python/oracle.py, python/requirements.txt, python/solutions/mask_classifier.py, python/starters/adversary.py, src/catalog.ts, src/main.ts, src/pir-challenge.ts, src/pir.ts, src/reading.json, src/reading.ts, src/related.json, src/strip.ts, src/student-challenge.ts, src/types.ts, src/visualizer.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Private information retrieval@src/pir.ts:256"
+    ],
+    "removeReferences": [
+      "SHA-256",
+      "Simon"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: hand-written two-server XOR PIR over a WebCrypto-sampled mask; standard-library Python kit",
+    "note": "src/pir.ts implements two-server Chor et al. PIR over an eight-record catalog: S from crypto.getRandomValues, S' = S xor (1 << i), each server XORs the records its mask selects, and the client XORs the two answers; inputs that are not integers or that set bits outside the database are refused, and recoverByCollusion handles bit 31. The correctness cases and the collusion XOR were checked. src/main.ts was read for its rendered claims, including the square-root grid, whose side is rounded up. No fault was found. With the Python kit, the worked program won 102 of 200 server games and 200 of 200 colluding games; on the biased mask it won 773 of 1,000 and, run in one process, 75,000 of 100,000, matching the stated 3/4 (15/16 and 9/16), which I also derived as the best possible. The kit's tests pass. The deployment notes (RAID-PIR, Percy++, PIR-Tor, Checklist) were not checked. SHA-256 and Simon came from mutation evidence and an author's name."
   }
 }

@@ -5401,13 +5401,8 @@
       "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 09a40c7abd84..d9ce03bc7f52. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-chacha20-stream": {
-      "commit": "6a6883c61440196ce7c14a1efb76e770f6cbf724",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "c0dd6ab236b1b4679649058a26caf5e179bb88b0",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "7377578f8e00eea24bddc64b7a21fa77b487a1c3",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -5426,8 +5421,8 @@
             "counter"
           ],
           "evidence": [
-            "index.html:185",
-            "index.html:222",
+            "index.html:196",
+            "index.html:234",
             "src/cipher.ts:8",
             "src/cipher.ts:18"
           ],
@@ -5447,9 +5442,9 @@
             "avalanche effect"
           ],
           "evidence": [
-            "index.html:239",
-            "index.html:241",
-            "index.html:243",
+            "index.html:251",
+            "index.html:253",
+            "index.html:255",
             "src/cipher.ts:93"
           ],
           "limits": "An avalanche display is an example, not a proof of security or an authentication property."
@@ -5470,9 +5465,9 @@
             "diagonal rounds"
           ],
           "evidence": [
-            "index.html:274",
-            "index.html:277",
-            "index.html:294",
+            "index.html:286",
+            "index.html:289",
+            "index.html:306",
             "src/quarterround.ts:20",
             "src/quarterround.ts:85"
           ],
@@ -5493,9 +5488,9 @@
             "stream-cipher misuse"
           ],
           "evidence": [
-            "index.html:299",
-            "index.html:310",
-            "index.html:324",
+            "index.html:311",
+            "index.html:322",
+            "index.html:336",
             "src/cipher.ts:52",
             "src/cipher.ts:82"
           ],
@@ -5516,7 +5511,7 @@
             "state trace"
           ],
           "evidence": [
-            "index.html:419",
+            "index.html:423",
             "src/research-trace.ts:20",
             "src/research-trace.ts:29",
             "src/research-trace.ts:5"
@@ -5538,16 +5533,16 @@
             "nonce uniqueness"
           ],
           "evidence": [
-            "index.html:339",
-            "index.html:342",
-            "index.html:356",
-            "index.html:362",
-            "index.html:388"
+            "index.html:351",
+            "index.html:354",
+            "index.html:368",
+            "index.html:374",
+            "index.html:400"
           ],
           "limits": "These tabs explain design constraints; they are not experiments or security proofs."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — e2c3aad0d0f3..6a6883c61440. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-chain-of-trust": {
       "commit": "c23b7fd8965443c83e76281c129495fd763ba19b",
@@ -13340,13 +13335,8 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-fold-gate": {
-      "commit": "685ebde29ead1d18e9efea9bae9457a298f2d875",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "3663e125b14852cb50f59fdee9b44c14a112e6e4",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "e7d4f4e95b9019ef10f480fb87f3c5ee6e94ed02",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -13365,9 +13355,9 @@
             "Fiat-Shamir transcript"
           ],
           "evidence": [
-            "src/ui/app.ts:142",
-            "src/ui/app.ts:223",
-            "src/ui/app.ts:202",
+            "src/ui/app.ts:153",
+            "src/ui/app.ts:234",
+            "src/ui/app.ts:213",
             "src/nifs/prove.ts:24",
             "src/r1cs/relaxed.ts:1"
           ],
@@ -13388,9 +13378,9 @@
             "verifier work"
           ],
           "evidence": [
-            "src/ui/app.ts:229",
-            "src/ui/app.ts:233",
-            "src/ui/app.ts:247",
+            "src/ui/app.ts:240",
+            "src/ui/app.ts:244",
+            "src/ui/app.ts:258",
             "src/nifs/verify.ts:15",
             "src/nifs/cost.ts:1"
           ],
@@ -13411,9 +13401,9 @@
             "R1CS"
           ],
           "evidence": [
-            "src/ui/app.ts:254",
-            "src/ui/app.ts:275",
-            "src/ui/app.ts:517",
+            "src/ui/app.ts:265",
+            "src/ui/app.ts:286",
+            "src/ui/app.ts:572",
             "src/open/final-check.ts:12"
           ],
           "limits": "UI caps history at 64 steps; one final opening is not a succinct SNARK or zero-knowledge proof."
@@ -13433,10 +13423,10 @@
             "adaptive forgery"
           ],
           "evidence": [
-            "src/ui/app.ts:294",
-            "src/ui/app.ts:307",
-            "src/ui/app.ts:313",
-            "src/ui/app.ts:319",
+            "src/ui/app.ts:305",
+            "src/ui/app.ts:318",
+            "src/ui/app.ts:324",
+            "src/ui/app.ts:330",
             "src/attack/r-first.ts:16"
           ],
           "limits": "The successful attack changes the protocol ordering; it is not a forgery against the correctly ordered transcript."
@@ -13456,16 +13446,16 @@
             "Nova boundaries"
           ],
           "evidence": [
-            "src/ui/app.ts:327",
-            "src/ui/app.ts:337",
-            "src/ui/app.ts:348",
-            "src/ui/app.ts:355",
-            "src/ui/app.ts:369"
+            "src/ui/app.ts:349",
+            "src/ui/app.ts:359",
+            "src/ui/app.ts:370",
+            "src/ui/app.ts:377",
+            "src/ui/app.ts:391"
           ],
           "limits": "Commitments here are unblinded; no curve cycle, recursive verifier, compressing SNARK or zero-knowledge proof is implemented."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 03713c390843..685ebde29ead. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-format-ward": {
       "commit": "6bae2021cd01e2d300df36dd735e0ae139bb1d4c",
@@ -14740,13 +14730,8 @@
       "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Student-accuracy review completed 2026-11-24. Re-read all five mapped exhibits and re-pointed their source anchors at the published commit. Corrected decryption-stage wording, logical implications of a functional answer, and rational-rank limits. Independent libsodium/RFC/arithmetic checks, all GitHub CI gates, and public lesson interactions passed; detailed evidence is recorded in the review tracker."
     },
     "crypto-lab-garbled-gate": {
-      "commit": "ed9d62ba47ef0eaaa3b712f941efdd4ad559a36c",
-      "reviewed": "2026-10-22",
-      "anchorsUnchangedAt": {
-        "commit": "c9efa5f279a2874d85369c36a0808e7e24f66474",
-        "checked": "2026-11-13",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "7c9de028fe416e7f3928d898628035388a9b3b02",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -14762,9 +14747,9 @@
             "private comparison"
           ],
           "evidence": [
-            "src/main.ts:228",
-            "src/main.ts:262",
-            "src/main.ts:349",
+            "src/main.ts:269",
+            "src/main.ts:303",
+            "src/main.ts:390",
             "src/yao.ts:1"
           ],
           "limits": "Tiny 3-bit example and semi-honest participants; private values are available within one local browser for teaching.",
@@ -14784,10 +14769,10 @@
             "AND gate"
           ],
           "evidence": [
-            "src/main.ts:278",
-            "src/main.ts:292",
-            "src/main.ts:301",
-            "src/main.ts:302",
+            "src/main.ts:319",
+            "src/main.ts:333",
+            "src/main.ts:342",
+            "src/main.ts:343",
             "src/yao.ts:1"
           ],
           "limits": "Labels and secrets are shown for pedagogy; real evaluator visibility is restricted.",
@@ -14807,8 +14792,8 @@
             "input privacy"
           ],
           "evidence": [
-            "src/main.ts:320",
-            "src/main.ts:330",
+            "src/main.ts:361",
+            "src/main.ts:371",
             "src/yao.ts:1"
           ],
           "limits": "One browser simulates both parties and exposes internal steps for learning.",
@@ -14828,10 +14813,10 @@
             "constant-round communication"
           ],
           "evidence": [
-            "src/main.ts:349",
-            "src/main.ts:363",
-            "src/main.ts:366",
-            "src/main.ts:369",
+            "src/main.ts:390",
+            "src/main.ts:404",
+            "src/main.ts:407",
+            "src/main.ts:410",
             "src/yao.ts:1"
           ],
           "limits": "The revealed God view is outside Bob’s protocol view; this is a small fixed comparator.",
@@ -14851,10 +14836,10 @@
             "input leakage"
           ],
           "evidence": [
-            "src/main.ts:384",
-            "src/main.ts:398",
-            "src/main.ts:426",
-            "src/main.ts:429",
+            "src/main.ts:425",
+            "src/main.ts:439",
+            "src/main.ts:467",
+            "src/main.ts:470",
             "src/yao.ts:1"
           ],
           "limits": "The lab does not implement malicious-party protections such as cut-and-choose.",
@@ -14875,14 +14860,15 @@
             "multiparty computation"
           ],
           "evidence": [
-            "src/main.ts:440",
-            "src/main.ts:444",
-            "src/main.ts:446",
-            "src/main.ts:449"
+            "src/main.ts:481",
+            "src/main.ts:485",
+            "src/main.ts:487",
+            "src/main.ts:490"
           ],
           "limits": "Application cards are explanatory; they do not implement those systems or prove deployment properties."
         }
-      ]
+      ],
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-gg20-wallet": {
       "commit": "72079e492bb21dfb94272fcbdb98375c488a7acb",
@@ -20687,13 +20673,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 04c4849c1dde..77820d9724d9. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-kdf-chain": {
-      "commit": "4a5b6391ed29bf6234aafb785140564df35a5c44",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "c9700fb73fa43d66c84d024cce5341ce345ece34",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "780d4fcd42b7bee4a895453993b23214a4504146",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "panel-hkdf",
@@ -20709,11 +20690,11 @@
             "HMAC"
           ],
           "evidence": [
-            "src/ui.ts:268",
-            "src/ui.ts:284",
-            "src/ui.ts:295",
-            "src/ui.ts:313",
-            "src/ui.ts:395"
+            "src/ui.ts:285",
+            "src/ui.ts:315",
+            "src/ui.ts:336",
+            "src/ui.ts:354",
+            "src/ui.ts:436"
           ],
           "limits": "HKDF expects high-entropy input key material; it is not a password-stretching function.",
           "section": "HKDF: Extract and Expand",
@@ -20733,11 +20714,11 @@
             "side-channel model"
           ],
           "evidence": [
-            "src/ui.ts:637",
-            "src/ui.ts:640",
-            "src/ui.ts:653",
-            "src/ui.ts:662",
-            "src/ui.ts:675"
+            "src/ui.ts:691",
+            "src/ui.ts:694",
+            "src/ui.ts:711",
+            "src/ui.ts:721",
+            "src/ui.ts:735"
           ],
           "limits": "Browser timing and attacker-cost estimates are illustrative; memory-hardness does not guarantee a side-channel-free implementation or make GPU and ASIC attacks impossible.",
           "section": "Argon2id: Modern Password Hashing",
@@ -20757,11 +20738,11 @@
             "key separation"
           ],
           "evidence": [
-            "src/ui.ts:850",
-            "src/ui.ts:853",
-            "src/ui.ts:865",
-            "src/ui.ts:874",
-            "src/ui.ts:879"
+            "src/ui.ts:910",
+            "src/ui.ts:913",
+            "src/ui.ts:932",
+            "src/ui.ts:942",
+            "src/ui.ts:956"
           ],
           "limits": "A teaching composition with fixed Argon2id parameters; this does not model a whole TLS, Signal or vault key schedule.",
           "section": "The KDF Chain: Stretch then Fan Out",
@@ -20783,11 +20764,11 @@
             "offline guessing"
           ],
           "evidence": [
-            "src/ui.ts:409",
-            "src/ui.ts:425",
-            "src/ui.ts:437",
-            "src/ui.ts:449",
-            "src/ui.ts:458"
+            "src/ui.ts:450",
+            "src/ui.ts:466",
+            "src/ui.ts:478",
+            "src/ui.ts:490",
+            "src/ui.ts:499"
           ],
           "limits": "Browser benchmark measures this device; offline-attack cost is an estimate. PBKDF2 is CPU-hard, not memory-hard."
         },
@@ -20806,11 +20787,11 @@
             "password guessing cost"
           ],
           "evidence": [
-            "src/ui.ts:556",
-            "src/ui.ts:572",
-            "src/ui.ts:581",
-            "src/ui.ts:592",
-            "src/ui.ts:603"
+            "src/ui.ts:597",
+            "src/ui.ts:625",
+            "src/ui.ts:634",
+            "src/ui.ts:646",
+            "src/ui.ts:656"
           ],
           "limits": "Benchmarks depend on the device and may fail under browser memory limits; they do not directly measure GPU attack throughput."
         },
@@ -20829,10 +20810,10 @@
             "Argon2id memory cost"
           ],
           "evidence": [
-            "src/ui.ts:1122",
-            "src/ui.ts:1126",
-            "src/ui.ts:1138",
-            "src/ui.ts:1232"
+            "src/ui.ts:1270",
+            "src/ui.ts:1274",
+            "src/ui.ts:1286",
+            "src/ui.ts:1380"
           ],
           "limits": "A single-bus visualization, not an instrumented GPU trace or measured attack cost."
         },
@@ -20850,11 +20831,11 @@
             "PBKDF2"
           ],
           "evidence": [
-            "src/ui.ts:703",
-            "src/ui.ts:706",
-            "src/ui.ts:716",
-            "src/ui.ts:726",
-            "src/ui.ts:744"
+            "src/ui.ts:763",
+            "src/ui.ts:766",
+            "src/ui.ts:776",
+            "src/ui.ts:786",
+            "src/ui.ts:804"
           ],
           "section": "KDF Decision Tree",
           "execution": "conceptual"
@@ -20872,11 +20853,11 @@
             "domain separation"
           ],
           "evidence": [
-            "src/ui.ts:784",
-            "src/ui.ts:790",
-            "src/ui.ts:798",
-            "src/ui.ts:808",
-            "src/ui.ts:818"
+            "src/ui.ts:844",
+            "src/ui.ts:850",
+            "src/ui.ts:858",
+            "src/ui.ts:868",
+            "src/ui.ts:878"
           ],
           "section": "Salt and Context Binding",
           "execution": "real-crypto"
@@ -20895,15 +20876,15 @@
             "attacker cost"
           ],
           "evidence": [
-            "src/ui.ts:931",
-            "src/ui.ts:944",
-            "src/ui.ts:950",
-            "src/ui.ts:960",
-            "src/ui.ts:976"
+            "src/ui.ts:1024",
+            "src/ui.ts:1042",
+            "src/ui.ts:1040",
+            "src/ui.ts:1059",
+            "src/ui.ts:1073"
           ],
           "section": "Cost Comparison: One Password, Every KDF",
           "execution": "real-crypto",
-          "limits": "Attack-cost estimates are modeled and timing is browser-specific."
+          "limits": "Attack-cost figures come from a stated one-GPU bandwidth model and illustrative ASIC factors; timing is browser-specific."
         },
         {
           "id": "rfc-vectors",
@@ -20918,17 +20899,17 @@
             "KDF conformance"
           ],
           "evidence": [
-            "src/ui.ts:1005",
-            "src/ui.ts:1011",
-            "src/ui.ts:1015",
-            "src/ui.ts:1033"
+            "src/ui.ts:1102",
+            "src/ui.ts:1108",
+            "src/ui.ts:1112",
+            "src/ui.ts:1130"
           ],
           "section": "Proof: RFC Known-Answer Tests",
           "execution": "real-crypto"
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 6b51756958c7..4a5b6391ed29. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (48 anchors re-pointed, 0 by unique text match and 48 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-kem-trap": {
       "commit": "0f939952c76716fb6e472083677c9cff7cf0013d",
@@ -30121,13 +30102,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — f00a5093f791..f63eb0b82f89. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (1 anchor re-pointed, 0 by unique text match and 1 by arithmetic over the diff's hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-patron-shield": {
-      "commit": "f2019eeca22545cf7e4ad25513bf24b84aeb007f",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "5c4e06c05d52c895d7a1ea3bd4602b65367551e4",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "ccc73f406e8eac954d088a3529e2e11e2d8738bc",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -30146,13 +30122,13 @@
             "non-collusion"
           ],
           "evidence": [
-            "index.html:273",
-            "index.html:286",
-            "index.html:296",
-            "index.html:316",
-            "src/main.ts:231",
-            "src/pir.ts:89",
-            "src/pir.ts:253"
+            "index.html:268",
+            "index.html:281",
+            "index.html:291",
+            "index.html:311",
+            "src/main.ts:246",
+            "src/pir.ts:92",
+            "src/pir.ts:256"
           ],
           "limits": "Both servers and the whole database live in the same tab; there is no actual privacy trust boundary or network."
         },
@@ -30171,9 +30147,9 @@
             "privacy boundary"
           ],
           "evidence": [
-            "index.html:493",
-            "src/main.ts:370",
-            "src/pir.ts:286"
+            "index.html:490",
+            "src/main.ts:385",
+            "src/pir.ts:289"
           ],
           "limits": "The privacy property requires separate operators and delivery paths; the tab itself knows the selected index."
         },
@@ -30191,10 +30167,10 @@
             "query visibility"
           ],
           "evidence": [
+            "index.html:533",
+            "index.html:535",
             "index.html:536",
-            "index.html:538",
-            "index.html:539",
-            "src/main.ts:476"
+            "src/main.ts:498"
           ],
           "limits": "Conceptual comparison of locally simulated servers, not an external privacy service."
         },
@@ -30213,15 +30189,15 @@
             "catalog scaling"
           ],
           "evidence": [
-            "index.html:571",
-            "index.html:589",
-            "src/main.ts:400",
-            "src/main.ts:414"
+            "index.html:568",
+            "index.html:586",
+            "src/main.ts:415",
+            "src/main.ts:429"
           ],
           "limits": "The live eight-book protocol still sends an N-bit mask; the square-root scheme is explained and projected, not executed."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — f8a82cf820f7..f2019eeca225. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (7 anchors re-pointed, 0 by unique text match and 7 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-phantom-vault": {
       "commit": "4e80814ea5d0ebc247328082f4521494f857a533",
@@ -30839,13 +30815,8 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — b7bf1099557c..cbbabd863095. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-poly1305-mac": {
-      "commit": "d1e94792b06b8f592c2d9ec68a2cff428053990c",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "ac4498e4a7d1ee2d16433bc2035347ee0dba2d3c",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "860b06d3d520027ed3319ca0c8b5bb9aaa8a0e1c",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -30864,11 +30835,11 @@
             "integrity"
           ],
           "evidence": [
-            "src/ui.ts:115",
-            "src/ui.ts:121",
-            "src/ui.ts:137",
-            "src/ui.ts:163",
-            "src/ui.ts:173",
+            "src/ui.ts:134",
+            "src/ui.ts:140",
+            "src/ui.ts:159",
+            "src/ui.ts:187",
+            "src/ui.ts:199",
             "src/mac.ts:34",
             "src/mac.ts:51"
           ],
@@ -30889,10 +30860,10 @@
             "little-endian encoding"
           ],
           "evidence": [
-            "src/ui.ts:187",
-            "src/ui.ts:193",
-            "src/ui.ts:207",
-            "src/ui.ts:228",
+            "src/ui.ts:214",
+            "src/ui.ts:220",
+            "src/ui.ts:235",
+            "src/ui.ts:258",
             "src/poly-math.ts:50",
             "src/poly-math.ts:67"
           ],
@@ -30913,12 +30884,12 @@
             "one-time-key requirement"
           ],
           "evidence": [
-            "src/ui.ts:272",
-            "src/ui.ts:278",
-            "src/ui.ts:318",
-            "src/ui.ts:321",
-            "src/poly-math.ts:246",
-            "src/poly-math.ts:300"
+            "src/ui.ts:306",
+            "src/ui.ts:312",
+            "src/ui.ts:352",
+            "src/ui.ts:355",
+            "src/poly-math.ts:250",
+            "src/poly-math.ts:304"
           ],
           "limits": "The worked algebra constrains message shape; reuse is the vulnerability, not a general attack with properly unique keys."
         },
@@ -30936,15 +30907,15 @@
             "MAC versus encryption"
           ],
           "evidence": [
-            "src/ui.ts:360",
-            "src/ui.ts:369",
-            "src/ui.ts:393",
-            "src/ui.ts:411"
+            "src/ui.ts:399",
+            "src/ui.ts:408",
+            "src/ui.ts:437",
+            "src/ui.ts:457"
           ],
           "limits": "Narrative notes do not measure timing behavior."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — eb3adcc6b9c4..d1e94792b06b. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (19 anchors re-pointed, 0 by unique text match and 19 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-polynomial-forge": {
       "commit": "8522e2fcfd96861b902dc03aefdc1bbd2694166e",
@@ -39996,13 +39967,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 51c0b320ba40..1851754164f6. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-split-point": {
-      "commit": "cde0be5bd7012ccba2a46e8bbd2c720bef35fa52",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "18ba0989d70fcd11479412df6215c4b970037039",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "36f446897cc495babbd2907a61a19c816617ac89",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "dpf-tree",
@@ -40018,11 +39984,11 @@
             "AES-128-CTR PRG"
           ],
           "evidence": [
-            "index.html:93",
-            "index.html:98",
-            "index.html:101",
-            "index.html:103",
-            "index.html:107",
+            "index.html:104",
+            "index.html:109",
+            "index.html:112",
+            "index.html:114",
+            "index.html:118",
             "src/dpf/gen.ts:1"
           ],
           "section": "One point, split across two trees",
@@ -40041,11 +40007,11 @@
             "index privacy"
           ],
           "evidence": [
-            "index.html:130",
-            "index.html:136",
-            "index.html:138",
             "index.html:141",
-            "index.html:154",
+            "index.html:147",
+            "index.html:149",
+            "index.html:152",
+            "index.html:165",
             "src/pir/server.ts:1"
           ],
           "section": "Fetch one of 65,536 records",
@@ -40064,10 +40030,10 @@
             "unauthenticated answer"
           ],
           "evidence": [
-            "index.html:137",
-            "index.html:157",
-            "index.html:160",
-            "index.html:162",
+            "index.html:148",
+            "index.html:168",
+            "index.html:171",
+            "index.html:173",
             "src/attack/tamper.ts:1"
           ],
           "section": "PRIVACY IS NOT INTEGRITY",
@@ -40086,11 +40052,11 @@
             "Chor PIR"
           ],
           "evidence": [
-            "index.html:167",
-            "index.html:169",
-            "index.html:171",
-            "index.html:172",
             "index.html:178",
+            "index.html:180",
+            "index.html:182",
+            "index.html:183",
+            "index.html:190",
             "src/dpf/serialize.ts:1"
           ],
           "section": "Logarithmic keys, full-length baseline",
@@ -40108,9 +40074,9 @@
             "key-share reconstruction"
           ],
           "evidence": [
-            "index.html:183",
-            "index.html:185",
-            "index.html:186",
+            "index.html:195",
+            "index.html:197",
+            "index.html:198",
             "src/attack/collude.ts:1"
           ],
           "section": "Break the non-collusion assumption",
@@ -40118,7 +40084,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — e0b0a2d565e9..cde0be5bd701. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-ssh-handshake": {
       "commit": "182b0db72901373ee1b026dbad78fbb69284ec7b",

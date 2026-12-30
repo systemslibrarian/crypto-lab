@@ -3263,8 +3263,8 @@ function checkDistanceBoundingS06Scope(source, manifests = exhibitManifest, revi
   ]);
 
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, '4458307b57a02da4362cee5b799f20bdade03fd4');
-  assert.deepEqual(review.remove, ['Nonce reuse']);
+  assert.equal(review.reviewedCommit || review.commit, '76a30f63b4b50229350a1372a3229bb5c6b5c571');
+  assert.deepEqual(review.remove, ['Nonce reuse', 'Man-in-the-middle']);
   const mapped = manifests.labs[slug];
   assert.equal(mapped.commit, review.reviewedCommit || review.commit,
     'the exhibit map records what a PERSON reviewed, so it tracks the frozen commit, not a machine advance');

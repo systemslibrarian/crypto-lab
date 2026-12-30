@@ -3635,10 +3635,11 @@
           <a class="project-card" data-category="RANDOMNESS" href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/" data-added="2026-04" data-added-on="2026-04-12" data-updated="2026-12"
             data-implements="AES@src/crypto/utils.ts:56 | AES-CBC@src/crypto/utils.ts:62 | CTR-DRBG@src/crypto/ctr-drbg.ts:25 | HMAC@src/crypto/hmac-drbg.ts:20 | HMAC-DRBG@src/crypto/hmac-drbg.ts:20 | SHA-256@src/crypto/utils.ts:38 | SHA-512@src/crypto/utils.ts:43"
             data-comment-only="AES-CTR@src/crypto/ctr-no-update.ts:18 | SHA-384@src/crypto/hash-drbg.ts:27"
-            data-references="Argon2 | ECDSA | HKDF | PBKDF2 | scrypt"
-            data-attacks="Discrete log@src/ui/exhibit5.ts:177"
+            data-references="ECDSA"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript: hand-written HMAC_DRBG, CTR_DRBG and Hash_DRBG over WebCrypto HMAC, AES and SHA-2; simplified SP 800-22 tests; standard-library Python kit with its own HMAC_DRBG"
+            data-review-commit="75602b0b14727e492ce35ea379fb85ae7f9e6e2d"
+            data-review-note="src/crypto/ implements the three SP 800-90A Rev. 1 mechanisms by hand: HMAC_DRBG over WebCrypto HMAC-SHA-256, CTR_DRBG with AES-256 and no derivation function (seedlen 48 bytes), and Hash_DRBG with Hash_df, Hashgen and the V = V + H + C + counter update; each reproduces one NIST CAVP known-answer case exactly in the test suite and in the page's live self-check. src/crypto/ctr-no-update.ts is the labelled defective control for the state-theft exhibit, and src/crypto/compromise.ts scores recovery, confirmation and prediction against the chance rate. The README's 7.81 bits per byte agrees with the plug-in entropy bias for 1,024 uniform bytes (about 255/(2048 ln 2) = 0.18 bits below 8). With the Python kit, the worked program won 20 of 20 continuous games and none of 20 reseeded games, and the starter none; the kit's tests pass; 82 Vitest tests pass. No fault was found. Removed as false credits: Discrete log (a sentence about Dual_EC's P and Q) and Side-channel (unspecified) (an out-of-scope note), and the Argon2, scrypt, PBKDF2 and HKDF references (related-lab links). Not checked: SP 800-90C, Hill's ICMC slides and the cited papers beyond what the page quotes."
             data-level="advanced"
            
            
@@ -8126,12 +8127,14 @@
           </a>
 
           <a class="project-card" data-category="SIGNATURES" href="https://systemslibrarian.github.io/crypto-lab-ed25519-forge/" data-added="2026-04" data-added-on="2026-04-08" data-updated="2026-12"
-            data-implements="EC point arithmetic@src/forge.ts:63 | ECDSA@src/ecdsa-ui.ts:53 | Ed25519@src/ecdsa.ts:193 | P-256@src/ecdsa.ts:26 | SHA-256@src/ecdsa.ts:53"
+            data-implements="EC point arithmetic@src/forge.ts:63 | ECDSA@src/ecdsa.ts:113 | Ed25519@src/ecdsa.ts:193 | P-256@src/ecdsa.ts:26 | SHA-256@src/ecdsa.ts:53"
             data-comment-only="SHA-512@src/forge.ts:51"
-            data-references="BLS signatures | Diffie-Hellman | Ed448 | EdDSA | FROST | RSA | SHA-512 | TLS 1.3 | X25519 | X3DH | secp256k1"
-            data-attacks="Discrete log@README.md:5 | Fault injection@index.html:307 | Nonce reuse@src/ecdsa-ui.ts:7"
+            data-references="Diffie-Hellman | EdDSA | RSA | SHA-512 | Shor's algorithm | TLS 1.3 | X25519 | secp256k1"
+            data-attacks="Nonce reuse@src/ecdsa.ts:113"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript: @noble/curves Ed25519 and P-256, a small-order-key ZIP215 versus strict comparison, a hand-written ECDSA nonce-reuse recovery; standard-library Python kit with its own edwards25519 arithmetic"
+            data-review-commit="1e3a887398b0ac5848d558432898ff2dcacbeabf"
+            data-review-note="src/forge.ts uses @noble/curves Ed25519 for keys, signing and verification, walks a real double-and-add path over the unreduced clamped SHA-512 head, and builds the small-order-key case: a non-identity torsion point as A and R = [S]B, which the cofactored equation [8](R + [k]A - [S]B) = 0 accepts for any message under ZIP215 and noble's strict mode rejects through its explicit small-order check; src/ecdsa.ts runs a P-256 ECDSA nonce-reuse recovery as the contrast. The tests reproduce RFC 8032 section 7.1 and the twelve Taming-the-many-EdDSAs vectors. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 54 Vitest tests pass. No fault was found. Removed as false credits: Discrete log, Factoring and Fault injection (an introduction sentence and paper titles in the reading list) and Side-channel (unspecified) (hero text), and the BLS signatures and FROST references (a related-lab link and an incidental match). ECDSA is re-anchored from a UI mount to the nonce-reuse run and Nonce reuse from an import line to the same function. The exhibit map's small-order action now matches the button. Not checked: the OpenSSH release history, the Monero and Zcash accounts and the papers beyond what the page quotes."
             data-level="beginner"
            
            
@@ -11020,12 +11023,14 @@
           </a>
 
           <a class="project-card" data-category="SIGNATURES | ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/" data-added="2026-04" data-added-on="2026-04-19" data-updated="2026-12"
-            data-implements="EC point arithmetic@src/ecdsa.ts:229 | ECDSA@src/attack.ts:13 | HMAC@src/rfc6979.ts:88 | P-256@src/ecdsa.ts:2 | secp256k1@src/ecdsa.ts:1 | SHA-256@src/rfc6979.ts:83"
+            data-implements="EC point arithmetic@src/ecdsa.ts:229 | ECDSA@src/ecdsa.ts:138 | HMAC@src/rfc6979.ts:88 | P-256@src/ecdsa.ts:2 | secp256k1@src/ecdsa.ts:1 | SHA-256@src/rfc6979.ts:83"
             data-comment-only="HMAC-DRBG@src/rfc6979.ts:101"
-            data-references="Ed25519 | HMAC-DRBG | RSA | RSA-PSS | Schnorr | TLS 1.3 | WebAuthn"
-            data-attacks="Discrete log@src/content.ts:40 | Key recovery@src/content.ts:137 | Lattice reduction@README.md:47 | Nonce reuse@src/attack.ts:36 | Side-channel (unspecified)@src/main.ts:294 | Signature malleability@src/main.ts:508"
+            data-references="DSA | Ed25519 | EdDSA | HMAC-DRBG | RSA | Schnorr | Shor's algorithm | TLS 1.3 | WebAuthn"
+            data-attacks="Key recovery@src/attack.ts:36 | Nonce reuse@src/attack.ts:36"
             data-standards="IETF | NIST | SECG"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript: hand-written ECDSA, RFC 6979 and nonce-reuse recovery over @noble/curves secp256k1 and P-256 arithmetic and @noble/hashes; toy-curve ECDSA; standard-library Python kit"
+            data-review-commit="51a0d7b3ed335fa6d5189993838dd5b28dcf216d"
+            data-review-note="src/ecdsa.ts implements ECDSA signing and verification by hand over @noble/curves point arithmetic on secp256k1 and P-256 (hashing, k inverse, r and s, the zero checks); src/rfc6979.ts implements RFC 6979 nonce generation with HMAC-SHA-256, including the bits2int reduction and the EID 3812 retry, and matches the A.2.5 vector; src/attack.ts recovers the nonce k = (e1 - e2) / (s1 - s2) and then the key d = (s1 k - e1) / r from two signatures with one nonce, and forges a signature; src/toycurve.ts is the 19-element toy group on y^2 = x^3 + 2x + 2 mod 17 (18 affine points). With the Python kit, the reuse program won 10 of 10 reuse games, the related-nonce program 10 of 10 counter games, both programs none of the RFC 6979 games, and the starter none; the kit's tests pass; 71 Vitest tests pass. No fault was found. Removed as false credits: Discrete log (a glossary definition), Fault injection (a paper title), Side-channel (unspecified) (hero text) and Signature malleability with the scanner's generic Malleability fallback (a comparison-table row; nothing produces (r, n - s)). ECDSA is re-anchored from an import line to signing, and Key recovery from a reading note to the nonce-reuse recovery. Not checked: the PS3 and Android incident write-ups, the @noble/curves audit statement and the papers beyond what the page quotes."
             data-level="intermediate"
            
            
@@ -13942,11 +13947,12 @@
           </a>
 
           <a class="project-card" data-category="HISTORICAL | ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-enigma-forge/" data-added="2026-06" data-added-on="2026-06-27" data-updated="2026-12"
-            data-implements="Enigma@src/break/bombe.ts:19"
+            data-implements="Enigma@src/enigma/machine.ts:34"
             data-comment-only="Pairing@src/enigma/machine.ts:256"
-            data-references="Vigenere cipher"
-            data-attacks="Differential cryptanalysis@README.md:74 | Frequency analysis@README.md:71 | Known-plaintext attack@src/ui/break-panel.ts:447"
-            data-implementation="hand-rolled"
+            data-attacks="Known-plaintext attack@src/break/bombe.ts:212"
+            data-implementation="TypeScript: hand-written Enigma I machine, crib placement, menu and Bombe-style search in a Web Worker; standard-library Python kit with its own machine"
+            data-review-commit="f09631ce0b5739b5a2381bc144a9ef5dca70195b"
+            data-review-note="src/enigma/ implements the Wehrmacht Enigma I: rotors I to V and reflectors UKW-B and UKW-C with the standard wirings and notches (checked letter by letter), ring settings, plugboard, the right rotor stepping before each letter and the middle rotor's double step; src/break/ places a crib with the no-self-encryption rule, builds its menu and runs a teaching-scale Bombe-style search whose stops are re-decrypted before they are shown. The Challenge's arithmetic was checked: with rotors I, II, III and rings AAA, start positions (L, E, R) and (L+1, F, R) coincide after the first step for every R except V, which gives 26 x 25 = 650 pairs, and excluding E and F for the middle rotor leaves 26 x 24 x 26 = 16,224 positions. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 88 Vitest tests pass. No fault was found. Removed as false credits: Differential cryptanalysis and Frequency analysis, and the Vigenere cipher reference (related-lab links). Enigma is re-anchored from the Challenge mount to the machine, and Known-plaintext attack from the Challenge introduction to the Bombe search. The exhibit map's section names follow the renumbered panels. Not checked: the GCHQ account and the other historical sources beyond what the page quotes."
             data-level="beginner"
            
            
@@ -16834,9 +16840,11 @@
           <a class="project-card" data-category="RANDOMNESS | ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-entropy-collapse/" data-added="2026-07" data-added-on="2026-07-15" data-updated="2026-12"
             data-implements="HMAC@src/crypto/hmac.ts:6 | HMAC-DRBG@src/crypto/hmac_drbg.ts:29 | SHA-256@src/crypto/hmac.ts:6"
             data-references="DSA | ECDSA | RSA"
-            data-attacks="Brute force@src/ui/entropyPanel.ts:108 | Nonce reuse@src/ui/clonePanel.ts:302"
+            data-attacks="Brute force@src/entropy/enumerate.ts:28 | Key recovery@src/entropy/enumerate.ts:28"
             data-standards="IETF | NIST"
-            data-implementation="hand-rolled"
+            data-implementation="TypeScript: hand-written SHA-256, HMAC-SHA-256 and HMAC_DRBG; modelled boot entropy, VM clone and fork; seed enumeration against the real DRBG; standard-library Python kit"
+            data-review-commit="d47d03643adbd0b9ead030dc5b8db99716dc6019"
+            data-review-note="src/crypto/ hand-writes SHA-256, HMAC-SHA-256 and the SP 800-90A HMAC_DRBG mechanism and reproduces the FIPS 180-4, RFC 4231 and eight NIST CAVP vectors; src/model/ copies complete DRBG state for the clone and fork panels and models a failed-source raw reseed separately from the public reseed, which rejects short input before changing state; src/entropy/ derives the seed as SHA-256 of MAC, boot time and PID and enumerates it against the real DRBG. The historical figures were checked against the papers' abstracts as remembered: 32,768 PIDs on three platforms under three .rnd conditions gives 294,912 Debian keys per size, and 0.75%, 0.50%, 0.03% and 1.03% from Mining Your Ps and Qs. The Challenge's 12 unknown bits give 4,096 candidates and a 1-in-4,096 blind confirm. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 51 Vitest tests pass. No fault was found. Removed as a false credit: Nonce reuse (a link to the sibling ECDSA lab; the clone panel shows identical nonces but leaves key recovery to that lab). Brute force and Key recovery are re-anchored from panel text and a platform interface to the seed enumeration. The exhibit map's reseed section and action follow the renamed panel. Not checked: the papers themselves and the SP 800-90C note beyond what the page quotes."
             data-level="intermediate"
            
            
@@ -21509,10 +21517,12 @@
           <a class="project-card" data-category="HASHING &amp; KDFS" href="https://systemslibrarian.github.io/crypto-lab-drift-key/" data-added="2026-09" data-added-on="2026-09-29" data-updated="2026-12"
             data-implements="BCH@src/crypto/bch.ts:62 | Fuzzy extractor@src/crypto/sketch.ts:53 | HKDF@src/crypto/kdf.ts:34 | SHA-256@src/crypto/kdf.ts:34"
             data-comment-only="Reed-Muller@src/crypto/bch.ts:92 | von Neumann extractor@src/model/source.ts:47"
-            data-references="Classic McEliece | HMAC | Repetition code"
-            data-attacks="Brute force@src/ui/panels/context.ts:72 | Key recovery@src/ui/panels/guided.ts:630"
+            data-references="HMAC | Repetition code"
+            data-attacks="Brute force@src/model/attacker.ts:72 | Key recovery@src/model/attacker.ts:72"
             data-standards="IETF | NIST"
-            data-implementation="hand-rolled"
+            data-implementation="TypeScript: hand-written GF(2^m) arithmetic, BCH encoding and decoding and the code-offset sketch; WebCrypto HKDF-SHA-256; labelled PUF noise model; standard-library Python kit"
+            data-review-commit="ef157917e0a70bbc82124c9e9bb27c03fcd0a6dc"
+            data-review-note="src/crypto/ hand-writes GF(2^m) log and antilog tables, binary narrow-sense BCH codes from BCH(15,7) to BCH(255,131) with systematic encoding, syndromes, Berlekamp-Massey and Chien search, the code-offset sketch h = w XOR c with its syndrome equivalence, and HKDF-SHA-256 over WebCrypto pinned to the RFC 5869 vectors; src/model/ is the labelled SRAM-PUF noise model, the public-data guessing attacker and the trial sweeps. The Challenge figures were checked: a uniformly random reading decodes to the enrolled one when within radius 2, which is 1 + 15 + 105 = 121 of 32,768 readings, and 2^7 = 128 readings fit the helper; the restricted 16-word subcode makes the first helper cost 15 - 4 = 11 bits instead of 8. With the Python kit, the worked program won 21 of 40 games (interval 38% to 67%, around the README's 60%) and the starter none of 40; the kit's tests pass; 208 Vitest tests pass. No fault was found. Removed as a false reference: Classic McEliece (a related-lab link). Brute force is re-anchored from a sentence about exhaustive verification to the public-data guessing attack, and Key recovery from an export filename to the same function. Not checked: the theorem numbering in the cited preprint and the other papers beyond what the page quotes."
             data-level="advanced"
             target="_blank" rel="noopener" style="--accent: #35d6bb;">
             <div class="card-kicker">Fuzzy Extractor</div>

@@ -1820,11 +1820,9 @@ people out: the branch's own commits are **not ancestors** of `main` afterwards 
 what made a lane branched off a sibling lane show ~20 unrelated files, recorded above); a
 trailer written once per commit appears **once per commit inside one squashed body**; and
 the authorship a guard reads is the MERGER's, not the author's, so an authorship rule keyed
-on `%ae` sees something different before and after the merge. `tools/review-record.js` is
-the worked example: it judges the commits a pull request PROPOSES, on `pull_request` only,
-precisely because the squash makes the post-merge commit a different object with different
-authorship, and re-judging `main` would ask the wrong question about the wrong sha. When
-you write a control over "what landed", write it over the squash.
+on `%ae` sees something different before and after the merge. (`tools/review-record.js`
+was the worked example until the owner removed its authorship rule on 30 December 2026.)
+When you write a control over "what landed", write it over the squash.
 
 **`git rev-list --stdin` ADDS every rev it reads unless each one is prefixed with `^`.**
 There is no "exclude these" mode. `printf '%s\n' "$@" | git rev-list --stdin --count HEAD`

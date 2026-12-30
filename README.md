@@ -605,7 +605,7 @@ Running a helper or regression fixture does not establish live-fleet coverage.
 | `node tools/readme-sync.js check` | this README’s tables drifting from the cards they are generated from | every PR and push, on demand |
 | `node tools/render-registry.mjs [catalog-dir]` | the generated verification portfolio drifting from its registry and manifest inputs | manual |
 | `node tools/render-verification.mjs <manifest.yaml> [lab-dir]` | generated verification documents drifting from their claim-manifest input | manual |
-| `node tools/review-record.js check` | a machine advancing `reviewed` or `reviewedCommit`, which makes the pin table claim a reading nobody performed | every PR, on demand |
+| `node tools/review-record.js check` | tools/catalog-evidence.js auto-advance --write moving `reviewedCommit` to | every PR, on demand |
 | `node tools/served-assets.js check` | a lab's served bytes changing while its main stands still, which every existing checker reads as current | daily, on demand |
 | `node tools/site-header.js check` | a hub page carrying a different header from the rest — the catalog, a reading companion and a teaching page each looking like a different site, which a visitor reads as having left Crypto Lab | every PR and push, on demand |
 | `node tools/source-root-census.js check` | a lab whose implementation lives where the rule does not look, so a change to it never marks the review pin stale and a recorded judgement keeps applying over changed source | daily, on demand |

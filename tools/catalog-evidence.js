@@ -3476,7 +3476,7 @@ function autoAdvanceVerdict({ changed, anchors, atPin, atHead, terms, demoHasSrc
     return { verdict: 'refused', condition: 'read', why: 'a commit could not be extracted' };
   }
   /* RULING 1, 2026-11-11: the gate compares anchored BLOBS, not anchor lines,
-     and it compares them from reviewedCommit -- the bytes a PERSON read -- not
+     and it compares them from reviewedCommit -- the bytes the last review read -- not
      from `commit`, which this mechanism moves on its own.
 
      The line-granular form this replaces is argued in #426: a file-level check
@@ -3545,9 +3545,9 @@ function autoAdvanceVerdict({ changed, anchors, atPin, atHead, terms, demoHasSrc
 /** Advance the eligible pins, in place, and say what was written.
  *
  * `reviewed` IS NOT TOUCHED, and that is the whole care in this function. That
- * date is when a PERSON read the lab, and catalog-evidence ages every pin from
+ * date is when the last review (a person or an AI-assisted reader) read the lab, and catalog-evidence ages every pin from
  * it -- the STALE-REVIEW report prints "1234d ... reviewed 2026-xx-xx". A
- * machine advance that stamped today there would reset the human-review clock
+ * machine advance that stamped today there would reset the review clock
  * on a lab nobody has re-read, and 121 labs would read freshly reviewed while
  * no one had looked. Only `commit` and `range` move; `reason` gains a sentence
  * recording that the advance was machine-made, on what basis, and over which
@@ -3574,7 +3574,7 @@ function autoAdvanceWrite(rows) {
     const e = table[r.slug];
     if (!e) { skipped.push({ slug: r.slug, why: 'no pin entry' }); continue; }
     if (e.commit !== r.from) { skipped.push({ slug: r.slug, why: `pin moved under the run: ${e.commit.slice(0, 12)} is not the ${r.from.slice(0, 12)} this verdict was computed against` }); continue; }
-    /* Preserve the commit a PERSON last read, once, on the first advance. After
+    /* Preserve the commit the last review read, once, on the first advance. After
        this the entry still answers "which bytes did someone actually look at",
        which `commit` alone no longer can -- and that is what makes the
        byte-identity of the anchored files checkable by a test rather than only

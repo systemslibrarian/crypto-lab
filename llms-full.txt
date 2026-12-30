@@ -334,7 +334,7 @@ One fixed-size digest commits to a growing set. Prove a certificate is in it —
 - Categories: ENCRYPTION, RANDOMNESS
 - Topic: Timelock Encryption
 - Tags: drand quicknet, Boneh-Franklin IBE, BLS12-381, AES-256-GCM
-- Implements: AES, AES-GCM, BLS signatures, BLS12-381, Hash-to-curve, Kyber, Pairing, SHA-256
+- Implements: AES, AES-GCM, BLS signatures, BLS12-381, Boneh-Franklin IBE, Fujisaki-Okamoto transform, Hash-to-curve, Pairing, SHA-256
 - Standards bodies: IETF, NIST
 - Added: 2026-08-01
 
@@ -558,7 +558,7 @@ Open SHA3-256 as a 3D block of bits. Flip one bit, follow it through a round, th
 - Categories: ENCRYPTION
 - Topic: Mobile Air Interface
 - Tags: SNOW 3G, ZUC, AES-CTR, 3GPP
-- Implements: AES, SNOW 3G, ZUC
+- Implements: AES, AES-CTR, SNOW 3G, ZUC
 - Standards bodies: ETSI, NIST
 - Added: 2026-09-21
 
@@ -2094,7 +2094,7 @@ Compare secret sharing over GF(256) with FROST threshold signatures. A trusted d
 - Categories: PRIVACY, PROTOCOLS
 - Topic: Metadata Privacy
 - Tags: OHTTP, HPKE, Binary HTTP, RFC 9458
-- Implements: ChaCha20, ChaCha20-Poly1305, DHKEM, HKDF, HPKE, Poly1305, SHA-256
+- Implements: AES-GCM, ChaCha20, ChaCha20-Poly1305, DHKEM, HKDF, HPKE, Poly1305, SHA-256
 - Standards bodies: IETF, NIST
 - Added: 2026-07-15
 

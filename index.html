@@ -3070,10 +3070,13 @@
           </a>
 
           <a class="project-card" data-category="ENCRYPTION" href="https://systemslibrarian.github.io/crypto-lab-air-stream/" data-added="2026-09" data-added-on="2026-09-21" data-updated="2026-12"
-            data-implements="AES@src/aes/eea2.ts:18 | SNOW 3G@src/snow/snow3g.ts:120 | ZUC@src/zuc/zuc.ts:69"
-            data-references="AES-CBC | AES-CTR | ChaCha20"
+            data-implements="AES@src/aes/eea2.ts:18 | AES-CTR@src/aes/eea2.ts:48 | SNOW 3G@src/snow/snow3g.ts:120 | ZUC@src/zuc/zuc.ts:69"
+            data-references="AES-CBC"
+            data-attacks="Known-plaintext attack@src/stream-challenge.ts:58 | Nonce reuse@src/core/families.ts:158"
             data-standards="ETSI | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript: hand-written SNOW 3G and ZUC-128, AES-CTR counter wiring over WebCrypto AES; Python kit with its own SNOW 3G and ZUC and the cryptography package for AES"
+            data-review-commit="cfe6c6a99a63668b04ff0afec96ebc8a4767c706"
+            data-review-note="src/snow/snow3g.ts and src/zuc/zuc.ts hand-write SNOW 3G and ZUC-128, and src/aes/eea2.ts builds 128-EEA2 by encrypting the counter block COUNT || bearer || direction || zeros with WebCrypto (one AES-CBC block under a zero IV) and incrementing only the low 64 bits; the three generators are checked against the UEA2 test set 1, TS 33.401 Annex C.1 test set 1 and EEA3 test set 1 data, whose expected values were confirmed by the tests. The packing notes on the page (reversed SNOW key words, IV words bearer/direction, COUNT, bearer/direction, COUNT; ZUC's duplicated IV and zero mapped to 7fffffff) agree with the code. The Challenge draws a family without bias (255 is a multiple of 3) and gives one known pair and the target under the same keystream. With the Python kit, which has its own SNOW 3G and ZUC, the worked program won 20 of 20 games and the starter none of 5; the kit's tests pass. No fault was found. Removed as false credits: Timing side-channel and Side-channel (unspecified), which come from paper titles in the reading list, and the ChaCha20 and SHA-256 references (a related-lab link, and SHA-256 only in a mutation script and a CSP template). AES-CTR is credited to the EEA2 counter code, and Nonce reuse to the tuple-reuse exhibit; Known-plaintext attack stays for the Challenge. Not checked: the 3GPP Release 20 identifiers and the SP-260664 withdrawal, which were not opened."
             data-level="intermediate"
            
            
@@ -3722,10 +3725,11 @@
 
           <a class="project-card" data-category="POST-QUANTUM | KEY EXCHANGE" href="https://systemslibrarian.github.io/crypto-lab-bb84/" data-added="2026-04" data-added-on="2026-04-17" data-updated="2026-12"
             data-implements="AES@src/encrypt.ts:37 | AES-GCM@src/encrypt.ts:37 | BB84@src/bb84.ts:204 | SHA-256@src/bb84.ts:193 | Toeplitz extractor@src/teaching.ts:76"
-            data-references="E91 | ECDH | ECDSA | Grover's algorithm | Kyber | ML-DSA | ML-KEM | P-256 | RSA | Shor's algorithm"
-            data-attacks="Brute force@index.html:350 | Discrete log@index.html:349 | Factoring@index.html:348 | Side-channel (unspecified)@README.md:46"
+            data-references="E91 | ECDSA | Kyber | ML-DSA | ML-KEM | P-256 | RSA | Shor's algorithm"
             data-standards="NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript classical BB84 simulation over crypto.getRandomValues; WebCrypto SHA-256 and AES-256-GCM; hand-written Hamming syndrome, linear tag and Toeplitz extractor; standard-library Python kit"
+            data-review-commit="e9726b2d10da287783cb5382c42239a7ead56789"
+            data-review-note="src/bb84.ts simulates BB84 classically with crypto.getRandomValues: Alice's bits and bases, an optional full intercept-resend Eve, Bob's measurement, noise drawn against a 32-bit threshold, sifting, a sample drawn without replacement and without modulo bias, and an abort when the QBER reaches the threshold, before any key derivation. The SHA-256 counter derivation is labeled illustrative, src/encrypt.ts runs AES-256-GCM so that differing Alice and Bob keys fail the tag, and src/teaching.ts holds the Hamming syndrome, the random linear tag, the Toeplitz extractor and the announcement-order enumeration. The page's figures were checked: about 25% QBER from full intercept-resend, half the retained bits sampled, so about 64 retained bits at 256 photons and 0.99^64, about 0.53, matching roughly half of runs with disagreeing keys at 1% noise, and the Challenge's 0.02 tolerance is about six standard deviations at 40,000 photons. With the Python kit, the worked program won 10 of 10 games and the starter none of 10; the kit's tests pass. No fault was found. Removed as false credits: Brute force, Discrete log and Factoring (the security-comparison table) and Side-channel (unspecified) (the README's hardware-risk list); the intercept-resend Eve has no matching name in the catalog vocabulary. Not checked: the cited papers and the vendor and Micius statements, which were not opened."
             data-level="advanced"
            
            
@@ -9282,12 +9286,14 @@
           </a>
 
           <a class="project-card" data-category="HASHING & KDFS" href="https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/" data-added="2026-04" data-added-on="2026-04-12" data-updated="2026-12"
-            data-implements="bcrypt@src/lib.ts:20 | MD5@src/lib.ts:116 | PBKDF2@src/crypto-client.ts:108 | SHA-256@src/crypto-worker.ts:75"
+            data-implements="bcrypt@src/crypto-worker.ts:55 | MD5@src/lib.ts:116 | PBKDF2@src/crypto-client.ts:108 | SHA-256@src/crypto-worker.ts:75"
             data-comment-only="Blowfish@src/crypto-client.ts:114 | HMAC@src/crypto-client.ts:107"
-            data-references="AES | Argon2 | Blowfish | ChaCha20 | ChaCha20-Poly1305 | Falcon | HKDF | HMAC | Poly1305 | Rainbow chains | SHA-512 | scrypt"
-            data-attacks="Brute force@src/exhibits.ts:539 | Dictionary attack@src/exhibits.ts:1189 | Timing side-channel@README.md:28"
+            data-references="AES | Argon2 | Blowfish | HMAC | Rainbow chains | SHA-512 | scrypt"
+            data-attacks="Dictionary attack@src/exhibits.ts:1192 | Timing side-channel@src/exhibits.ts:717"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript: bcryptjs 3.0.3 in a Web Worker, hand-written MD5, WebCrypto PBKDF2-HMAC-SHA-256; Python kit with the bcrypt 5.0.0 package"
+            data-review-commit="61d38bcc9407912cfb2bff94b3aa68de345aba7f"
+            data-review-note="src/crypto-worker.ts runs bcryptjs 3.0.3, WebCrypto PBKDF2-HMAC-SHA-256 and the hand-written MD5 in src/lib.ts off the main thread. The key-schedule exhibit streams bcryptjs's own round progress, and the README's counts were checked: cost c makes one salted expansion and then 2^c rounds of two ExpandKey calls, so cost 6 makes 129 calls and cost 7 makes 257, and cost 14 takes about 256 times cost 6. The breach exhibit builds a real MD5 lookup table over the 229-word list and runs a real round-robin dictionary attack with bcrypt.compareSync. The Challenge's budget of 1,000 units at 1, 16 and 256 units per guess gives 229, 62 and 3 tries, so the README's 100%, 62/229 (27.1%) and 3/229 (1.3%) are right. With the Python kit (bcrypt 5.0.0), the worked program won 40 of 40 MD5 games, a share of bcrypt-cost-4 games whose 95% interval of 18% to 45% contains 27.1%, and none of 40 cost-8 games; the kit's tests pass. The comparison table's years and the 36^8, about 2.8 trillion, candidates of the GPU estimate are right. No fault was found. Removed as false credits: Brute force (the GPU figure is an estimate; nothing runs a brute-force search) and the Falcon reference (a word in the password list). Timing side-channel is re-anchored from a README term definition to the measured early-exit comparison, and bcrypt from a hash parser to the hashing call. Not checked: the OWASP and NIST pages and the distribution defaults, which were not opened."
             data-level="intermediate"
            
            
@@ -9375,11 +9381,12 @@
           </a>
 
           <a class="project-card" data-category="SIGNATURES | PRIVACY" href="https://systemslibrarian.github.io/crypto-lab-blind-sign/" data-added="2026-04" data-added-on="2026-04-13" data-updated="2026-12"
-            data-implements="Ed25519@src/ecblind.ts:1 | RSA@src/blind.ts:39 | RSA-PSS@src/rfc9474.ts:83 | Schnorr@src/main.ts:1188 | SHA-256@src/blind.ts:265 | SHA-384@src/rfc9474.ts:53 | SHA-512@src/ecblind.ts:117"
-            data-references="BLS signatures | EC point arithmetic | EdDSA | Pairing | Privacy Pass | RSA-OAEP | ristretto255"
-            data-attacks="Discrete log@src/main.ts:451 | Signature malleability@src/main.ts:261"
+            data-implements="Ed25519@src/ecblind.ts:5 | RSA@src/blind.ts:39 | RSA-PSS@src/rfc9474.ts:83 | Schnorr@src/ecblind.ts:36 | SHA-256@src/blind.ts:265 | SHA-384@src/rfc9474.ts:53 | SHA-512@src/ecblind.ts:117"
+            data-references="EC point arithmetic | Pairing | Privacy Pass"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript BigInt textbook blind RSA over WebCrypto RSA keys; hand-written RFC 9474 blind RSA (EMSA-PSS, SHA-384); blind Schnorr over @noble/curves edwards25519; standard-library Python kit with RSA-1024"
+            data-review-commit="34c18b482ea1e420d53343f05ba3f90fb3cd1f18"
+            data-review-note="src/blind.ts runs textbook blind RSA over a WebCrypto-generated RSA-2048 key with BigInt: m' = m*r^e, s' = m'^d, s = s'*r^-1, verify s^e = m, with the toy key n = 3233, e = 17, d = 2753 checked by hand; src/rfc9474.ts implements RFC 9474 blind RSA with EMSA-PSS and SHA-384 and is tested against the RFC's Appendix A vectors; src/ecblind.ts runs the one-commitment blind Schnorr protocol over the edwards25519 group from @noble/curves, whose unblinded pair satisfies s*G = R' + c*P as the comment derives. The Challenge's 1,044 equally likely answer lists were recounted by enumeration under the page's feasibility rule. With the Python kit (RSA-1024), the worked program won 10 of 10 games and the starter none of 10; the kit's tests pass. No fault was found. Removed as false credits: Discrete log (the page explains why that label does not fit the Schnorr row) and Signature malleability and the scanner's generic Malleability fallback (described for the textbook form, not run). Schnorr is re-anchored from a UI wiring function to the protocol code, and Ed25519 from an import line to the group base point. Not checked: the 2026 delayed-target and Schnorr-squared preprints and the RFC's emBits remark, which were not opened."
             data-level="advanced"
            
            
@@ -10724,10 +10731,12 @@
           <a class="project-card" data-category="ENCRYPTION | HASHING & KDFS" href="https://systemslibrarian.github.io/crypto-lab-ascon/" data-added="2026-04" data-added-on="2026-04-19" data-updated="2026-12"
             data-implements="AES@src/ui/benchmark.ts:105 | AES-GCM@src/ui/benchmark.ts:103 | Ascon@src/aead.ts:137 | SHA-256@src/ui/benchmark.ts:111"
             data-comment-only="ChaCha20@src/ui/noncereuse.ts:16"
-            data-references="AEGIS-256 | ChaCha20 | ChaCha20-Poly1305 | GHASH | Poly1305 | SHA-3 | Serpent"
-            data-attacks="Nonce reuse@src/main.ts:33 | Timing side-channel@src/ui/quiz.ts:56"
+            data-references="ChaCha20 | ChaCha20-Poly1305 | GHASH | Poly1305"
+            data-attacks="Known-plaintext attack@src/ascon-challenge.ts:47 | Nonce reuse@src/nonce-reuse.ts:40"
             data-standards="NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript BigInt: hand-written Ascon permutation, Ascon-AEAD128, Ascon-Hash256 and Ascon-XOF128; WebCrypto AES-256-GCM and SHA-256 only as benchmark baselines; standard-library Python kit with its own Ascon-AEAD128"
+            data-review-commit="a6d6a01bdf71d4b6241773643b7352add77b9e53"
+            data-review-note="src/permutation.ts, src/aead.ts, src/hash.ts and src/xof.ts implement Ascon from NIST SP 800-232 with BigInt words, without libraries: the initial value 0x00001000808c0001, p12 and p8, the little-endian rate, the pad-with-1 rule and the domain-separation bit in x4 were read against the specification, and the tests run every vector of the reference AEAD, Hash and XOF files. The nonce-reuse exhibit and the Challenge rest on the first-block mask being equal under one key and nonce, which holds; the page says that later blocks depend on earlier plaintext. With the Python kit, which has its own Ascon-AEAD128, the worked program won 20 of 20 same-nonce games and none of 20 fresh-nonce games, and the starter none of 5; the kit's tests pass. The comparison table's AES-GCM state size, about 2,200 bits, counts a 1,920-bit AES-256 key schedule, the block and GHASH state. No fault was found. Removed as false credits: Timing side-channel (a quiz question on avoiding table lookups), and Cube attack, Key recovery and Side-channel (unspecified) (paper titles and reading notes), and the AEGIS-256, Caesar cipher and Serpent references (a related-lab link, the CAESAR competition and a GPU paper title). Nonce reuse is re-anchored from an import line to the prefix-recovery code; Known-plaintext attack stays for the Challenge. AES, AES-GCM and SHA-256 stay: the benchmark runs them through WebCrypto. Not checked: the committing-attack preprint and the other cited papers, which were not opened."
             data-level="advanced"
            
            
@@ -16460,11 +16469,13 @@
           </a>
 
           <a class="project-card" data-category="PRIVACY | PROTOCOLS" href="https://systemslibrarian.github.io/crypto-lab-blind-relay/" data-added="2026-07" data-added-on="2026-07-15" data-updated="2026-12"
-            data-implements="ChaCha20@src/main.ts:3 | ChaCha20-Poly1305@src/main.ts:3 | DHKEM@src/main.ts:2 | HKDF@src/ohttp/response.ts:22 | HPKE@vite.config.ts:15 | Poly1305@src/main.ts:3 | SHA-256@src/ohttp/response.ts:23"
+            data-implements="AES-GCM@src/ohttp/response.ts:91 | ChaCha20@src/ohttp/response.ts:91 | ChaCha20-Poly1305@src/ohttp/response.ts:91 | DHKEM@src/ohttp/request.ts:77 | HKDF@src/ohttp/response.ts:68 | HPKE@src/ohttp/request.ts:77 | Poly1305@src/ohttp/response.ts:91 | SHA-256@src/ohttp/response.ts:68"
             data-comment-only="AES@src/relay/exchange.ts:103 | X25519@src/ohttp/keyconfig.ts:32"
-            data-references="AES | Diffie-Hellman | Encrypted Client Hello | Privacy Pass | Private information retrieval | X25519"
+            data-references="AES | Diffie-Hellman | Privacy Pass | Private information retrieval | X25519"
             data-standards="IETF | NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript: hand-written RFC 9458 encapsulation and Binary HTTP over the HPKE (DHKEM X25519, HKDF-SHA-256, AES-128-GCM or ChaCha20-Poly1305) of crypto-lab-hpke-envelope; standard-library Python kit"
+            data-review-commit="60d654239b2a251d5788c06d6db782ee7bc0de4f"
+            data-review-note="src/ohttp/ hand-writes RFC 9458 around the HPKE of crypto-lab-hpke-envelope: the key configuration, the 7-byte header, the info string message/bhttp request || 0x00 || hdr with empty AAD, the wire format hdr || enc || ct, and the response schedule (export of max(Nn, Nk) bytes, salt enc || response_nonce, HKDF-SHA-256 Extract, then Expand with the labels key and nonce), which match the RFC and are tested against its Appendix A vector; src/ohttp/bhttp.ts is a known-length Binary HTTP codec for the demo's messages; src/relay/ builds the relay and gateway logs and the size and timing joins. With the Python kit, the worked program won 40 of 40 games in each of the joined, size and timing constructions, and in the equalized construction a share whose 95% interval of 31% to 60% contains the predicted 1/2; the kit's tests pass. No fault was found. All seven implementation credits had been anchored on import lines; HPKE and DHKEM are re-anchored to the sender setup, HKDF and SHA-256 to the response Extract, and ChaCha20-Poly1305, ChaCha20 and Poly1305 to the response seal, beside AES-GCM, the default AEAD, which is added. Not checked: the deployment descriptions, which were not opened."
             data-level="advanced"
            
            
@@ -18317,12 +18328,14 @@
           </a>
 
           <a class="project-card" data-category="ENCRYPTION | RANDOMNESS" href="https://systemslibrarian.github.io/crypto-lab-beacon-lock/" data-added="2026-08" data-added-on="2026-08-01" data-updated="2026-12"
-            data-implements="AES@src/core/envelope.ts:46 | AES-GCM@src/core/envelope.ts:46 | BLS signatures@src/core/beacon.ts:37 | BLS12-381@src/core/bls.ts:24 | Hash-to-curve@src/core/bls.ts:63 | Kyber@src/core/bls.ts:90 | Pairing@src/core/bls.ts:66 | SHA-256@src/core/beacon.ts:92"
-            data-comment-only="Boneh-Franklin IBE@src/core/beacon.ts:18 | ChaCha20@src/ui/state.ts:190 | ChaCha20-Poly1305@src/ui/state.ts:190 | Fujisaki-Okamoto transform@src/core/bls.ts:87 | Poly1305@src/ui/state.ts:190 | Shamir secret sharing@src/core/models.ts:4"
-            data-references="Boneh-Franklin IBE | ChaCha20 | ChaCha20-Poly1305 | EC point arithmetic | Fujisaki-Okamoto transform | HKDF | One-time pad | Poly1305 | RSA | Shamir secret sharing | Shor's algorithm"
-            data-attacks="Brute force@src/ui/outage.ts:108 | Chosen-ciphertext attack@src/ui/mechanism.ts:441 | Ciphertext malleability@src/ui/attack.ts:138"
+            data-implements="AES@src/core/envelope.ts:46 | AES-GCM@src/core/envelope.ts:42 | BLS signatures@src/core/beacon.ts:103 | BLS12-381@src/core/bls.ts:67 | Boneh-Franklin IBE@src/core/tlock.ts:151 | Fujisaki-Okamoto transform@src/core/tlock.ts:94 | Hash-to-curve@src/core/bls.ts:63 | Pairing@src/core/bls.ts:66 | SHA-256@src/core/beacon.ts:92"
+            data-comment-only="ChaCha20@src/ui/state.ts:190 | ChaCha20-Poly1305@src/ui/state.ts:190 | Poly1305@src/ui/state.ts:190 | Shamir secret sharing@src/core/models.ts:4"
+            data-references="ChaCha20 | ChaCha20-Poly1305 | EC point arithmetic | HKDF | HMAC | One-time pad | Poly1305"
+            data-attacks="Ciphertext malleability@src/ui/attack.ts:138"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript over @noble/curves BLS12-381 pairings and hash-to-curve; hand-written Boneh-Franklin FullIdent in drand tlock layout, BLS round signatures and kyber GT encoding; WebCrypto AES-256-GCM; standard-library Python kit with a toy pairing"
+            data-review-commit="1e3e7a47ba4519e376e47e4e2603c9a892c80342"
+            data-review-note="A comment was corrected in the lab first (commit 1e3e7a4): randomScalar in src/core/bls.ts was described as rejection sampling and not a reduction mod the order, while it reduces 48 random bytes mod the order, a wide reduction with bias below 2^-128, and redraws only zero. src/core/tlock.ts implements Boneh-Franklin FullIdent in drand's EncryptCCAonG2 layout over BLS12-381 from @noble/curves: identities in G1 by RFC 9380 hash-to-curve, U = r*G2, V = sigma XOR H2(e(Q, P_pub)^r), W = M XOR H4(sigma), H3 with kyber's little-endian counter and masked top bit, and the Fujisaki-Okamoto check U = H3(sigma, M)*G2 in decrypt; gtToKyberBytes reverses the twelve Fp limbs. src/core/beacon.ts signs SHA-256 of the big-endian round as a BLS signature in G1 and verifies it as an explicit pairing equation; src/core/envelope.ts seals the payload with WebCrypto AES-256-GCM, with the round as associated data. The README's sizes were checked (a 160-byte stanza, 128 bytes over the key, 188 over the plaintext), and the Challenge's 126 equally likely answer lists are C(8,3) + C(8,4). With the Python kit, which uses a toy pairing, the worked program won 10 of 10 games and the starter none of 10; the kit's tests and the lab's 133 unit tests, including the drand tlock interop vector, pass. Removed as false credits: Kyber (gtToKyberBytes names the Go library kyber, not the KEM), Brute force (an outage status label), Chosen-ciphertext attack (the scheme is said to be CCA-secure), Discrete log and Factoring (paper titles), and the RSA, Shamir secret sharing and Shor's algorithm references (Rivest-Shamir-Wagner puzzles and a paper title). Boneh-Franklin IBE, the Fujisaki-Okamoto transform, BLS signatures and AES-GCM are credited to the code that runs them, and BLS12-381 is re-anchored from an import line; Ciphertext malleability stays for the bit-flip attempts that the real decryptor refuses. Not checked: the tlock paper and the drand documentation, which were not opened."
             data-level="advanced"
            
            
@@ -21998,7 +22011,7 @@
             data-standards="IETF | NIST"
             data-implementation="WebCrypto HMAC-SHA-256 with @noble/curves Ed25519; simulated clocks and radio"
             data-review-commit="0128e393ef18e95e4cd8ad870ebd03bed308b9bb"
-            data-review-note="src/tesla/ builds an HMAC-SHA-256 key chain with WebCrypto, signs its anchor with Ed25519 (@noble/curves), buffers packets that arrive in time and checks each disclosed key against the anchor; clocks and radio are simulated. The Challenge asks for a spoofed packet that a receiver with too small a clock bound accepts and a correct receiver rejects. With the Python kit, the worked program won 400 of 400 games, the same program one interval late won none, and in 400 random broadcasts the winning window was exactly as many seconds as the bound was too small. The lab's 18 unit tests, which include RFC 4231, RFC 8032 and SHA-256 vectors, and the kit's 17 tests pass. The Galileo OSNMA section is a dated description from outside sources, which were not opened; the lab does not parse OSNMA messages. The spoofed and forged messages are real HMAC values made with a key that is shared or already public, so no attack on HMAC is credited."
+            data-review-note="src/tesla/ builds an HMAC-SHA-256 key chain with WebCrypto, signs its anchor with Ed25519 (@noble/curves), buffers packets that arrive in time and checks each disclosed key against the anchor; clocks and radio are simulated. The Challenge asks for a spoofed packet that a receiver with too small a clock bound accepts and a correct receiver rejects. With the Python kit, the worked program won 400 of 400 games, the same program one interval late won none, and in 400 random broadcasts the winning window was exactly as many seconds as the bound was too small. The lab's 18 unit tests, which include RFC 4231, RFC 8032 and SHA-256 vectors, and the kit's 17 tests pass. The Galileo OSNMA section is a dated description from outside sources, which were not opened; the lab does not parse OSNMA messages. The spoofed and forged messages are real HMAC values made with a key that is shared or already public, so no attack on HMAC is credited. Corrected on 2026-12-30: an earlier file filter that skipped names containing the letters lock left the Challenge files src/challenge/clock-bound.ts and the kit's clock_bound.py programs out of the list of files read. They were read on 2026-12-30 and agree with the note: the game draws the interval, delay, true lag and a bound one to three seconds short, lets the program listen forward to K2's disclosure, and judges one packet with the lab's own receive() under both bounds."
             data-level="intermediate"
             target="_blank" rel="noopener">
             <div class="card-kicker">Broadcast Authentication</div>

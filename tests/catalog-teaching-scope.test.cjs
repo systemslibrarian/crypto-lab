@@ -2838,8 +2838,8 @@ function checkResidueGateAd13Scope(source, manifests = exhibitManifest, reviews 
   ]);
 
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, '76061cd80df38ebc723e344a0c61567b974aa269');
-  assert.equal(review.reviewed, '2026-10-27');
+  assert.equal(review.reviewedCommit || review.commit, 'd5f2a9e4a98f001b57dc0c13ade7f5c116695056');
+  assert.equal(review.reviewed, '2026-12-30');
   assert.ok(review.add.includes('Blum–Blum–Shub@src/bbs/bbs.ts:108'));
   assert.ok(review.add.includes('Blum–Goldwasser@src/bbs/bbs.ts:128'));
   assert.ok(review.addAttacks.includes('Ciphertext malleability@src/bbs/bbs.ts:242'));
@@ -2854,7 +2854,7 @@ function checkResidueGateAd13Scope(source, manifests = exhibitManifest, reviews 
     'prime-roots', 'jacobi', 'gm', 'rabin', 'oracle', 'bbs-bg',
   ]);
   assert.deepEqual(mapped.exhibits.slice(0, 5).map((item) => item.evidence[0]), [
-    'src/main.ts:12', 'src/main.ts:13', 'src/main.ts:19', 'src/main.ts:21', 'src/main.ts:25',
+    'src/main.ts:12', 'src/main.ts:39', 'src/main.ts:45', 'src/main.ts:47', 'src/main.ts:51',
   ]);
   const gm = mapped.exhibits.find((item) => item.id === 'gm');
   assert.equal(gm.outcome,
@@ -2862,7 +2862,7 @@ function checkResidueGateAd13Scope(source, manifests = exhibitManifest, reviews 
   const bbs = mapped.exhibits.find((item) => item.id === 'bbs-bg');
   assert.equal(bbs.execution, 'real-crypto');
   assert.deepEqual(bbs.evidence, [
-    'src/main.ts:32',
+    'src/main.ts:58',
     'src/bbs/bbs.ts:108',
     'src/bbs/bbs.ts:128',
     'src/worker/compute.worker.ts:10',

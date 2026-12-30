@@ -71,7 +71,7 @@ text a learner can read, with no interactive implementation implied.
 A `related` term is context only, never proof that a concept is taught or implemented.
 The implementation index farther down answers a different question.
 
-The exhibit map currently records **1867 sections in 252 of 279 labs**
+The exhibit map currently records **1868 sections in 252 of 279 labs**
 (244 complete lab inventories, 8 selected-section reviews).
 **COMPLETE SOURCE REVIEW** means all substantive visible sections were inventoried
 at the pinned revision; it is not a security audit or a claim about future edits.
@@ -96,7 +96,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### AES-CCM
 
 - **Implemented by:** [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) `src/ccm.ts:148`
-- **Also referenced by:** *Quantum Vault KpqC*, *Padding Oracle*, *AEGIS Gate*
+- **Also referenced by:** *Quantum Vault KpqC*, *Padding Oracle*
 
 #### AES-GCM
 
@@ -106,7 +106,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### AES-SIV
 
 - **Implemented by:** [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) `src/crypto.ts:48`; [Order Leak](https://systemslibrarian.github.io/crypto-lab-order-leak/) `src/ppe/dte.ts:28`; [Dedup Vault](https://systemslibrarian.github.io/crypto-lab-dedup-vault/) `src/crypto/aes.ts:115`
-- **Also referenced by:** *Format Ward*, *Padding Oracle*, *ChaCha20 Stream*, *AEGIS Gate*, *Nonce Collision*, *Salamander*, *Subverted Cipher*
+- **Also referenced by:** *Format Ward*, *Padding Oracle*, *ChaCha20 Stream*, *Nonce Collision*, *Salamander*, *Subverted Cipher*
 
 #### Ascon
 
@@ -284,7 +284,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### ML-KEM
 
 - **Implemented by:** [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) `ratchet-wire/src/crypto/hybrid-session.ts:11`; [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) `demos/kyber-vault/src/crypto/hybrid.ts:101`; [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/) `demos/hybrid-wire/src/crypto/mlkem768.ts:12`; [Downgrade Wire](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/) `src/kex/mlkem768.ts:21`; [Frodo Vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/) `src/frodo-kem.ts:63`; [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) `src/primitives.ts:92`; [Scloud+ Vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) `src/crypto/params.ts:204`; [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/) `src/lib/mlkem/fips203.ts:304`; [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) `src/engine.ts:476`; [Hybrid PQC](https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/) `src/crypto/attack.ts:64`; [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) `src/kem/acvp-vectors.ts:27`; [Ablation Wire](https://systemslibrarian.github.io/crypto-lab-ablation-wire/) `codetalker-core/src/kem.rs:253`; [PQXDH Wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/) `src/pqxdh/alice.ts:2`; [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) `src/AdvancedMode.tsx:12`; [PQ Chooser](https://systemslibrarian.github.io/crypto-lab-pq-chooser/) `src/derive/adapters.ts:15`; [What Is PQC](https://systemslibrarian.github.io/crypto-lab-what-is-pqc/) `src/exchange/mlkem.ts:39`
-- **Also referenced by:** *Quantum Vault KpqC*, *BB84*, *Shor*, *Grover*, *Dilithium Seal*, *World Ciphers*, *SPHINCS+ Ledger*, *Educational RSA*, *RSA Forge*, *Curve Lens*, *X3DH Wire*, *Noise Pipe*, *Timing Oracle*, *McEliece Gate*, *BIKE Vault*, *HQC Vault*, *World Hashes*, *Harvest Vault*, *Isogeny Gate*, *Lattice Fault*, *LLL Break*, *Curve448*, *Dilithium Reject*, *Harvest Timeline*, *HAWK*, *HQC Timing Break*, *Hybrid Sign*, *KyberSlash*, *NTRU Classic*, *PQ Rotation*, *Nonce Lattice*, *MLS Group*, *ZK Arena*, *Jevil*, *HQC Timing*, *PQ Families*, *SSH Handshake*, *Hybrid Guide*, *Multivariate UOV*, *LWE Hints*, *Syndrome Drain*, *Broken Trust*, *PAKE Gate*, *TLS Handshake*, *Chain of Trust*, *HPKE Envelope*, *Lattice Gentle*, *KMAC Gate*, *GGH Trapdoor*, *Hidden Bit*, *Locks and Keys*, *Vector Gate*, *RSA Small Roots*, *Lattice IBE*, *Structured vs Unstructured Lattices*, *Structure Lens*
+- **Also referenced by:** *Quantum Vault KpqC*, *BB84*, *Shor*, *Grover*, *Dilithium Seal*, *World Ciphers*, *SPHINCS+ Ledger*, *Educational RSA*, *RSA Forge*, *Curve Lens*, *X3DH Wire*, *Noise Pipe*, *Timing Oracle*, *McEliece Gate*, *BIKE Vault*, *HQC Vault*, *World Hashes*, *Harvest Vault*, *Isogeny Gate*, *Lattice Fault*, *LLL Break*, *Curve448*, *Dilithium Reject*, *Harvest Timeline*, *HAWK*, *HQC Timing Break*, *Hybrid Sign*, *KyberSlash*, *NTRU Classic*, *PQ Rotation*, *Nonce Lattice*, *MLS Group*, *ZK Arena*, *Jevil*, *HQC Timing*, *PQ Families*, *SSH Handshake*, *Hybrid Guide*, *Multivariate UOV*, *LWE Hints*, *Syndrome Drain*, *PAKE Gate*, *TLS Handshake*, *Chain of Trust*, *HPKE Envelope*, *Lattice Gentle*, *KMAC Gate*, *GGH Trapdoor*, *Hidden Bit*, *Locks and Keys*, *Vector Gate*, *RSA Small Roots*, *Lattice IBE*, *Structured vs Unstructured Lattices*, *Structure Lens*
 
 #### NTRU
 
@@ -748,7 +748,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### SHA-512
 
 - **Implemented by:** [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/) `src/crypto/utils.ts:43`; [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/) `src/dkg/testutil.ts:12`; [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) `src/exhibits/attacks.ts:75`; [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) `src/xeddsa.ts:145`; [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) `src/pbkdf2.ts:48`; [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/) `src/main.ts:245`; [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/) `src/ecblind.ts:117`; [Ring Sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/) `src/ring.ts:146`; [Curve448](https://systemslibrarian.github.io/crypto-lab-curve448/) `src/hashdemo.ts:25`; [Hybrid Sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/) `src/primitives.ts:6`; [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) `src/crypto/ristretto.ts:55`; [Bitcoin Wallet](https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/) `src/engine.ts:192`; [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) `demos/collision-vault/src/hashing/index.ts:81`; [PAKE Gate](https://systemslibrarian.github.io/crypto-lab-pake-gate/) `src/pake/hashes.ts:14`; [Shamir vs FROST](https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/) `src/frost/keygen.ts:14`; [Signed Bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/) `src/crypto/ed25519.ts:17`; [Key Mirror](https://systemslibrarian.github.io/crypto-lab-key-mirror/) `src/vrf/ecvrf.ts:27`; [Frozen Heart](https://systemslibrarian.github.io/crypto-lab-frozen-heart/) `src/schnorr/group.ts:115`; [Icy DVRF](https://systemslibrarian.github.io/crypto-lab-icy-dvrf/) `src/dvrf/group.ts:78`; [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/) `src/core/prf.ts:46`; [Sphinx Mix](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/) `src/sphinx/kat/vectors.ts:138`; [Fold Gate](https://systemslibrarian.github.io/crypto-lab-fold-gate/) `src/nifs/transcript.ts:26`; [PQXDH Wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/) `src/model/ratchet-step.ts:3`; [Pulse Chain](https://systemslibrarian.github.io/crypto-lab-pulse-chain/) `src/nist/verify.ts:62`; [Function Key](https://systemslibrarian.github.io/crypto-lab-function-key/) `src/crypto/prng.ts:47`; [Vector Gate](https://systemslibrarian.github.io/crypto-lab-vector-gate/) `src/crypto/ed25519.ts:92`; [Anamorphic Channel](https://systemslibrarian.github.io/crypto-lab-anamorphic/) `src/anamorphic.ts:3`
-- **Also referenced by:** *Grover*, *Iron Serpent*, *SPHINCS+ Ledger*, *Hybrid Wire*, *Babel Hash*, *MAC Race*, *Ed25519 Forge*, *Hash Zoo*, *Merkle Vault*, *Bcrypt Forge*, *Harvest Vault*, *OPAQUE Gate*, *PSI Gate*, *SSH Handshake*, *Hybrid PQC*, *Merkle Proofs*, *Time Trust*, *KMAC Gate*, *DNSSEC Chain*, *Attestation Gate*, *Hidden Bit*
+- **Also referenced by:** *Grover*, *Iron Serpent*, *SPHINCS+ Ledger*, *Hybrid Wire*, *Babel Hash*, *MAC Race*, *Ed25519 Forge*, *Hash Zoo*, *Merkle Vault*, *Bcrypt Forge*, *Harvest Vault*, *OPAQUE Gate*, *AEGIS Gate*, *PSI Gate*, *SSH Handshake*, *Hybrid PQC*, *Merkle Proofs*, *Time Trust*, *KMAC Gate*, *DNSSEC Chain*, *Attestation Gate*, *Hidden Bit*
 
 #### SM3
 
@@ -806,7 +806,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Caesar cipher
 
 - **Implemented by:** [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) `demos/dead-sea-cipher/src/analysis/caesar-crack.ts:15`
-- **Also referenced by:** *AEGIS Gate*, *Vigenère Break*
+- **Also referenced by:** *Vigenère Break*
 
 #### Enigma
 
@@ -948,7 +948,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Ring-LWE
 
 - **Implemented by:** [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) `src/lattice.ts:28`; [Shelf Oracle](https://systemslibrarian.github.io/crypto-lab-shelf-oracle/) `src/pir/bfv.ts:88`
-- **Also referenced by:** *CKKS Lab*, *FHE Arena*, *Kyber Vault*, *Frodo Vault*, *NTRU Classic*, *Scloud+ Vault*, *Structured vs Unstructured Lattices*, *Structure Lens*
+- **Also referenced by:** *CKKS Lab*, *FHE Arena*, *Kyber Vault*, *Frodo Vault*, *NTRU Classic*, *Scloud+ Vault*, *LWE Hints*, *Structured vs Unstructured Lattices*, *Structure Lens*
 
 ### modular arithmetic
 
@@ -1162,7 +1162,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### RSA
 
 - **Implemented by:** [Iron Letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/) `src/crypto/selftest.ts:20`; [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) `js/sigma.js:334`; [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/) `src/rsa/textbook.ts:21`; [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) `src/jwk.ts:7`; [Timing Oracle](https://systemslibrarian.github.io/crypto-lab-timing-oracle/) `src/rsa.ts:156`; [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/) `src/blind.ts:39`; [Harvest Timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) `src/rekey.ts:101`; [IBE Gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/) `src/challenge/who-can-decrypt.ts:160`; [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/) `src/attacks/lowe-attack.ts:26`; [JWT Forge](https://systemslibrarian.github.io/crypto-lab-jwt-forge/) `src/jwt/keys.ts:46`; [DNSSEC Chain](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/) `src/dnssec/crypto.ts:78`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/schemes/rsa-textbook.ts:84`; [Pulse Chain](https://systemslibrarian.github.io/crypto-lab-pulse-chain/) `src/core/der.ts:114`; [PQ Chooser](https://systemslibrarian.github.io/crypto-lab-pq-chooser/) `src/bench/runner.ts:326`; [Locks and Keys](https://systemslibrarian.github.io/crypto-lab-locks-and-keys/) `src/crypto/lock.ts:40`; [RSA Small Roots](https://systemslibrarian.github.io/crypto-lab-rsa-small-roots/) `src/simulator/oracle.ts:23`; [SAML Binding](https://systemslibrarian.github.io/crypto-lab-saml-binding/) `src/saml/keys.ts:31`
-- **Also referenced by:** *Quantum Vault KpqC*, *Corrupted Oracle*, *TC26 Pair*, *BB84*, *Shor*, *Grover*, *Shadow Vault*, *Dilithium Seal*, *Kyber Vault*, *Iron Serpent*, *Shamir Gate*, *SPHINCS+ Ledger*, *Downgrade Wire*, *Curve Lens*, *Format Ward*, *McEliece Gate*, *BIKE Vault*, *HQC Vault*, *Ed25519 Forge*, *Hash Zoo*, *GG20 Wallet*, *PKI Chain*, *Harvest Vault*, *LLL Break*, *OPAQUE Gate*, *VRF Gate*, *Curve448*, *ECDSA Forge*, *ElGamal Plain*, *Hybrid Sign*, *NTRU Classic*, *PQ Rotation*, *PQ TLS Handshake*, *Scloud+ Vault*, *Envelope KMS*, *ZK Arena*, *Jevil*, *HQC Timing*, *PQ Families*, *Key Exchange*, *SSH Handshake*, *Hybrid Guide*, *Broken Trust*, *Time-Lock Puzzle*, *Timing Side-Channel*, *TLS Handshake*, *VDF*, *Chain of Trust*, *Entropy Collapse*, *Credential Veil*, *Power Trace*, *Isogeny Atlas*, *Lattice Gentle*, *Accumulator*, *Beacon Lock*, *Simon's Period*, *Attestation Gate*, *Factor Forge*, *Privacy Pass*, *Covert Channel Studio*, *Function Key*, *What Is PQC*, *HTTPS Padlock*, *Prime Witness*, *Residue Gate*, *AKE Ladder*, *Clock Arithmetic*, *Dedup Vault*, *Lattice IBE*, *Honey Encryption*, *Cold Boot*
+- **Also referenced by:** *Quantum Vault KpqC*, *Corrupted Oracle*, *TC26 Pair*, *BB84*, *Shor*, *Grover*, *Shadow Vault*, *Dilithium Seal*, *Kyber Vault*, *Iron Serpent*, *Shamir Gate*, *SPHINCS+ Ledger*, *Downgrade Wire*, *Curve Lens*, *Format Ward*, *McEliece Gate*, *BIKE Vault*, *HQC Vault*, *Ed25519 Forge*, *Hash Zoo*, *GG20 Wallet*, *PKI Chain*, *Harvest Vault*, *LLL Break*, *OPAQUE Gate*, *VRF Gate*, *Curve448*, *ECDSA Forge*, *ElGamal Plain*, *Hybrid Sign*, *NTRU Classic*, *PQ Rotation*, *PQ TLS Handshake*, *Scloud+ Vault*, *Envelope KMS*, *ZK Arena*, *Jevil*, *HQC Timing*, *PQ Families*, *Key Exchange*, *SSH Handshake*, *Hybrid Guide*, *LWE Hints*, *Broken Trust*, *Time-Lock Puzzle*, *Timing Side-Channel*, *TLS Handshake*, *VDF*, *Chain of Trust*, *Entropy Collapse*, *Credential Veil*, *Power Trace*, *Isogeny Atlas*, *Lattice Gentle*, *Accumulator*, *Beacon Lock*, *Simon's Period*, *Attestation Gate*, *Factor Forge*, *Privacy Pass*, *Covert Channel Studio*, *Function Key*, *What Is PQC*, *HTTPS Padlock*, *Prime Witness*, *Residue Gate*, *AKE Ladder*, *Clock Arithmetic*, *Dedup Vault*, *Lattice IBE*, *Honey Encryption*, *Cold Boot*
 
 #### SM2
 
@@ -2086,7 +2086,7 @@ scanner does not read, so there is no finding either way. `could not look` is no
 `nothing there`, and collapsing the two would publish "implements nothing" about source
 nobody opened. `crypto-lab-enclave-breach` (Python:9)
 
-**Partially unread (57)** — some bundled source or binary remains opaque
+**Partially unread (61)** — some bundled source or binary remains opaque
 to this index; the algorithm list is a floor rather than a total.
 
 ### Ablation Wire
@@ -2296,71 +2296,73 @@ Trace the AEGIS-256 cipher's state and authentication, then replay a published c
 
 - **Card topics (discovery only):** AEGIS-256, AES Round Function, 6-State Sponge, Test Vectors — labels do not establish what any section runs.
 - **Implements:** AEGIS-256 `src/aegis.ts:239`, AES `src/aes-round-vis.ts:32`, AES-GCM `src/benchmark.ts:116`
-- **Source review:** [03f5e7d5d49c](https://github.com/systemslibrarian/crypto-lab-aegis-gate/commit/03f5e7d5d49c3b58245a0c3b84c853581e3b0069) — Reviewed the AEGIS engine, six-state trace, new Appendix A.2 fixture and both authentication controls. Padding-oracle text is a related-demo link, not an executed attack. The new fixture establishes a two-key/AD full-robustness counterexample, not unknown-key recovery. Existing primitive anchors remain and the new exhibit map records the computed commitment experiment. Re-reviewed at c605c0387d79 on 2026-11-09 against the pinned 85dbee492ea1. The range is the fleet-wide accessibility sweep together with dependency bumps: the cl-brand link in index.html loses its redundant aria-label, which is the axe label-content-name-mismatch repair applied across the fleet, and package.json with its lock move dependency versions only. No file under src/ changed at all. Checked by reading every changed hunk over the range, not only the file list: no cryptographic operation, displayed claim, standard, reference or exclusion moved. Every credit and limit already recorded in this entry therefore still describes the pinned source, and none is restated here. The pin is moved because the stale pin had marked every algorithm row on this lab review-expired, which emptied its accepted set and dropped the lab to UNKNOWN; moving it restores credits that were real all along rather than granting new ones.
-- **References:** AES-CCM, AES-SIV, Ascon, Caesar cipher, ChaCha20, ChaCha20-Poly1305, GHASH, Poly1305, SHA-256, TLS 1.3
-- **Attacks shown:** Birthday bound `src/main.ts:320`, Known-plaintext attack `src/nonce-reuse.ts:63`, Nonce reuse `src/birthday.ts:24`
+- **Source review:** [a1d02f15640b](https://github.com/systemslibrarian/crypto-lab-aegis-gate/commit/a1d02f15640b3aa579ac39ee15f2a6d52d497c84) — Re-reviewed at a1d02f15640b on 2026-12-30 (AI-assisted; scope in reason). A student Challenge is added: src/challenge/key-commitment.ts asks for associated data that makes a second key accept the same AEGIS-256 ciphertext and tag. With the Python kit, the worked program won 10 of 10 games. The page now gives the nonce-reuse and random-nonce figures with their conditions, describes the two TLS code points as registered values, reports the benchmark in MiB per second, and keeps a leading U+FEFF in decrypted text. The AEGIS engine and its test vectors did not change. The kit's 19 tests pass. The two timing credits matched a paper title. The Caesar cipher reference matched the CAESAR competition, and the Shamir and RSA references a conference and author names. Reviewed the AEGIS engine, six-state trace, new Appendix A.2 fixture and both authentication controls. Padding-oracle text is a related-demo link, not an executed attack. The new fixture establishes a two-key/AD full-robustness counterexample, not unknown-key recovery. Existing primitive anchors remain and the new exhibit map records the computed commitment experiment. Re-reviewed at c605c0387d79 on 2026-11-09 against the pinned 85dbee492ea1. The range is the fleet-wide accessibility sweep together with dependency bumps: the cl-brand link in index.html loses its redundant aria-label, which is the axe label-content-name-mismatch repair applied across the fleet, and package.json with its lock move dependency versions only. No file under src/ changed at all. Checked by reading every changed hunk over the range, not only the file list: no cryptographic operation, displayed claim, standard, reference or exclusion moved. Every credit and limit already recorded in this entry therefore still describes the pinned source, and none is restated here. The pin is moved because the stale pin had marked every algorithm row on this lab review-expired, which emptied its accepted set and dropped the lab to UNKNOWN; moving it restores credits that were real all along rather than granting new ones.
+- **Partially unread:** Python:8 — source or compiled binary not fully available for review here.
+- **References:** Ascon, ChaCha20, ChaCha20-Poly1305, GHASH, Poly1305, SHA-256, SHA-512, TLS 1.3
+- **Attacks shown:** Birthday bound `src/main.ts:335`, Known-plaintext attack `src/nonce-reuse.ts:63`, Nonce reuse `src/birthday.ts:24`
 - **Standards body:** IETF, NIST
 - **Implementation:** local TypeScript AEGIS-256 / WebCrypto AES-GCM benchmark
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [85dbee492ea1](https://github.com/systemslibrarian/crypto-lab-aegis-gate/commit/85dbee492ea12792b8ebe1397b10104e53623ac5) reviewed 2026-10-25; 10 mapped sections.
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [a1d02f15640b](https://github.com/systemslibrarian/crypto-lab-aegis-gate/commit/a1d02f15640b3aa579ac39ee15f2a6d52d497c84) reviewed 2026-12-30; 10 mapped sections.
   - **AEGIS-256 Encrypt, Decrypt, and Tamper** (`aead-roundtrip`; interactive; real-crypto)
     - **Visible section:** Exhibit 1: Key / Nonce / Message
     - **Learner action:** Generate a key and nonce, encrypt a message with associated data, decrypt, then flip a ciphertext or tag bit.
     - **Observed result:** Shows ciphertext and tag, then reports authentication failure for modified inputs.
     - **Concepts taught:** AEGIS-256; authenticated encryption; associated data; integrity
     - **Limits:** Educational TypeScript implementation, not a production library.
-    - **Evidence at pinned commit:** `src/main.ts:182`, `src/main.ts:202`, `src/main.ts:588`, `src/aegis.ts:239`, `src/aegis.ts:295`
+    - **Evidence at pinned commit:** `src/main.ts:196`, `src/main.ts:216`, `src/main.ts:601`, `src/aegis.ts:239`, `src/aegis.ts:295`
   - **AEGIS, GCM, and ChaCha20-Poly1305 Tradeoffs** (`aead-tradeoffs`; comparison; conceptual)
     - **Visible section:** Exhibit 4: Why AEGIS Over AES-GCM?
     - **Learner action:** Read the comparison table and AEGIS family variants.
     - **Observed result:** Contrasts key and nonce lengths, hardware throughput context, nonce discipline, standardization, and state or SIMD rate among family members.
     - **Concepts taught:** AEGIS family; AEAD selection; hardware acceleration; nonce length; SIMD
     - **Limits:** The table’s throughput statements are qualitative; the separate local benchmark is implementation and device dependent.
-    - **Evidence at pinned commit:** `src/main.ts:305`, `src/main.ts:306`, `src/main.ts:310`, `src/main.ts:315`, `src/main.ts:339`, `src/main.ts:342`, `src/main.ts:347`
+    - **Evidence at pinned commit:** `src/main.ts:320`, `src/main.ts:321`, `src/main.ts:325`, `src/main.ts:330`, `src/main.ts:356`, `src/main.ts:359`, `src/main.ts:364`
   - **AEGIS Family and Deployment Boundary** (`aegis-family-context`; explanation; conceptual)
     - **Visible section:** Exhibit 6: Why This Matters
     - **Learner action:** Read the final family comparison and deployment context.
     - **Observed result:** Separates AEGIS-128L, AEGIS-256, and wide SIMD variants by state, rate, key, and nonce size while situating the demo’s variant.
     - **Concepts taught:** AEGIS-128L; AEGIS-256; SIMD lanes; RFC 10032; AEAD deployment
     - **Limits:** The adjacent 2026 RFC and draft status statements are pinned to this source, not a live standardization check.
-    - **Evidence at pinned commit:** `src/main.ts:337`, `src/main.ts:338`, `src/main.ts:339`, `src/main.ts:341`, `src/main.ts:345`, `src/main.ts:350`, `src/main.ts:353`
+    - **Evidence at pinned commit:** `src/main.ts:353`, `src/main.ts:354`, `src/main.ts:356`, `src/main.ts:358`, `src/main.ts:362`, `src/main.ts:367`, `src/main.ts:370`
   - **One AES Round Under the Hood** (`aes-round`; interactive; real-values)
     - **Visible section:** Open the black box: watch one AES round mix
     - **Learner action:** Step through the AES round used by the state machine.
     - **Observed result:** Exposes SubBytes, ShiftRows, MixColumns, and key mixing as a teaching trace.
     - **Concepts taught:** AES round; SubBytes; ShiftRows; MixColumns
-    - **Evidence at pinned commit:** `src/main.ts:242`, `src/main.ts:248`, `src/aes-round-vis.ts:32`
+    - **Evidence at pinned commit:** `src/main.ts:257`, `src/main.ts:263`, `src/aes-round-vis.ts:32`
   - **Initialization Avalanche** (`avalanche`; interactive; real-values)
     - **Visible section:** Avalanche: what the 16 setup updates buy
     - **Learner action:** Flip one nonce bit and trace the 16 setup updates.
     - **Observed result:** Charts how changed state bits spread across the six blocks.
     - **Concepts taught:** avalanche effect; nonce sensitivity; initialization
-    - **Evidence at pinned commit:** `src/main.ts:261`, `src/main.ts:264`, `src/avalanche.ts:51`
+    - **Evidence at pinned commit:** `src/main.ts:276`, `src/main.ts:279`, `src/avalanche.ts:51`
   - **Random Nonce Collision Explorer** (`nonce-birthday`; interactive; real-values)
     - **Visible section:** How long are random nonces safe? The birthday bound, live
     - **Learner action:** Change the message count and compare nonce sizes.
     - **Observed result:** Computes collision probability using the birthday bound.
     - **Concepts taught:** birthday bound; random nonce collision; nonce size
-    - **Evidence at pinned commit:** `src/main.ts:320`, `src/main.ts:904`, `src/birthday.ts:24`
+    - **Limits:** The curve is a model for uniformly random nonces; the NIST limit for GCM is quoted beside it and not derived.
+    - **Evidence at pinned commit:** `src/main.ts:335`, `src/main.ts:917`, `src/birthday.ts:24`
   - **AEGIS Nonce Reuse** (`nonce-reuse`; comparison; real-crypto)
     - **Visible section:** Exhibit 3: The Nonce-Reuse Catastrophe
     - **Learner action:** Encrypt two messages under the same key and nonce and compare against fresh nonces.
     - **Observed result:** Exposes recoverable sibling plaintext blocks under reuse and contrasts with fresh-nonce outputs.
     - **Concepts taught:** nonce reuse; keystream reuse; plaintext recovery
     - **Limits:** The demonstration targets the guaranteed leakage in its constructed messages, not every consequence of reuse.
-    - **Evidence at pinned commit:** `src/main.ts:277`, `src/main.ts:286`, `src/main.ts:879`, `src/nonce-reuse.ts:60`
+    - **Evidence at pinned commit:** `src/main.ts:292`, `src/main.ts:301`, `src/main.ts:892`, `src/nonce-reuse.ts:60`
   - **AEGIS State Machine** (`state-machine`; interactive; real-crypto)
     - **Visible section:** Exhibit 2: The AEGIS State Machine
     - **Learner action:** Initialize, absorb an associated-data block, encrypt a plaintext block, and finalize step by step.
     - **Observed result:** Displays the six-block state and the transitions that produce ciphertext and an authentication tag.
     - **Concepts taught:** AES round; state update; absorption; AEAD tag
-    - **Evidence at pinned commit:** `src/main.ts:217`, `src/main.ts:222`, `src/main.ts:676`, `src/aegis.ts:48`, `src/aegis.ts:197`
+    - **Evidence at pinned commit:** `src/main.ts:232`, `src/main.ts:237`, `src/main.ts:689`, `src/aegis.ts:48`, `src/aegis.ts:197`
   - **AEGIS and AES-GCM Benchmark** (`throughput`; comparison; real-operation)
     - **Visible section:** Exhibit 5: Live Throughput Benchmark
     - **Learner action:** Run browser throughput trials of AEGIS-256 and WebCrypto AES-GCM.
-    - **Observed result:** Reports measured speeds on the current device and contextualizes differences.
+    - **Observed result:** Reports measured speeds in MiB/s on the current device and contextualizes differences.
     - **Concepts taught:** AEGIS-256; AES-GCM; throughput
     - **Limits:** Browser timings depend on device and implementation; they are not universal performance rankings.
-    - **Evidence at pinned commit:** `src/main.ts:329`, `src/main.ts:331`, `src/main.ts:906`, `src/benchmark.ts:83`, `src/benchmark.ts:116`
+    - **Evidence at pinned commit:** `src/main.ts:344`, `src/main.ts:347`, `src/main.ts:920`, `src/benchmark.ts:83`, `src/benchmark.ts:116`
   - **One ciphertext, two keys** (`two-key-commitment`; interactive; real-crypto)
     - **Visible section:** Exhibit 7: One ciphertext, two keys
     - **Learner action:** Replay the published two-key fixture, switch tag lengths, and compare constructed, identical and tampered associated data.
@@ -2377,41 +2379,42 @@ Build AES from field arithmetic through encryption and decryption, break weakene
 
 - **Card topics (discovery only):** AES-128/192/256, GF(2⁸), Differential Fault Analysis, Bounded SIFA — labels do not establish what any section runs.
 - **Implements:** AES `src/aes/cipher.ts:6`
-- **Source review:** [73ef3209bb40](https://github.com/systemslibrarian/crypto-lab-aes-anatomy/commit/73ef3209bb400966402e7dc6fa1845a61e6e46ac) — Reviewed the complete ten-act AES-128/192/256 data path, inverse, key expansion, four opt-in layer ablations, structured round-9 DFA and first-round ineffective-fault lesson. Act 9 executes correct and fault-path AES-128 for each finite-sample trial and classifies exact ciphertext equality; its separate 2,048-row census is analytic, not sampled execution evidence. The selection-only ranker receives selected plaintext bytes and a target bit. A secret-independent null removes key-dependent selection. Rejection exposes output absence; the bounded teaching infection hides selection without a classifier, while an explicitly granted exact clean-reference oracle restores it. The transform is not timing-oblivious, hardened, universal or an implementation of the cited circuit defenses. Side-channel and generic timing mentions remain limits or neighboring labs, not executed attacks. WebCrypto independently checks the hand-written cipher; AES-CBC is an oracle wrapper, not a mode lesson. The merged ebook extension checks ShiftRows column dispersion against an identity-permutation counterexample and distinguishes an observed trail from the four-round theorem. Act 10 runs real AES-128 operations in a reduced four-round construction with no final MixColumns, filters inverse-S-box XOR balances over complete disjoint 256-input sets through an oracle-only attack API, reverses the round-4 schedule only after uniqueness, and separately verifies three held-out plaintexts. It reports query counts and ambiguity, not a full-AES break. The merge retains the previously reviewed fault, channel and WebCrypto boundaries. Exact-main maintenance run 40452726229 passed 56 unit tests, 22 production-browser/accessibility checks and all 47 semantic mutations before deploying Pages artifact 12712075195; all four served files matched a fresh exact-main build byte for byte. Re-pinned 2026-10-27 at 4b9e0db4a400 after reading the audit-fix merge (PR #8): src/ui/act8.ts scores only the one-sided half of the recomputation control and states the common-mode limit as an explanatory line instead of a passed check. The fault model, recovery and every other verdict are unchanged, so the review above still describes the current source. Re-reviewed at d6a12bd0b00f on 2026-11-05 against the pinned 4b9e0db4a400: the two fault-experiment selects narrowed at runtime to the page's own options; src/aes/ is untouched.
+- **Source review:** [f5e72692090a](https://github.com/systemslibrarian/crypto-lab-aes-anatomy/commit/f5e72692090ab57ed360cfeab119495cc0e64fbd) — Re-reviewed at f5e72692090a on 2026-12-30 (AI-assisted; scope in reason). A student Challenge is added: src/dfa-challenge.ts asks for an AES-128 key from two faulty ciphertexts per column. With the Python kit, the worked program won 40 of 40 games. The WebCrypto cross-check now also asks the browser for AES-192 and says so when the browser refuses it. The text states the conformance limits of the FIPS presets, describes a December 2026 preprint on superbox differentials as a model-conditional bound, and ties the fault exercise to its published model. The AES data path, the key schedule and the attacks did not change. The kit's 19 tests pass. Impossible differential, Grover's algorithm and the substitution-permutation reference matched a scope note, a link address and a paper title; the simulated fault stays credited as differential fault analysis. Reviewed the complete ten-act AES-128/192/256 data path, inverse, key expansion, four opt-in layer ablations, structured round-9 DFA and first-round ineffective-fault lesson. Act 9 executes correct and fault-path AES-128 for each finite-sample trial and classifies exact ciphertext equality; its separate 2,048-row census is analytic, not sampled execution evidence. The selection-only ranker receives selected plaintext bytes and a target bit. A secret-independent null removes key-dependent selection. Rejection exposes output absence; the bounded teaching infection hides selection without a classifier, while an explicitly granted exact clean-reference oracle restores it. The transform is not timing-oblivious, hardened, universal or an implementation of the cited circuit defenses. Side-channel and generic timing mentions remain limits or neighboring labs, not executed attacks. WebCrypto independently checks the hand-written cipher; AES-CBC is an oracle wrapper, not a mode lesson. The merged ebook extension checks ShiftRows column dispersion against an identity-permutation counterexample and distinguishes an observed trail from the four-round theorem. Act 10 runs real AES-128 operations in a reduced four-round construction with no final MixColumns, filters inverse-S-box XOR balances over complete disjoint 256-input sets through an oracle-only attack API, reverses the round-4 schedule only after uniqueness, and separately verifies three held-out plaintexts. It reports query counts and ambiguity, not a full-AES break. The merge retains the previously reviewed fault, channel and WebCrypto boundaries. Exact-main maintenance run 40452726229 passed 56 unit tests, 22 production-browser/accessibility checks and all 47 semantic mutations before deploying Pages artifact 12712075195; all four served files matched a fresh exact-main build byte for byte. Re-pinned 2026-10-27 at 4b9e0db4a400 after reading the audit-fix merge (PR #8): src/ui/act8.ts scores only the one-sided half of the recomputation control and states the common-mode limit as an explanatory line instead of a passed check. The fault model, recovery and every other verdict are unchanged, so the review above still describes the current source. Re-reviewed at d6a12bd0b00f on 2026-11-05 against the pinned 4b9e0db4a400: the two fault-experiment selects narrowed at runtime to the page's own options; src/aes/ is untouched.
+- **Partially unread:** Python:6 — source or compiled binary not fully available for review here.
 - **References:** AEGIS-256, AES-CBC, SHA-256, TLS 1.3
 - **Attacks shown:** Chosen-plaintext attack `src/ui/act10.ts:23`, Differential fault analysis `src/main.ts:102`, Key recovery `src/ui/act8.ts:152`, Known-plaintext attack `src/ui/act7.ts:78`, Statistical ineffective fault attack `src/attack/sifa.ts:22`
 - **Standards body:** NIST
 - **Implementation:** hand-rolled AES / WebCrypto cross-check
 - **Overlaps:** `crypto-lab-aegis-gate` — AEGIS Gate shows one AES round inside another construction; AES Anatomy adds the full cipher, key schedule and inverse; `crypto-lab-aes-modes` — AES Anatomy builds the block primitive; AES Modes composes blocks into encryption schemes
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [95c4507eb184](https://github.com/systemslibrarian/crypto-lab-aes-anatomy/commit/95c4507eb18411d82da9fecab30de29f2601bda5) reviewed 2026-11-15; 10 mapped sections.
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [f5e72692090a](https://github.com/systemslibrarian/crypto-lab-aes-anatomy/commit/f5e72692090ab57ed360cfeab119495cc0e64fbd) reviewed 2026-12-30; 10 mapped sections.
   - **Remove a layer, run the break** (`ablated-attacks`; comparison; real-operation)
     - **Visible section:** Remove a layer, run the break
     - **Learner action:** Remove SubBytes, inversion, ShiftRows or MixColumns from the AES-128 data path, run the matching attack and compare with full AES controls.
     - **Observed result:** Inspect attack recoveries, matrices or codebooks, avalanche diagnostics and fresh held-out verification; partial codebook coverage is marked unknown.
     - **Concepts taught:** AES component ablation; affine cipher recovery; column splicing; chosen-plaintext codebook; avalanche criterion
     - **Limits:** Attacks apply to deliberately broken AES-128 variants, not practical key recovery against full AES; key schedule retains the real S-box.
-    - **Evidence at pinned commit:** `src/main.ts:73`, `src/main.ts:92`, `src/main.ts:423`, `src/main.ts:438`, `src/main.ts:457`, `src/ui/act7.ts:18`, `src/attack.worker.ts:1`, `src/heldout.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:73`, `src/main.ts:92`, `src/main.ts:468`, `src/main.ts:483`, `src/main.ts:502`, `src/ui/act7.ts:18`, `src/attack.worker.ts:1`, `src/heldout.ts:1`
   - **Inject a fault, recover the key** (`aes-dfa`; interactive; real-operation)
     - **Visible section:** Inject a fault, recover the key
     - **Learner action:** Inject known-location round-9 byte faults into AES-128, compare correct and faulty ciphertexts, then intersect last-round-key candidates.
     - **Observed result:** Two faults per affected quartet isolate round key 10; reversing the key schedule and a held-out encryption independently verify the recovered master key.
     - **Concepts taught:** AES-128; differential fault analysis; last-round key recovery; inverse S-box differential; fault detection
-    - **Limits:** Logical known-location single-byte fault model; not physical injection, not arbitrary ciphertext corruption, and the recomputation comparison is not a universal defense.
-    - **Evidence at pinned commit:** `src/main.ts:95`, `src/main.ts:101`, `src/main.ts:313`, `src/main.ts:316`, `src/dfa-fixture.ts:14`, `src/dfa-fixture.ts:35`, `src/attack/dfa.ts:53`, `src/attack/dfa.ts:59`, `src/attack/dfa.ts:83`, `src/ui/act8.ts:30`, `src/ui/act8.ts:48`, `src/ui/act8.ts:87`, `src/ui/act8.ts:93`, `src/ui/act8.ts:98`, `src/ui/act8.ts:108`, `src/ui/act8.ts:122`, `src/ui/act8.ts:181`, `src/ui/act8.ts:197`
+    - **Limits:** Basic per-column recovery only; earlier-round fault extensions are not implemented. Logical known-location single-byte fault model; not physical injection, not arbitrary ciphertext corruption, and the recomputation comparison is not a universal defense.
+    - **Evidence at pinned commit:** `src/main.ts:95`, `src/main.ts:101`, `src/main.ts:358`, `src/main.ts:361`, `src/dfa-fixture.ts:14`, `src/dfa-fixture.ts:35`, `src/attack/dfa.ts:53`, `src/attack/dfa.ts:59`, `src/attack/dfa.ts:83`, `src/ui/act8.ts:30`, `src/ui/act8.ts:48`, `src/ui/act8.ts:87`, `src/ui/act8.ts:93`, `src/ui/act8.ts:98`, `src/ui/act8.ts:108`, `src/ui/act8.ts:122`, `src/ui/act8.ts:181`, `src/ui/act8.ts:197`
   - **Keep only accepted outputs, recover a byte** (`aes-sifa`; interactive; real-operation)
     - **Visible section:** Keep only accepted outputs, recover a byte
     - **Learner action:** Choose a first-round S-box bit, fault model and output policy; execute correct and faulted AES-128 trials, then rank all 256 first-key-byte guesses from the inputs selected by observable output handling.
     - **Observed result:** Inspect real-AES fault witnesses, a separately labeled analytic census and seeded finite-sample ranks; a secret-independent null and hidden-selection case remove the modeled signal, while an exact clean-reference oracle restores selection.
     - **Concepts taught:** AES-128; ineffective fault analysis; statistical ineffective fault attack; selected-output leakage; key-byte ranking; infective output handling
     - **Limits:** Chosen-input one-byte logical model with a declared profiled landing rate; the census is analytic rather than sampled evidence, and the deterministic teaching infection is not timing-oblivious, hardened, universal or the cited circuit defense.
-    - **Evidence at pinned commit:** `src/main.ts:104`, `src/main.ts:110`, `src/main.ts:331`, `src/main.ts:337`, `src/sifa-fixture.ts:102`, `src/sifa-fixture.ts:105`, `src/sifa-fixture.ts:110`, `src/sifa-fixture.ts:116`, `src/sifa-fixture.ts:181`, `src/sifa-fixture.ts:200`, `src/sifa-fixture.ts:277`, `src/sifa-fixture.ts:295`, `src/sifa-fixture.ts:302`, `src/sifa-fixture.ts:318`, `src/sifa-fixture.ts:353`, `src/sifa-fixture.ts:392`, `src/sifa-fixture.ts:404`, `src/attack/sifa.ts:22`, `src/attack/sifa.ts:44`, `src/attack/sifa.ts:50`, `src/ui/act9.ts:45`, `src/ui/act9.ts:100`, `src/ui/act9.ts:164`, `src/ui/act9.ts:214`, `src/ui/act9.ts:235`, `src/ui/act9.ts:264`
+    - **Evidence at pinned commit:** `src/main.ts:104`, `src/main.ts:110`, `src/main.ts:376`, `src/main.ts:382`, `src/sifa-fixture.ts:102`, `src/sifa-fixture.ts:105`, `src/sifa-fixture.ts:110`, `src/sifa-fixture.ts:116`, `src/sifa-fixture.ts:181`, `src/sifa-fixture.ts:200`, `src/sifa-fixture.ts:277`, `src/sifa-fixture.ts:295`, `src/sifa-fixture.ts:302`, `src/sifa-fixture.ts:318`, `src/sifa-fixture.ts:353`, `src/sifa-fixture.ts:392`, `src/sifa-fixture.ts:404`, `src/attack/sifa.ts:22`, `src/attack/sifa.ts:44`, `src/attack/sifa.ts:50`, `src/ui/act9.ts:45`, `src/ui/act9.ts:100`, `src/ui/act9.ts:164`, `src/ui/act9.ts:214`, `src/ui/act9.ts:235`, `src/ui/act9.ts:264`
   - **The whole cipher** (`cipher-trace`; interactive; real-crypto)
     - **Visible section:** The whole cipher
     - **Learner action:** Step a complete encryption layer by layer and run the WebCrypto cross-check.
-    - **Observed result:** Inspect intermediate round states and ciphertext; AES-128/256 are cross-checked against WebCrypto and AES-192 against pinned FIPS vectors.
+    - **Observed result:** Inspect intermediate round states and ciphertext; all three key sizes are cross-checked against WebCrypto when the browser offers them, and against pinned FIPS vectors.
     - **Concepts taught:** AES encryption; AddRoundKey; final round; round trace; FIPS vectors
     - **Limits:** Hand-built inspectable AES is not constant-time or production encryption; the WebCrypto check uses the first CBC block.
-    - **Evidence at pinned commit:** `src/main.ts:59`, `src/main.ts:63`, `src/main.ts:229`, `src/main.ts:372`, `src/main.ts:396`, `src/ui/act5.ts:6`, `src/crosscheck.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:59`, `src/main.ts:63`, `src/main.ts:229`, `src/main.ts:417`, `src/main.ts:441`, `src/ui/act5.ts:6`, `src/crosscheck.ts:1`
   - **Bytes are polynomials** (`field-arithmetic`; interactive; real-operation)
     - **Visible section:** Bytes are polynomials
     - **Learner action:** Enter two hex bytes and compute their XOR, xtime, finite-field product and extended-Euclid inverse.
@@ -2432,14 +2435,14 @@ Build AES from field arithmetic through encryption and decryption, break weakene
     - **Observed result:** Trace RotWord, SubWord and round constants, including the extra AES-256 SubWord case.
     - **Concepts taught:** AES key schedule; RotWord; SubWord; Rcon; AES-256
     - **Limits:** A deterministic preset or seeded teaching generator is not secret-key generation.
-    - **Evidence at pinned commit:** `index.html:122`, `src/main.ts:51`, `src/main.ts:56`, `src/main.ts:224`, `src/main.ts:367`, `src/ui/act4.ts:5`, `src/aes/keyExpansion.ts:1`
+    - **Evidence at pinned commit:** `index.html:123`, `src/main.ts:51`, `src/main.ts:56`, `src/main.ts:224`, `src/main.ts:412`, `src/ui/act4.ts:5`, `src/aes/keyExpansion.ts:1`
   - **Move and mix** (`linear-layers`; interactive; real-operation)
     - **Visible section:** Move and mix
     - **Learner action:** Step ShiftRows and MixColumns on the state grid, then check column dispersion and compare it with an identity-permutation counterexample.
     - **Observed result:** See byte locations and column mixing, verify the structural hypotheses used by the four-round wide-trail argument, and keep one observed trail separate from the theorem.
     - **Concepts taught:** AES state; ShiftRows; MixColumns; diffusion; wide-trail strategy; active S-box bound; column-major layout
-    - **Limits:** The program checks dispersion and shows one fixed-key trace; the cited theorem supplies the four-round active-S-box bound. Trail probability or correlation bounds are not differential, hull or full-cipher security bounds.
-    - **Evidence at pinned commit:** `src/main.ts:44`, `src/main.ts:48`, `src/main.ts:219`, `src/main.ts:345`, `src/main.ts:353`, `src/ui/act3.ts:14`, `src/ui/act3.ts:77`, `src/ui/act3.ts:80`, `src/ui/act3.ts:82`, `src/wide-trail.ts:5`, `src/wide-trail.ts:11`
+    - **Limits:** The December 2026 superbox bound is reported, not computed. The program checks dispersion and shows one fixed-key trace; the cited theorem supplies the four-round active-S-box bound. Trail probability or correlation bounds are not differential, hull or full-cipher security bounds.
+    - **Evidence at pinned commit:** `src/main.ts:44`, `src/main.ts:48`, `src/main.ts:219`, `src/main.ts:390`, `src/main.ts:398`, `src/ui/act3.ts:14`, `src/ui/act3.ts:77`, `src/ui/act3.ts:80`, `src/ui/act3.ts:82`, `src/wide-trail.ts:5`, `src/wide-trail.ts:11`
   - **Four-round AES integral key recovery** (`reduced-integral`; interactive; real-operation)
     - **Visible section:** Balance a set, recover a reduced-round key
     - **Learner action:** Run complete disjoint 256-plaintext Lambda-sets through four-round AES-128, filter round-4 key-byte candidates, reverse the reduced key schedule and verify the candidate on three held-out plaintexts.
@@ -3732,82 +3735,82 @@ Leak one bit of ML-DSA's per-signature masking randomness and finding the secret
 
 - **Card topics (discovery only):** vs. ML-DSA, Bit Leakage, Hill-Climbing, Toy-Scale Only — labels do not establish what any section runs.
 - **Implements:** N/A — reviewed source implements no named algorithm in this index
-- **Source review:** [6ae3e1a5e632](https://github.com/systemslibrarian/crypto-lab-broken-trust/commit/6ae3e1a5e6329973f3bc4d732f54215079818e2c) — Re-read the prior-pin inventory: only AGENTS and package metadata changed before this review. The dimension-eight model and published-parameter data are unchanged. The October 21 opening panel now explicitly says its key is a generated toy and real-scale numbers are quoted. It executes no real ML-DSA signature or key recovery; preserve N/A and the ML-DSA removal. Re-reviewed at 4f8501ea88c9 on 2026-11-05 against the pinned ea17f0ca883a: page copy and CSS only, with no structural change in src; the ML-DSA removal and the N/A both stand.
-- **References:** Dilithium, Ed25519, Fiat-Shamir, LWE, ML-DSA, ML-KEM, RSA
-- **Attacks shown:** Brute force `src/main.ts:1462`, Fault injection `src/main.ts:1471`, Key recovery `src/paperData.ts:195`, Lattice reduction `index.html:632`, Side-channel (unspecified) `src/main.ts:1469`
+- **Source review:** [d1d0a8553737](https://github.com/systemslibrarian/crypto-lab-broken-trust/commit/d1d0a855373704a2800168bb2fdeda2f2fa8098c) — Re-reviewed at d1d0a8553737 on 2026-12-30 (AI-assisted; scope in reason). A student Challenge is added: src/challenge/recover-challenge.ts asks for an eight-coefficient toy subkey from 5,000 noiseless relations. With the Python kit, the worked program won 398 of 400 games, in line with the 8,971 of 9,000 that the lab reports. The page no longer calls the true key the unique minimum of the score: it has a zero score, and exact recovery is checked separately. The 45% noise result is now tied to 2 to 6.5 million relations and to the two parameter sets the paper used, the value of beta is explained correctly for each set, and stuck-at faults are named as a possible origin of the leak. It still runs no real ML-DSA signature or key recovery. The kit's 18 tests pass. The factoring and power-analysis credits matched paper titles, and the Simon reference an author's first name. Brute force, fault injection and lattice reduction are excluded too: they matched a wrong quiz answer and two questions that the page answers with no. Re-read the prior-pin inventory: only AGENTS and package metadata changed before this review. The dimension-eight model and published-parameter data are unchanged. The October 21 opening panel now explicitly says its key is a generated toy and real-scale numbers are quoted. It executes no real ML-DSA signature or key recovery; preserve N/A and the ML-DSA removal. Re-reviewed at 4f8501ea88c9 on 2026-11-05 against the pinned ea17f0ca883a: page copy and CSS only, with no structural change in src; the ML-DSA removal and the N/A both stand.
+- **References:** Dilithium, Ed25519, Fiat-Shamir, LWE, ML-DSA, RSA
+- **Attacks shown:** Key recovery `src/paperData.ts:195`, Side-channel (unspecified) `src/main.ts:1486`
 - **Standards body:** —
 - **Implementation:** N/A (model or attack)
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [ea17f0ca883a](https://github.com/systemslibrarian/crypto-lab-broken-trust/commit/ea17f0ca883ac0181b05ab21727b5b5b0d7305ed) reviewed 2026-10-22; 10 mapped sections.
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [d1d0a8553737](https://github.com/systemslibrarian/crypto-lab-broken-trust/commit/d1d0a855373704a2800168bb2fdeda2f2fa8098c) reviewed 2026-12-30; 10 mapped sections.
   - **Watch the descent** (`descent`; interactive; simulation)
     - **Visible section:** Watch the descent
     - **Learner action:** Adjust leaked relations, bit-flip noise and seed; predict, play or step a multi-tier hill-climb and optionally overlay alternate starts.
     - **Observed result:** The toy candidate score descends toward its hidden 8-coordinate key under suitable settings and may stall at high noise.
     - **Concepts taught:** ML-DSA leakage analogy; noisy one-bit relation; candidate scoring; hill climbing; key-recovery simulation
     - **Limits:** An illustrative n=8 model with one-sided constraints; this does not recover a real ML-DSA key or match the paper scale.
-    - **Evidence at pinned commit:** `index.html:256`, `index.html:271`, `index.html:293`, `src/main.ts:105`, `src/model.ts:202`, `src/model.ts:327`
+    - **Evidence at pinned commit:** `index.html:307`, `index.html:322`, `index.html:344`, `src/main.ts:105`, `src/model.ts:204`, `src/model.ts:330`
   - **Known gaps (honest by construction)** (`known-gaps`; explanation; conceptual)
     - **Visible section:** Known gaps (honest by construction)
     - **Learner action:** Read the listed differences between the toy and the published attack.
     - **Observed result:** The limitations distinguish toy dimension and optimizer, transcription rather than reproduction, and the cost of the preliminary noisy result.
     - **Concepts taught:** attack-model limitations; paper-scale result; noise-data cost
     - **Limits:** The listed paper noise result has a narrower parameter scope and a larger leak requirement than the exact setting.
-    - **Evidence at pinned commit:** `index.html:745`, `index.html:749`, `index.html:754`, `index.html:759`
+    - **Evidence at pinned commit:** `index.html:814`, `index.html:818`, `index.html:823`, `index.html:828`
   - **Live readout** (`live-readout`; explanation; simulation)
     - **Visible section:** Live readout
     - **Learner action:** Watch the live statistics update during the selected toy descent.
     - **Observed result:** The panel shows seed, relation count, bit-flip noise, search tier, violated-relation score and status.
     - **Concepts taught:** toy attack state; bit-flip noise; constraint violation score; coarse-to-fine optimization
     - **Limits:** All numbers in this readout belong to the toy engine, not the cited paper run.
-    - **Evidence at pinned commit:** `index.html:213`, `index.html:217`, `index.html:239`, `src/main.ts:213`, `src/main.ts:218`, `src/main.ts:222`
+    - **Evidence at pinned commit:** `index.html:263`, `index.html:267`, `index.html:289`, `src/main.ts:225`, `src/main.ts:230`, `src/main.ts:234`
   - **How one leaked bit breaks the silence** (`mechanism-context`; explanation; conceptual)
     - **Visible section:** How one leaked bit breaks the silence
     - **Learner action:** Read the leakage mechanism, no-leakage contrast, implications, defenses, misconceptions and self-check.
     - **Observed result:** Explains how many correlated bits can guide a score-based search, and why no leakage and noisy leakage lead to different outcomes.
     - **Concepts taught:** side-channel leakage; ML-DSA signing randomness; implementation defense; leakage-free baseline
     - **Limits:** Narrative examples and assessment are explanatory; they do not establish real-world exploitability for an arbitrary implementation.
-    - **Evidence at pinned commit:** `index.html:405`, `index.html:467`, `index.html:617`, `index.html:662`, `index.html:669`
+    - **Evidence at pinned commit:** `index.html:456`, `index.html:520`, `index.html:670`, `index.html:721`, `index.html:728`
   - **Noise explorer** (`noise-explorer`; comparison; simulation)
     - **Visible section:** Noise explorer
     - **Learner action:** Inspect repeated toy recovery runs across leak-bit noise rates next to the paper-reported tolerance.
-    - **Observed result:** The chart marks the toy ceiling and illustrates its divergence from a paper-measured 45% figure.
+    - **Observed result:** The chart marks the toy ceiling and illustrates its divergence from a paper-measured 45% figure that needed 2 to 6.5 million relations.
     - **Concepts taught:** noisy side-channel; bit-flip probability; attack success curve
     - **Limits:** The paper reference and live toy use different models; equal noise rates do not imply equal attack behavior.
-    - **Evidence at pinned commit:** `index.html:595`, `index.html:596`, `src/main.ts:461`, `src/main.ts:488`
+    - **Evidence at pinned commit:** `index.html:648`, `index.html:649`, `src/main.ts:473`, `src/main.ts:500`
   - **TL;DR** (`overview-tour`; explanation; conceptual)
     - **Visible section:** TL;DR
     - **Learner action:** Read the attack summary and start the guided tour.
     - **Observed result:** The introduction separates paper-measured leakage claims from the toy descent and names the candidate score as the central mechanism.
     - **Concepts taught:** ML-DSA rejection sampling; masking-randomness leak; candidate score; local optimization
     - **Limits:** The page reconstructs a published result; the introductory paper numbers are not produced by the toy.
-    - **Evidence at pinned commit:** `index.html:175`, `index.html:181`, `index.html:188`, `index.html:199`, `src/main.ts:1752`
+    - **Evidence at pinned commit:** `index.html:217`, `index.html:229`, `index.html:237`, `index.html:249`, `src/main.ts:1769`
   - **Toy vs. paper — the honesty bridge** (`paper-comparison`; comparison; real-values)
     - **Visible section:** Toy vs. paper — the honesty bridge
     - **Learner action:** Compare the live toy with a parameter-set replay and visualizations of the cited paper measurements.
     - **Observed result:** Displays distinct toy and paper dimensions, relation counts and noise ceilings, and paper table values without running the paper-scale attack.
     - **Concepts taught:** ML-DSA leakage research; paper-measured results; toy-model scope; parameter sets
     - **Limits:** Paper-scale replay is static reported data; the cited PDF and per-setting counts are subject to its published source, not live computation.
-    - **Evidence at pinned commit:** `index.html:489`, `index.html:522`, `index.html:554`, `index.html:565`, `src/main.ts:1241`, `src/paperData.ts:1`
+    - **Evidence at pinned commit:** `index.html:542`, `index.html:575`, `index.html:607`, `index.html:618`, `src/main.ts:1258`, `src/paperData.ts:1`
   - **Parameters & sources** (`parameters-sources`; explanation; real-values)
     - **Visible section:** Parameters & sources
     - **Learner action:** Inspect the provenance table, toy settings and reproducibility snippet.
     - **Observed result:** The page labels transcribed paper figures and the live toy parameters separately and provides a way to verify its figures.
     - **Concepts taught:** research provenance; ML-DSA parameter sets; toy model parameters; reproducibility
     - **Limits:** A transcribed table is not independent replication of paper-scale key recovery.
-    - **Evidence at pinned commit:** `index.html:719`, `index.html:725`, `index.html:728`, `index.html:736`, `index.html:738`, `src/main.ts:638`, `src/main.ts:648`, `src/main.ts:658`
+    - **Evidence at pinned commit:** `index.html:788`, `index.html:794`, `index.html:797`, `index.html:805`, `index.html:807`, `src/main.ts:650`, `src/main.ts:660`, `src/main.ts:670`
   - **Inside one relation** (`relation-landscape`; interactive; simulation)
     - **Visible section:** Inside one relation
     - **Learner action:** Advance through leaked relations, change the heatmap axes and choose a new starting cell or random start.
     - **Observed result:** The relation microscope shows predicted and observed bits; the score landscape projects candidate, true key and optimization path.
     - **Concepts taught:** side-channel bit leak; score landscape; optimization path; relation constraint
     - **Limits:** The two-dimensional heatmap is a projection of the toy score, not a full real-key landscape.
-    - **Evidence at pinned commit:** `index.html:333`, `index.html:348`, `index.html:357`, `src/main.ts:736`, `src/main.ts:792`, `src/main.ts:872`
+    - **Evidence at pinned commit:** `index.html:384`, `index.html:399`, `index.html:408`, `src/main.ts:753`, `src/main.ts:809`, `src/main.ts:889`
   - **How reliable is the toy?** (`repeated-trials`; interactive; simulation)
     - **Visible section:** How reliable is the toy?
     - **Learner action:** Run 10, 25 or 50 independent toy trials at the selected relation count and noise.
-    - **Observed result:** Inspect recovery rate and a histogram of steps for successful trials.
+    - **Observed result:** Inspect exact-recovery rate and a histogram of steps for successful trials.
     - **Concepts taught:** Monte Carlo trial; recovery rate; noise tolerance; sample variability
     - **Limits:** The observed rate is for the toy distribution and chosen sample size, not a measured ML-DSA attack success rate.
-    - **Evidence at pinned commit:** `index.html:373`, `index.html:382`, `index.html:388`, `src/main.ts:1205`, `src/model.ts:487`
+    - **Evidence at pinned commit:** `index.html:424`, `index.html:433`, `index.html:439`, `src/main.ts:1222`, `src/model.ts:490`
 
 ### Bulletproofs
 
@@ -10590,59 +10593,67 @@ Count how many leaked hints it takes to break an LWE lattice problem with sparse
 
 - **Card topics (discovery only):** LWE, Sparse Ternary Secrets, Approximate Hints, Lattice — labels do not establish what any section runs.
 - **Implements:** LWE `src/attack.ts:103`
-- **Source review:** [9b9c1c9e80c7](https://github.com/systemslibrarian/crypto-lab-lwe-hints/commit/9b9c1c9e80c76c774b43d4f6dbd6a909362e165a) — Read current README, root HTML and src/attack.ts with its regression tests, plus the model and UI threat calculator. CPA in index.html:592 is paired with DPA under Power analysis: it means correlation power analysis, not a chosen-plaintext attack. The lab generates toy LWE samples and recovers a sparse ternary secret from perfect inner-product hints with adaptive group testing and finite-field linear algebra. Lattice reduction is the referenced paper method, explicitly not run here; power capture is a discussed channel and illustrative arithmetic preset, not a measured or simulated power-analysis experiment. Remove those three attack credits; preserve the real LWE implementation and generic assumed side-channel hint setting. The physical channel is assumed, not implemented. Fleet item f1096dc9-df29-470e-8d30-80baecc44c8a; this classification review does not validate the paper or establish a full cryptographic audit. Re-reviewed at b5cf04313c21 on 2026-11-09 against the pinned 8a307f49c5c8. The range is the fleet-wide accessibility sweep together with dependency bumps: the cl-brand link in index.html loses its redundant aria-label, which is the axe label-content-name-mismatch repair applied across the fleet, and package.json with its lock move dependency versions only. No file under src/ changed at all. Outside the sweep this range also moves AGENTS.md - workflow, configuration, policy and test files, read individually, none of them an implementation. Checked by reading every changed hunk over the range, not only the file list: no cryptographic operation, displayed claim, standard, reference or exclusion moved. Every credit and limit already recorded in this entry therefore still describes the pinned source, and none is restated here. The pin is moved because the stale pin had marked every algorithm row on this lab review-expired, which emptied its accepted set and dropped the lab to UNKNOWN; moving it restores credits that were real all along rather than granting new ones. Comment-only ruling 2026-11-11: removed as prose (1): Kyber at src/attack.ts:30, which reads: Kyber modulus. Prime, so Z_q is a field and elimination is well defined. Ruled prose because provenance for the constant Q = 3329; the lab solves LWE with hints and implements no Kyber KEM. The name appears nowhere else in the lab source at this pin.
-- **References:** BFV, BGV, CKKS, Dilithium, FrodoKEM, Kyber, ML-DSA, ML-KEM, NTT
-- **Attacks shown:** Side-channel (unspecified) `src/main.ts:539`
+- **Source review:** [2011ef358362](https://github.com/systemslibrarian/crypto-lab-lwe-hints/commit/2011ef358362500fbe8798d87fd2308f9f23038b) — Re-reviewed at 2011ef358362 on 2026-12-30 (AI-assisted; scope in reason). A new exhibit is added: src/challenge.ts runs the paper's Algorithm 3 on integer approximate hints for toy keys, checks the result against held-back LWE samples, and offers four Python files. At the paper's hint setting for n 128 and h 4 the page reports 7 exact recoveries in 40 seeds; the Python files gave the same 7, and 107 in 600 other seeds. The Gaussian exhibit is now described as an illustration with a toy sum and no longer as a test of the paper's assumption, and it no longer gives a pass or fail. The calculator's bands are neutral and say that a budget which is not met is not a security guarantee. The recovery from perfect hints did not change. The four tests of the Python files pass. Read current README, root HTML and src/attack.ts with its regression tests, plus the model and UI threat calculator. CPA in index.html:592 is paired with DPA under Power analysis: it means correlation power analysis, not a chosen-plaintext attack. The lab generates toy LWE samples and recovers a sparse ternary secret from perfect inner-product hints with adaptive group testing and finite-field linear algebra. Lattice reduction is the referenced paper method, explicitly not run here; power capture is a discussed channel and illustrative arithmetic preset, not a measured or simulated power-analysis experiment. Remove those three attack credits; preserve the real LWE implementation and generic assumed side-channel hint setting. The physical channel is assumed, not implemented. Fleet item f1096dc9-df29-470e-8d30-80baecc44c8a; this classification review does not validate the paper or establish a full cryptographic audit. Re-reviewed at b5cf04313c21 on 2026-11-09 against the pinned 8a307f49c5c8. The range is the fleet-wide accessibility sweep together with dependency bumps: the cl-brand link in index.html loses its redundant aria-label, which is the axe label-content-name-mismatch repair applied across the fleet, and package.json with its lock move dependency versions only. No file under src/ changed at all. Outside the sweep this range also moves AGENTS.md - workflow, configuration, policy and test files, read individually, none of them an implementation. Checked by reading every changed hunk over the range, not only the file list: no cryptographic operation, displayed claim, standard, reference or exclusion moved. Every credit and limit already recorded in this entry therefore still describes the pinned source, and none is restated here. The pin is moved because the stale pin had marked every algorithm row on this lab review-expired, which emptied its accepted set and dropped the lab to UNKNOWN; moving it restores credits that were real all along rather than granting new ones. Comment-only ruling 2026-11-11: removed as prose (1): Kyber at src/attack.ts:30, which reads: Kyber modulus. Prime, so Z_q is a field and elimination is well defined. Ruled prose because provenance for the constant Q = 3329; the lab solves LWE with hints and implements no Kyber KEM. The name appears nowhere else in the lab source at this pin.
+- **Partially unread:** Python:4 — source or compiled binary not fully available for review here.
+- **References:** BFV, BGV, CKKS, Dilithium, FrodoKEM, Kyber, ML-DSA, ML-KEM, NTT, RSA, Ring-LWE
+- **Attacks shown:** Side-channel (unspecified) `src/main.ts:555`
 - **Standards body:** —
 - **Implementation:** hand-rolled
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [5b1715d6ee18](https://github.com/systemslibrarian/crypto-lab-lwe-hints/commit/5b1715d6ee1856a7dc306c20dfa92d5ad3e2ae50) reviewed 2026-11-16; 7 mapped sections.
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [2011ef358362](https://github.com/systemslibrarian/crypto-lab-lwe-hints/commit/2011ef358362500fbe8798d87fd2308f9f23038b) reviewed 2026-12-30; 8 mapped sections.
+  - **The challenge: recover a key from approximate hints** (`approximate-hints`; interactive; real-values)
+    - **Visible section:** The challenge: recover a key from approximate hints
+    - **Learner action:** Choose n, h, the number of hints and a seed; run Algorithm 3 or measure 40 seeds, then step through its rounds.
+    - **Observed result:** Each round picks one coordinate and sign from the scores; the finished guess is checked against held-back LWE samples and then compared with the planted key, and failed runs keep their trace.
+    - **Concepts taught:** approximate hints; greedy support recovery; success rate
+    - **Limits:** Integer hints at toy sizes with q and sigma of this lab, not the paper-scale parameters; one recovered seed is no guarantee, and the hints are assumed rather than captured from a device.
+    - **Evidence at pinned commit:** `index.html:545`, `index.html:589`, `index.html:601`, `src/challenge.ts:84`, `src/challenge.ts:126`, `src/challenge.ts:163`, `src/challenge.ts:199`
   - **Sparse-Secret Hint Collapse** (`collapse`; interactive; conceptual)
     - **Visible section:** Interactive chart
     - **Learner action:** Animate the headline hint-count comparison and change Hamming weight and dimension in the chart.
     - **Observed result:** The C·h·log₂h estimate and n/2 prior baseline move differently, showing the effect of sparsity.
     - **Concepts taught:** sparse LWE; side-channel hints; Hamming weight; Gaussian Approximation Assumption
     - **Limits:** These modeled paper-parameter counts are heuristic under the GAA, not a run of lattice reduction.
-    - **Evidence at pinned commit:** `index.html:178`, `index.html:185`, `index.html:238`, `index.html:249`, `src/model.ts:88`, `src/model.ts:99`
-  - **Measure the Gaussian Approximation** (`gaa`; interactive; real-values)
-    - **Visible section:** The GAA, measured
-    - **Learner action:** Change secret weight or seed and compare 4,000 sampled hint values with a predicted Gaussian and KS critical value.
-    - **Observed result:** The chart and Kolmogorov–Smirnov result expose where very sparse distributions depart from the assumption.
-    - **Concepts taught:** Gaussian Approximation Assumption; Kolmogorov–Smirnov test; side-channel hint distribution
-    - **Limits:** A single 5% test can reject a true Gaussian by chance; sampled evidence is not a universal theorem.
-    - **Evidence at pinned commit:** `index.html:527`, `index.html:550`, `index.html:567`, `src/gaa.ts:82`
+    - **Evidence at pinned commit:** `index.html:196`, `index.html:203`, `index.html:256`, `index.html:267`, `src/model.ts:88`, `src/model.ts:99`
+  - **Gaussian intuition: a toy raw-hint sum** (`gaa`; interactive; real-values)
+    - **Visible section:** Gaussian intuition: a toy raw-hint sum
+    - **Learner action:** Change secret weight or seed and compare 4,000 sampled toy hint sums with the Gaussian curve predicted from their weight.
+    - **Observed result:** The chart and the largest gap between cumulative proportions show how a very sparse sum departs from a Gaussian shape.
+    - **Concepts taught:** toy hint sum; sum of random residues; distribution comparison
+    - **Limits:** The sums are not the score variables of the paper, so this does not test its Gaussian assumption; no pass or fail is given.
+    - **Evidence at pinned commit:** `index.html:674`, `index.html:701`, `index.html:718`, `src/gaa.ts:77`
   - **Distinguish hint count from recovery cost** (`hint-recovery-cost`; explanation; conceptual)
     - **Visible section:** Hint count and recovery cost are different
     - **Learner action:** Read the sourced comparison between the sparse-ternary FHE hint model and a Kyber recovery experiment with supplied perfect hints.
     - **Observed result:** Explains that lattice solver choices affect recovery cost even after hints are available; exact relations differ from noisy hints.
     - **Concepts taught:** LWE with hints; perfect hints; approximate hints; BKZ; lattice sieving; conditional secret recovery
     - **Limits:** Cites ePrint 2026/2873, published 14 November 2026, as preprint research. Does not collect leakage, run its lattice solver, reproduce its timings or alter the calculator; no unassisted ML-KEM break is claimed.
-    - **Evidence at pinned commit:** `index.html:785`, `index.html:788`
+    - **Evidence at pinned commit:** `index.html:935`, `index.html:938`
   - **Perfect and Approximate Hint Mechanism** (`mechanism`; explanation; conceptual)
     - **Visible section:** How it works
     - **Learner action:** Read the LWE primer, compare perfect and noisy hints, and step through position-search logic.
     - **Observed result:** The worked explanation shows how clean leaked equations reduce uncertainty about a sparse secret.
     - **Concepts taught:** LWE equations; perfect hint; approximate hint; support search
-    - **Evidence at pinned commit:** `index.html:291`, `index.html:336`, `index.html:341`, `index.html:349`, `index.html:392`, `src/model.ts:223`
+    - **Evidence at pinned commit:** `index.html:309`, `index.html:354`, `index.html:359`, `index.html:367`, `index.html:410`, `src/model.ts:224`
   - **Toy Sparse-Secret Recovery** (`recovery`; interactive; real-values)
     - **Visible section:** Run it: recover a real secret from real hints
     - **Learner action:** Choose n, h, and seed; run recovery or sweep weights.
     - **Observed result:** A real sampled LWE instance and hints produce measured support and value costs, then compare the recovered vector with the planted secret and residual equations.
     - **Concepts taught:** sparse ternary secret; group testing; LWE recovery; hint complexity
     - **Limits:** This is a bounded toy-parameter recovery, separate from the paper-scale heuristic estimates.
-    - **Evidence at pinned commit:** `index.html:435`, `index.html:469`, `index.html:484`, `index.html:503`, `src/attack.ts:103`, `src/attack.ts:235`, `src/attack.ts:358`
+    - **Evidence at pinned commit:** `index.html:453`, `index.html:487`, `index.html:502`, `index.html:521`, `src/attack.ts:103`, `src/attack.ts:235`, `src/attack.ts:358`
   - **Self-Check and Known Gaps** (`scope`; explanation; conceptual)
     - **Visible section:** Known gaps (honest by construction)
     - **Learner action:** Use the recall prompts and read sources, parameter boundaries, and stated limitations.
     - **Observed result:** The text distinguishes a calculated threshold, toy attack, and unmodeled physical leakage channel.
     - **Concepts taught:** research provenance; model limitation; LWE side channel
-    - **Evidence at pinned commit:** `index.html:703`, `index.html:719`, `index.html:765`, `index.html:806`
+    - **Evidence at pinned commit:** `index.html:851`, `index.html:867`, `index.html:915`, `index.html:956`
   - **Leakage Scenario and Profile Calculator** (`threat`; interactive; conceptual)
     - **Visible section:** Threat-scenario calculator
     - **Learner action:** Choose a scenario, tune hints per operation and operation count, or paste period-by-period leakage numbers.
     - **Observed result:** The page compares accumulated hints with the selected heuristic threshold and charts periods and peaks.
     - **Concepts taught:** side-channel leakage budget; masking; rate limiting; threat modeling
-    - **Limits:** Leak rate is an illustrative user input, not measured hardware leakage; risk verdicts are conditional estimates.
-    - **Evidence at pinned commit:** `index.html:582`, `index.html:618`, `index.html:662`, `index.html:682`, `src/profile.ts:44`, `src/profile.ts:127`
+    - **Limits:** Leak rate is an illustrative user input, not measured hardware leakage; the bands show closeness to a modeled budget and are not security verdicts.
+    - **Evidence at pinned commit:** `index.html:732`, `index.html:768`, `index.html:810`, `index.html:830`, `src/profile.ts:44`, `src/profile.ts:127`
 
 ### MAC Race
 
@@ -12895,19 +12906,19 @@ Estimates of the quantum resources needed to attack secp256k1, a classical multi
 
 - **Card topics (discovery only):** vs. secp256k1, Shor Estimates, Fiat-Shamir surveyed, Fuzz Evidence — labels do not establish what any section runs.
 - **Implements:** SHA-256 `src/fuzz.ts:125`, SHAKE `src/fuzz.ts:2`
-- **Source review:** [38f8a019cdd0](https://github.com/systemslibrarian/crypto-lab-point-ledger/commit/38f8a019cdd0d675ea3ad9ec27cf785284f624eb) — Re-read the prior-pin inventory: only AGENTS and package metadata changed before this review. Inspected current dialog/fuzz computations and source-scope text; the October 21 change adds README guidance and limits, with no executable changes. Resource estimates remain cited data and experiments remain classical; no quantum circuit, real-key recovery, ZK proof or benchmark submission is executed. Preserve the ECDSA/SHA-3 removals and existing SHAKE/SHA-256 anchors. Re-read at this pin. The only source change is the brand link dropping its redundant aria-label in src/main.tsx so the accessible name comes from the visible text. No computation changed, so the ECDSA and SHA-3 removals stand. Re-reviewed at 4c3923807ee3 on 2026-11-05 against the pinned 521530af6672: fuzz-config validation naming the two supported fields and the worker wiring for it; no ECDSA or SHA-3 appears, so both removals stand.
+- **Source review:** [5e4326e76873](https://github.com/systemslibrarian/crypto-lab-point-ledger/commit/5e4326e76873c213c87ba481fe0535e30e71850d) — Re-reviewed at 5e4326e76873 on 2026-12-30 (AI-assisted; scope in reason). The page now says plainly that the resource estimates are for hypothetical quantum hardware, corrects the title of the ECDSA.Fail source, makes its union-bound example conditional on a stated failure rate, rounds failure ceilings upward so that a bound is never shown lower than it is, writes very small probabilities with an exponent, and names the recorded transcript bits. An unused template file was deleted from the repository. The dialog, fuzz and resource arithmetic did not change; no quantum circuit is run and no key is recovered. The factoring credit is excluded: it matched the title of Shor's paper in the reading list. The discrete-log credit now points at the code that converts the published resource figures. Re-read the prior-pin inventory: only AGENTS and package metadata changed before this review. Inspected current dialog/fuzz computations and source-scope text; the October 21 change adds README guidance and limits, with no executable changes. Resource estimates remain cited data and experiments remain classical; no quantum circuit, real-key recovery, ZK proof or benchmark submission is executed. Preserve the ECDSA/SHA-3 removals and existing SHAKE/SHA-256 anchors. Re-read at this pin. The only source change is the brand link dropping its redundant aria-label in src/main.tsx so the accessible name comes from the visible text. No computation changed, so the ECDSA and SHA-3 removals stand. Re-reviewed at 4c3923807ee3 on 2026-11-05 against the pinned 521530af6672: fuzz-config validation naming the two supported fields and the worker wiring for it; no ECDSA or SHA-3 appears, so both removals stand.
 - **References:** EC point arithmetic, ECDSA, Fiat-Shamir, Groth16, Pairing, SHA-3, STARK, Shor's algorithm, secp256k1
-- **Attacks shown:** Discrete log `src/sources.ts:76`
+- **Attacks shown:** Discrete log `src/ledger.ts:3`
 - **Standards body:** NIST
 - **Implementation:** @noble
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [cbbabd863095](https://github.com/systemslibrarian/crypto-lab-point-ledger/commit/cbbabd8630953c7e109b6300ef5e5d651735bf19) reviewed 2026-11-15; 12 mapped sections.
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [5e4326e76873](https://github.com/systemslibrarian/crypto-lab-point-ledger/commit/5e4326e76873c213c87ba481fe0535e30e71850d) reviewed 2026-12-30; 12 mapped sections.
   - **In-Place Multiplication Dialog** (`arithmetic-dialog`; interactive; real-values)
     - **Visible section:** The dialog: record, then replay
     - **Learner action:** Run and step an arithmetic dialog on the secp256k1 or small demo field, then measure random inputs and adjust budget.
     - **Observed result:** Shows reversible recorded Euclidean steps, cost tradeoffs, and boundary reduction behavior.
     - **Concepts taught:** elliptic-curve arithmetic; modular inverse; in-place multiplication; pseudo-Mersenne reduction
     - **Limits:** Truncated-comparison approximation errors in the cited algorithms are not simulated here.
-    - **Evidence at pinned commit:** `src/main.tsx:26`, `src/ui/dialog-view.tsx:69`, `src/ui/dialog-view.tsx:74`, `src/ui/dialog-view.tsx:90`, `src/ui/dialog-view.tsx:96`, `src/dialog.ts:1`
+    - **Evidence at pinned commit:** `src/main.tsx:32`, `src/ui/dialog-view.tsx:69`, `src/ui/dialog-view.tsx:74`, `src/ui/dialog-view.tsx:94`, `src/ui/dialog-view.tsx:100`, `src/dialog.ts:1`
   - **Commitment Serialization and Proof Statement** (`commitment-bytes`; explanation; conceptual)
     - **Visible section:** A commitment binds bytes
     - **Learner action:** Step the proof pipeline and inspect the v1-versus-v2 hash discussion.
@@ -12921,7 +12932,7 @@ Estimates of the quantum resources needed to attack secp256k1, a classical multi
     - **Observed result:** Derives a T-state rate and two illustrative factory-qubit counts from source operation and time figures plus explicitly labeled lab assumptions.
     - **Concepts taught:** magic-state factory; T-state throughput; physical qubit estimate; resource-estimate assumptions
     - **Limits:** The source paper does not state the four-T-states-per-Toffoli conversion; the factory-qubit calculation is a lab derivation, not a demonstrated machine.
-    - **Evidence at pinned commit:** `src/ui/ledger-view.tsx:77`, `src/ledger.ts:1`
+    - **Evidence at pinned commit:** `src/ui/ledger-view.tsx:82`, `src/ledger.ts:1`
   - **Groth16 Attestation Assumption** (`groth16-quantum-boundary`; explanation; conceptual)
     - **Visible section:** The attestation has its own assumptions
     - **Learner action:** Read the caveat about the proof wrapper around a claimed quantum resource estimate.
@@ -12942,35 +12953,35 @@ Estimates of the quantum resources needed to attack secp256k1, a classical multi
     - **Observed result:** Shows why reported arithmetic variants and separate proof thresholds cannot be treated as interchangeable hardware estimates.
     - **Concepts taught:** quantum point addition; logical qubits; non-Clifford operations; arithmetic operating point; correctness definition
     - **Limits:** Source claims, approximations, and lab derivations are distinguished; no quantum circuit or hardware is run.
-    - **Evidence at pinned commit:** `src/ui/ledger-view.tsx:42`, `src/ui/ledger-view.tsx:45`, `src/ui/ledger-view.tsx:47`, `src/ui/ledger-view.tsx:48`, `src/ui/ledger-view.tsx:50`
+    - **Evidence at pinned commit:** `src/ui/ledger-view.tsx:47`, `src/ui/ledger-view.tsx:50`, `src/ui/ledger-view.tsx:52`, `src/ui/ledger-view.tsx:53`, `src/ui/ledger-view.tsx:55`
   - **Proof Pipeline and Checker Trust** (`proof-checker`; interactive; simulation)
     - **Visible section:** What the proof proves
     - **Learner action:** Step a commitment/proof pipeline, then toggle toy CCX aliasing and its checker before running forward and reverse operations.
     - **Observed result:** Shows a check can accept an irreversible operation if operand constraints are missing, while a corrected check rejects it.
     - **Concepts taught:** Groth16 wrapper; commitment; checker soundness; CCX aliasing; reversibility
     - **Limits:** The CCX stepper is a small classical toy; no Groth16 proof or quantum circuit is generated.
-    - **Evidence at pinned commit:** `src/main.tsx:28`, `src/ui/proof-view.tsx:28`, `src/ui/proof-view.tsx:30`, `src/ui/proof-view.tsx:34`, `src/ui/proof-view.tsx:36`, `src/kickmix-toy.ts:1`
+    - **Evidence at pinned commit:** `src/main.tsx:34`, `src/ui/proof-view.tsx:28`, `src/ui/proof-view.tsx:30`, `src/ui/proof-view.tsx:34`, `src/ui/proof-view.tsx:36`, `src/kickmix-toy.ts:1`
   - **Pseudo-Mersenne Reduction Boundary** (`reduction-boundary`; interactive; real-values)
     - **Visible section:** Why a small constant replaces a large subtraction
     - **Learner action:** Toggle between overflow and x+y=p cases in the field-reduction subpanel.
     - **Observed result:** Shows that checking only a 256-bit carry misses exact equality to p, so a separate boundary operation is needed.
     - **Concepts taught:** secp256k1 prime; pseudo-Mersenne reduction; modular addition; boundary case
     - **Limits:** The full-precision calculation does not simulate truncated-comparison or carry-propagation errors of the quantum algorithms.
-    - **Evidence at pinned commit:** `src/ui/dialog-view.tsx:96`
+    - **Evidence at pinned commit:** `src/ui/dialog-view.tsx:100`
   - **Point Addition and Attack Clock** (`resource-ledger`; interactive; real-values)
     - **Visible section:** The ledger and the clock
     - **Learner action:** Switch published resource estimates, toggle primed start, and choose a clock input for an on-spend race.
     - **Observed result:** Computes time and race probabilities from stated assumptions and displays per-operation cost shares.
     - **Concepts taught:** secp256k1; Shor resource estimate; Toffoli gates; logical qubits; on-spend race
     - **Limits:** These are paper assumptions and lab derivations, not a running quantum attack.
-    - **Evidence at pinned commit:** `src/main.tsx:25`, `src/ui/ledger-view.tsx:25`, `src/ui/ledger-view.tsx:55`, `src/ui/ledger-view.tsx:64`, `src/ui/ledger-view.tsx:72`, `src/ledger.ts:1`
+    - **Evidence at pinned commit:** `src/main.tsx:31`, `src/ui/ledger-view.tsx:30`, `src/ui/ledger-view.tsx:60`, `src/ui/ledger-view.tsx:69`, `src/ui/ledger-view.tsx:77`, `src/ledger.ts:1`
   - **Finite Test Set and Nonce Grinding** (`test-selection`; interactive; simulation)
     - **Visible section:** What 9,024 tests prove
     - **Learner action:** Change test count, draw bound and confidence, then grind a demo-scale nonce to seek a clean validation draw.
     - **Observed result:** Shows a statistical failure ceiling and that repeated chosen draws may miss a persistent defect.
     - **Concepts taught:** random testing; confidence bound; nonce grinding; prover-selected tests
     - **Limits:** The demo does not submit a circuit; a clean draw is not an all-inputs correctness proof.
-    - **Evidence at pinned commit:** `src/main.tsx:27`, `src/ui/fuzz-view.tsx:42`, `src/ui/fuzz-view.tsx:55`, `src/ui/fuzz-view.tsx:57`, `src/fuzz.ts:1`
+    - **Evidence at pinned commit:** `src/main.tsx:33`, `src/ui/fuzz-view.tsx:42`, `src/ui/fuzz-view.tsx:55`, `src/ui/fuzz-view.tsx:57`, `src/fuzz.ts:1`
   - **Post-Commitment Randomness for Circuit Tests** (`verifier-chosen-tests`; comparison; conceptual)
     - **Visible section:** Change who chooses the tests
     - **Learner action:** Read the verifier-seed and public-beacon alternatives after the commitment.
@@ -14547,45 +14558,46 @@ Compare public Jacobi symbols with private residue classes, factor using a Rabin
 
 - **Card topics (discovery only):** Goldwasser–Micali, Rabin Encryption, BBS Generator, Blum–Goldwasser — labels do not establish what any section runs.
 - **Implements:** Blum–Blum–Shub `src/bbs/bbs.ts:108`, Blum–Goldwasser `src/bbs/bbs.ts:128`, Goldwasser–Micali `src/gm/gm.ts:3`, Jacobi symbol `src/nt/jacobi.ts:2`, Miller–Rabin `src/nt/primes.ts:3`, Rabin encryption `src/rabin/oracle.ts:20`, Tonelli–Shanks `src/nt/sqrt.ts:7`
-- **Source review:** [806c5c5688bf](https://github.com/systemslibrarian/crypto-lab-residue-gate/commit/806c5c5688bf5f7e2cd39b80f05719099f94669b) — Re-read exact merged main f20e6db42edc5d654c9934dda27855dd6e340dfa: README, all six learner panels, number-theory and encryption source, isolated worker boundary, unit/browser/accessibility tests, mutation runner and deployment evidence. The first five exhibits retain their prior arithmetic: the Tonelli anchor executes order halving, the Rabin anchor squares a validated QR message, and the public root-oracle attacker receives N and one reply but never p or q. Experiment 6 executes the repeated-squaring generator and Blum–Goldwasser encryption from real current-run state: fresh rejection-sampled unit coins by default, the HAC 8.56 state/block convention, factor-assisted rewind, seed-reuse XOR evidence, state disclosure, ciphertext-bit malleability, QR validity controls and bounded public toy-cycle recovery. It pins HAC Example 8.57 and separately displays the one-state indexing difference from BBS 1986. The original BG paper's p,q = 7 mod 8 condition differs from the implemented HAC p,q = 3 mod 4 route; accepted factors are 40-round Miller–Rabin probable primes. Short-final-block support is a disclosed teaching adaptation. BG is unauthenticated and malleable; QR validity is not authentication, toy-cycle recovery is not a general backwards-unpredictability result, output appearance proves no pseudorandomness, and JavaScript cleanup is not physical memory zeroization. The initials do not denote CFRG BBS or BBS+ credential signatures. Cocks IBE remains an extension mention, not Boneh–Franklin IBE. Reviewed-head run 40263223623 and exact-main run 40264103164 each passed 39 unit tests, typecheck/build, 25 browser claims, two accessibility views and all 40 clean-baseline mutations without retries or infrastructure kills. Pages artifact 12626350669 deployed through deployment 7323506551, and all four public files matched the artifact and fresh exact-main build byte for byte. Re-pinned 2026-10-27 at 76061cd80df3 after reading every commit since f20e6db42edc: they touch only package.json and package-lock.json (the grouped npm bump that raised vite to 8.3.5). No README or source file changed, so the review above still describes the current source.
+- **Source review:** [d5f2a9e4a98f](https://github.com/systemslibrarian/crypto-lab-residue-gate/commit/d5f2a9e4a98f001b57dc0c13ade7f5c116695056) — Re-reviewed at d5f2a9e4a98f on 2026-12-30 (AI-assisted; scope in reason). A student Challenge is added: src/residue-challenge.ts asks whether a value is a square or a pseudosquare modulo a fresh 256-bit Blum modulus, with one query to a canonical-root decryption oracle. With the Python kit, the worked program answered 30 of 30 games correctly and the starter answered the same bit in all 40, so it is right only when that bit is drawn. The prime panel now handles zero and values with no root, Goldwasser-Micali security is stated under its assumption, and Blum-Goldwasser is described as probabilistic public-key encryption with a bit-packed payload. The number theory, the six encryption experiments and the worker's arithmetic did not change. The kit's 23 tests pass. The Schnorr reference matched an author name, and SHA-256 a field in a test script. Re-read exact merged main f20e6db42edc5d654c9934dda27855dd6e340dfa: README, all six learner panels, number-theory and encryption source, isolated worker boundary, unit/browser/accessibility tests, mutation runner and deployment evidence. The first five exhibits retain their prior arithmetic: the Tonelli anchor executes order halving, the Rabin anchor squares a validated QR message, and the public root-oracle attacker receives N and one reply but never p or q. Experiment 6 executes the repeated-squaring generator and Blum–Goldwasser encryption from real current-run state: fresh rejection-sampled unit coins by default, the HAC 8.56 state/block convention, factor-assisted rewind, seed-reuse XOR evidence, state disclosure, ciphertext-bit malleability, QR validity controls and bounded public toy-cycle recovery. It pins HAC Example 8.57 and separately displays the one-state indexing difference from BBS 1986. The original BG paper's p,q = 7 mod 8 condition differs from the implemented HAC p,q = 3 mod 4 route; accepted factors are 40-round Miller–Rabin probable primes. Short-final-block support is a disclosed teaching adaptation. BG is unauthenticated and malleable; QR validity is not authentication, toy-cycle recovery is not a general backwards-unpredictability result, output appearance proves no pseudorandomness, and JavaScript cleanup is not physical memory zeroization. The initials do not denote CFRG BBS or BBS+ credential signatures. Cocks IBE remains an extension mention, not Boneh–Franklin IBE. Reviewed-head run 40263223623 and exact-main run 40264103164 each passed 39 unit tests, typecheck/build, 25 browser claims, two accessibility views and all 40 clean-baseline mutations without retries or infrastructure kills. Pages artifact 12626350669 deployed through deployment 7323506551, and all four public files matched the artifact and fresh exact-main build byte for byte. Re-pinned 2026-10-27 at 76061cd80df3 after reading every commit since f20e6db42edc: they touch only package.json and package-lock.json (the grouped npm bump that raised vite to 8.3.5). No README or source file changed, so the review above still describes the current source.
+- **Partially unread:** Python:7 — source or compiled binary not fully available for review here.
 - **References:** Paillier, RSA, RSA-OAEP
 - **Attacks shown:** Chosen-ciphertext attack `src/attack/cca.ts:4`, Ciphertext malleability `src/bbs/bbs.ts:242`, Factoring `src/attack/cca.ts:4`
 - **Standards body:** —
 - **Implementation:** local BigInt arithmetic / isolated key-holder worker
 - **Overlaps:** `crypto-lab-hidden-bit` — Hidden Bit studies hard-core predicates; Residue Gate computes quadratic residues, Goldwasser–Micali ciphertexts and a Rabin root-oracle factoring reduction. crypto-lab-factor-forge: Factor Forge searches for factors directly; Residue Gate exposes the decryption-oracle assumption that yields them.
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [76061cd80df3](https://github.com/systemslibrarian/crypto-lab-residue-gate/commit/76061cd80df38ebc723e344a0c61567b974aa269) reviewed 2026-10-27; 6 mapped sections.
-  - **BBS Bits and the Blum–Goldwasser Rewind** (`bbs-bg`; interactive; real-crypto)
-    - **Visible section:** One group element carries the whole message
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [d5f2a9e4a98f](https://github.com/systemslibrarian/crypto-lab-residue-gate/commit/d5f2a9e4a98f001b57dc0c13ade7f5c116695056) reviewed 2026-12-30; 6 mapped sections.
+  - **The masked message travels with one extra state element** (`bbs-bg`; interactive; real-crypto)
+    - **Visible section:** The masked message travels with one extra state element
     - **Learner action:** Encrypt a bit string with a fresh or reproducible unit seed, inspect the repeated-squaring stream, rewind the transmitted final state with the factors, and run disclosure, reuse, malleability and validity controls.
     - **Observed result:** The current run exposes both BBS/HAC bit indexing and a factor-assisted Blum–Goldwasser round trip, while the negative controls derive their leaks or failures from the actual state and ciphertext.
     - **Concepts taught:** Blum–Blum–Shub; Blum–Goldwasser; pseudorandom generator; state compromise; seed reuse; ciphertext malleability
     - **Limits:** Toy moduli and manually selected short cycles are not security evidence. The implementation follows HAC 8.56 indexing and prime conditions, treats a short final block as a teaching adaptation, and provides neither authentication nor a BBS credential-signature scheme.
-    - **Evidence at pinned commit:** `src/main.ts:32`, `src/bbs/bbs.ts:108`, `src/bbs/bbs.ts:128`, `src/worker/compute.worker.ts:10`
+    - **Evidence at pinned commit:** `src/main.ts:58`, `src/bbs/bbs.ts:108`, `src/bbs/bbs.ts:128`, `src/worker/compute.worker.ts:10`
   - **Goldwasser–Micali Bit Encryption** (`gm`; interactive; real-crypto)
     - **Visible section:** One encrypted group element per bit
     - **Learner action:** Enter bits, encrypt twice, decrypt, and multiply a ciphertext by a public pseudosquare.
     - **Observed result:** The current run reports whether repeated randomized encryptions differ; decryption recovers the bits, and ciphertext multiplication flips a bit without an integrity check.
     - **Concepts taught:** Goldwasser–Micali; probabilistic encryption; XOR homomorphism; malleability
     - **Limits:** The small shared modulus is a teaching fixture and must not be used as a real key.
-    - **Evidence at pinned commit:** `src/main.ts:19`, `src/gm/gm.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:45`, `src/gm/gm.ts:1`
   - **Jacobi +1 Challenge** (`jacobi`; interactive; real-values)
     - **Visible section:** Jacobi +1 leaves two possibilities
     - **Learner action:** Draw a challenge for a small composite modulus, guess its class, then reveal factors and full grid.
     - **Observed result:** The public +1 symbol admits both square and pseudosquare classes that the factors distinguish.
     - **Concepts taught:** Jacobi symbol; quadratic residuosity assumption; pseudosquare
     - **Limits:** The toy moduli 77 and 437 are too small to provide security.
-    - **Evidence at pinned commit:** `src/main.ts:13`, `src/nt/jacobi.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:39`, `src/nt/jacobi.ts:1`
   - **Rabin Chosen-Ciphertext Factor Recovery** (`oracle`; interactive; real-values)
     - **Visible section:** Ask for one root. Recover the factors.
     - **Learner action:** Send x² to either oracle rule or measure 100 random queries, then compute gcd from an unexpected root.
     - **Observed result:** The canonical-root rule can disclose a factor; redundancy refusals and accidental toy matches are reported separately.
     - **Concepts taught:** Rabin CCA; factoring equivalence; decryption oracle; gcd
     - **Limits:** An oracle refusal stops that query, not all attacks; the toy redundancy and key sharing with Goldwasser–Micali are pedagogical.
-    - **Evidence at pinned commit:** `src/main.ts:25`, `src/attack/cca.ts:1`, `src/rabin/oracle.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:51`, `src/attack/cca.ts:1`, `src/rabin/oracle.ts:1`
   - **Squares and Roots Modulo a Prime** (`prime-roots`; interactive; real-values)
     - **Visible section:** Half of the nonzero values are squares
     - **Learner action:** Choose a small prime and value, find modular roots, and square them back.
-    - **Observed result:** The trace and residue table show which nonzero values are quadratic residues and how roots come in ± pairs.
+    - **Observed result:** The trace and residue table show which nonzero values are quadratic residues and how roots come in ± pairs; zero and values without a root are reported as such.
     - **Concepts taught:** quadratic residue; Legendre symbol; modular square root
     - **Evidence at pinned commit:** `src/main.ts:12`, `src/nt/sqrt.ts:1`, `src/nt/legendre.ts:1`
   - **Rabin Four Roots and One-Bit Construction** (`rabin`; interactive; real-crypto)
@@ -14594,7 +14606,7 @@ Compare public Jacobi symbols with private residue classes, factor using a Rabin
     - **Observed result:** The four modular roots reveal why decryption needs a disambiguation rule; the one-bit form demonstrates its different CPA claim.
     - **Concepts taught:** Rabin encryption; four square roots; redundancy; chosen-plaintext security
     - **Limits:** Redundancy is not a chosen-ciphertext security proof; the one-bit construction claims CPA security under its assumptions only.
-    - **Evidence at pinned commit:** `src/main.ts:21`, `src/rabin/rabin.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:47`, `src/rabin/rabin.ts:1`
 
 ### Return Path
 

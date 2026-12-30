@@ -2636,7 +2636,7 @@ Explore assumed quantum timelines, data lifetimes and migration delays. Keep sce
 - Categories: POST-QUANTUM, SIGNATURES
 - Topic: Post-Quantum Signatures
 - Tags: HAWK, Lattice Signatures, Gaussian Sampling, Withdrawn July 2026
-- Implements: Babai rounding, Falcon, Gaussian mechanism, ML-DSA, SHA-256
+- Implements: Babai rounding, SHA-256
 - Standards bodies: NIST
 - Added: 2026-04-19
 

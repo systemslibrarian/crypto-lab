@@ -4553,5 +4553,303 @@
     ],
     "implementation": "TypeScript with @noble/hashes: HKDF, PBKDF2, scrypt and Argon2id benchmarked side by side, an attacker-rate model, and a whole-record recovery exercise; standard-library Python kit",
     "note": "src/bench.ts runs HKDF-SHA-256, PBKDF2-SHA-256 (600,000 iterations by default), scrypt (N = 131072, r = 8) and Argon2id through @noble/hashes and turns the measured time and the nominal working set into a stated hypothetical rig's guesses per second; src/record-design.ts builds the F(p), F(p) || p and F(p) || H(p) records with real scrypt and recovers each the cheapest way. Checked: the OWASP figures (600,000 PBKDF2-SHA-256 iterations; Argon2id 19 MiB, t = 2, p = 1), RFC 9106's 64 MiB option, and scrypt's 128 N r working set. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 44 Vitest tests pass. No fault was found. Removed as false references: Simon (an author's name in the Argon2 citation) and bcrypt (a related-lab link). Brute force is re-anchored from a README warning to the attacker-lens estimate, and Dictionary attack is credited to the record-recovery exercise. Not checked: the Dodd et al. result beyond its record page."
+  },
+  "crypto-lab-kerberos": {
+    "commit": "bd13b8657b17ef71522e8f15b1e2ca70cbeb5ea4",
+    "range": "bd13b8657b17ef71522e8f15b1e2ca70cbeb5ea4..bd13b8657b17ef71522e8f15b1e2ca70cbeb5ea4",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "bd13b8657b17ef71522e8f15b1e2ca70cbeb5ea4",
+    "reason": "First catalog pin, at the deployed main commit bd13b8657b17ef71522e8f15b1e2ca70cbeb5ea4. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/aes.py, python/labkit/kerberos.py, python/oracle.py, python/solutions/as_rep_roasting.py, python/solutions/recorded_login.py, python/starters/as_rep_roasting.py, python/starters/recorded_login.py, python/wordlist.txt, src/app.ts, src/attacks/lowe-attack.ts, src/attacks/replay-defense.ts, src/attacks/skew-attack.ts, src/challenge/offline-guessing.ts, src/counter.ts, src/crypto/cts.ts, src/crypto/etype-aes256.ts, src/crypto/pbkdf2-string2key.ts, src/crypto/simplified-profile.ts, src/main.ts, src/principals/client.ts, src/principals/kdc.ts, src/principals/mallory.ts, src/principals/service.ts, src/protocols/kerberos-v5.ts, src/protocols/lowe-fix.ts, src/protocols/needham-schroeder.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui/attack-panel.ts, src/ui/etype-panel.ts, src/ui/exhibit-strip.ts, src/ui/message-flow.ts, src/ui/ticket-inspector.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Kerberos@src/protocols/kerberos-v5.ts:380"
+    ],
+    "addAttacks": [
+      "Man-in-the-middle@src/attacks/lowe-attack.ts:42",
+      "Replay attack@src/protocols/kerberos-v5.ts:359",
+      "Dictionary attack@src/ui/attack-panel.ts:73"
+    ],
+    "removeReferences": [
+      "OPAQUE",
+      "WebAuthn"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: public-key Needham-Schroeder, the Lowe attack and fix with WebCrypto RSA-OAEP, and Kerberos v5 AS/TGS/AP with aes256-cts-hmac-sha1-96 written out (CTS, HMAC-SHA1-96, PBKDF2 string-to-key); standard-library Python kit with its own AES",
+    "note": "src/protocols/ runs public-key Needham-Schroeder with WebCrypto RSA-OAEP, Lowe's relay attack and Lowe's fix, and Kerberos v5 AS, TGS and AP exchanges with PA-ENC-TIMESTAMP pre-authentication; src/crypto/ implements aes256-cts-hmac-sha1-96 (RFC 3962 CTS over AES-256, with the last two blocks swapped even for aligned input, HMAC-SHA1-96, key-usage derivation) and the PBKDF2-HMAC-SHA1 string-to-key; src/attacks/ holds the replay cache, the skew window and the pass-the-ticket window; the threat panel cracks an AS-REP from a four-word list. Checked: key usages 1 and 3 against RFC 4120, and the history dates (Athena 1983, Steiner, Neuman and Schiller 1988, RFC 1510 in 1993 and RFC 4120 in 2005). With the Python kit, both worked programs won 10 of 10 games and both starters none; the kit's tests pass; 118 Vitest tests pass. No fault was found. Removed as false references: OPAQUE and WebAuthn (related-lab links). Kerberos is re-anchored from an explainer to the protocol run and Man-in-the-middle from a timeline blurb to Lowe's attack; Replay attack is credited to the AP-REQ replay and Dictionary attack to the AS-REP roast. The Needham-Schroeder exhibit now names its section as the page does. Not checked: the cited papers beyond the sections named."
+  },
+  "crypto-lab-kyberslash": {
+    "commit": "475bdd7223b33948632b219a12de264c1be5f27f",
+    "range": "475bdd7223b33948632b219a12de264c1be5f27f..475bdd7223b33948632b219a12de264c1be5f27f",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "475bdd7223b33948632b219a12de264c1be5f27f",
+    "reason": "First catalog pin, at the deployed main commit 475bdd7223b33948632b219a12de264c1be5f27f. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/timing_recovery.py, python/starters/timing_recovery.py, src/attack.ts, src/challenge/timing-recovery.ts, src/counter.ts, src/implementations.ts, src/main.ts, src/native-kit-notice.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/timing-model.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Kyber@src/implementations.ts:54"
+    ],
+    "addAttacks": [
+      "Timing side-channel@src/attack.ts:162",
+      "Key recovery@src/attack.ts:495"
+    ],
+    "remove": [
+      "Fault injection",
+      "Padding oracle",
+      "Power analysis",
+      "Side-channel (unspecified)",
+      "Chosen-ciphertext attack"
+    ],
+    "removeReferences": [
+      "RSA",
+      "Diffie-Hellman",
+      "HQC"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: vulnerable and Barrett-reduced poly_tomsg and poly_compress, a per-target division-cost timing model, and a two-probe coefficient recovery on a reduced teaching secret; standard-library Python kit",
+    "note": "src/implementations.ts writes poly_tomsg and poly_compress twice, once dividing by q and once with Barrett reduction; src/timing-model.ts assigns each division a cost step from the paper's measured targets (Cortex-A7 without udiv, Cortex-M4 with udiv) plus seeded noise; src/attack.ts reads a reduced 768-coefficient teaching secret, collapsed to -1, 0 and 1, from two adjacent probes per coefficient. Checked: (5/16)^8 is 0.009% and (3/8)^8 0.04%, the probabilities of the collapsed CBD with eta 2; 7 x 2^18 is 1,835,008 decapsulations. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 51 Vitest tests pass. No fault was found. Removed as false credits: Fault injection and Padding oracle (related-lab entries), Power analysis (a README list of other channels), Side-channel (unspecified) (a page label) and Chosen-ciphertext attack (the Kyber paper title), and the RSA and Diffie-Hellman (Kocher's title) and HQC (a related-lab link) references. Kyber is re-anchored from the challenge mount to the vulnerable poly_tomsg, Timing side-channel to the timing oracle and Key recovery to the attack run. Not checked: the vendor patch dates beyond the advisories linked."
+  },
+  "crypto-lab-lattice-builder": {
+    "commit": "4911473204f34c513ee993e3702f464bf747d06a",
+    "range": "4911473204f34c513ee993e3702f464bf747d06a..4911473204f34c513ee993e3702f464bf747d06a",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "4911473204f34c513ee993e3702f464bf747d06a",
+    "reason": "First catalog pin, at the deployed main commit 4911473204f34c513ee993e3702f464bf747d06a. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, src/AdvancedMode.tsx, src/App.tsx, src/BasisMatch.tsx, src/BeaconRun.tsx, src/ExhibitStrip.tsx, src/ExpertMode.tsx, src/VectorFlight.tsx, src/basis.ts, src/beacon.ts, src/flight.ts, src/keccak.ts, src/lattice.ts, src/main.tsx, src/match.ts, src/mlkem-poly.ts, src/mlkem.ts, src/mlwe.ts, src/reading.json, src/related.json, src/sound.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "remove": [
+      "Factoring",
+      "Timing side-channel"
+    ],
+    "implementation": "TypeScript and React: integer-lattice basis games, a toy LWE brute force, and a from-scratch ML-KEM (Keccak, NTT, FIPS 203 algorithms) checked against NIST ACVP vectors",
+    "note": "The games (src/BeaconRun.tsx, App.tsx, VectorFlight.tsx, BasisMatch.tsx with lattice.ts, flight.ts, match.ts and beacon.ts) are two-dimensional integer-lattice puzzles with breadth-first route targets and exact unimodular basis checks; src/mlwe.ts brute-forces a toy LWE secret; src/keccak.ts, mlkem-poly.ts and mlkem.ts are a from-scratch FIPS 203 ML-KEM (NTT, CBD, compression, the Fujisaki-Okamoto transform with implicit rejection). 210 node tests pass with one skipped, including all 180 ACVP keyGen, encapsulation and decapsulation cases. Checked: the decapsulation key of ML-KEM-512 is 768 + 800 + 32 + 32 = 1,632 bytes. Fixed in the lab (4911473): the README's opening called the whole exhibit an analogy and not an implementation of ML-KEM, which the advanced section is; it now names the games. Removed as false credits: Factoring (the title of the LLL paper) and Timing side-channel (a reading title). Not checked: the dated CEO Economy explainer the page links."
+  },
+  "crypto-lab-lightweight-bench": {
+    "commit": "0f32cbf1327ae7ce556c93680034298c1f6e4e04",
+    "range": "0f32cbf1327ae7ce556c93680034298c1f6e4e04..0f32cbf1327ae7ce556c93680034298c1f6e4e04",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "0f32cbf1327ae7ce556c93680034298c1f6e4e04",
+    "reason": "First catalog pin, at the deployed main commit 0f32cbf1327ae7ce556c93680034298c1f6e4e04. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, audits/mutation-ledger.json, index.html, package.json, src/analysis/rotational.ts, src/analysis/rotational.worker.ts, src/ciphers/gift.ts, src/ciphers/hex.ts, src/ciphers/index.ts, src/ciphers/prince.ts, src/ciphers/simon.ts, src/ciphers/skinny.ts, src/ciphers/speck.ts, src/ciphers/types.ts, src/ciphers/words.ts, src/main.ts, src/reading.json, src/related.json, src/ui/bench.ts, src/ui/dom.ts, src/ui/goals.ts, src/ui/reflection.ts, src/ui/rotational.ts, src/ui/rounds.ts, src/ui/tweak.ts, src/vectors/gift.ts, src/vectors/prince.ts, src/vectors/simon.ts, src/vectors/skinny.ts, src/vectors/speck.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Speck@src/ciphers/speck.ts:86"
+    ],
+    "implementation": "TypeScript with BigInt: SIMON, SPECK, GIFT, SKINNY and PRINCE from their papers with published vectors, PRINCE alpha-reflection, and a SPECK rotational-pair sampler",
+    "note": "src/ciphers/ implements SIMON and SPECK at all ten sizes, GIFT-64 and GIFT-128, the six SKINNY versions and PRINCE from their papers, with encryption and decryption; src/vectors/ holds 37 published vectors (10, 10, 6, 6 and 5), which the page checks at load and withholds any version that fails; src/analysis/rotational.ts samples rotational pairs through SPECK with and without its key schedule in a worker; the PRINCE panel decrypts with the encryption circuit (alpha-reflection) and flips one bit of alpha as a control. 162 Vitest tests pass. No fault was found. Speck is re-anchored from the rotational sampler to the cipher itself. GIFT, SKINNY and PRINCE have no vocabulary entries. Not checked: the hardware figures quoted from the papers' own tables."
+  },
+  "crypto-lab-lms-ledger": {
+    "commit": "a5a0c8e988ecfa766597f9792543706f66d9575d",
+    "range": "a5a0c8e988ecfa766597f9792543706f66d9575d..a5a0c8e988ecfa766597f9792543706f66d9575d",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "a5a0c8e988ecfa766597f9792543706f66d9575d",
+    "reason": "First catalog pin, at the deployed main commit a5a0c8e988ecfa766597f9792543706f66d9575d. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/reused_leaf.py, python/starters/reused_leaf.py, src/challenge/leaf-reuse.ts, src/lms.ts, src/main.ts, src/reading.json, src/related.json, src/student-challenge.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Merkle tree@src/lms.ts:297"
+    ],
+    "remove": [
+      "Fault injection"
+    ],
+    "removeReferences": [
+      "Falcon"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript on WebCrypto SHA-256: LM-OTS, LMS trees with a forced-reuse path, and a two-level HSS teaching adaptation; standard-library Python kit",
+    "note": "src/lms.ts implements LM-OTS (Winternitz chains, checksum, coefficients) and LMS trees with SHA-256 through WebCrypto, signing, verification and a forced-reuse path, and the two-level HSS with the lab's own 60-byte child transcript that the README marks as non-interoperable; the LM-OTS core matches RFC 8554 Appendix F Test Case 1. Checked: p = 67 at W4; the comparison table's 1,452-byte LMS signature at h = 10, w = 8 (4 + 1,124 + 4 + 320) and 2,508 bytes at w = 4; the 56-byte public key; SPHINCS+-128s at 7,856 bytes. With the Python kit, the worked program won 10 of 10 reuse games and none against fresh leaves, and the starter none; the kit's tests pass; 33 Vitest tests pass. No fault was found. Removed as false credits: Fault injection (a reading title) and the Falcon reference (a related-lab link). Merkle tree is credited to the tree builder. Not checked: the CNSA 2.0 and library-support claims beyond the documents linked."
+  },
+  "crypto-lab-lms-xmss": {
+    "commit": "7b79ba5b2a77326c70e8f3ea66c8a81f845a2213",
+    "range": "7b79ba5b2a77326c70e8f3ea66c8a81f845a2213..7b79ba5b2a77326c70e8f3ea66c8a81f845a2213",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "7b79ba5b2a77326c70e8f3ea66c8a81f845a2213",
+    "reason": "First catalog pin, at the deployed main commit 7b79ba5b2a77326c70e8f3ea66c8a81f845a2213. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/rollback.py, python/starters/rollback.py, src/bytes.ts, src/challenge/rollback-forgery.ts, src/forge.ts, src/gates/phase1.ts, src/gates/phase2.ts, src/gates/phase3.ts, src/gates/phase4.ts, src/gates/rfc8554-test-case-1.ts, src/hss.ts, src/input.ts, src/lmots.ts, src/lms.ts, src/main.ts, src/reading.json, src/related.json, src/student-challenge.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "LMS@src/lms.ts:117",
+      "Winternitz@src/lmots.ts:141",
+      "Merkle tree@src/lms.ts:222"
+    ],
+    "remove": [
+      "Fault injection"
+    ],
+    "removeReferences": [
+      "Falcon"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript on WebCrypto SHA-256: LM-OTS, LMS and a two-level HSS from RFC 8554, with an index-reuse forgery; standard-library Python kit",
+    "note": "src/lmots.ts and src/lms.ts implement LMOTS_SHA256_N32_W8 and LMS_SHA256_M32_H10 from RFC 8554 on WebCrypto SHA-256 (chains, checksum, coefficients, authentication paths, root recomputation); src/hss.ts is a two-level HSS (root H = 5, leaf H = 10, 32 x 1,024 = 32,768 message signatures); src/forge.ts gathers chain values from signatures made at one reused index and forges where every target depth is reachable; src/gates/ run RFC 8554 Appendix F Test Case 1 through hssVerify. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; the four gates and 11 Vitest tests pass. No fault was found. Removed as false credits: Fault injection (a reading title) and the Falcon reference (a related-lab link). LMS is re-anchored from a signature parser to signing; Winternitz is credited to LM-OTS signing and Merkle tree to root recomputation. The exhibit map now follows the page: exhibit 3 compares chain depths for two example messages without signing, and exhibit 7 asks the leaf-reservation question instead of drawing a decision tree. Not checked: the October 2026 preprints beyond the page's note."
+  },
+  "crypto-lab-lthash": {
+    "commit": "0ed9f20360342207ea60de414e30c5daf75b8060",
+    "range": "0ed9f20360342207ea60de414e30c5daf75b8060..0ed9f20360342207ea60de414e30c5daf75b8060",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "0ed9f20360342207ea60de414e30c5daf75b8060",
+    "reason": "First catalog pin, at the deployed main commit 0ed9f20360342207ea60de414e30c5daf75b8060. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/blake2xb.py, python/oracle.py, python/solutions/zero_multiset.py, python/starters/zero_multiset.py, src/attack/gf2.ts, src/attack/onebit.ts, src/attack/twobit.ts, src/challenge/zero-multiset.ts, src/check/verify.ts, src/hash/blake2b.ts, src/hash/blake2xb.ts, src/hash/hashlib-kats.json, src/lthash/folly-vector.ts, src/lthash/lthash.ts, src/main.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui/deployedPanel.ts, src/ui/dom.ts, src/ui/limitPanel.ts, src/ui/onebitPanel.ts, src/ui/recursionPanel.ts, src/ui/twobitPanel.ts, src/ui/updatePanel.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "addAttacks": [
+      "Collision attack@src/attack/twobit.ts:204"
+    ],
+    "remove": [
+      "Lattice reduction",
+      "Birthday bound"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: hand-written BLAKE2b and BLAKE2Xb, LtHash over (Z/2^d)^N with the Folly vector, and the one-bit and two-bit collision recursions over GF(2); standard-library Python kit with its own BLAKE2Xb",
+    "note": "src/hash/ hand-writes BLAKE2b and BLAKE2Xb; src/lthash/lthash.ts adds and subtracts the expanded word vectors modulo 2^d and reproduces Folly's addObjectWithKnownValue checksum at N = 1024, d = 16; src/attack/gf2.ts does the elimination over GF(2), onebit.ts the one-bit recursion that cancels the modulus a bit at a time, and twobit.ts the 2026 two-bit lifting with its sign system; src/check/verify.ts re-hashes the resulting multisets independently. Checked: among any N + 1 parity vectors some non-empty subset is even in every word, the step the recursion rests on. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 85 Vitest tests pass. No fault was found. Removed as false credits: Lattice reduction (a related-lab link) and Birthday bound (a quiz explanation of why the birthday bound does not apply). Collision attack is re-anchored from the paper title to the two-bit attack. LtHash has no vocabulary entry. Not checked: the paper's deployed-size cost figures beyond evaluating its formulas."
+  },
+  "crypto-lab-mayo-seal": {
+    "commit": "c93670e87daed1a0db6744c5a531c99a32d26e9c",
+    "range": "c93670e87daed1a0db6744c5a531c99a32d26e9c..c93670e87daed1a0db6744c5a531c99a32d26e9c",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "c93670e87daed1a0db6744c5a531c99a32d26e9c",
+    "reason": "First catalog pin, at the deployed main commit c93670e87daed1a0db6744c5a531c99a32d26e9c. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, src/main.ts, src/mayo/encode.ts, src/mayo/forge.ts, src/mayo/gf16.ts, src/mayo/kat-vectors.json, src/mayo/linalg.ts, src/mayo/mayo.ts, src/mayo/nist-drbg.ts, src/mayo/params.ts, src/mayo/preconditions.ts, src/mayo/prf.ts, src/mayo/uov.ts, src/mayo/whip.ts, src/reading.json, src/related.json, src/ui/dom.ts, src/ui/forge.ts, src/ui/kat.ts, src/ui/keygen.ts, src/ui/ledger.ts, src/ui/lesson.ts, src/ui/preconditions.ts, src/ui/predict.ts, src/ui/verify.ts, src/ui/whip.ts, src/ui/whipviz.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "UOV@src/mayo/forge.ts:134"
+    ],
+    "addAttacks": [
+      "Brute force@src/mayo/forge.ts:59"
+    ],
+    "remove": [
+      "Key recovery",
+      "Side-channel (unspecified)",
+      "Fault injection"
+    ],
+    "implementation": "TypeScript: round-3 MAYO over GF(16) with whipping, SampleSolution, AES-CTR and SHAKE256 expansion, NIST CTR-DRBG for the reference vectors, and guessing-forgery baselines",
+    "note": "src/mayo/ implements round-3 MAYO: GF(16) arithmetic, the specification's encodings, echelon form and SampleSolution, the whipped map with the E schedule and the linear term from an AES-128-CTR expansion, SHAKE256 hashing and the NIST CTR-DRBG for the reference vectors; forge.ts measures guessing forgeries and signs with the oil space as a control. Checked: every public-key and signature size in the parameter table from m o (o + 1)/4 + 16 and n k/2 + salt (1,456 and 464; 2,928 and 239; 2,986 and 681; 5,554 and 964), and k o at least m for all four sets. 154 Vitest tests pass. No fault was found. Removed as false credits: Key recovery (a security-model sentence), Side-channel (unspecified) (a disclaimer) and Fault injection (a reading title). UOV is re-anchored from a size comparison to signing with the oil space, and Brute force is credited to the guessing forgery. MAYO has no vocabulary entry. The research exhibit now cites the 18 November revision the page links. Not checked: the cited preprints beyond the figures the page quotes."
+  },
+  "crypto-lab-merkle-proofs": {
+    "commit": "70d04d489951588ef4f3a2f64a9474b420220633",
+    "range": "70d04d489951588ef4f3a2f64a9474b420220633..70d04d489951588ef4f3a2f64a9474b420220633",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "70d04d489951588ef4f3a2f64a9474b420220633",
+    "reason": "First catalog pin, at the deployed main commit 70d04d489951588ef4f3a2f64a9474b420220633. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, TEACHING.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/same_root.py, python/starters/same_root.py, src/challenge/same-root.ts, src/main.ts, src/merkle/consistency.ts, src/merkle/ct-fixture.ts, src/merkle/hash.ts, src/merkle/index.ts, src/merkle/proof.ts, src/merkle/rfc9162.ts, src/merkle/security.ts, src/merkle/tree.ts, src/merkle/types.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui/consistency.ts, src/ui/ct.ts, src/ui/dom.ts, src/ui/efficiency.ts, src/ui/explorer.ts, src/ui/learn.ts, src/ui/security.ts, src/ui/toast.ts, src/ui/tree-svg.ts, src/ui/trust.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Merkle tree@src/merkle/tree.ts:44",
+      "SHA-256@src/merkle/hash.ts:69"
+    ],
+    "removeReferences": [
+      "Argon2",
+      "SHA-512"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript on WebCrypto SHA-256: RFC 6962/9162 Merkle trees, inclusion and consistency proofs, second-preimage and duplicate-node forgeries, and a pinned CT entry; standard-library Python kit",
+    "note": "src/merkle/ builds RFC 6962 trees with 0x00 and 0x01 domain prefixes on WebCrypto SHA-256, generates and verifies inclusion proofs, verifies by index as RFC 9162 does, generates and checks consistency proofs, builds the unprefixed second-preimage forgery and the CVE-2012-2459 duplicate-node list, and verifies a pinned Certificate Transparency entry against its log head. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 88 Vitest tests pass. No fault was found. Removed as false references: Argon2 (matched on Google's Argon log) and SHA-512 (a quiz distractor). Merkle tree is re-anchored from the challenge mount to the tree builder and SHA-256 from a hex check to the hash. Not checked: the CT log beyond the pinned entry."
+  },
+  "crypto-lab-merkle-vault": {
+    "commit": "41367cdd0793bab72f3330bc8077bbe5dae4e91a",
+    "range": "41367cdd0793bab72f3330bc8077bbe5dae4e91a..41367cdd0793bab72f3330bc8077bbe5dae4e91a",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "41367cdd0793bab72f3330bc8077bbe5dae4e91a",
+    "reason": "First catalog pin, at the deployed main commit 41367cdd0793bab72f3330bc8077bbe5dae4e91a. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/second_preimage.py, python/starters/second_preimage.py, src/challenge/second-preimage.ts, src/consistency.ts, src/main.ts, src/merkle.ts, src/reading.json, src/related.json, src/student-challenge.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Merkle tree@src/merkle.ts:179",
+      "SHA-256@src/merkle.ts:136"
+    ],
+    "addAttacks": [
+      "Malleability (unspecified)@src/main.ts:1747"
+    ],
+    "removeReferences": [
+      "Pairing",
+      "LMS",
+      "SPHINCS+"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript on WebCrypto SHA-256: Merkle trees with selectable odd-node rules and prefixes, inclusion and consistency proofs, and second-preimage and duplicate-node attacks; standard-library Python kit",
+    "note": "src/merkle.ts builds SHA-256 trees with either RFC 6962 promotion or Bitcoin duplication for odd levels, with or without domain prefixes, generates and walks inclusion proofs, and mounts the second-preimage attack on the unprefixed tree; src/consistency.ts generates and checks RFC 6962 consistency proofs, including the rewrite, delete and reorder cases; the page's duplicate-mode comparison shows two lists with one root. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 80 Vitest tests pass. No fault was found. Removed as false references: Pairing (the word pairing) and LMS and SPHINCS+ (related-lab links). Merkle tree is re-anchored to the tree builder, SHA-256 to leaf hashing, and Malleability (unspecified), the duplicate-node root collision, from a type declaration to the code that computes it. Not checked: the Bitcoin and Git context notes beyond their sources."
+  },
+  "crypto-lab-mls-group": {
+    "commit": "ac107c69f8c881c0ac692ac1b93c2ed029bbb2a2",
+    "range": "ac107c69f8c881c0ac692ac1b93c2ed029bbb2a2..ac107c69f8c881c0ac692ac1b93c2ed029bbb2a2",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "ac107c69f8c881c0ac692ac1b93c2ed029bbb2a2",
+    "reason": "First catalog pin, at the deployed main commit ac107c69f8c881c0ac692ac1b93c2ed029bbb2a2. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/scenario.py, python/labkit/x25519.py, python/oracle.py, python/solutions/copied_member.py, python/starters/copied_member.py, src/app.ts, src/challenge/copied-member.ts, src/challenge/panel.ts, src/challenge/scenario-game.ts, src/crypto/ciphersuite.ts, src/crypto/hkdf.ts, src/crypto/hpke.ts, src/group/application-consistency.ts, src/group/application-message.ts, src/group/group-state.ts, src/group/key-schedule.ts, src/group/members.ts, src/group/welcome.ts, src/main.ts, src/proposals/add.ts, src/proposals/commit.ts, src/proposals/remove.ts, src/proposals/update.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/tree/ratchet-tree.ts, src/tree/treekem.ts, src/types/noble-curves-ed25519.d.ts, src/ui/application-consistency.ts, src/ui/controls.ts, src/ui/exhibit-strip.ts, src/ui/pq-mls-comparison.ts, src/ui/transcript.ts, src/ui/tree-view.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "MLS@src/proposals/commit.ts:23",
+      "X25519@src/crypto/hpke.ts:48"
+    ],
+    "remove": [
+      "X3DH"
+    ],
+    "removeReferences": [
+      "Kerberos",
+      "Pairing"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: an RFC 9420 teaching subset with TreeKEM, RFC 9180 HPKE over X25519 and AES-128-GCM, the MLS key schedule and sender ratchets; standard-library Python kit with its own X25519",
+    "note": "src/crypto/hpke.ts is DHKEM(X25519, HKDF-SHA256) HPKE with AES-128-GCM per RFC 9180 (LabeledExtract and LabeledExpand); src/crypto/hkdf.ts is MLS ExpandWithLabel and DeriveSecret; src/group/ and src/proposals/ run TreeKEM add, remove and update commits, the per-epoch key schedule (which the page says omits the GroupContext and PSK inputs), Welcome, sender ratchets and AES-GCM application messages; application-consistency.ts uses WebCrypto ECDSA P-256 signers. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 48 Vitest tests pass. No fault was found. Removed as false credits: X3DH (a comparison-table cell) and the Kerberos (a related-lab link) and Pairing (the word pairing) references. MLS is re-anchored from the challenge mount to the commit, and X25519 from an import to the DH call. Not checked: the post-quantum MLS draft beyond the section cited."
+  },
+  "crypto-lab-mpcith-sign": {
+    "commit": "0d28b0b91be4d987e461edb66032d9f932055530",
+    "range": "0d28b0b91be4d987e461edb66032d9f932055530..0d28b0b91be4d987e461edb66032d9f932055530",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "0d28b0b91be4d987e461edb66032d9f932055530",
+    "reason": "First catalog pin, at the deployed main commit 0d28b0b91be4d987e461edb66032d9f932055530. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, VERIFICATION.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/early_challenge.py, python/solutions/late_challenge.py, python/starters/early_challenge.py, python/starters/late_challenge.py, src/challenge/cheating-prover.ts, src/main.ts, src/mpcith.ts, src/perk.ts, src/reading.json, src/related.json, src/sharing.ts, src/student-challenge.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Fiat-Shamir@src/mpcith.ts:338"
+    ],
+    "remove": [
+      "Power analysis",
+      "Side-channel (unspecified)"
+    ],
+    "removeReferences": [
+      "Bulletproofs",
+      "UOV"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript on WebCrypto SHA-256: additive sharing, commitments and Merkle proofs, an MPC-in-the-head linear-relation round with Fiat-Shamir signing, and a toy PERK witness; standard-library Python kit",
+    "note": "src/sharing.ts splits the witness additively and builds SHA-256 commitments and Merkle proofs; src/mpcith.ts runs the linear-relation MPC-in-the-head round for A x = b (mod q), all-but-one opening, Fiat-Shamir signing and verification, and a forgery attempt; src/perk.ts is the toy permuted-kernel witness. Checked: the cheating-prover bounds (1 - 1/N) per round and (1/N)^tau, 25% at N = 4 and one round. With the Python kit, the early-challenge program won 10 of 10 games and the late-challenge program 3 of 10, as its stated bound predicts; both starters won none; the kit's tests pass; 43 Vitest tests pass. No fault was found. Removed as false credits: Power analysis (a dated research note) and Side-channel (unspecified) (a reading title), and the Bulletproofs (a paper title) and UOV (a related-lab link) references. Fiat-Shamir is re-anchored from the page's demo runner to signing. Not checked: the FAEST and other size figures beyond the specifications cited."
+  },
+  "crypto-lab-multivariate": {
+    "commit": "d438e03a88ae42584377df6405d1d90fba900123",
+    "range": "d438e03a88ae42584377df6405d1d90fba900123..d438e03a88ae42584377df6405d1d90fba900123",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "d438e03a88ae42584377df6405d1d90fba900123",
+    "reason": "First catalog pin, at the deployed main commit d438e03a88ae42584377df6405d1d90fba900123. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/balanced.py, python/solutions/unbalanced.py, python/starters/balanced.py, python/starters/unbalanced.py, src/attack.ts, src/challenge/uov-forgery.ts, src/data.ts, src/gf256.ts, src/layered.ts, src/main.ts, src/precomputation.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui.ts, src/uov.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "UOV@src/uov.ts:224"
+    ],
+    "addAttacks": [
+      "Key recovery@src/attack.ts:371"
+    ],
+    "removeReferences": [
+      "Shamir secret sharing",
+      "ARIA",
+      "NTRU"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript over GF(256): UOV keygen, sign and verify, a Kipnis-Shamir oil-space recovery, and an unhidden layered map; standard-library Python kit",
+    "note": "src/gf256.ts is GF(2^8) with the AES polynomial; src/uov.ts is UOV keygen, signing by fixing vinegar and solving the oil system, and verification, with a non-cryptographic FNV-1a message hash that the page labels as such; src/attack.ts is the Kipnis-Shamir key recovery for balanced v = o (polar forms, eigenspaces of A^-1 C, the oil subspace) that then signs; src/layered.ts builds a Rainbow-type layered central map and solves it layer by layer when published without hiding maps. With the Python kit, the worked program won 10 of 10 balanced games and none of 10 unbalanced ones, as predicted; the starter won none; the kit's tests pass; 84 Vitest tests pass. No fault was found. Removed as false references: Shamir secret sharing (matched on Kipnis-Shamir), ARIA (matched inside MULTIVARIATE) and NTRU (a related-lab link). UOV is re-anchored from the challenge to signing, and Key recovery from a Rainbow history note to the Kipnis-Shamir attack. Not checked: the Beullens papers beyond the walkthrough's summary."
+  },
+  "crypto-lab-musig-gate": {
+    "commit": "70034ed0f867e3618566e45a8054028358fee64d",
+    "range": "70034ed0f867e3618566e45a8054028358fee64d..70034ed0f867e3618566e45a8054028358fee64d",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "70034ed0f867e3618566e45a8054028358fee64d",
+    "reason": "First catalog pin, at the deployed main commit 70034ed0f867e3618566e45a8054028358fee64d. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/secp256k1.py, python/oracle.py, python/solutions/rogue_key.py, python/starters/rogue_key.py, src/challenge/rogue-key.ts, src/main.ts, src/musig/bip340.ts, src/musig/field.ts, src/musig/keyagg.ts, src/musig/naive.ts, src/musig/nonce.ts, src/musig/noncecontrol.ts, src/musig/rogue.ts, src/musig/ros.ts, src/musig/session.bench.ts, src/musig/session.ts, src/musig/sign.ts, src/musig/toycurve.ts, src/musig/vectors.ts, src/musig/vectors/det_sign_vectors.json, src/musig/vectors/key_agg_vectors.json, src/musig/vectors/nonce_agg_vectors.json, src/musig/vectors/nonce_gen_vectors.json, src/musig/vectors/sig_agg_vectors.json, src/musig/vectors/sign_verify_vectors.json, src/musig/vectors/tweak_vectors.json, src/musig/wagner.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui/curvePlot.ts, src/ui/dom.ts, src/ui/keyaggPanel.ts, src/ui/noncePanel.ts, src/ui/roguePanel.ts, src/ui/sessionPanel.ts, src/ui/tour.ts, src/ui/vectorsPanel.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Schnorr@src/musig/bip340.ts:64"
+    ],
+    "remove": [
+      "Discrete log",
+      "Key recovery",
+      "Nonce reuse",
+      "Side-channel (unspecified)",
+      "Timing side-channel"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript with @noble/curves: BIP-327 MuSig2 over secp256k1 with a hand-written BIP-340 verifier and the BIP test vectors, rogue-key, ROS and Wagner forgeries, and a toy curve over F_127; standard-library Python kit with its own secp256k1",
+    "note": "src/musig/ implements BIP-327 MuSig2 over secp256k1 with @noble/curves group arithmetic: key aggregation with coefficients and the second-key rule, two-nonce generation and aggregation, partial signatures with per-signer verification, aggregation into a BIP-340 signature, a hand-written BIP-340 verifier cross-checked against noble's schnorr.verify, and the BIP-327 test vectors; rogue.ts mounts the rogue-key attack on naive aggregation and shows the coefficients defeat it; ros.ts forges against one-nonce two-round signing at full 256-bit width, and wagner.ts runs Wagner's k-list forgery with a truncated challenge; toycurve.ts draws y^2 = x^3 + 7 over F_127. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 292 Vitest tests pass. No fault was found. Removed as false credits: Discrete log (an input label), Key recovery and Nonce reuse (a README warning about a misuse the code prevents), Side-channel (unspecified) and Timing side-channel (disclaimers). Schnorr is re-anchored from an import to the BIP-340 verifier. MuSig2 and its attacks have no vocabulary entries. Not checked: the cited security proofs."
   }
 }

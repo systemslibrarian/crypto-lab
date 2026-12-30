@@ -908,7 +908,7 @@ Make an Ed25519 key, then sign and verify. See why its nonces are deterministic,
 - Categories: SIGNATURES, HASHING & KDFS
 - Topic: Stateful Hash-Based Signatures
 - Tags: LMS, HSS, LM-OTS, NIST SP 800-208
-- Implements: LMS, SHA-256, Winternitz
+- Implements: LMS, Merkle tree, SHA-256, Winternitz
 - Standards bodies: IETF, NIST
 - Added: 2026-04-09
 
@@ -1034,7 +1034,7 @@ Use an identity as a public key with Boneh-Franklin IBE and a bounded hierarchic
 - Categories: SIGNATURES, HASHING & KDFS
 - Topic: Hash-Based Signatures
 - Tags: LMS, LM-OTS, HSS, NIST SP 800-208
-- Implements: LMS, SHA-256
+- Implements: LMS, Merkle tree, SHA-256, Winternitz
 - Standards bodies: IETF, NIST
 - Added: 2026-04-19
 
@@ -1428,7 +1428,7 @@ How Kerberos v5 (RFC 4120) issues tickets: its Needham-Schroeder roots and the L
 - Categories: PROTOCOLS, KEY EXCHANGE
 - Topic: Group Messaging Security
 - Tags: MLS Teaching Subset, TreeKEM, Epoch Key Schedule, Group Epochs
-- Implements: AES, AES-GCM, Diffie-Hellman, ECDSA, HKDF, HPKE, MLS, P-256, SHA-256, X25519, X3DH
+- Implements: AES, AES-GCM, Diffie-Hellman, ECDSA, HKDF, HPKE, MLS, P-256, SHA-256, X25519
 - Standards bodies: IETF, NIST
 - Added: 2026-04-22
 

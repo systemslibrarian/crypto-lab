@@ -1900,8 +1900,8 @@ Share a secret so every holder can check their share, and catch a cheating deale
 - Categories: PROTOCOLS, MPC & THRESHOLD
 - Topic: Distributed Key Generation
 - Tags: Pedersen DKG, GJKR 1999, Feldman VSS, ristretto255
-- Implements: Feldman VSS, Hash-to-curve, Pedersen commitment, ristretto255, SHA-512
-- Standards bodies: IETF, NIST
+- Implements: Feldman VSS, Hash-to-curve, Pedersen commitment, ristretto255
+- Standards bodies: IETF
 - Added: 2026-07-21
 
 Several parties create one shared t-of-n key with no trusted dealer, and nobody ever holds the whole key. Public complaints remove cheating parties, and a bias attack by a last-moving party is shown with its fix.

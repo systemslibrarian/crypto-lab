@@ -3546,8 +3546,8 @@ function checkObliviousShelfReview(source, manifests = exhibitManifest) {
   assert.doesNotMatch(cardBlock, /retrieves any book|retrieves (?:the )?selected record/);
 
   const mapped = manifests.labs[slug];
-  assert.equal(mapped.commit, '7529bf0099a8fb835a7108150ca082e61928ba7e');
-  assert.equal(mapped.reviewed, '2026-10-26');
+  assert.equal(mapped.commit, '6344ee393386c8c8eb4ece14cd25d47c4726bc5b');
+  assert.equal(mapped.reviewed, '2026-12-30');
   assert.equal(mapped.reviewScope, 'complete');
   assert.deepEqual(mapped.exhibits.map((item) => item.id), [
     'privacy-problem',
@@ -3584,7 +3584,7 @@ function checkObliviousShelfReview(source, manifests = exhibitManifest) {
   assert.match(robust.limits, /no provenance, freshness or privacy against two colluding query recipients/);
   assert.match(robust.limits, /not Beimel-Stahl Theorem 5\.2/);
   assert.ok(robust.evidence.includes('src/robust-pir.ts:464'));
-  assert.ok(robust.evidence.includes('src/robust-ui.ts:393'));
+  assert.ok(robust.evidence.includes('src/robust-ui.ts:394'));
 }
 
 test('Oblivious Shelf review keeps one-bit XOR PIR and bounded robust-PIR claims separate', () => {

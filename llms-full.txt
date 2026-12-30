@@ -224,7 +224,7 @@ Lock in a value now and reveal it later: compare hash and Pedersen commitments, 
 - Categories: RANDOMNESS
 - Topic: Verifiable Randomness
 - Tags: ECVRF P-256, Wesolowski VDF, RANDAO, RFC 9381
-- Implements: EC point arithmetic, ECDH, HMAC, Miller–Rabin, P-256, SHA-256
+- Implements: EC point arithmetic, HMAC, Jacobi symbol, Miller–Rabin, P-256, SHA-256
 - Standards bodies: IETF, NIST
 - Added: 2026-04-18
 
@@ -293,7 +293,7 @@ Seal a message, choose a whole number of squarings it takes to open, and open it
 - Categories: RANDOMNESS
 - Topic: Verifiable Delay Function
 - Tags: VDF, Wesolowski, Modular Squaring, Randomness Beacon
-- Implements: SHA-256
+- Implements: Miller–Rabin, SHA-256
 - Standards bodies: NIST
 - Added: 2026-06-28
 
@@ -964,7 +964,7 @@ Sign as one member of a group without revealing which one: LSAG ring signatures 
 - Categories: KEY EXCHANGE, SIGNATURES
 - Topic: Curve Parameters
 - Tags: X448, Ed448, RFC 7748, RFC 8032
-- Implements: Ed25519, Ed448, SHA-512, SHAKE, X25519, X448
+- Implements: EC point arithmetic, Ed25519, Ed448, SHA-512, SHAKE, X25519, X448
 - Standards bodies: IETF, NIST
 - Added: 2026-04-19
 
@@ -1982,7 +1982,7 @@ Retrieve one catalog bit with two-server XOR PIR, then run a bounded 2-out-of-5 
 - Categories: PROTOCOLS, MPC & THRESHOLD
 - Topic: Threshold ECDSA
 - Tags: GG20, Paillier, secp256k1, Distributed Key Generation
-- Implements: EC point arithmetic, Paillier, secp256k1, SHA-256
+- Implements: EC point arithmetic, ECDSA, Miller–Rabin, Paillier, secp256k1, SHA-256
 - Standards bodies: NIST, SECG
 - Added: 2026-04-12
 
@@ -3635,7 +3635,7 @@ Break the DVD Content Scrambling System built from two LFSRs: guess the smaller 
 - Categories: ATTACKS, KEY EXCHANGE
 - Topic: Invalid-Curve Attacks
 - Tags: Montgomery Ladder, X25519, Quadratic Twist, Invalid-Curve Attack, CRT
-- Implements: Baby-step giant-step, X25519
+- Implements: Baby-step giant-step, EC point arithmetic, Montgomery ladder, X25519
 - Standards bodies: IETF
 - Added: 2026-10-21
 

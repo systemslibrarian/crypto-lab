@@ -1979,7 +1979,7 @@ function checkEk09Lr02Scope(source, manifests = exhibitManifest, reviews = catal
   assert.match(macOpening, /Key recovery@src\/poly1305\.ts:148/,
     'Key-recovery credit must point at the loop that finds the narrowed Poly1305 key');
   assert.match(macOpening, /Length extension@src\/lengthext\.ts:111/);
-  assert.match(macOpening, /Timing side-channel@src\/timing\.ts:127/,
+  assert.match(macOpening, /Timing side-channel@src\/timing\.ts:227/,
     'Timing credit must point at the executable oracle recovery');
   assert.doesNotMatch(macOpening, /Timing side-channel@src\/crc\/panel\.ts/,
     'A link to a sibling Timing Oracle lab is not attack evidence');
@@ -1987,9 +1987,9 @@ function checkEk09Lr02Scope(source, manifests = exhibitManifest, reviews = catal
     'The raw GHASH field toy explicitly has no nonce');
   assert.ok(!attacksFor(source, mac).includes('Side-channel (unspecified)'),
     'A glossary adjective is not an executed side-channel lesson');
-  assert.equal(reviews[mac].reviewedCommit || reviews[mac].commit, '8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba');
-  assert.equal(manifests.labs[mac].commit, '94deb501bf82bf76295db25a7b14b0d6410a655e',
-    'the independently reviewed exhibit map can trail a newer complete source review');
+  assert.equal(reviews[mac].reviewedCommit || reviews[mac].commit, 'ba13a5e90144b3427f40d30fe98b5f2123386255');
+  assert.equal(manifests.labs[mac].commit, 'ba13a5e90144b3427f40d30fe98b5f2123386255',
+    'the exhibit map was re-read together with the source review of 2026-12-30');
   const pmac = manifests.labs[mac].exhibits.find(exhibit => exhibit.id === 'pmac');
   assert.ok(pmac);
   assert.match(pmac.limits, /not a browser speed benchmark/);
@@ -2025,7 +2025,7 @@ test('E-K-09 and L-R-02 scope controls reject scanner-only anchors and lost boun
     html.replace(macCard, card => card.replace('Key recovery@src/poly1305.ts:148', 'Key recovery@src/ui.ts:474')),
     html.replace(macCard, card => card.replace('Length extension@src/lengthext.ts:111', 'Length extension@src/lengthext.ts:5')),
     html.replace(macCard, card => card.replace(
-      'Timing side-channel@src/timing.ts:127',
+      'Timing side-channel@src/timing.ts:227',
       'Timing side-channel@src/crc/panel.ts:60')),
     html.replace(macCard, card => card.replace('data-attacks="',
       'data-attacks="Nonce reuse@src/crc/panel.ts:57 | ')),
@@ -2968,8 +2968,8 @@ function checkAttestationGateAd08S11Scope(source, manifests = exhibitManifest, r
   assertPinAgreement(source, slug, reviews);
   assert.match(opening, /BBS\+@src\/daa\/protocol\.ts:271/);
   assert.match(opening, /Direct Anonymous Attestation@src\/daa\/protocol\.ts:384/);
-  assert.match(opening, /AES-CFB@src\/tpm\/credential\.ts:121/);
-  assert.match(opening, /ECDSA@src\/tpm\/key\.ts:511/);
+  assert.match(opening, /AES-CFB@src\/tpm\/credential\.ts:122/);
+  assert.match(opening, /ECDSA@src\/tpm\/key\.ts:515/);
   assert.match(opening, /Fiat-Shamir@src\/daa\/protocol\.ts:214/);
   assert.match(opening, /Pairing@src\/daa\/groups\.ts:177/);
   assert.match(opening, /Schnorr identification@src\/daa\/protocol\.ts:259/);
@@ -2984,18 +2984,18 @@ function checkAttestationGateAd08S11Scope(source, manifests = exhibitManifest, r
   ]);
 
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, '76636179c5a36832e3c80c24bd99a8f6b3cb372a');
-  assert.equal(review.reviewed, '2026-11-07');
+  assert.equal(review.reviewedCommit || review.commit, 'c365a03cb5e3b1a57559ee07784a9805e426f3e7');
+  assert.equal(review.reviewed, '2026-12-30');
   assert.ok(review.add.includes('BBS+@src/daa/protocol.ts:271'));
   assert.ok(review.add.includes('Direct Anonymous Attestation@src/daa/protocol.ts:384'));
-  assert.ok(review.add.includes('AES-CFB@src/tpm/credential.ts:121'));
-  assert.ok(review.add.includes('ECDSA@src/tpm/key.ts:511'));
+  assert.ok(review.add.includes('AES-CFB@src/tpm/credential.ts:122'));
+  assert.ok(review.add.includes('ECDSA@src/tpm/key.ts:515'));
   assert.ok(review.add.includes('Fiat-Shamir@src/daa/protocol.ts:214'));
   assert.ok(review.add.includes('Schnorr identification@src/daa/protocol.ts:259'));
   assert.ok(review.remove.includes('BLS signatures'));
   assert.ok(review.remove.includes('Dictionary attack'));
   assert.ok(review.remove.includes('Nonce reuse'));
-  assert.deepEqual(review.removeReferences, ['Pedersen commitment', 'Schnorr', 'Shamir secret sharing']);
+  assert.deepEqual(review.removeReferences, ['Pedersen commitment', 'Schnorr', 'Shamir secret sharing', 'DSA']);
 
   const mapped = manifests.labs[slug];
   assert.equal(mapped.commit, review.reviewedCommit || review.commit,
@@ -3013,17 +3013,17 @@ function checkAttestationGateAd08S11Scope(source, manifests = exhibitManifest, r
     'sealed-storage',
   ]);
   assert.deepEqual(mapped.exhibits.slice(0, 6).map((item) => item.evidence[0]), [
-    'src/ui/app.ts:29',
-    'src/ui/app.ts:30',
-    'src/ui/app.ts:31',
-    'src/ui/app.ts:32',
     'src/ui/app.ts:33',
     'src/ui/app.ts:34',
+    'src/ui/app.ts:35',
+    'src/ui/app.ts:36',
+    'src/ui/app.ts:37',
+    'src/ui/app.ts:38',
   ]);
   const daa = mapped.exhibits.find((item) => item.id === 'anonymous-membership');
   assert.equal(daa.execution, 'real-crypto');
   assert.deepEqual(daa.evidence, [
-    'src/ui/app.ts:35',
+    'src/ui/app.ts:39',
     'src/ui/panels/daa.ts:85',
     'src/daa/attestation.ts:33',
     'src/daa/protocol.ts:222',
@@ -3042,11 +3042,11 @@ function checkAttestationGateAd08S11Scope(source, manifests = exhibitManifest, r
   assert.equal(sealed.execution, 'real-crypto');
   assert.equal(sealed.section, 'Sealed Storage');
   assert.deepEqual(sealed.evidence, [
-    'src/ui/app.ts:37',
+    'src/ui/app.ts:41',
     'src/ui/panels/sealed.ts:117',
-    'src/acts/sealing.ts:226',
-    'src/acts/sealing.ts:495',
-    'src/acts/sealing.ts:960',
+    'src/acts/sealing.ts:227',
+    'src/acts/sealing.ts:496',
+    'src/acts/sealing.ts:961',
     'src/tpm/policy.ts:368',
     'src/tpm/policy.ts:417',
     'src/tpm/policy.ts:457',

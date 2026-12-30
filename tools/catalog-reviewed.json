@@ -4347,5 +4347,211 @@
     ],
     "implementation": "TypeScript: exact classical simulation of Grover amplitude amplification with oracle and diffusion sub-steps; standard-library Python kit",
     "note": "src/grover.ts simulates Grover's algorithm classically with exact amplitudes: theta = asin(1/sqrt N), the closed form sin^2((2k+1) theta), the optimal count floor(pi/(4 theta)), and the oracle and diffusion sub-steps, which the tests show agree with the closed form; src/aes-impact.ts gives the idealized 2^(k/2) query counts. The Challenge was checked: with one marked item in at least 4, one iteration always raises the success rate, and with 40,000 measurements the standard deviation of a rate is at most 0.0025, so the 0.02 tolerance is at least 8 of them. With the Python kit, the worked program won 20 of 20 games and the starter none; the kit's tests pass; 43 Vitest tests pass. No fault was found. Removed as false credits: Collision attack (a teaching-guide misconception line), Discrete log and Factoring (a sentence about what Shor breaks), and the BB84 (a related-lab link) and HMAC references. Brute force is re-anchored from quiz text to the simulation. Not checked: the NIST FAQ, the CNSA profile and the resource-estimate papers beyond what the page quotes."
+  },
+  "crypto-lab-hawk": {
+    "commit": "fb6f1554ab623dc74482211d19af6605fb0e8117",
+    "range": "fb6f1554ab623dc74482211d19af6605fb0e8117..fb6f1554ab623dc74482211d19af6605fb0e8117",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "fb6f1554ab623dc74482211d19af6605fb0e8117",
+    "reason": "First catalog pin, at the deployed main commit fb6f1554ab623dc74482211d19af6605fb0e8117. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, src/aligned-basis.ts, src/gaussian.ts, src/hawk.ts, src/lip-attack.ts, src/main.ts, src/polynomial.ts, src/reading.json, src/related.json, src/sampler-gap.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Babai rounding@src/main.ts:1007"
+    ],
+    "addAttacks": [
+      "Key recovery@src/lip-attack.ts:605"
+    ],
+    "remove": [
+      "Gaussian mechanism",
+      "ML-DSA",
+      "Falcon",
+      "Chosen-plaintext attack",
+      "Fault injection",
+      "Power analysis",
+      "Side-channel (unspecified)",
+      "Timing side-channel"
+    ],
+    "removeReferences": [
+      "UOV"
+    ],
+    "implementation": "TypeScript: classroom HAWK over Z[x]/(x^n+1) with a public parity basis, CDT discrete-Gaussian sampling, a sampler-gap bench, and the toy tau-cocycle key-recovery reduction with LLL and enumeration; WebCrypto SHA-256 for the message target",
+    "note": "The ring arithmetic (src/polynomial.ts) is schoolbook multiplication over Z[x]/(x^n+1) with ring adjoints; src/hawk.ts samples a short basis B, publishes Q = B*B and B mod 2, signs by a mod-2 coset solve and verifies the parity coset and the Q-norm, and src/sampler-gap.ts adds a discrete-Gaussian coset offset from the lab's table T1; src/gaussian.ts walks the CDT thresholds; src/lip-attack.ts runs the July 2026 reduction at n = 4 and 8 (tau-cocycle lattice from Q, LLL, enumeration, parity filter, descent) and src/aligned-basis.ts the Polar-KEM 2x2 note in exact rationals. Checked: the HAWK-256, -512 and -1024 sizes (249/450, 555/1,024 and 1,221/2,440 bytes) and salt lengths against HAWK v1.1 Table 4; the ML-DSA cost model's 0.235 acceptance rate gives a mean of 4.26 attempts. All eight verify-phase scripts pass; the build and the a11y gate pass. Fixed in the lab (fb6f155): the 28 July roadmap entry joined two sentences with a comma and read as if HAWK's own authors had revised the bound, and the a11y gate failed at random whenever a CDT draw was zero, which has no sign to reveal. Removed as false credits: Gaussian mechanism (a differential-privacy name matched on discrete Gaussian), ML-DSA (an iteration-count workload, not ML-DSA) and Falcon (a Falcon-style comparison sampler), and the attacks Chosen-plaintext attack (a companion AES paper), Fault injection (a related-lab link), Power analysis (a reading entry), Side-channel (unspecified) (a design summary) and Timing side-channel (a quiz option). Babai rounding is re-anchored to the basis-rounding code, and Key recovery to the toy attack runner. HAWK itself has no vocabulary entry. Not checked: the cited cost tables beyond the figures quoted."
+  },
+  "crypto-lab-honey-encryption": {
+    "commit": "2ffdfd15f35cb42d36173a332872484cd259281f",
+    "range": "2ffdfd15f35cb42d36173a332872484cd259281f..2ffdfd15f35cb42d36173a332872484cd259281f",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "2ffdfd15f35cb42d36173a332872484cd259281f",
+    "reason": "First catalog pin, at the deployed main commit 2ffdfd15f35cb42d36173a332872484cd259281f. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, audits/MUTATION-LEDGER.md, index.html, package.json, python/README.md, python/oracle.py, python/requirements.txt, python/solutions/known_pair.py, python/starters/recover.py, src/challenge/known-plaintext-recovery.ts, src/he/attacks.ts, src/he/bufsrc.ts, src/he/dte.ts, src/he/he.ts, src/he/hmac.ts, src/he/luhn.ts, src/he/pbe.ts, src/he/pbkdf2.ts, src/he/sha256.ts, src/he/trials.ts, src/main.ts, src/reading.json, src/reading.ts, src/related.json, src/student-challenge.ts, src/trials.worker.ts, src/ui/dom.ts, src/ui/ex1-ordinary.ts, src/ui/ex2-encoder.ts, src/ui/ex3-honey.ts, src/ui/ex4-search.ts, src/ui/ex5-small.ts, src/ui/ex6-limits.ts, src/ui/shared.ts, src/ui/trials-panel.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "SHA-256@src/he/sha256.ts:120"
+    ],
+    "addAttacks": [
+      "Brute force@src/he/attacks.ts:92",
+      "Dictionary attack@src/he/attacks.ts:44",
+      "Known-plaintext attack@src/he/attacks.ts:162",
+      "Ciphertext malleability@src/he/he.ts:143"
+    ],
+    "remove": [
+      "Malleability (unspecified)"
+    ],
+    "removeReferences": [
+      "RSA",
+      "bcrypt"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript with BigInt: inverse-sampling DTE, DTE-then-encrypt with a hand-written PBKDF2-HMAC-SHA-256 pad, WebCrypto AES-CTR and AES-GCM for comparison, and the dictionary, pile-up and known-plaintext attacks; standard-library Python kit",
+    "note": "src/he/dte.ts is the inverse-sampling DTE over a 64-bit seed space in BigInt; src/he/he.ts is DTE-then-encrypt with H(R, K) the first 8 bytes of PBKDF2-HMAC-SHA-256 at 100 iterations, and maulTopBit flips the top bit of C2; src/he/sha256.ts, hmac.ts and pbkdf2.ts are hand-written and checked against FIPS 180-4, RFC 4231, RFC 7914 and WebCrypto; src/he/pbe.ts is the AES-CTR and AES-GCM comparison through WebCrypto; src/he/attacks.ts runs the dictionary, honey, pile-up and known-plaintext attacks. Checked: (10/256)^16 is 2.9e-23, below 2^-74 (5.3e-23); the fixed vector (seed 0x1f9add373a86a499, H = 0xe79380776b5f9544, C2 = 0xf8095d4051d931dd) recomputed with Python's hashlib. The kit (standard library) passes 22 tests; the worked program won 10 of 10 games and the starter none; 120 Vitest tests pass with 3 slow ones skipped. No fault was found. Removed as false credits: Malleability (unspecified) (a sentence on the 2016 notions; the mauling attack is credited as Ciphertext malleability on the function that does it), and the RSA (a non-goal) and bcrypt (a related-lab link) references. SHA-256 is re-anchored from the HMAC class to the hand-written hash, Brute force and Dictionary attack from page text to the attack functions, and Known-plaintext attack to the attack itself. Not checked: the 2016 impossibility proof beyond the section cited."
+  },
+  "crypto-lab-hybrid-pqc": {
+    "commit": "d4299df7afc14576cb23c275e73c1266d34ed698",
+    "range": "d4299df7afc14576cb23c275e73c1266d34ed698..d4299df7afc14576cb23c275e73c1266d34ed698",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "d4299df7afc14576cb23c275e73c1266d34ed698",
+    "reason": "First catalog pin, at the deployed main commit d4299df7afc14576cb23c275e73c1266d34ed698. Read on 2026-12-30 (AI-assisted) at that exact commit: BUILD-TEMPLATE(1).md, PROMPT-standardize-parts-A-D(2).md, README.md, crypto-lab-hybrid-pqc-prompt.md, index.html, package.json, src/crypto/attack.ts, src/crypto/compromise.ts, src/crypto/kem.ts, src/crypto/metrics.ts, src/crypto/proofSet.ts, src/crypto/session.ts, src/crypto/sign.ts, src/crypto/types.ts, src/data.ts, src/main.ts, src/reading.json, src/related.json, src/ui/actions.ts, src/ui/anatomy.ts, src/ui/content.ts, src/ui/dom.ts, src/ui/exhibitStrip.ts, src/ui/kemPanel.ts, src/ui/securityModel.ts, src/ui/sigPanel.ts, src/ui/stepper.ts, src/ui/store.ts, src/ui/survivalMatrix.ts, src/ui/urlState.ts, src/ui/viz.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "ML-KEM@src/crypto/kem.ts:119",
+      "ML-DSA@src/crypto/sign.ts:90",
+      "Ed25519@src/crypto/sign.ts:60",
+      "X25519@src/crypto/kem.ts:94",
+      "SHA-256@src/crypto/kem.ts:161"
+    ],
+    "addAttacks": [
+      "Key recovery@src/crypto/attack.ts:48"
+    ],
+    "remove": [
+      "Side-channel (unspecified)",
+      "Timing side-channel",
+      "Discrete log",
+      "Factoring"
+    ],
+    "implementation": "TypeScript: X25519, Ed25519, ML-KEM-768 and ML-DSA-65 via @noble, an HKDF-SHA-256 hybrid KEM combiner, AND-composite signatures, and an attacker that runs the real combiner and verifiers on disclosed secrets",
+    "note": "src/crypto/kem.ts runs X25519 as a DHKEM (HKDF-SHA-256 over the DH output with both public keys in the info), ML-KEM-768 through @noble/post-quantum, and the hybrid that feeds ssX || ssMlkem to HKDF with both ciphertexts in the context; src/crypto/sign.ts runs Ed25519, ML-DSA-65 and their concatenation with AND verification; src/crypto/attack.ts gives the attacker the disclosed component secrets, guesses the rest, runs the real combiner and the real verifiers, and src/crypto/proofSet.ts builds the survival table from those runs. Checked: 32 + 1,184 and 32 + 1,088 make 1,216 and 1,120 bytes, 2,336 in all; 64 + 3,309 is 3,373; RFC 10024 (August 2026) gives X25519MLKEM768 codepoint 0x11EC with the ML-KEM secret first, as the deployment card says. 90 Vitest tests pass. Fixed in the lab (d4299df): the combiner comment said HKDF being a PRF makes the output random to anyone missing either secret; it now states the dual-PRF assumption on HKDF-Extract that the argument needs. Removed as false credits: Side-channel (unspecified) and Timing side-channel, both from the out-of-scope caveat, and Discrete log and Factoring (the title of Shor's paper in the reading list). ML-KEM and ML-DSA are re-anchored from the attacker's helpers to the library calls, Ed25519 from an import to signing, X25519 from a descriptor to the shared-secret call, SHA-256 from an import to the HKDF call, and Key recovery to the recovery attempt. Not checked: the Apple PQ3 and Signal PQXDH cards beyond their linked sources."
+  },
+  "crypto-lab-hybrid-wire": {
+    "commit": "b3f8ebe6c758302bdb14c906e0fe9aa53cf7f8b8",
+    "range": "b3f8ebe6c758302bdb14c906e0fe9aa53cf7f8b8..b3f8ebe6c758302bdb14c906e0fe9aa53cf7f8b8",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "b3f8ebe6c758302bdb14c906e0fe9aa53cf7f8b8",
+    "reason": "First catalog pin, at the deployed main commit b3f8ebe6c758302bdb14c906e0fe9aa53cf7f8b8. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, demos/hybrid-wire/README.md, demos/hybrid-wire/index.html, demos/hybrid-wire/package.json, demos/hybrid-wire/python/README.md, demos/hybrid-wire/python/labkit/scenario.py, demos/hybrid-wire/python/oracle.py, demos/hybrid-wire/python/solutions/which_sessions_open.py, demos/hybrid-wire/python/starters/which_sessions_open.py, demos/hybrid-wire/src/benchmark.ts, demos/hybrid-wire/src/challenge/panel.ts, demos/hybrid-wire/src/challenge/scenario-game.ts, demos/hybrid-wire/src/challenge/which-sessions-open.ts, demos/hybrid-wire/src/crypto/hybrid.ts, demos/hybrid-wire/src/crypto/mlkem768.ts, demos/hybrid-wire/src/crypto/security.ts, demos/hybrid-wire/src/crypto/session.ts, demos/hybrid-wire/src/crypto/utils.ts, demos/hybrid-wire/src/crypto/x25519.ts, demos/hybrid-wire/src/main.ts, demos/hybrid-wire/src/reading.json, demos/hybrid-wire/src/related.json, demos/hybrid-wire/src/student-challenge.ts, demos/hybrid-wire/vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "ML-KEM@demos/hybrid-wire/src/crypto/mlkem768.ts:24",
+      "X25519@demos/hybrid-wire/src/crypto/x25519.ts:86"
+    ],
+    "addAttacks": [
+      "Key recovery@demos/hybrid-wire/src/crypto/security.ts:141"
+    ],
+    "remove": [
+      "Chosen-ciphertext attack",
+      "Discrete log",
+      "Factoring"
+    ],
+    "removeReferences": [
+      "Isogeny walk",
+      "SIKE"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: WebCrypto X25519 and AES-256-GCM, ML-KEM-768 via @noble/post-quantum, an HKDF-SHA-256 hybrid combiner, and an attacker that reruns the real combiner; standard-library Python kit with stand-ins",
+    "note": "demos/hybrid-wire/src/crypto/ runs X25519 (WebCrypto, with an @noble fallback), ML-KEM-768 through @noble/post-quantum, an HKDF-SHA-256 combiner over x25519_secret || mlkem_secret with a zero salt and the hybrid-wire-v1 info, and AES-256-GCM messages whose IVs are derived per sender and message number; security.ts gives the attacker the recovered secrets, guesses the rest through the real combiner and tries to open an intercepted record. Checked: 1,184 + 1,088 is 2,272 bytes; RFC 10024 puts the ML-KEM secret first, as the combiner comment says; 50 of the 64 answer lists have at least two True and two False. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 43 Vitest tests pass. No fault was found. Removed as false credits: Chosen-ciphertext attack (a KEM-combiner paper title), Discrete log and Factoring (Shor's title) and Key recovery (the SIDH paper title), all reading entries, and the Isogeny walk and SIKE references from the same entry. ML-KEM is re-anchored from key generation to encapsulation and X25519 from a feature probe to the shared-secret function; Key recovery is credited instead to the reconstruction attempt. Not checked: the deployment tab's dated vendor claims beyond their links."
+  },
+  "crypto-lab-iron-letter": {
+    "commit": "993c0ecafd711f01cdaa2c73f7954df2355d411f",
+    "range": "993c0ecafd711f01cdaa2c73f7954df2355d411f..993c0ecafd711f01cdaa2c73f7954df2355d411f",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "993c0ecafd711f01cdaa2c73f7954df2355d411f",
+    "reason": "First catalog pin, at the deployed main commit 993c0ecafd711f01cdaa2c73f7954df2355d411f. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, TODO.md, index.html, package.json, src/__tests__/fixtures.ts, src/crypto/ecies.ts, src/crypto/metrics.ts, src/crypto/mitm.ts, src/crypto/rsa.ts, src/crypto/selftest.ts, src/crypto/suci.ts, src/further-reading.ts, src/keyurl.ts, src/main.ts, src/qr.ts, src/reading.json, src/related.json, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "RSA@src/crypto/rsa.ts:108",
+      "X25519@src/crypto/suci.ts:123"
+    ],
+    "addAttacks": [
+      "Man-in-the-middle@src/crypto/mitm.ts:119"
+    ],
+    "remove": [
+      "Chosen-ciphertext attack",
+      "Discrete log"
+    ],
+    "removeReferences": [
+      "Boneh-Franklin IBE",
+      "ElGamal"
+    ],
+    "implementation": "TypeScript on WebCrypto: an ECIES-style P-256 profile with HKDF and AES-256-GCM, RSA-OAEP key wrapping, an active key-substitution attack with an ECDSA-signed-key defence, and 5G SUCI Profile A",
+    "note": "src/crypto/ecies.ts is the lab-local P-256 profile (WebCrypto ECDH, HKDF-SHA-256 with a zero salt and an info that binds the header and both public keys, AES-256-GCM); rsa.ts wraps a fresh AES-256-GCM key with RSA-OAEP-SHA-256 at 2048 and 4096 bits; mitm.ts runs the key-substitution attack and the ECDSA-signed-key defence with real keys; suci.ts is 5G SUCI Profile A (X25519, ANSI X9.63 KDF with SHA-256, AES-128-CTR with a 32-bit counter, an 8-byte HMAC-SHA-256 tag) with the low-nibble-first MSIN packing. Checked: the X9.63 split (16-byte key, 16-byte counter, 32-byte MAC key) against Annex C.3.4, and the 1 to 9 digit limit against the 6-digit 274012 prefix and the 15-digit IMSI. 68 Vitest tests pass. No fault was found. Removed as false credits: Chosen-ciphertext attack (Manger's title) and Discrete log (a curve-parameter title), both reading entries, and the Boneh-Franklin IBE (matched inside subscriber) and ElGamal (a related-lab link) references. Man-in-the-middle is re-anchored from an import to the attack, RSA from the self-test to the sealing code, and X25519 to Profile A. Not checked: the cited papers beyond the sections named."
+  },
+  "crypto-lab-j-uniward": {
+    "commit": "d3f330d861f010abdf36b9c7e050b4adcfa37ae2",
+    "range": "d3f330d861f010abdf36b9c7e050b4adcfa37ae2..d3f330d861f010abdf36b9c7e050b4adcfa37ae2",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "d3f330d861f010abdf36b9c7e050b4adcfa37ae2",
+    "reason": "First catalog pin, at the deployed main commit d3f330d861f010abdf36b9c7e050b4adcfa37ae2. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, corpus-entry.json, index.html, package.json, src/analysis/StegAnalysis.ts, src/codec/JpegCodec.ts, src/kdf.ts, src/main.ts, src/reading.json, src/related.json, src/state/app-state.ts, src/stc-keys.ts, src/stc.ts, src/steg/Embedder.ts, src/steg/Extractor.ts, src/steg/WaveletCost.ts, src/ui/analysis-panel.ts, src/ui/dropzone.ts, src/ui/embed-panel.ts, src/ui/extract-panel.ts, src/ui/glossary.ts, src/ui/mechanism-panel.ts, src/ui/renderers.ts, src/ui/stc-walkthrough.ts, src/ui/theme.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "remove": [
+      "Brute force",
+      "Timing side-channel"
+    ],
+    "implementation": "TypeScript: a baseline JPEG codec, UNIWARD wavelet costs, syndrome-trellis coding with Viterbi, a PBKDF2 and HKDF key schedule with AES-CTR keyed spreading, and LSB and F5 comparisons",
+    "note": "src/steg/WaveletCost.ts computes the UNIWARD cost from the three first-level undecimated db8 subbands; src/stc.ts is a syndrome-trellis code with constraint height 12 (4,096 states) solved by Viterbi; src/kdf.ts derives the hat-matrix, permutation and MAC keys by PBKDF2-SHA-256 (600,000 iterations) and HKDF, and src/stc-keys.ts draws nonzero hat columns and a Fisher-Yates permutation with rejection sampling from AES-CTR keystreams; src/codec/JpegCodec.ts decodes and re-encodes baseline JPEG; src/analysis/StegAnalysis.ts compares LSB, F5 and J-UNIWARD placement. 36 tests pass. Fixed in the lab (d3f330d): the key-derivation helper was described as HKDF-Expand alone, but WebCrypto runs Extract with the zero salt and then Expand. Removed as false credits: Brute force (the test-suite reference implementation of the cost) and Timing side-channel (a reading title). Steganography methods have no vocabulary entries. Not checked: the detector literature the README cites."
+  },
+  "crypto-lab-jevil": {
+    "commit": "6a5ebe1f1a3efc01c756414cb050ad2903c53212",
+    "range": "6a5ebe1f1a3efc01c756414cb050ad2903c53212..6a5ebe1f1a3efc01c756414cb050ad2903c53212",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "6a5ebe1f1a3efc01c756414cb050ad2903c53212",
+    "reason": "First catalog pin, at the deployed main commit 6a5ebe1f1a3efc01c756414cb050ad2903c53212. Read on 2026-12-30 (AI-assisted) at that exact commit: KNOWN-GAPS.md, README.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/past_budget.py, python/starters/past_budget.py, src/challenge/past-budget.ts, src/compare.ts, src/ff.ts, src/field.ts, src/further-reading.ts, src/hash.ts, src/jevil.ts, src/lagrange.ts, src/main.ts, src/native-kit-notice.ts, src/plot.ts, src/reading.json, src/related.json, src/student-challenge.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "addAttacks": [
+      "Key recovery@src/lagrange.ts:78"
+    ],
+    "remove": [
+      "Brute force"
+    ],
+    "removeReferences": [
+      "RSA"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript with BigInt: Goldilocks base and quartic-extension fields, the Jevil polynomial core with hash-selected evaluations, Lagrange interpolation and a HORS bound; standard-library Python kit",
+    "note": "src/ff.ts and src/field.ts are the Goldilocks field q0 = 2^64 - 2^32 + 1 and its quartic extension by X^4 - 7 (irreducible, since 7 is a non-residue mod q0); src/jevil.ts derives a degree-D polynomial from a seed, reveals K hash-selected evaluations per signature and publishes a fingerprint; src/lagrange.ts interpolates once D + 1 distinct points are public; src/compare.ts computes the HORS reuse bound. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 12 Vitest tests pass. No fault was found. Removed as false credits: Brute force (no longer in the source) and the RSA reference (a related-lab link). Key recovery is credited to the interpolation that rebuilds the secret polynomial. The exhibit map now follows the page: the malicious signer's heading, the classical HORS chart with its disputed Jevil line, and the leaf-state paragraph. Not checked: the zk-WHIR layer the lab omits, and the Feussner preprint beyond the section cited."
+  },
+  "crypto-lab-jwt-forge": {
+    "commit": "a005d06b7ffd8e66e168bf7131df678757e79540",
+    "range": "a005d06b7ffd8e66e168bf7131df678757e79540..a005d06b7ffd8e66e168bf7131df678757e79540",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "a005d06b7ffd8e66e168bf7131df678757e79540",
+    "reason": "First catalog pin, at the deployed main commit a005d06b7ffd8e66e168bf7131df678757e79540. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/rsa.py, python/oracle.py, python/solutions/alg_none.py, python/solutions/key_confusion.py, python/starters/alg_none.py, python/starters/key_confusion.py, src/attacks/algNone.ts, src/attacks/keyConfusion.ts, src/attacks/silentTamper.ts, src/attacks/types.ts, src/challenge-hints.ts, src/challenge/jwt-forgery.ts, src/jwt/base64url.ts, src/jwt/claims.ts, src/jwt/keys.ts, src/jwt/parse.ts, src/jwt/sign.ts, src/jwt/types.ts, src/jwt/verifyCorrect.ts, src/jwt/verifyVulnerable.ts, src/main.ts, src/native-kit-notice.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui/app.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "remove": [
+      "Padding oracle",
+      "Timing side-channel"
+    ],
+    "removeReferences": [
+      "Ed25519"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript on WebCrypto: compact JWS with HS256, RS256 and ES256, hardened and vulnerable verifiers, and alg:none and key-confusion forgeries; standard-library Python kit with its own RSA",
+    "note": "src/jwt/ signs and verifies compact JWS with WebCrypto HS256, RS256 and ES256, a hardened verifier that binds the algorithm to the key type and an allowlist, and a deliberately vulnerable verifier that takes alg from the header; src/attacks/ builds the alg:none and RS/HS key-confusion forgeries (HMAC keyed with the RSA public-key PEM) and a silent-tamper control. With the Python kit, both worked programs won 10 of 10 games and both starters none; the kit's tests pass; 115 Vitest tests pass. No fault was found. Removed as false credits: Padding oracle and Timing side-channel (related-lab links), and the Ed25519 reference (a related-lab link and a comment about a future extension). The JWT attacks themselves have no vocabulary entries. Not checked: the JOSE deprecation draft beyond the section cited."
+  },
+  "crypto-lab-kdf-arena": {
+    "commit": "ce55b89f162926b9f0f2ad48998254ada2e202d5",
+    "range": "ce55b89f162926b9f0f2ad48998254ada2e202d5..ce55b89f162926b9f0f2ad48998254ada2e202d5",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "ce55b89f162926b9f0f2ad48998254ada2e202d5",
+    "reason": "First catalog pin, at the deployed main commit ce55b89f162926b9f0f2ad48998254ada2e202d5. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, audit/run.mjs, index.html, package.json, python/README.md, python/labkit/scenario.py, python/oracle.py, python/solutions/choose_the_cost.py, python/starters/choose_the_cost.py, src/bench.ts, src/challenge/choose-the-cost.ts, src/challenge/panel.ts, src/challenge/scenario-game.ts, src/main.ts, src/reading.json, src/record-design-ui.ts, src/record-design.ts, src/related.json, src/student-challenge.ts, src/ui.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "addAttacks": [
+      "Brute force@src/bench.ts:68",
+      "Dictionary attack@src/record-design.ts:102"
+    ],
+    "removeReferences": [
+      "Simon",
+      "bcrypt"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript with @noble/hashes: HKDF, PBKDF2, scrypt and Argon2id benchmarked side by side, an attacker-rate model, and a whole-record recovery exercise; standard-library Python kit",
+    "note": "src/bench.ts runs HKDF-SHA-256, PBKDF2-SHA-256 (600,000 iterations by default), scrypt (N = 131072, r = 8) and Argon2id through @noble/hashes and turns the measured time and the nominal working set into a stated hypothetical rig's guesses per second; src/record-design.ts builds the F(p), F(p) || p and F(p) || H(p) records with real scrypt and recovers each the cheapest way. Checked: the OWASP figures (600,000 PBKDF2-SHA-256 iterations; Argon2id 19 MiB, t = 2, p = 1), RFC 9106's 64 MiB option, and scrypt's 128 N r working set. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 44 Vitest tests pass. No fault was found. Removed as false references: Simon (an author's name in the Argon2 citation) and bcrypt (a related-lab link). Brute force is re-anchored from a README warning to the attacker-lens estimate, and Dictionary attack is credited to the record-recovery exercise. Not checked: the Dodd et al. result beyond its record page."
   }
 }

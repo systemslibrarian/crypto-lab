@@ -4072,12 +4072,14 @@
           </a>
 
           <a class="project-card" data-category="ENCRYPTION | PRIVACY" href="https://systemslibrarian.github.io/crypto-lab-iron-letter/" data-added="2026-04" data-added-on="2026-04-04" data-updated="2026-12"
-            data-implements="AES@src/crypto/ecies.ts:153 | AES-CTR@src/crypto/suci.ts:104 | AES-GCM@src/crypto/ecies.ts:142 | ECDH@src/crypto/ecies.ts:204 | ECDSA@src/crypto/mitm.ts:16 | HKDF@src/crypto/ecies.ts:134 | HMAC@src/crypto/suci.ts:92 | P-256@src/crypto/mitm.ts:16 | RSA@src/crypto/selftest.ts:20 | RSA-OAEP@src/crypto/rsa.ts:78 | SHA-256@src/crypto/ecies.ts:142 | X25519@src/crypto/suci.ts:117"
-            data-comment-only="BCH@src/qr.ts:542 | EC point arithmetic@src/crypto/mitm.ts:197 | Reed-Solomon@src/qr.ts:279"
-            data-references="Boneh-Franklin IBE | ElGamal | RSA-PSS"
-            data-attacks="Brute force@src/main.ts:950 | Man-in-the-middle@src/main.ts:7"
+            data-implements="AES@src/crypto/ecies.ts:161 | AES-CTR@src/crypto/suci.ts:107 | AES-GCM@src/crypto/ecies.ts:150 | ECDH@src/crypto/ecies.ts:197 | ECDSA@src/crypto/mitm.ts:16 | HKDF@src/crypto/ecies.ts:136 | HMAC@src/crypto/suci.ts:95 | P-256@src/crypto/mitm.ts:16 | RSA@src/crypto/rsa.ts:108 | RSA-OAEP@src/crypto/rsa.ts:78 | SHA-256@src/crypto/ecies.ts:150 | X25519@src/crypto/suci.ts:123"
+            data-comment-only="EC point arithmetic@src/crypto/mitm.ts:197"
+            data-references="Diffie-Hellman"
+            data-attacks="Man-in-the-middle@src/crypto/mitm.ts:119"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript on WebCrypto: an ECIES-style P-256 profile with HKDF and AES-256-GCM, RSA-OAEP key wrapping, an active key-substitution attack with an ECDSA-signed-key defence, and 5G SUCI Profile A"
+            data-review-commit="993c0ecafd711f01cdaa2c73f7954df2355d411f"
+            data-review-note="src/crypto/ecies.ts is the lab-local P-256 profile (WebCrypto ECDH, HKDF-SHA-256 with a zero salt and an info that binds the header and both public keys, AES-256-GCM); rsa.ts wraps a fresh AES-256-GCM key with RSA-OAEP-SHA-256 at 2048 and 4096 bits; mitm.ts runs the key-substitution attack and the ECDSA-signed-key defence with real keys; suci.ts is 5G SUCI Profile A (X25519, ANSI X9.63 KDF with SHA-256, AES-128-CTR with a 32-bit counter, an 8-byte HMAC-SHA-256 tag) with the low-nibble-first MSIN packing. Checked: the X9.63 split (16-byte key, 16-byte counter, 32-byte MAC key) against Annex C.3.4, and the 1 to 9 digit limit against the 6-digit 274012 prefix and the 15-digit IMSI. 68 Vitest tests pass. No fault was found. Removed as false credits: Chosen-ciphertext attack (Manger's title) and Discrete log (a curve-parameter title), both reading entries, and the Boneh-Franklin IBE (matched inside subscriber) and ElGamal (a related-lab link) references. Man-in-the-middle is re-anchored from an import to the attack, RSA from the self-test to the sealing code, and X25519 to Profile A. Not checked: the cited papers beyond the sections named."
             data-level="intermediate"
            
            
@@ -6140,11 +6142,14 @@
           </a>
 
           <a class="project-card" data-category="KEY EXCHANGE" href="https://systemslibrarian.github.io/crypto-lab-hybrid-wire/" data-added="2026-04" data-added-on="2026-04-06" data-updated="2026-12"
-            data-implements="AES@demos/hybrid-wire/src/crypto/security.ts:50 | AES-GCM@demos/hybrid-wire/src/crypto/security.ts:52 | HKDF@demos/hybrid-wire/src/crypto/hybrid.ts:59 | ML-KEM@demos/hybrid-wire/src/crypto/mlkem768.ts:12 | X25519@demos/hybrid-wire/src/crypto/x25519.ts:17"
-            data-comment-only="Diffie-Hellman@demos/hybrid-wire/src/main.ts:602 | SHA-256@demos/hybrid-wire/src/crypto/hybrid.ts:36 | TLS 1.3@demos/hybrid-wire/src/crypto/hybrid.ts:37"
-            data-references="Diffie-Hellman | Dilithium | Double Ratchet | ECDH | Ed25519 | Kyber | PQXDH | Pairing | SHA-256 | SHA-512 | Serpent | TLS 1.3"
+            data-implements="AES@demos/hybrid-wire/src/crypto/security.ts:50 | AES-GCM@demos/hybrid-wire/src/crypto/security.ts:52 | HKDF@demos/hybrid-wire/src/crypto/hybrid.ts:59 | ML-KEM@demos/hybrid-wire/src/crypto/mlkem768.ts:24 | X25519@demos/hybrid-wire/src/crypto/x25519.ts:86"
+            data-comment-only="Diffie-Hellman@demos/hybrid-wire/src/main.ts:617 | SHA-256@demos/hybrid-wire/src/crypto/hybrid.ts:36 | TLS 1.3@demos/hybrid-wire/src/crypto/hybrid.ts:37"
+            data-references="Diffie-Hellman | Dilithium | ECDH | Ed25519 | HMAC | Kyber | PQXDH | Pairing | SHA-256 | SHA-512 | Serpent | Shor's algorithm | TLS 1.3"
+            data-attacks="Key recovery@demos/hybrid-wire/src/crypto/security.ts:141"
             data-standards="IETF | NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript: WebCrypto X25519 and AES-256-GCM, ML-KEM-768 via @noble/post-quantum, an HKDF-SHA-256 hybrid combiner, and an attacker that reruns the real combiner; standard-library Python kit with stand-ins"
+            data-review-commit="b3f8ebe6c758302bdb14c906e0fe9aa53cf7f8b8"
+            data-review-note="demos/hybrid-wire/src/crypto/ runs X25519 (WebCrypto, with an @noble fallback), ML-KEM-768 through @noble/post-quantum, an HKDF-SHA-256 combiner over x25519_secret || mlkem_secret with a zero salt and the hybrid-wire-v1 info, and AES-256-GCM messages whose IVs are derived per sender and message number; security.ts gives the attacker the recovered secrets, guesses the rest through the real combiner and tries to open an intercepted record. Checked: 1,184 + 1,088 is 2,272 bytes; RFC 10024 puts the ML-KEM secret first, as the combiner comment says; 50 of the 64 answer lists have at least two True and two False. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 43 Vitest tests pass. No fault was found. Removed as false credits: Chosen-ciphertext attack (a KEM-combiner paper title), Discrete log and Factoring (Shor's title) and Key recovery (the SIDH paper title), all reading entries, and the Isogeny walk and SIKE references from the same entry. ML-KEM is re-anchored from key generation to encapsulation and X25519 from a feature probe to the shared-secret function; Key recovery is credited instead to the reconstruction attempt. Not checked: the deployment tab's dated vendor claims beyond their links."
             data-level="advanced"
            
            
@@ -8415,10 +8420,12 @@
 
           <a class="project-card" data-category="HASHING & KDFS" href="https://systemslibrarian.github.io/crypto-lab-kdf-arena/" data-added="2026-04" data-added-on="2026-04-08" data-updated="2026-12"
             data-implements="Argon2@src/bench.ts:133 | HKDF@src/bench.ts:86 | PBKDF2@src/bench.ts:101 | scrypt@src/bench.ts:114 | SHA-256@src/record-design.ts:73"
-            data-references="ChaCha20 | ChaCha20-Poly1305 | HMAC | HMAC-DRBG | Poly1305 | SHA-1 | TLS 1.3 | bcrypt"
-            data-attacks="Brute force@README.md:58"
+            data-references="HMAC | SHA-1 | TLS 1.3"
+            data-attacks="Brute force@src/bench.ts:68 | Dictionary attack@src/record-design.ts:102"
             data-standards="IETF | NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript with @noble/hashes: HKDF, PBKDF2, scrypt and Argon2id benchmarked side by side, an attacker-rate model, and a whole-record recovery exercise; standard-library Python kit"
+            data-review-commit="ce55b89f162926b9f0f2ad48998254ada2e202d5"
+            data-review-note="src/bench.ts runs HKDF-SHA-256, PBKDF2-SHA-256 (600,000 iterations by default), scrypt (N = 131072, r = 8) and Argon2id through @noble/hashes and turns the measured time and the nominal working set into a stated hypothetical rig's guesses per second; src/record-design.ts builds the F(p), F(p) || p and F(p) || H(p) records with real scrypt and recovers each the cheapest way. Checked: the OWASP figures (600,000 PBKDF2-SHA-256 iterations; Argon2id 19 MiB, t = 2, p = 1), RFC 9106's 64 MiB option, and scrypt's 128 N r working set. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 44 Vitest tests pass. No fault was found. Removed as false references: Simon (an author's name in the Argon2 citation) and bcrypt (a related-lab link). Brute force is re-anchored from a README warning to the attacker-lens estimate, and Dictionary attack is credited to the record-recovery exercise. Not checked: the Dodd et al. result beyond its record page."
             data-level="intermediate"
            
            
@@ -9914,11 +9921,11 @@
           </a>
 
           <a class="project-card" data-category="STEGANOGRAPHY" href="https://systemslibrarian.github.io/crypto-lab-j-uniward/" data-added="2026-04" data-added-on="2026-04-16" data-updated="2026-12"
-            data-implements="AES@src/stc-keys.ts:37 | AES-CTR@src/stc-keys.ts:37 | HKDF@src/kdf.ts:14 | HMAC@src/steg/Embedder.ts:168 | PBKDF2@src/kdf.ts:45 | SHA-256@src/kdf.ts:23"
-            data-references="Private information retrieval"
-            data-attacks="Brute force@README.md:9"
+            data-implements="AES@src/stc-keys.ts:37 | AES-CTR@src/stc-keys.ts:37 | HKDF@src/kdf.ts:15 | HMAC@src/steg/Embedder.ts:168 | PBKDF2@src/kdf.ts:46 | SHA-256@src/kdf.ts:24"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript: a baseline JPEG codec, UNIWARD wavelet costs, syndrome-trellis coding with Viterbi, a PBKDF2 and HKDF key schedule with AES-CTR keyed spreading, and LSB and F5 comparisons"
+            data-review-commit="d3f330d861f010abdf36b9c7e050b4adcfa37ae2"
+            data-review-note="src/steg/WaveletCost.ts computes the UNIWARD cost from the three first-level undecimated db8 subbands; src/stc.ts is a syndrome-trellis code with constraint height 12 (4,096 states) solved by Viterbi; src/kdf.ts derives the hat-matrix, permutation and MAC keys by PBKDF2-SHA-256 (600,000 iterations) and HKDF, and src/stc-keys.ts draws nonzero hat columns and a Fisher-Yates permutation with rejection sampling from AES-CTR keystreams; src/codec/JpegCodec.ts decodes and re-encodes baseline JPEG; src/analysis/StegAnalysis.ts compares LSB, F5 and J-UNIWARD placement. 36 tests pass. Fixed in the lab (d3f330d): the key-derivation helper was described as HKDF-Expand alone, but WebCrypto runs Extract with the zero salt and then Expand. Removed as false credits: Brute force (the test-suite reference implementation of the cost) and Timing side-channel (a reading title). Steganography methods have no vocabulary entries. Not checked: the detector literature the README cites."
             data-level="advanced"
            
            
@@ -11410,12 +11417,14 @@
           </a>
 
           <a class="project-card" data-category="POST-QUANTUM | SIGNATURES" href="https://systemslibrarian.github.io/crypto-lab-hawk/" data-added="2026-04" data-added-on="2026-04-19" data-updated="2026-12"
-            data-implements="Babai rounding@src/main.ts:959 | Falcon@src/gaussian.ts:248 | Gaussian mechanism@src/gaussian.ts:108 | ML-DSA@src/hawk.ts:982 | SHA-256@src/hawk.ts:139"
+            data-implements="Babai rounding@src/main.ts:1007 | SHA-256@src/hawk.ts:139"
             data-comment-only="NTRU@src/gaussian.ts:19 | NTT@src/hawk.ts:1032 | SHAKE@src/hawk.ts:148"
-            data-references="AES | DES | Dilithium | Ed25519 | Fiat-Shamir | LMS | LWE | ML-KEM | NTRU | NTT | SHAKE | SLH-DSA | SPHINCS+ | UOV | XMSS"
-            data-attacks="Chosen-plaintext attack@README.md:85 | Discrete log@src/main.ts:229 | Factoring@src/main.ts:228 | Fault injection@src/main.ts:151 | Key recovery@src/main.ts:126 | Lattice reduction@src/lip-attack.ts:406 | Side-channel (unspecified)@src/main.ts:103 | Timing side-channel@src/main.ts:240"
+            data-references="AES | DES | Dilithium | Ed25519 | EdDSA | Fiat-Shamir | LMS | LWE | ML-KEM | NTRU | NTT | SHA-512 | SHAKE | SLH-DSA | SPHINCS+ | XMSS"
+            data-attacks="Key recovery@src/lip-attack.ts:605 | Lattice reduction@src/lip-attack.ts:406"
             data-standards="NIST"
-            data-implementation="hand-rolled"
+            data-implementation="TypeScript: classroom HAWK over Z[x]/(x^n+1) with a public parity basis, CDT discrete-Gaussian sampling, a sampler-gap bench, and the toy tau-cocycle key-recovery reduction with LLL and enumeration; WebCrypto SHA-256 for the message target"
+            data-review-commit="fb6f1554ab623dc74482211d19af6605fb0e8117"
+            data-review-note="The ring arithmetic (src/polynomial.ts) is schoolbook multiplication over Z[x]/(x^n+1) with ring adjoints; src/hawk.ts samples a short basis B, publishes Q = B*B and B mod 2, signs by a mod-2 coset solve and verifies the parity coset and the Q-norm, and src/sampler-gap.ts adds a discrete-Gaussian coset offset from the lab's table T1; src/gaussian.ts walks the CDT thresholds; src/lip-attack.ts runs the July 2026 reduction at n = 4 and 8 (tau-cocycle lattice from Q, LLL, enumeration, parity filter, descent) and src/aligned-basis.ts the Polar-KEM 2x2 note in exact rationals. Checked: the HAWK-256, -512 and -1024 sizes (249/450, 555/1,024 and 1,221/2,440 bytes) and salt lengths against HAWK v1.1 Table 4; the ML-DSA cost model's 0.235 acceptance rate gives a mean of 4.26 attempts. All eight verify-phase scripts pass; the build and the a11y gate pass. Fixed in the lab (fb6f155): the 28 July roadmap entry joined two sentences with a comma and read as if HAWK's own authors had revised the bound, and the a11y gate failed at random whenever a CDT draw was zero, which has no sign to reveal. Removed as false credits: Gaussian mechanism (a differential-privacy name matched on discrete Gaussian), ML-DSA (an iteration-count workload, not ML-DSA) and Falcon (a Falcon-style comparison sampler), and the attacks Chosen-plaintext attack (a companion AES paper), Fault injection (a related-lab link), Power analysis (a reading entry), Side-channel (unspecified) (a design summary) and Timing side-channel (a quiz option). Babai rounding is re-anchored to the basis-rounding code, and Key recovery to the toy attack runner. HAWK itself has no vocabulary entry. Not checked: the cited cost tables beyond the figures quoted."
             data-level="advanced"
            
            
@@ -13142,12 +13151,13 @@
           </a>
 
           <a class="project-card" data-category="SIGNATURES | HASHING & KDFS" href="https://systemslibrarian.github.io/crypto-lab-jevil/" data-added="2026-06" data-added-on="2026-06-05" data-updated="2026-12"
-            data-implements="SHAKE@src/hash.ts:34"
-            data-comment-only="SLH-DSA@src/compare.ts:4"
-            data-references="Dilithium | Kyber | LMS | ML-DSA | ML-KEM | Merkle tree | Poseidon | RSA | RSA-OAEP | RSA-PSS | SHA-3 | SLH-DSA | SPHINCS+ | STARK | Shamir secret sharing | Winternitz | XMSS"
-            data-attacks="Brute force@KNOWN-GAPS.md:18"
+            data-implements="SHAKE@src/hash.ts:30"
+            data-references="Dilithium | LMS | ML-DSA | Poseidon | SHA-3 | SLH-DSA | SPHINCS+ | STARK | Shamir secret sharing | XMSS"
+            data-attacks="Key recovery@src/lagrange.ts:78"
             data-standards="NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript with BigInt: Goldilocks base and quartic-extension fields, the Jevil polynomial core with hash-selected evaluations, Lagrange interpolation and a HORS bound; standard-library Python kit"
+            data-review-commit="6a5ebe1f1a3efc01c756414cb050ad2903c53212"
+            data-review-note="src/ff.ts and src/field.ts are the Goldilocks field q0 = 2^64 - 2^32 + 1 and its quartic extension by X^4 - 7 (irreducible, since 7 is a non-residue mod q0); src/jevil.ts derives a degree-D polynomial from a seed, reveals K hash-selected evaluations per signature and publishes a fingerprint; src/lagrange.ts interpolates once D + 1 distinct points are public; src/compare.ts computes the HORS reuse bound. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 12 Vitest tests pass. No fault was found. Removed as false credits: Brute force (no longer in the source) and the RSA reference (a related-lab link). Key recovery is credited to the interpolation that rebuilds the secret polynomial. The exhibit map now follows the page: the malicious signer's heading, the classical HORS chart with its disputed Jevil line, and the leaf-state paragraph. Not checked: the zk-WHIR layer the lab omits, and the Feussner preprint beyond the section cited."
             data-level="intermediate"
            
            
@@ -14287,10 +14297,10 @@
           <a class="project-card" data-category="ATTACKS | SIGNATURES" href="https://systemslibrarian.github.io/crypto-lab-jwt-forge/" data-added="2026-06" data-added-on="2026-06-27" data-updated="2026-12"
             data-implements="ECDSA@src/jwt/keys.ts:58 | HMAC@src/jwt/sign.ts:66 | P-256@src/jwt/keys.ts:58 | RSA@src/jwt/keys.ts:46 | SHA-256@src/jwt/keys.ts:41"
             data-comment-only="Ed25519@src/jwt/types.ts:16 | ML-DSA@src/jwt/types.ts:16"
-            data-references="Ed25519 | RSA-OAEP | RSA-PSS"
-            data-attacks="Brute force@README.md:58 | Nonce reuse@README.md:82 | Padding oracle@README.md:86 | Timing side-channel@README.md:85"
             data-standards="IETF | NIST"
-            data-implementation="hand-rolled"
+            data-implementation="TypeScript on WebCrypto: compact JWS with HS256, RS256 and ES256, hardened and vulnerable verifiers, and alg:none and key-confusion forgeries; standard-library Python kit with its own RSA"
+            data-review-commit="a005d06b7ffd8e66e168bf7131df678757e79540"
+            data-review-note="src/jwt/ signs and verifies compact JWS with WebCrypto HS256, RS256 and ES256, a hardened verifier that binds the algorithm to the key type and an allowlist, and a deliberately vulnerable verifier that takes alg from the header; src/attacks/ builds the alg:none and RS/HS key-confusion forgeries (HMAC keyed with the RSA public-key PEM) and a silent-tamper control. With the Python kit, both worked programs won 10 of 10 games and both starters none; the kit's tests pass; 115 Vitest tests pass. No fault was found. Removed as false credits: Padding oracle and Timing side-channel (related-lab links), and the Ed25519 reference (a related-lab link and a comment about a future extension). The JWT attacks themselves have no vocabulary entries. Not checked: the JOSE deprecation draft beyond the section cited."
             data-level="intermediate"
            
            
@@ -15166,12 +15176,14 @@
           </a>
 
           <a class="project-card" data-category="POST-QUANTUM | KEY EXCHANGE" href="https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/" data-added="2026-06" data-added-on="2026-06-28" data-updated="2026-12"
-            data-implements="Diffie-Hellman@src/crypto/kem.ts:76 | Ed25519@src/crypto/sign.ts:13 | HKDF@src/crypto/kem.ts:79 | ML-DSA@src/crypto/attack.ts:118 | ML-KEM@src/crypto/attack.ts:64 | SHA-256@src/crypto/kem.ts:19 | X25519@src/crypto/kem.ts:57"
-            data-comment-only="DHKEM@src/crypto/kem.ts:5 | HPKE@src/crypto/kem.ts:78"
-            data-references="DHKEM | Dilithium | ECDH | Kyber | LWE | P-256 | PQXDH | SHA-512 | SLH-DSA | SPHINCS+ | Shor's algorithm | TLS 1.3 | X3DH"
-            data-attacks="Key recovery@src/crypto/attack.ts:31 | Side-channel (unspecified)@src/data.ts:181 | Timing side-channel@src/data.ts:181"
+            data-implements="Diffie-Hellman@src/crypto/kem.ts:76 | Ed25519@src/crypto/sign.ts:60 | HKDF@src/crypto/kem.ts:79 | ML-DSA@src/crypto/sign.ts:90 | ML-KEM@src/crypto/kem.ts:119 | SHA-256@src/crypto/kem.ts:161 | X25519@src/crypto/kem.ts:94"
+            data-comment-only="DHKEM@src/crypto/kem.ts:5 | HMAC@src/crypto/kem.ts:147 | HPKE@src/crypto/kem.ts:78"
+            data-references="DHKEM | Dilithium | ECDH | EdDSA | HMAC | Kyber | LWE | P-256 | PQXDH | SHA-512 | SIKE | SLH-DSA | SPHINCS+ | Shor's algorithm | TLS 1.3 | X3DH"
+            data-attacks="Key recovery@src/crypto/attack.ts:48"
             data-standards="IETF | NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript: X25519, Ed25519, ML-KEM-768 and ML-DSA-65 via @noble, an HKDF-SHA-256 hybrid KEM combiner, AND-composite signatures, and an attacker that runs the real combiner and verifiers on disclosed secrets"
+            data-review-commit="d4299df7afc14576cb23c275e73c1266d34ed698"
+            data-review-note="src/crypto/kem.ts runs X25519 as a DHKEM (HKDF-SHA-256 over the DH output with both public keys in the info), ML-KEM-768 through @noble/post-quantum, and the hybrid that feeds ssX || ssMlkem to HKDF with both ciphertexts in the context; src/crypto/sign.ts runs Ed25519, ML-DSA-65 and their concatenation with AND verification; src/crypto/attack.ts gives the attacker the disclosed component secrets, guesses the rest, runs the real combiner and the real verifiers, and src/crypto/proofSet.ts builds the survival table from those runs. Checked: 32 + 1,184 and 32 + 1,088 make 1,216 and 1,120 bytes, 2,336 in all; 64 + 3,309 is 3,373; RFC 10024 (August 2026) gives X25519MLKEM768 codepoint 0x11EC with the ML-KEM secret first, as the deployment card says. 90 Vitest tests pass. Fixed in the lab (d4299df): the combiner comment said HKDF being a PRF makes the output random to anyone missing either secret; it now states the dual-PRF assumption on HKDF-Extract that the argument needs. Removed as false credits: Side-channel (unspecified) and Timing side-channel, both from the out-of-scope caveat, and Discrete log and Factoring (the title of Shor's paper in the reading list). ML-KEM and ML-DSA are re-anchored from the attacker's helpers to the library calls, Ed25519 from an import to signing, X25519 from a descriptor to the shared-secret call, SHA-256 from an import to the HKDF call, and Key recovery to the recovery attempt. Not checked: the Apple PQ3 and Signal PQXDH cards beyond their linked sources."
             data-level="advanced"
            
            
@@ -22280,12 +22292,14 @@
             <div class="project-meta"><div class="stack"><span class="chip">Elliptic-Curve Arithmetic</span><span class="chip">Smart's Attack</span><span class="chip">Reduced Tate Pairing</span><span class="chip">MOV Reduction</span><span class="chip">Baby-Step Giant-Step</span></div><span class="arrow">&rarr;</span></div>
           </a>
           <a class="project-card" data-category="ENCRYPTION | HASHING & KDFS" href="https://systemslibrarian.github.io/crypto-lab-honey-encryption/" data-added="2026-11" data-added-on="2026-11-15" data-updated="2026-12"
-            data-implements="AES@src/he/pbe.ts:77 | AES-CTR@src/he/pbe.ts:77 | AES-GCM@src/he/pbe.ts:78 | HMAC@src/he/hmac.ts:38 | PBKDF2@src/he/pbkdf2.ts:24 | SHA-256@src/he/hmac.ts:38"
+            data-implements="AES@src/he/pbe.ts:77 | AES-CTR@src/he/pbe.ts:77 | AES-GCM@src/he/pbe.ts:78 | HMAC@src/he/hmac.ts:38 | PBKDF2@src/he/pbkdf2.ts:24 | SHA-256@src/he/sha256.ts:120"
             data-comment-only="One-time pad@src/he/he.ts:9"
-            data-references="One-time pad | RSA | bcrypt"
-            data-attacks="Brute force@src/ui/ex3-honey.ts:245 | Dictionary attack@src/ui/ex1-ordinary.ts:61 | Known-plaintext attack@src/he/attacks.ts:162 | Malleability (unspecified)@src/ui/ex6-limits.ts:67"
+            data-references="One-time pad"
+            data-attacks="Brute force@src/he/attacks.ts:92 | Ciphertext malleability@src/he/he.ts:143 | Dictionary attack@src/he/attacks.ts:44 | Known-plaintext attack@src/he/attacks.ts:162"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript with BigInt: inverse-sampling DTE, DTE-then-encrypt with a hand-written PBKDF2-HMAC-SHA-256 pad, WebCrypto AES-CTR and AES-GCM for comparison, and the dictionary, pile-up and known-plaintext attacks; standard-library Python kit"
+            data-review-commit="2ffdfd15f35cb42d36173a332872484cd259281f"
+            data-review-note="src/he/dte.ts is the inverse-sampling DTE over a 64-bit seed space in BigInt; src/he/he.ts is DTE-then-encrypt with H(R, K) the first 8 bytes of PBKDF2-HMAC-SHA-256 at 100 iterations, and maulTopBit flips the top bit of C2; src/he/sha256.ts, hmac.ts and pbkdf2.ts are hand-written and checked against FIPS 180-4, RFC 4231, RFC 7914 and WebCrypto; src/he/pbe.ts is the AES-CTR and AES-GCM comparison through WebCrypto; src/he/attacks.ts runs the dictionary, honey, pile-up and known-plaintext attacks. Checked: (10/256)^16 is 2.9e-23, below 2^-74 (5.3e-23); the fixed vector (seed 0x1f9add373a86a499, H = 0xe79380776b5f9544, C2 = 0xf8095d4051d931dd) recomputed with Python's hashlib. The kit (standard library) passes 22 tests; the worked program won 10 of 10 games and the starter none; 120 Vitest tests pass with 3 slow ones skipped. No fault was found. Removed as false credits: Malleability (unspecified) (a sentence on the 2016 notions; the mauling attack is credited as Ciphertext malleability on the function that does it), and the RSA (a non-goal) and bcrypt (a related-lab link) references. SHA-256 is re-anchored from the HMAC class to the hand-written hash, Brute force and Dictionary attack from page text to the attack functions, and Known-plaintext attack to the attack itself. Not checked: the 2016 impossibility proof beyond the section cited."
             data-level="intermediate"
             data-overlaps="crypto-lab-shadow-vault: Shadow Vault hides a second real plaintext the owner wrote under a second passphrase the owner chose, so a coerced disclosure reveals one of two authored messages; Honey Encryption authors nothing — every wrong password draws a fresh sample from the message distribution itself, so there is no second plaintext to disclose and nothing to coerce. | crypto-lab-kdf-arena: KDF Arena defends a weak password by making each guess expensive; Honey Encryption defends it by making a correct guess unrecognisable, and deliberately runs PBKDF2 at 100 iterations so the second mechanism is what is on screen rather than the first."
             target="_blank" rel="noopener" style="--accent: #ffb84d;">

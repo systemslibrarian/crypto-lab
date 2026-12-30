@@ -381,7 +381,7 @@ function checkLfsrForgeScope(source, manifest = exhibitManifest, reviewed = cata
   assert.ok(chips.includes('Majority Clocking'), 'The learner-facing card must expose irregular clocking');
 
   const sourceReview = reviewed[slug];
-  assert.equal(sourceReview.reviewedCommit || sourceReview.commit, '41351642c748668644265b02666517dd598af31d');
+  assert.equal(sourceReview.reviewedCommit || sourceReview.commit, '741d0e513b98603ba2ae2e59e80428647b7054aa');
   assert.deepEqual(sourceReview.add, [
     'A5/1@src/a51/a51.ts:125',
     'Trivium@src/trivium/trivium.ts:29',
@@ -408,7 +408,7 @@ function checkLfsrForgeScope(source, manifest = exhibitManifest, reviewed = cata
   }
 
   const review = manifest.labs[slug];
-  assert.equal(review.reviewedCommit || review.commit, 'ded9fe27c2e5e70b459ec0e1ed7e364be6e680da');
+  assert.equal(review.reviewedCommit || review.commit, '741d0e513b98603ba2ae2e59e80428647b7054aa');
   assert.equal(review.reviewScope, 'complete');
   assert.equal(review.exhibits.length, 9);
   const trivium = review.exhibits.find(exhibit => exhibit.id === 'trivium');
@@ -441,11 +441,11 @@ function checkLfsrForgeScope(source, manifest = exhibitManifest, reviewed = cata
     'src/cube/analysis.ts:176',
     'src/cube/analysis.ts:209',
     'src/cube/panel.ts:19',
-    'src/cube/panel.ts:45',
-    'src/cube/panel.ts:135',
-    'src/cube/panel.ts:143',
-    'src/cube/panel.ts:145',
+    'src/cube/panel.ts:46',
+    'src/cube/panel.ts:136',
+    'src/cube/panel.ts:144',
     'src/cube/panel.ts:146',
+    'src/cube/panel.ts:147',
   ]) assert.ok(cube.evidence.includes(anchor), `Missing cube-attack evidence ${anchor}`);
   assert.match(cube.outcome, /8 → 4 → 2 → 1 to key 110/);
   assert.match(cube.outcome, /C34 remains a valid cube with a quadratic superpoly/);
@@ -505,7 +505,7 @@ test('LFSR Forge scope controls reject lost, moved, hidden or invented credit', 
     html.replace(cardRe, card => card.replace('data-attacks="Cube attack@src/cube/panel.ts:24 | Key recovery@src/trivium/panel.ts:37"',
       'data-attacks="Brute force@README.md:80 | Cube attack@src/cube/panel.ts:24 | Key recovery@src/trivium/panel.ts:37 | Known-plaintext attack@src/main.ts:140"')),
     html.replace(cardRe, card => card.replace('data-references="', 'data-references="Pairing | RC4 | Shamir secret sharing | ')),
-    html.replace(cardRe, card => card.replace('41351642c748668644265b02666517dd598af31d', '66d95370b0a3f5bb6641d349b5bdb1135b3ad8a4')),
+    html.replace(cardRe, card => card.replace('741d0e513b98603ba2ae2e59e80428647b7054aa', '66d95370b0a3f5bb6641d349b5bdb1135b3ad8a4')),
     html.replace(cardRe, card => card.replace(' | HISTORICAL', '')),
     html.replace(cardRe, card => card.replace('<span class="chip">Trivium</span>', '')),
     html.replace(cardRe, card => card.replace('<span class="chip">Boolean Function Audit</span>', '')),
@@ -2479,7 +2479,7 @@ function checkProofTallyImplementationScope(source, reviews = catalogReviewed) {
   assert.match(opening, /local two-aggregator Prio3Count\/Prio3Sum teaching implementation/);
   assert.match(opening, /@noble supplies TurboSHAKE128 only, not Prio3 or field\/proof logic/);
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, 'e1aaa597efeba9ce1962413e9b0e6533193ee469');
+  assert.equal(review.reviewedCommit || review.commit, '6d445e588ffa8779147b4c95803e18aaa9190d22');
   assert.match(review.note, /public, aborter-only and omniscient teaching views remain distinct/i);
   assert.match(review.note, /does not establish the paper's general bounds or imply that every abort violates differential privacy/);
 }
@@ -2503,11 +2503,11 @@ test('Proof Tally implementation provenance rejects a stale pin or library-only 
 test('paper-extension exhibit maps keep their reviewed UI sections, not merely nonblank lines', () => {
   const proof = exhibitManifest.labs['crypto-lab-proof-tally'];
   assert.deepEqual(proof.exhibits.find((item) => item.id === 'collusion').evidence.filter((at) => at.startsWith('index.html:')),
-    ['index.html:210', 'index.html:211', 'index.html:212', 'index.html:213']);
+    ['index.html:213', 'index.html:214', 'index.html:215', 'index.html:216']);
   assert.deepEqual(proof.exhibits.find((item) => item.id === 'proof-limits').evidence.filter((at) => at.startsWith('index.html:')),
-    ['index.html:217', 'index.html:218', 'index.html:222', 'index.html:224', 'index.html:229', 'index.html:231']);
+    ['index.html:220', 'index.html:221', 'index.html:225', 'index.html:227', 'index.html:232', 'index.html:234']);
   assert.deepEqual(proof.exhibits.find((item) => item.id === 'vdaf-vectors').evidence.filter((at) => at.startsWith('index.html:')),
-    ['index.html:236', 'index.html:237', 'index.html:238', 'index.html:242', 'index.html:243']);
+    ['index.html:239', 'index.html:240', 'index.html:241', 'index.html:245', 'index.html:246']);
   const abortRetry = proof.exhibits.find((item) => item.id === 'abort-retry-transcript');
   assert.match(abortRetry.action, /one- through three-attempt cap/);
   assert.doesNotMatch(abortRetry.action, /five-attempt/);
@@ -3342,8 +3342,8 @@ function checkHostilePathsLr10Scope(source, manifests = exhibitManifest, reviews
   ]);
 
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, '226fa046eaa9b096d43f91f5360bc02cc9f16428');
-  assert.equal(review.reviewed, '2026-12-29');
+  assert.equal(review.reviewedCommit || review.commit, '352e0abd1ce321bb5dd3b341d645f1d62a9e96c6');
+  assert.equal(review.reviewed, '2026-12-30');
   assert.deepEqual(review.add, [
     'Reed-Solomon@src/psmt/decoder.ts:37',
     'Shamir secret sharing@src/psmt/protocol.ts:131',

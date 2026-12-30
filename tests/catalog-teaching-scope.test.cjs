@@ -3175,7 +3175,7 @@ function checkIbeGateAd07Scope(source, manifests = exhibitManifest, reviews = ca
   assert.doesNotMatch(card, /data-implements="[^"]*BLS signatures@/);
 
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, 'cee722aa73d3df922161848269d77e2e0cd67b89');
+  assert.equal(review.reviewedCommit || review.commit, '7ffc8633f7b30c0b6da85ae665badbe0a242bb47');
   assert.deepEqual(review.remove, [
     'BLS signatures',
     'Chosen-ciphertext attack',

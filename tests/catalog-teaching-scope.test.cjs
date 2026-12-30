@@ -2539,7 +2539,7 @@ function checkSnarkConstraintGapScope(source, manifests = exhibitManifest, revie
     'A computation/constraint inconsistency and retained-toxic-waste KZG forgery must not borrow an unrelated attack name');
 
   const opening = openingFor(source, slug);
-  assert.match(opening, /Groth16@src\/ui\/realproof\.ts:92/);
+  assert.match(opening, /Groth16@src\/ui\/realproof\.ts:107/);
   assert.match(opening, /KZG commitment@src\/crypto\/setup\.ts:116/);
   assert.match(opening, /data-unscanned="WebAssembly:3"/);
   assertPinAgreement(source, slug, reviews);
@@ -2553,17 +2553,17 @@ function checkSnarkConstraintGapScope(source, manifests = exhibitManifest, revie
   assert.deepEqual(chipsFor(source, slug), ['Groth16', 'R1CS', 'Constraint Gap', 'Trusted Setup', 'vs. PLONK']);
 
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, '77d09cd90b02a35cd78654deb8a65fb325913368');
-  assert.deepEqual(review.add, ['Groth16@src/ui/realproof.ts:92']);
+  assert.equal(review.reviewedCommit || review.commit, '34234ffe29fc5c152be54e1fcb16e51fb76bdece');
+  assert.deepEqual(review.add, ['Groth16@src/ui/realproof.ts:107']);
   assert.deepEqual(review.remove, ['PLONK', 'Discrete log']);
   assert.match(review.note, /browser input check is not the repair/);
   assert.match(review.note, /does not implement CCC-Check/);
 
   const mapped = manifests.labs[slug];
-  // The November 17 source-diff review adds the BN254 explanation and remaps
-  // HTML anchors. Algorithm credits retain their separate November 6 review.
-  assert.equal(mapped.commit, '9d5440a8dbb40e7b77601df6a3853facb52609df');
-  assert.equal(mapped.reviewed, '2026-11-17');
+  // The December 30 re-read (34234ff) remaps the anchors after the Challenge and
+  // page rewording; the November 6 and 17 reviews' credits and scope are kept.
+  assert.equal(mapped.commit, '34234ffe29fc5c152be54e1fcb16e51fb76bdece');
+  assert.equal(mapped.reviewed, '2026-12-30');
   assert.equal(mapped.reviewScope, 'complete');
   assert.equal(mapped.exhibits.length, 12);
   const security = mapped.exhibits.find((item) => item.id === 'bn254-security');
@@ -2571,16 +2571,16 @@ function checkSnarkConstraintGapScope(source, manifests = exhibitManifest, revie
   assert.match(security.limits, /older cryptanalysis/);
   assert.match(security.limits, /not a final standard/);
   assert.deepEqual(mapped.exhibits.find((item) => item.id === 'r1cs').evidence.filter((at) => at.startsWith('index.html:')),
-    ['index.html:177', 'index.html:200', 'index.html:202', 'index.html:216']);
+    ['index.html:185', 'index.html:208', 'index.html:210', 'index.html:224']);
   assert.deepEqual(mapped.exhibits.find((item) => item.id === 'groth16-real').evidence.filter((at) => at.startsWith('src/ui/realproof.ts:')),
-    ['src/ui/realproof.ts:92', 'src/ui/realproof.ts:133', 'src/ui/realproof.ts:158']);
+    ['src/ui/realproof.ts:107', 'src/ui/realproof.ts:156', 'src/ui/realproof.ts:190']);
   const gap = mapped.exhibits.find((item) => item.id === 'constraint-gap');
   assert.equal(gap.execution, 'real-crypto');
   assert.ok(gap.evidence.includes('public/zk/xor_weak.circom:11'));
   assert.ok(gap.evidence.includes('public/zk/xor_repaired.circom:10'));
-  assert.ok(gap.evidence.includes('src/ui/constraint-gap.ts:129'));
-  assert.ok(gap.evidence.includes('src/ui/constraint-gap.ts:192'));
-  assert.ok(gap.evidence.includes('src/ui/constraint-gap.ts:230'));
+  assert.ok(gap.evidence.includes('src/ui/constraint-gap.ts:125'));
+  assert.ok(gap.evidence.includes('src/ui/constraint-gap.ts:188'));
+  assert.ok(gap.evidence.includes('src/ui/constraint-gap.ts:227'));
   assert.match(gap.outcome, /unmodified proof/);
   assert.match(gap.outcome, /prevent proof generation/);
   assert.match(gap.limits, /public-input Circom\/Groth16 relations/);
@@ -2595,7 +2595,7 @@ test('SNARK Arena catalogs the real constraint-gap lesson without inventing atta
 test('SNARK Arena constraint-gap controls reject stale pins, moved anchors and weakened scope', () => {
   const cardRe = /<a class="project-card"[^>]*href="https:\/\/systemslibrarian\.github\.io\/crypto-lab-snark-arena\/"[^>]*>/;
   for (const changed of [
-    html.replace(cardRe, (card) => card.replace('Groth16@src/ui/realproof.ts:92', 'Groth16@src/ui/realproof.ts:97')),
+    html.replace(cardRe, (card) => card.replace('Groth16@src/ui/realproof.ts:107', 'Groth16@src/ui/realproof.ts:97')),
     html.replace(cardRe, (card) => card.replace('KZG commitment@src/crypto/setup.ts:116', 'KZG commitment@src/crypto/setup.ts:101')),
     html.replace(cardRe, (card) => card.replace('data-unscanned="WebAssembly:3"', 'data-unscanned="WebAssembly:1"')),
     withDifferentReviewCommit(html, 'crypto-lab-snark-arena'),

@@ -522,16 +522,23 @@
     "reviewedCommit": "6d445e588ffa8779147b4c95803e18aaa9190d22"
   },
   "crypto-lab-quantum-entropy": {
-    "commit": "6e9fff750e3be77dfbdbda3ee091e19a76cd498e",
-    "range": "1dd471bdebbf4d2a27ace233c816a8e4b86c347b..6e9fff750e3be77dfbdbda3ee091e19a76cd498e",
-    "reviewed": "2026-11-06",
-    "reason": "Over 44b945c15d5d..accf96e011cb, 21 file(s) changed, 13 under src/: src/entropy/healthtests.test.ts, src/entropy/healthtests.ts, src/entropy/kdf-bounds.test.ts, src/entropy/kdf-bounds.ts, src/entropy/measures.test.ts, src/entropy/prefix-model.test.ts, src/entropy/prefix-model.ts, src/main.ts, src/style.css, src/ui/kdfPanel.ts, src/ui/prefixPanel.ts, src/ui/toeplitzPanel.ts, src/workflow-dispatch.test.ts. Outside src/: .github/workflows/deploy.yml, README.md, e2e/gate.ts, e2e/kdf.spec.ts, e2e/prefix.spec.ts, index.html and 2 more. Pin advanced accf96e011cb..1dd471bdebbf by tools/catalog-evidence.js auto-advance --write, not by a person: 2 file(s) changed and NONE of them is substantive under tools/moved-substantively.js (package-lock.json, package.json), and every anchored line on the card is byte-identical at both commits, 2 of them review-backed and therefore not name-judged, as in verify. The reviewed date is deliberately unchanged: no person re-read this lab. Pin advanced 1dd471bdebbf..6e9fff750e3b by tools/catalog-evidence.js auto-advance --write, not by a person: 7 file(s) changed and NONE of them is substantive under tools/moved-substantively.js (.github/workflows/deploy.yml, e2e/control-names.ts, e2e/gate.ts, e2e/prefix.spec.ts, e2e/workshop.spec.ts, package-lock.json and 1 more), and every anchored line on the card is byte-identical at both commits, 2 of them review-backed and therefore not name-judged, as in verify. The reviewed date is deliberately unchanged: no person re-read this lab.",
+    "commit": "8d97e3038201b2ecd5f95ff104d0d074537a42d9",
+    "range": "8d97e3038201b2ecd5f95ff104d0d074537a42d9..8d97e3038201b2ecd5f95ff104d0d074537a42d9",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "8d97e3038201b2ecd5f95ff104d0d074537a42d9",
+    "reason": "Re-pinned at the deployed main commit 8d97e3038201b2ecd5f95ff104d0d074537a42d9, replacing the 6e9fff750e3b pin. Re-read on 2026-12-30 (AI-assisted): the diff from 6e9fff750e3b and the whole source at 8d97e3038201: README.md, index.html, package.json, python/README.md, python/labkit/scenario.py, python/oracle.py, python/solutions/when_does_it_alarm.py, python/starters/when_does_it_alarm.py, src/challenge/panel.ts, src/challenge/scenario-game.ts, src/challenge/when-does-it-alarm.ts, src/entropy/blockentropy.ts, src/entropy/health-workshop.ts, src/entropy/healthtests.ts, src/entropy/kdf-bounds.ts, src/entropy/measures.ts, src/entropy/prefix-model.ts, src/entropy/source.ts, src/entropy/toeplitz.ts, src/entropy/types.ts, src/entropy/vonneumann.ts, src/main.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui/dom.ts, src/ui/entropyPanel.ts, src/ui/exhibitStrip.ts, src/ui/healthPanel.ts, src/ui/healthWorkshop.ts, src/ui/kdfPanel.ts, src/ui/prefixPanel.ts, src/ui/sourcePanel.ts, src/ui/state.ts, src/ui/toeplitzPanel.ts, src/ui/vnPanel.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
     "add": [
       "Toeplitz extractor@src/entropy/toeplitz.ts:21",
       "von Neumann extractor@src/entropy/vonneumann.ts:15"
     ],
-    "note": "Runs both extractors on generated bits; source QRNG is modeled Re-read the extractors and full prior-pin diff on 12 October: Toeplitz/vonNeumann source and anchors21/15 remain exact. The 90C bridge is source-system context, not an implemented RBG1/2/3/C or certification. Re-read the full prior-pin diff on 19 October (6e75cbb to 44b945c, two commits): a dependency bump and a new failure-detection workshop. Both pinned anchors are exact at this commit, toeplitzExtract at src/entropy/toeplitz.ts:21 and vonNeumann at src/entropy/vonneumann.ts:15. The workshop adds src/entropy/health-workshop.ts and src/ui/healthWorkshop.ts: a log-space binomial tail and an analytical binary-IID APT window probability driving simulated RCT/APT first-alarm experiments over the deterministic xorshift128 test RNG. Its header attributes the construction to Hill, ICMC 2024, and states that no Hill code or numerical tables are copied; the module itself records that the probability is analytical for the chosen model and NOT an entropy estimate. The two one-line source edits both NARROW claims rather than widening them: the health-test alpha is restated as a nominal tail target whose actual false-alarm probability is model-dependent, and the xorshift128 comment now scopes it to tests and the public-seed workshop and never key material. The modeled QRNG source and the 90C limit above are unchanged, so every claim here still holds of the pinned source. Re-reviewed at accf96e011cb on 2026-11-05 against the pinned 44b945c15d5d: a KDF-bound panel and a prefix model, both analysis over the existing extractors; src/entropy/toeplitz.ts and the other anchored files are untouched. Encyclopedia audit 2026-11-06: no wrong claims. arXiv 2609.38945 is Certified Randomness with Optimal Rate by Jain, Mutreja and Roberts, 30 September 2026, in the quantum random oracle model, exactly as displayed; ePrint 2013/708 is Dodis, Pietrzak and Wichs with last revision 2014-02-06, matching the displayed date, and its abstract carries the 2log(1/delta) entropy loss. Confirmed 2026-11-06 against the Drive copy in Crypto Papers, ePrint 2013/708, the 23-page preprint dated 6 February 2014 that matches the displayed date: Corollary 4.3 and Corollary 4.5 both begin on PDF p. 11 and Corollary 4.5 completes on PDF p. 12, so pp. 11-12 is right. Both displayed examples are those corollaries own parameters rather than the introduction figures on p. 4: Corollary 4.3 is the k = m case, needs ceil(log(1/eps)) + 1 = 65-wise independence and yields (1 + log(1/delta))delta = 65/2^64, which is the 128-bit preset; Corollary 4.5 needs k to be at least m + loglog(1/eps) + 4 = 128 + 6 + 4 = 138 with ceil(log(1/eps)) + 6 = 70-wise independence and yields 3delta = 3/2^64, which is the 138-bit preset. Both bounds are pinned in src/entropy/kdf-bounds.test.ts.",
-    "reviewedCommit": "accf96e011cbbfbbd549fe023e639efa3cb45222"
+    "removeReferences": [
+      "Pairing"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "note": "Re-reviewed the changes since the 6e9fff7 pin. src/entropy/ models a beam-splitter source with mismatch and persistence, computes Shannon and min-entropy (0.9974 and 0.9159 bits per bit at 53/47, recomputed), runs von Neumann debiasing and a real GF(2) Toeplitz extractor with the Leftover Hash Lemma bound, SP 800-90B repetition-count and adaptive-proportion health tests, the fixed-prefix uniformity calculation and the KDF failure-bound calculator. New since the pin: the Python Challenge (when does the health test alarm: the worked solution wins every game, the starter none) and page text that states each model assumption, such as independence for von Neumann and whole-block guessing for min-entropy. The Pairing reference is removed (matched on 'pair' in a test description). The exhibit map follows the renamed source, entropy and von Neumann headings. Not checked: device-independent protocols, which the page names.",
+    "implementation": "TypeScript: a modeled beam-splitter source, entropy measures, von Neumann and Toeplitz extractors, SP 800-90B health tests and bound calculators; standard-library Python kit"
   },
   "crypto-lab-factor-forge": {
     "commit": "e4c08803a0a93b45e8553ffca153233332cfaa07",
@@ -665,20 +672,23 @@
     "reviewedCommit": "34993e9e47000d1c2a9f0783a4a5c8fe6696db53"
   },
   "crypto-lab-snark-arena": {
-    "commit": "ab3b0bd95bb2435501c58aba4ded58c3de075fb9",
-    "range": "77d09cd90b02a35cd78654deb8a65fb325913368..ab3b0bd95bb2435501c58aba4ded58c3de075fb9",
-    "reviewed": "2026-11-06",
-    "reason": "Over 639d0cf6c53a..77d09cd90b02, 1 file(s) changed, 1 under src/: src/ui/ceremony-audit.ts. Pin advanced 77d09cd90b02..ab3b0bd95bb2 by tools/catalog-evidence.js auto-advance --write, not by a person: 3 file(s) changed and NONE of them is substantive under tools/moved-substantively.js (.github/scripts/bump-type.mjs, .github/workflows/deploy.yml, tests/maintenance-controls.node.mjs), and every anchored line on the card is byte-identical at both commits, 1 of them review-backed and therefore not name-judged, as in verify. The reviewed date is deliberately unchanged: no person re-read this lab.",
+    "commit": "34234ffe29fc5c152be54e1fcb16e51fb76bdece",
+    "range": "34234ffe29fc5c152be54e1fcb16e51fb76bdece..34234ffe29fc5c152be54e1fcb16e51fb76bdece",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "34234ffe29fc5c152be54e1fcb16e51fb76bdece",
+    "reason": "Re-pinned at the deployed main commit 34234ffe29fc5c152be54e1fcb16e51fb76bdece, replacing the ab3b0bd95bb2 pin. Re-read on 2026-12-30 (AI-assisted): the diff from ab3b0bd95bb2 and the whole source at 34234ffe29fc: README.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/phantom_output.py, python/starters/phantom_output.py, src/challenge/phantom-output.ts, src/crypto/ceremony-audit.ts, src/crypto/constraint-gap.ts, src/crypto/field.ts, src/crypto/r1cs.ts, src/crypto/semantic-outcomes.ts, src/crypto/setup.ts, src/main.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui/ceremony-audit.ts, src/ui/ceremony.ts, src/ui/constraint-gap.ts, src/ui/curve-status.ts, src/ui/kzg.ts, src/ui/nav.ts, src/ui/playground.ts, src/ui/quiz.ts, src/ui/realproof.ts, src/ui/semantic-outcomes.ts, src/ui/snarkjs.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Groth16@src/ui/realproof.ts:107"
+    ],
     "remove": [
       "PLONK",
       "Discrete log"
     ],
-    "add": [
-      "Groth16@src/ui/realproof.ts:92"
+    "covered": [
+      "Python"
     ],
-    "implementation": "snarkjs Groth16 over compiled Circom WASM/BN254; local TypeScript toy-field arithmetic",
-    "note": "Re-read the complete cubic, weak-XOR and repaired-XOR Groth16 paths; Circom sources and artifacts; toy-field R1CS/KZG setup and ceremony paths; provenance, mutation, browser and unit controls; README; and current main through this exact pin. The weak public-input relation accepts an unmodified proof for (a,b,out)=(2,2,r-4) because it encodes only out=a+b-2ab. The repaired relation adds in-circuit a(a-1)=b(b-1)=0 constraints, uses regenerated circuit-specific WASM/zkey/verification-key material and rejects that assignment while retaining all four binary rows. A browser input check is not the repair, ordinary proof-element tampering is a separate rejected control, and these public inputs establish neither secret nor key recovery. Real cubic proof mechanics disclose the bounded witness through public output; PLONK remains comparison-only. The executable toy KZG lesson forges an opening when the toxic scalar is retained, but the current attack vocabulary has no honest term for that specific failure; discrete-log wording names a hardness assumption rather than an executed attack. Authenticated Circom 2.2.3 rebuilds reproduce all three shipped witness WASM files and bind the XOR R1CS/PTAU/zkey/vkey material, but the single-party demo ceremony, secret destruction and vendored snarkjs source reproduction remain unverified. This bounded ePrint 2025/2120 adaptation does not implement CCC-Check, reproduce its evaluation or establish universal circuit correctness. Preserve raw WebAssembly scanner coverage separately. Re-reviewed at 45808098106b on 2026-11-05 against the pinned 025f878b22b2: a semantic-outcomes classifier and its panel; Groth16 remains the only proof system implemented, so both removals stand. Encyclopedia audit 2026-11-06: no wrong claims. ePrint 2023/1161 is Benchmarking the Setup of Updatable zk-SNARKs by Baghery, Mertens and Sedaghat, and its abstract carries the malicious-updater identification this lab cites; ePrint 2025/2120 is the Kolozyan et al. computation-constraint paper at revision 7; the USENIX Security 26 citation is Arguzz by Hochrainer, Wustholz and Christakis. Page-level pointers into 2023/1161 could not be opened. Citation re-pointed 2026-11-06: the ceremony panel cited “pp. 4-6 and §5” for the prover/verifier separation, which is stated in §1 on p. 4 with Fig. 1, restated in §3 on p. 9, and made precise by the party input to SV in §2.1 on p. 7; §5 only benchmarks BSV_P against BSV_V and does not state it. Confirmed 2026-11-06 against the Drive copy in Crypto Papers, ePrint 2023/1161, the 38-page preprint whose PDF page equals its printed page: section 1 on p. 4 states that P only needs to verify the final (srs_i, Pi_i) while V additionally needs to verify the intermediate proofs Pi_j, and Fig. 1 on that same page labels both halves in its own caption; section 3 opens on p. 9 under “The General Strategy” and restates it; section 2.1 on p. 7 gives SV its party in {P, V} input; and section 5, Performance Analysis and Identifiable Security, begins on p. 24. The retired pointer was wrong in both halves.",
-    "reviewedCommit": "77d09cd90b02a35cd78654deb8a65fb325913368"
+    "note": "Re-reviewed the changes since the ab3b0bd pin. src/ui/realproof.ts proves and verifies the cubic circuit with snarkjs Groth16 over BN254 from shipped Circom artifacts and rejects a tampered public output; the constraint-gap exhibit runs real weak and repaired XOR relations (Kolozyan et al., ePrint 2025/2120); src/crypto/setup.ts runs a toy KZG and powers-of-tau ceremony over F17; the PLONK panels are conceptual and say so. New since the pin: the Python Challenge (phantom output: the worked solution wins every game, the starter none), a BN254 security note citing the exTNFS estimate of about 100 bits (Kim and Barbulescu, CRYPTO 2016), and the December 2026 curve-status notice, whose NSA, Chrome, Ethereum Foundation and Anthropic and OpenAI items were checked against published reports. A browser input check is not the repair, and this bounded ePrint 2025/2120 adaptation does not implement CCC-Check. Groth16 stays anchored to fullProve; PLONK and Discrete log remain removed. The exhibit map now follows the page: the format comparison exhibit is titled Groth16 and PLONK Proof Formats, the ceremony is labelled toy, the one-honest-participant verdict is phrased as an assumption, and the application cards are rewritten. Not checked: the Zcash, Semaphore and zkLogin deployments the cards describe.",
+    "implementation": "snarkjs Groth16 over compiled Circom WASM/BN254; local TypeScript toy-field arithmetic; standard-library Python kit"
   },
   "crypto-lab-syndrome-drain": {
     "commit": "f13a1f843e7b4ac5ac92257c3cb3a564b3cdd2f2",
@@ -754,15 +764,23 @@
     ]
   },
   "crypto-lab-token-tell": {
-    "commit": "001fb4fe9b21c24ee87598be958c9505d60913fc",
-    "range": "7179348497c4060237390a07783c6bbedabdec90..001fb4fe9b21c24ee87598be958c9505d60913fc",
-    "reviewed": "2026-11-06",
-    "reason": "Over 4ea5c6681645..7179348497c4, 3 file(s) changed and none under src/. Outside src/: verification/claims.mjs, verification/manifest.yaml, verification/tools/check-computations.mjs. Range and file list backfilled 2026-11-06 from git diff --name-only over that range; what the change MEANS stays in note. Pin advanced 7179348497c4..001fb4fe9b21 by tools/catalog-evidence.js auto-advance --write, not by a person: 4 file(s) changed and NONE of them is substantive under tools/moved-substantively.js (.github/dependabot.yml, .github/workflows/deploy.yml, package-lock.json, package.json), and every anchored line on the card is byte-identical at both commits. The reviewed date is deliberately unchanged: no person re-read this lab.",
+    "commit": "5945bb801ecea0323f260c41d22c8631de81f479",
+    "range": "5945bb801ecea0323f260c41d22c8631de81f479..5945bb801ecea0323f260c41d22c8631de81f479",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "5945bb801ecea0323f260c41d22c8631de81f479",
+    "reason": "Re-pinned at the deployed main commit 5945bb801ecea0323f260c41d22c8631de81f479, replacing the 001fb4fe9b21 pin. Re-read on 2026-12-30 (AI-assisted): the diff from 001fb4fe9b21 and the whole source at 5945bb801ece: .nvmrc, README.md, index.html, package.json, python/README.md, python/labkit/game.py, python/oracle.py, python/solutions/constant_control.py, python/solutions/threshold_detector.py, python/starters/detector.py, src/c2pa/manifest.ts, src/c2pa/sign.ts, src/c2pa/validate.ts, src/data/pinned/attacks.json, src/data/pinned/distributions.json, src/data/pinned/gpt2-merges.txt, src/data/pinned/gpt2-vocab.txt, src/data/pinned/null-corpus.json, src/data/pinned/sampling-table.json, src/data/pinned/test-vectors-transformers.json, src/data/pinned/test-vectors.json, src/data/pinned/texts.json, src/data/pinned/tokenizer-meta.json, src/data/pinned/tokenizer-vectors.json, src/data/watermark-config.json, src/lab-config.ts, src/main.ts, src/reading.json, src/reading.ts, src/related.json, src/student-challenge.ts, src/token-challenge.ts, src/tokenizer/byte-level.ts, src/tokenizer/gpt2.ts, src/ui/act1-tournament.ts, src/ui/act2-detector.ts, src/ui/act3-entropy.ts, src/ui/act4-attacks.ts, src/ui/act5-sign.ts, src/ui/act7-compare.ts, src/ui/act8-aggregate.ts, src/ui/busy.ts, src/ui/chart.ts, src/ui/dom.ts, src/ui/hero-experiment.ts, src/ui/mode.ts, src/ui/reference.ts, src/ui/score-card.ts, src/ui/share.ts, src/ui/strip.ts, src/watermark/aggregate.ts, src/watermark/constructions.ts, src/watermark/entropy.ts, src/watermark/frequentist.ts, src/watermark/gvalues.ts, src/watermark/hash.ts, src/watermark/mask.ts, src/watermark/null-model.ts, src/watermark/params.ts, src/watermark/sampling-table.ts, src/watermark/score.ts, src/watermark/tournament.ts, tools/capture_attacks.py, tools/capture_corpora.py, tools/capture_distributions.py, tools/capture_sampling_table.py, tools/export_tokenizer.py, tools/generate_texts.py, tools/make-social-image.mjs, tools/make_test_vectors.py, tools/requirements-deepmind.txt, tools/requirements-transformers.txt, tools/synthid_ref.py, tools/vite-plugin-offline.ts, verification/README.md, verification/claims.mjs, verification/manifest.yaml, verification/schema.json, verification/tools/build-manifest.mjs, verification/tools/check-computations.mjs, verification/tools/validate-manifest.mjs, verification/vectors/README.md, verification/vectors/canonicalization.json, verification/verifier/c2pa.mjs, verification/verifier/int64.mjs, verification/verifier/tokenizer.mjs, verification/verifier/verify.mjs, verification/verifier/watermark.mjs, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "ECDSA@src/c2pa/sign.ts:49",
+      "P-256@src/c2pa/sign.ts:49"
+    ],
+    "remove": [
+      "Brute force"
+    ],
     "covered": [
       "Python"
     ],
-    "note": "Python reference-data generators reviewed; browser uses TS detection and ECDSA Re-read at this pin after the fleet accessibility round. The diff from the previous pin is index.html losing the brand link's redundant aria-label and the lab's own UI file aligning control names with their visible text, or drawing a decorative glyph from CSS instead of DOM text, for axe 4.14's label-content-name-mismatch. No algorithm is implemented, removed or renamed, so the recorded credits and exclusions stand. Re-reviewed at 4ea5c6681645 on 2026-11-05 against the pinned 78f8c2a8425d: Object.hasOwn for the deep-link scenario name, and a service worker scoped to this lab's own caches. Re-reviewed at 7179348497c4 on 2026-11-06 against the pinned 4ea5c6681645: only this round’s own labelling of C15 and C27’s published figures: verification/claims.mjs gains 17 lines of notes, the generated verification/manifest.yaml follows, and check-computations.mjs records why both stay unresolved. No src/ file and no displayed value changed; the Brute force anchor moves because claims.mjs grew above it.",
-    "reviewedCommit": "7179348497c4060237390a07783c6bbedabdec90"
+    "note": "Re-reviewed the changes since the 001fb4f pin. The lab scores SynthID-Text watermarks over a GPT-2 byte-level tokenizer with two reference implementations' g-value computations (DeepMind's and transformers', which disagree by design), estimates prevalence with the Rogan-Gladen correction, contrasts stripping with regeneration, and signs and verifies C2PA-style manifests with WebCrypto ECDSA P-256 over SHA-256. New since the pin: the Python Challenge (classify 320-token passages from their detector scores: the threshold rule is right on 88 of the 96 stored passages, advantage 5/6, and a constant answer gets half), its Wilson-interval report, and a Further reading section. ECDSA and P-256 are re-anchored to the signing call. Removed as a false credit: Brute force (a verification script's binomial summation). Watermark detection has no vocabulary entry. Not checked: deployed watermark schemes the page names.",
+    "implementation": "TypeScript: SynthID-Text watermark scoring over a GPT-2 tokenizer, prevalence estimation, and C2PA-style manifests with WebCrypto ECDSA P-256 and SHA-256; standard-library Python kit"
   },
   "crypto-lab-pq-chooser": {
     "commit": "eff8165f3f7f5f305cd7774ee179a3365c261165",
@@ -1020,19 +1038,30 @@
     "reviewedCommit": "e59b155cef2d5c62713a3223526c5430de660bb5"
   },
   "crypto-lab-rsa-small-roots": {
-    "commit": "189d4e6ef1a15f4b9393a13842839b266fb51ba4",
-    "range": "78f8554054f89823494e1ce896519f2de8f22a5b..189d4e6ef1a15f4b9393a13842839b266fb51ba4",
-    "reviewed": "2026-11-06",
-    "reason": "Over 48ae1010e430..b7811d881b43, 4 file(s) changed and none under src/. Outside src/: .github/workflows/deploy.yml, package-lock.json, package.json, tests/maintenance-controls.node.mjs. Pin advanced b7811d881b43..78f8554054f8 by tools/catalog-evidence.js auto-advance --write, not by a person: 3 file(s) changed and NONE of them is substantive under tools/moved-substantively.js (.github/scripts/bump-type.mjs, .github/workflows/deploy.yml, tests/maintenance-controls.node.mjs), and every anchored line on the card is byte-identical at both commits, 1 of them review-backed and therefore not name-judged, as in verify. The reviewed date is deliberately unchanged: no person re-read this lab. Pin advanced 78f8554054f8..189d4e6ef1a1 by tools/catalog-evidence.js auto-advance --write, not by a person: 3 file(s) changed and NONE of them is substantive under tools/moved-substantively.js (e2e/control-names.ts, e2e/gate.ts, e2e/identity.ts), and every anchored line on the card is byte-identical at both commits, 1 of them review-backed and therefore not name-judged, as in verify. The reviewed date is deliberately unchanged: no person re-read this lab.",
+    "commit": "570a147e28cc08a68b0a18eeb8b5f3113964ede9",
+    "range": "570a147e28cc08a68b0a18eeb8b5f3113964ede9..570a147e28cc08a68b0a18eeb8b5f3113964ede9",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "570a147e28cc08a68b0a18eeb8b5f3113964ede9",
+    "reason": "Re-pinned at the deployed main commit 570a147e28cc08a68b0a18eeb8b5f3113964ede9, replacing the 189d4e6ef1a1 pin. Re-read on 2026-12-30 (AI-assisted): the diff from 189d4e6ef1a1 and the whole source at 570a147e28cc: README.md, index.html, package.json, python/README.md, python/labkit/lattice.py, python/labkit/rsa.py, python/oracle.py, python/solutions/message_suffix.py, python/solutions/small_d.py, python/starters/message_suffix.py, python/starters/small_d.py, src/attacks/public.ts, src/challenge/small-secrets.ts, src/coppersmith/bounds.ts, src/coppersmith/roots.ts, src/lattice/build.ts, src/lattice/lll.ts, src/lattice/verify.ts, src/main.ts, src/math/integer.ts, src/math/matrix.ts, src/math/polynomial.ts, src/math/rational.ts, src/reading.json, src/related.json, src/simulator/oracle.ts, src/student-challenge.ts, src/wiener/attack.ts, src/wiener/cf.ts, src/wiener/verify.ts, src/workers/attack.worker.ts, src/workers/simulator.worker.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
     "add": [
-      "RSA@src/simulator/oracle.ts:23"
+      "RSA@src/simulator/oracle.ts:42",
+      "Miller–Rabin@src/simulator/oracle.ts:11",
+      "Wiener attack@src/wiener/attack.ts:104"
+    ],
+    "addAttacks": [
+      "Lattice reduction@src/lattice/lll.ts:5",
+      "Factoring@src/wiener/attack.ts:104",
+      "Key recovery@src/wiener/attack.ts:104"
     ],
     "remove": [
       "RSA-OAEP",
       "RSA-PSS"
     ],
-    "note": "Re-read the complete committed README and source through this exact main pin, including both existing small-root scenarios and the new Wiener continued-fraction lesson. The public attacker enumerates convergents of e/N, derives candidate phi values, requires an integral nonnegative square discriminant and exact factors of N, then independently checks ed = 1 mod phi(N) and a fresh RSA round trip before reporting recovery. The sufficient teaching boundary is tested as the exact integer inequality 81d^4 < N; an outside-bound success is not relabeled as guaranteed, and complete no-solution is kept distinct from resource exhaustion. The existing textbook exponent-3 and larger-prime high-bit leakage paths retain their exact lattice, finite-bound, Sturm-search, worker-allowlist and public-verification controls. The lab implements textbook RSA and Wiener recovery, not RSA-OAEP, RSA-PSS or the mentioned-but-unimplemented Boneh-Durfee extension. Re-read at this pin after the evidence-count refresh and Pages hardening. Nothing under src/ changed, so the RSA credit and the RSA-OAEP and RSA-PSS removals stand. Re-pinned 2026-11-06 after this round action-pin control fix; no displayed claim moved.",
-    "reviewedCommit": "b7811d881b437b7c51a2bc98f1d5bc57cdb8fe3b"
+    "covered": [
+      "Python"
+    ],
+    "note": "Re-reviewed the changes since the 189d4e6 pin. The lab generates RSA keys with its own Miller-Rabin test, recovers a message suffix and factors N from high bits of p with a hand-written LLL Coppersmith/Howgrave-Graham lattice, and runs Wiener's continued-fraction attack, which reconstructs phi(N) and the factors and checks a fresh RSA round trip. New since the pin: the Python Challenge (message suffix and small d: the worked solutions win every game, the starters none) and README wording on the generated Wiener model. RSA is re-anchored from a closing brace to generateKey, Miller-Rabin is added for probablePrime, Wiener attack moves from its boundary helper to wienerAttack, and Lattice reduction from an import to reduceLLL. Factoring and Key recovery are credited to wienerAttack, which recovers d and the factors. RSA-OAEP and RSA-PSS stay removed. Not checked: Boneh-Durfee and the other attacks the README lists as out of scope.",
+    "implementation": "TypeScript with BigInt: RSA with Miller-Rabin key generation, LLL-based small-root attacks, and Wiener's attack; standard-library Python kit for two Challenges"
   },
   "crypto-lab-bitcoin-script": {
     "commit": "4742bf7e6a228b76aa4c0ca2f9ec6fb42f0c62aa",
@@ -1125,19 +1154,30 @@
     "reviewedCommit": "e7d269ec9460766d27feafd24982a99fd9a647fc"
   },
   "crypto-lab-kyber-vault": {
-    "commit": "1a13cf68e26fb27d0f590b1a69e11328416f85b2",
-    "range": "0d43c8f592dc00038ce62ffd8b3ac179c63b2080..1a13cf68e26fb27d0f590b1a69e11328416f85b2",
-    "reviewed": "2026-11-08",
-    "reason": "Over 394479e8df1e..0d43c8f592dc, 7 file(s) changed, 1 matching src/: demos/kyber-vault/src/main.ts. This lab keeps its sources under demos/kyber-vault/src/. Outside src/: .github/workflows/deploy.yml, AGENTS.md, README.md, demos/kyber-vault/index.html, demos/kyber-vault/package-lock.json, demos/kyber-vault/package.json. Derived from git diff --name-only over that range in an unshallowed clone; what the change MEANS stays in note. Pin advanced 0d43c8f592dc..1a13cf68e26f by tools/catalog-evidence.js auto-advance --write, not by a person: 4 file(s) changed and NONE of them is substantive under tools/moved-substantively.js (.github/dependabot.yml, .github/workflows/deploy.yml, demos/kyber-vault/package-lock.json, demos/kyber-vault/package.json), and every anchored line on the card is byte-identical at both commits, 1 of them review-backed and therefore not name-judged, as in verify. The reviewed date is deliberately unchanged: no person re-read this lab.",
+    "commit": "4ede918cc63918d1f1af0895b866f950129a632d",
+    "range": "4ede918cc63918d1f1af0895b866f950129a632d..4ede918cc63918d1f1af0895b866f950129a632d",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "4ede918cc63918d1f1af0895b866f950129a632d",
+    "reason": "Re-pinned at the deployed main commit 4ede918cc63918d1f1af0895b866f950129a632d, replacing the 1a13cf68e26f pin. Re-read on 2026-12-30 (AI-assisted): the diff from 1a13cf68e26f and the whole source at 4ede918cc639: KNOWN-LIMITATIONS.md, README.md, SECURITY.md, THREAT-MODEL.md, demos/kyber-vault/README.md, demos/kyber-vault/index.html, demos/kyber-vault/lighthouserc.json, demos/kyber-vault/locked-implementation.ts, demos/kyber-vault/package.json, demos/kyber-vault/python/README.md, demos/kyber-vault/python/labkit/toy_kpke.py, demos/kyber-vault/python/oracle.py, demos/kyber-vault/python/solutions/key_reuse.py, demos/kyber-vault/python/starters/key_reuse.py, demos/kyber-vault/src/benchmark.ts, demos/kyber-vault/src/challenge/key-mismatch.ts, demos/kyber-vault/src/crypto/hybrid.ts, demos/kyber-vault/src/crypto/lwe.ts, demos/kyber-vault/src/crypto/mlkem.ts, demos/kyber-vault/src/crypto/ntt.ts, demos/kyber-vault/src/crypto/runtime.ts, demos/kyber-vault/src/crypto/toy-kpke.ts, demos/kyber-vault/src/env.d.ts, demos/kyber-vault/src/main.ts, demos/kyber-vault/src/reading.json, demos/kyber-vault/src/related.json, demos/kyber-vault/src/student-challenge.ts, demos/kyber-vault/test-vectors/nist-acvp-ml-kem.json, demos/kyber-vault/vite.config.ts, demos/kyber-vault/vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Kyber@demos/kyber-vault/src/crypto/toy-kpke.ts:146",
+      "ML-KEM@demos/kyber-vault/src/crypto/hybrid.ts:74"
+    ],
     "addAttacks": [
       "Key recovery@demos/kyber-vault/src/crypto/lwe.ts:71"
     ],
     "remove": [
       "Brute force",
-      "Chosen-ciphertext attack"
+      "Chosen-ciphertext attack",
+      "Chosen-plaintext attack",
+      "Side-channel (unspecified)",
+      "Lattice reduction"
     ],
-    "note": "Re-read at 0d43c8f592dc against the pinned 394479e8df1e. Over the range no cryptographic code moved: demos/kyber-vault/src/main.ts gains one production-warning paragraph, now line 732, citing Kumar et al., Keyber, ePrint 2026/2766 (November 4, 2026), alongside accessibility edits and dependency bumps. Key recovery is KEPT and is scoped to this lab toy LWE primer rather than to ML-KEM: gaussianSolve at demos/kyber-vault/src/crypto/lwe.ts:71 is called from demos/kyber-vault/src/main.ts:1036 and :1045, solves an n=4 instance over Z_17 taken from LWE_PRIMER_PARAMS, and sets correct only when the recovered vector matches the true secret s component by component, so the recovery is performed in the browser and not merely cited. The schema carries no per-attack qualifier, so that scope is recorded here and the anchor is pinned through addAttacks to lwe.ts:71, because unaided derivation puts Key recovery on main.ts:732, the external-research citation whose own text says that fault attack is conditional on a faultable device and is not reproduced by this browser demo. Brute force stays removed: bruteForceSearchSpace at demos/kyber-vault/src/crypto/lwe.ts:171 formats a search-space count and enumerates nothing. Chosen-ciphertext attack stays removed: main.ts:844 is an IND-CCA2 glossary definition explaining how the FO transform reaches that goal. The former Side-channel (unspecified) removal is dropped as obsolete rather than reasserted: derivation at this head no longer credits that term, and no code performs one. Every side-channel mention is negation or assurance prose, including main.ts:730 and main.ts:731, which state that this demo does not measure power and that passing FIPS 203 vectors does not demonstrate side-channel resistance; THREAT-MODEL.md:41 lists local timing access as an assumed-away capability; and all timing under src/ is performance.now wall-clock latency for the ML-KEM against X25519 benchmark. Preserve the real LWE, NTT, Kyber, ML-KEM, AES-GCM, HKDF, SHA-256 and X25519 anchors and the tests.",
-    "reviewedCommit": "0d43c8f592dc00038ce62ffd8b3ac179c63b2080"
+    "covered": [
+      "Python"
+    ],
+    "note": "Re-reviewed the changes since the 1a13cf6 pin. The lab runs ML-KEM-512/768/1024 from @noble/post-quantum with a KEM-DEM path (HKDF to AES-256-GCM through WebCrypto), an NTT walkthrough, the toy LWE primer with Gaussian elimination, and benchmarks. New since the pin: a Challenge tab in which students recover the secret of a toy K-PKE server (n = 128, k = 1, SHA3 and SHAKE hashing, hand-written in src/crypto/toy-kpke.ts) that reuses its key without the Fujisaki-Okamoto transform, from key-match answers alone; the worked solution wins every game and the starter none, and the same program wins nothing against explicit or implicit rejection. The README adds protocol guidance citing the CFRG ML-KEM security-considerations draft. Chosen-ciphertext attack stays excluded: the key-mismatch attack is the student's Challenge program, not an exhibit the page runs. Kyber is re-anchored from the Challenge mount to the toy K-PKE key generation, and ML-KEM to encapsulation. Brute force stays removed; Key recovery stays on the toy LWE solver. Removed as false credits: Chosen-plaintext attack and Side-channel (unspecified) (reading titles) and Lattice reduction (a note on why the Challenge is not a lattice exercise). Not checked: the CFRG draft's text.",
+    "implementation": "TypeScript with @noble/post-quantum and WebCrypto: ML-KEM with an HKDF and AES-256-GCM KEM-DEM path, NTT and LWE primers, and a hand-written toy K-PKE for the key-mismatch Challenge; standard-library Python kit"
   },
   "crypto-lab-dilithium-seal": {
     "commit": "e152a41a4fa8e948d3e23864d18f9c56e97514c0",
@@ -2079,16 +2119,21 @@
     "reviewedCommit": "a37363270b71f552238147d4cd66717f7027c4c2"
   },
   "crypto-lab-search-vault": {
-    "commit": "da15cf4d8dc09777d8d22ed0487ba2b523c71494",
-    "range": "673211d4a5be86934a456b632a5ea4db4e170766..da15cf4d8dc09777d8d22ed0487ba2b523c71494",
-    "reviewed": "2026-11-06",
-    "reason": "Over 63179ac89355..673211d4a5be, 6 file(s) changed, 3 under src/: src/sse/client.ts, src/sse/uniform.test.ts, src/sse/uniform.ts. Outside src/: index.html, package-lock.json, package.json. Range and file list backfilled 2026-11-06 from git diff --name-only over that range; what the change MEANS stays in note. Pin advanced 673211d4a5be..da15cf4d8dc0 by tools/catalog-evidence.js auto-advance --write, not by a person: 4 file(s) changed and NONE of them is substantive under tools/moved-substantively.js (.github/dependabot.yml, .github/workflows/deploy.yml, package-lock.json, package.json), and every anchored line on the card is byte-identical at both commits, 5 of them review-backed and therefore not name-judged, as in verify. The reviewed date is deliberately unchanged: no person re-read this lab.",
+    "commit": "d671b0fe1aab726522236cd87eed63dda82b1fdd",
+    "range": "d671b0fe1aab726522236cd87eed63dda82b1fdd..d671b0fe1aab726522236cd87eed63dda82b1fdd",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "d671b0fe1aab726522236cd87eed63dda82b1fdd",
+    "reason": "Re-pinned at the deployed main commit d671b0fe1aab726522236cd87eed63dda82b1fdd, replacing the da15cf4d8dc0 pin. Re-read on 2026-12-30 (AI-assisted): the diff from da15cf4d8dc0 and the whole source at d671b0fe1aab: README.md, index.html, package.json, python/README.md, python/labkit/collection.txt, python/oracle.py, python/solutions/keyword_recovery.py, python/starters/keyword_recovery.py, src/challenge/keyword-recovery.ts, src/core/aead.ts, src/core/bytes.ts, src/core/prf.ts, src/fuzzy/client.ts, src/fuzzy/core.ts, src/fuzzy/lesson.ts, src/fuzzy/oracle.ts, src/fuzzy/server.ts, src/main.ts, src/muse/attack.ts, src/muse/core.ts, src/muse/lesson.ts, src/muse/math.ts, src/muse/scenario.ts, src/muse/split.ts, src/muse/zgbf.ts, src/oxt/core.ts, src/oxt/lesson.ts, src/oxt/server.ts, src/peks/core.ts, src/peks/dictionary.ts, src/peks/server.ts, src/reading.json, src/related.json, src/sse/attack.ts, src/sse/auxiliary.ts, src/sse/client.ts, src/sse/corpus.ts, src/sse/leakage.ts, src/sse/query-integrity.ts, src/sse/server.ts, src/sse/types.ts, src/sse/uniform.ts, src/student-challenge.ts, src/ui/attack-view.ts, src/ui/build.ts, src/ui/challenge.ts, src/ui/compare.ts, src/ui/conjunctive.ts, src/ui/dom.ts, src/ui/exhibit-strip.ts, src/ui/fuzzy.ts, src/ui/intro.ts, src/ui/leakage-view.ts, src/ui/muse.ts, src/ui/peks.ts, src/ui/scope.ts, src/ui/search.ts, src/ui/state.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
     "add": [
       "AES-GCM@src/core/aead.ts:65",
       "BLS12-381@src/muse/core.ts:143",
       "OXT@src/oxt/core.ts:226",
       "PEKS@src/peks/core.ts:113",
       "ristretto255@src/oxt/core.ts:22"
+    ],
+    "addAttacks": [
+      "Keyword inference@src/sse/attack.ts:65",
+      "Dictionary attack@src/peks/dictionary.ts:40"
     ],
     "remove": [
       "BLS signatures",
@@ -2104,9 +2149,11 @@
     "removeCommentOnly": [
       "Diffie-Hellman"
     ],
-    "implementation": "WebCrypto AES-GCM / @noble/curves BLS12-381 and ristretto255 / hand-rolled Paillier / bounded local models",
-    "note": "Re-read exact merged main 28bb6f3c50e0, including the complete README, all source and tests, learner interface, primary-source boundaries, workflows and visible limitations. The original static SSE, query-integrity checkpoint, Type-3 PEKS, bounded two-term OXT and fuzzy-search routes remain intact. Exhibit 10 separates three writers from three readers, builds real BLS12-381 pairing-based indexes and reader/writer delegation values, rejects wrong-role and unauthorized operations atomically, and records only actual iterative-test matches. Its Figure-2-style attack consumes those equality edges plus one colluding reader's known query label, then propagates the label through the measured equivalence class into a second reader and an unauthorized writer row; a changed-keyword control remains unlabelled. The separate SCC 2018 adaptation samples fresh xi, builds 128-bit-share zero-sum garbled Bloom filters, encrypts packed Paillier selectors, sanitizes responses with fresh encryptions of zero, seals writer identifiers with AES-256-GCM, shuffles responses and exposes distinct reader, Query Multiplexer and Data Host views. A separate plaintext oracle derives false-positive and false-negative lists, repeat runs require fresh trapdoor and selector bytes, and the combined-view table makes QM/DH collusion failure explicit. This three-writer browser adaptation is not the complete SCC protocol or proof and supplies no recursive OT, in-line ZGBF, optimized or production parameters, malicious security, revocation, dynamic updates, process isolation or general MUSE claim. BLS signatures is a false positive from the BLS12-381 module import; RSA and RSA-OAEP are false positives from using WebCrypto key generation only to obtain fresh prime factors for Paillier, with no RSA encryption; Fault injection is a pre-existing name collision; and the Paillier-malleability sentence states a limitation rather than executing an attack. Ed25519 and OPAQUE remain reference false positives. Diffie-Hellman remains a legitimate OXT assumption from the README, but the scanner's earliest source comment says DH as an abbreviation for Data Host and is suppressed only as a comment-only anchor. Exact-main run 40369941784 passed 232 unit tests, clean fuzzy and MUSE mutation baselines followed by all 16 and 17 mutations caught, the production build and all 51 hosted browser/accessibility checks. Pages artifact 12673115567 deployed, and all nine public files matched it and a fresh exact-main build byte for byte. Re-pinned 2026-10-27 at 63179ac89355 after reading the audit-fix merge (PR #29): src/sse/query-integrity.ts replaces the fabricate case with a server-invented row rather than a bit flip, src/ui/fuzzy.ts labels the two final-document columns as an oracle consistency check, and src/ui/search.ts and the README follow. The SSE, OXT, PEKS, fuzzy and MUSE constructions are unchanged, so the review above still describes the current source. Re-reviewed at 673211d4a5be on 2026-11-06 against the pinned 63179ac89355: this round’s own fix plus two npm bumps and the brand-link accessible-name edit. src/sse/client.ts rewires shuffle from `% (i + 1)` to the new rejection sampler in src/sse/uniform.ts, so the Fisher-Yates index is drawn without modulo bias; the shuffle still returns a permutation of its input and no displayed claim moved.",
-    "reviewedCommit": "673211d4a5be86934a456b632a5ea4db4e170766"
+    "covered": [
+      "Python"
+    ],
+    "note": "Re-reviewed the changes since the da15cf4 pin. The lab builds a static SSE index with WebCrypto HMAC-SHA-256 tokens, posting keys and addresses and AES-256-GCM postings and documents, runs the IKK and count attacks on its leakage, a query-integrity check, Type-3 PEKS with a bounded dictionary attack, a two-keyword OXT over ristretto255, fuzzy search, and the multi-writer BLS12-381 and Paillier exhibits. New since the pin: domain-separated, length-framed PRF inputs (D(s) and frame(x), now documented in the README), more precise leakage wording (access pattern as the document IDs returned), and the Python Challenge (keyword recovery from volumes: the worked solution wins every game, the starter none). Earlier credits stand, re-anchored where lines moved; Keyword inference is re-anchored from a caption to runAttack. The earlier exclusions (BLS signatures, Fault injection, Malleability (unspecified), RSA and RSA-OAEP) stay. Not checked: the SCC 2018 construction beyond the page's bounded adaptation.",
+    "implementation": "WebCrypto HMAC-SHA-256 and AES-GCM / @noble/curves BLS12-381 and ristretto255 / hand-written Paillier / bounded local models; standard-library Python kit"
   },
   "crypto-lab-aegis-gate": {
     "commit": "a1d02f15640b3aa579ac39ee15f2a6d52d497c84",
@@ -2495,18 +2542,30 @@
     "reviewedCommit": "b6ea63ebe62df908b39f2338f7c13f134c2c6bd3"
   },
   "crypto-lab-protocol-compose": {
-    "commit": "21318246c8d2872bac8fbfbffeb06a531bd9e49c",
-    "range": "0fa50cd78c70d42fa82bc884519b16bab673c899..21318246c8d2872bac8fbfbffeb06a531bd9e49c",
-    "reviewed": "2026-11-08",
-    "reason": "First recorded pin: no earlier pin to diff against, so the whole state at dead58d69a8b was what was read. Pin advanced dead58d69a8b..0fa50cd78c70 by tools/catalog-evidence.js auto-advance --write, not by a person: 2 file(s) changed and NONE of them is substantive under tools/moved-substantively.js (package-lock.json, package.json), and every anchored line on the card is byte-identical at both commits. The reviewed date is deliberately unchanged: no person re-read this lab. Pin advanced 0fa50cd78c70..21318246c8d2 by tools/catalog-evidence.js auto-advance --write, not by a person: 6 file(s) changed and NONE of them is substantive under tools/moved-substantively.js (e2e/control-names.ts, e2e/gate.ts, e2e/identity.ts, package-lock.json, package.json, tests/publish-request.node.mjs), and every anchored line on the card is byte-identical at both commits. The reviewed date is deliberately unchanged: no person re-read this lab.",
-    "remove": [
-      "Chosen-ciphertext attack"
+    "commit": "7a3fc9cb750eb544f326d70d9f28766831535737",
+    "range": "7a3fc9cb750eb544f326d70d9f28766831535737..7a3fc9cb750eb544f326d70d9f28766831535737",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "7a3fc9cb750eb544f326d70d9f28766831535737",
+    "reason": "Re-pinned at the deployed main commit 7a3fc9cb750eb544f326d70d9f28766831535737, replacing the 21318246c8d2 pin. Re-read on 2026-12-30 (AI-assisted): the diff from 21318246c8d2 and the whole source at 7a3fc9cb750e: README.md, extension-handoff.md, index.html, package.json, python/README.md, python/labkit/aes.py, python/oracle.py, python/solutions/encrypt_then_mac.py, python/solutions/mac_then_encrypt.py, python/starters/encrypt_then_mac.py, python/starters/mac_then_encrypt.py, src/attacks.ts, src/challenge/order-recovery.ts, src/compose.ts, src/crime.ts, src/escape.ts, src/main.ts, src/reading.json, src/related.json, src/signcrypt-panel.ts, src/signcrypt.ts, src/student-challenge.ts, src/timing.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "addAttacks": [
+      "Padding oracle@src/attacks.ts:61",
+      "Timing side-channel@src/timing.ts:89",
+      "Chosen-plaintext attack@src/crime.ts:47"
     ],
-    "note": "SCOPE: this pin was taken to rule one question, whether a derived attack credit whose anchor line DISCLAIMS the attack is supported by executable code, and it records what was read for that question only. It is not a full source review and must not be read as one. What was read: the anchored line itself, and a search of this lab own non-test source for executable code performing the credited operation. FINDING: Chosen-ciphertext attack anchored on src/signcrypt-panel.ts:22, a paragraph whose text says the attacks concern the naive protocols shown rather than every construction, and that security depends on the complete protocol. No non-test source runs a decryption oracle or a chosen-ciphertext attack. Comment-only ruling 2026-11-11: removed as prose (1): HPKE at src/signcrypt.ts:33, which reads: Extension point: the HPKE info and AAD binding is a modern version of this seam. Ruled prose because a marked extension point naming what this lab does NOT do; the code around it derives bits with ECDH and HKDF directly. The name appears nowhere else in the lab source at this pin.",
+    "remove": [
+      "Chosen-ciphertext attack",
+      "Length extension",
+      "Nonce reuse",
+      "Side-channel (unspecified)"
+    ],
     "removeCommentOnly": [
       "HPKE"
     ],
-    "reviewedCommit": "dead58d69a8baedb2fc39b62810166649acbfa60"
+    "covered": [
+      "Python"
+    ],
+    "note": "Re-reviewed the changes since the 2131824 pin. src/compose.ts seals under MAC-then-Encrypt, Encrypt-then-MAC and Encrypt-and-MAC with WebCrypto AES-CBC and HMAC-SHA-256, and under AES-GCM; src/attacks.ts runs a padding-oracle attack on the MtE receiver; src/timing.ts recovers a tag from early-exit comparison work; src/crime.ts recovers a secret from compressed lengths; src/signcrypt.ts contrasts sign-then-encrypt with ECDH P-256, Ed25519 and HKDF. New since the pin: the Python Challenge (the worked padding-oracle attack wins every game against MAC-then-Encrypt and none against Encrypt-then-MAC) and tighter page wording, with Exhibits 1, 3 and 6 renamed. Padding oracle is re-anchored to recoverMtEPlaintext, Timing side-channel to recoverViaTiming, and Chosen-plaintext attack to the CRIME recovery. Removed as false credits: Length extension (a sentence on secret-prefix MACs), Nonce reuse (a README line) and Side-channel (unspecified) (a sentence on tag verifiers); Chosen-ciphertext attack stays removed. Not checked: the TLS history in Exhibit 5 beyond its summary.",
+    "implementation": "TypeScript with WebCrypto: MtE, EtM and E&M with AES-CBC and HMAC-SHA-256, AES-GCM, padding-oracle, comparison-timing and CRIME attacks, and a sign-then-encrypt panel; standard-library Python kit for two Challenges"
   },
   "crypto-lab-ciphertext-mirror": {
     "commit": "93d292798481989f90246a19c51ba3276546a6a5",
@@ -2520,15 +2579,40 @@
     "reviewedCommit": "93d292798481989f90246a19c51ba3276546a6a5"
   },
   "crypto-lab-ot-gate": {
-    "commit": "1c99bf0a31ee7c64c8277ca86f3fbda5978bf12a",
-    "range": "1c99bf0a31ee7c64c8277ca86f3fbda5978bf12a..1c99bf0a31ee7c64c8277ca86f3fbda5978bf12a",
-    "reviewed": "2026-11-08",
-    "reason": "First recorded pin: no earlier pin to diff against, so the whole state at 1c99bf0a31ee was what was read.",
-    "note": "SCOPE: this pin was taken to rule one question, whether a derived attack credit whose anchor line DISCLAIMS the attack is supported by executable code, and it records what was read for that question only. It is not a full source review and must not be read as one. What was read: the anchored line itself, and a search of this lab own non-test source for executable code performing the credited operation. FINDING: NOTHING REMOVED, and the reason matters. Oblivious transfer is derived at src/andos.ts:2, a UI template literal, and that line also carries a scoped disclaimer about the original 1986 construction. But this lab really does implement 1-of-2 Chou-Orlandi OT: senderInit, receiverChoose, senderEncrypt and receiverDecrypt in src/ot.ts, with IKNP extension in src/ext/iknp.ts and base OTs in src/ext/base.ts. The term is never written in executing code, only in UI strings, which is the irreducible unnamed-implementation class CLAUDE.md names, and that file forbids clearing it with a reviewed anchor: an anchor into src/ot.ts would not resolve, because no line there names the term. Removing the credit would publish that an oblivious-transfer lab implements no oblivious transfer. The credit stands, and the disposition is declared in tools/anchor-dispositions.json. Comment-only sweep 2026-11-09: every mention the scanner flagged on this lab was read at its own file and line at the pinned commit. Removed as prose (2): Montgomery ladder at src/ot.ts:8, The header comment names the Montgomery ladder only to rule it out, and gives the engineering reason: the ladder 'does not expose point addition — only scalar-mult', while the receiver needs addition for B = A + rG when b = 1; X25519 at src/ot.ts:8, 'x25519' appears here as the qualifier on the thing the lab declines to use; the sentence is a negation, not a call site. Left open (2): EC point arithmetic at src/ot.ts:9, left open because the lab implements it (implementation at src/ot.ts:178): Contradicts the scanner: ot.ts:178 and ot.ts:209 compute Ed25519 group addition, subtraction and scalar multiplication, so this cannot be recorded as a prose-only mention; One-time pad at src/ext/iknp.ts:272, left open because the lab implements it (implementation at src/ext/iknp.ts:267): Contradicts the scanner: the comment at 271-272 is a label on the XOR masking loop at 265-269 directly above it, which performs the pad encryption it names. Only the removals above are recorded; nothing here grants a new implementation credit.",
+    "commit": "e503c68182efb85ed3af1f42a3038929622986e5",
+    "range": "e503c68182efb85ed3af1f42a3038929622986e5..e503c68182efb85ed3af1f42a3038929622986e5",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "e503c68182efb85ed3af1f42a3038929622986e5",
+    "reason": "Re-pinned at the deployed main commit e503c68182efb85ed3af1f42a3038929622986e5, replacing the 1c99bf0a31ee pin. Re-read on 2026-12-30 (AI-assisted): the diff from 1c99bf0a31ee and the whole source at e503c68182ef: README.md, index.html, package.json, python/README.md, python/labkit/game.py, python/oracle.py, python/solutions/torsion_test.py, python/starters/adversary.py, src/andos.ts, src/challenge/ot-game.ts, src/ext/base.ts, src/ext/corrupt-receiver.ts, src/ext/iknp.ts, src/ext/prf.ts, src/ext/transpose.ts, src/main.ts, src/ot.ts, src/reading.json, src/reading.ts, src/related.json, src/strip.ts, src/student-challenge.ts, src/ui-ext.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Oblivious transfer@src/ot.ts:243",
+      "Ed25519@src/ot.ts:78"
+    ],
+    "addAttacks": [
+      "Known-plaintext attack@src/ext/corrupt-receiver.ts:80"
+    ],
+    "remove": [
+      "Ciphertext malleability",
+      "Malleability (unspecified)",
+      "Discrete log",
+      "Chosen-plaintext attack",
+      "Chosen-ciphertext attack",
+      "Side-channel (unspecified)",
+      "Invalid curve attack"
+    ],
+    "removeReferences": [
+      "FROST",
+      "Shamir secret sharing"
+    ],
     "removeCommentOnly": [
       "Montgomery ladder",
       "X25519"
-    ]
+    ],
+    "covered": [
+      "Python"
+    ],
+    "note": "Re-reviewed the changes since the 1c99bf0 pin. src/ot.ts adapts Chou-Orlandi Simplest OT over Edwards25519 from @noble/curves with a simplified H(shared point) key derivation and WebCrypto AES-256-GCM, which the page discloses; src/ext/ runs IKNP OT extension on 128 base OTs with an AES-128-CTR PRG and SHA-256, plus a deliberately malicious receiver that recovers the sender's secret; src/andos.ts is an all-or-nothing disclosure session. New since the pin: the Python Challenge, in which the student plays the sender and guesses the choice bit; against an honest prime-order A no program beats a guess, and against a malicious small-order A the worked torsion test wins every game (checked: 20 of 20, and about half in honest mode); AES-GCM failures other than authentication now abort instead of reading as rejection. Oblivious transfer is re-anchored from the section markup to runFullOT, Ed25519 to point multiplication, and Known-plaintext attack to recoverR in the malicious-receiver exhibit. Removed as false credits: Ciphertext malleability and Malleability (unspecified) (README notes on the simplified KDF), Discrete log (a glossary line), Chosen-plaintext and Chosen-ciphertext attack (verdict strings), Side-channel (unspecified) (a privacy note) and Invalid curve attack (a reading title; the Challenge's small-order point has no vocabulary entry), and the FROST and Shamir secret sharing references (related-lab links). Not checked: the external MPC systems the page lists.",
+    "implementation": "TypeScript with @noble/curves and WebCrypto: Chou-Orlandi OT over Edwards25519 with AES-256-GCM, IKNP OT extension with AES-128-CTR and SHA-256, a malicious-receiver attack and all-or-nothing disclosure; standard-library Python kit"
   },
   "crypto-lab-blind-hello": {
     "commit": "b97dfe7ce55f58f726870e894c8211ddee4fc4a4",

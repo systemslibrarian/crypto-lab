@@ -2483,7 +2483,7 @@ Make post-quantum key pairs, sign documents and verify signatures with ML-DSA (f
 - Categories: POST-QUANTUM, KEY EXCHANGE
 - Topic: Post-Quantum KEM
 - Tags: ML-KEM, FIPS 203, CRYSTALS-Kyber, Lattice, AES-256-GCM
-- Implements: AES, AES-GCM, HKDF, Kyber, LWE, ML-KEM, NTT, SHA-256, X25519
+- Implements: AES, AES-GCM, HKDF, Kyber, LWE, ML-KEM, NTT, SHA-256, SHA-3, SHAKE, X25519
 - Standards bodies: IETF, NIST
 - Added: 2026-04-06
 
@@ -3554,7 +3554,7 @@ Fit and verify LFSR recurrences, recover tiny Geffe states, inspect real Trivium
 - Categories: ATTACKS
 - Topic: Small Unknown · Exact Lattice Attack
 - Tags: Textbook RSA, Coppersmith, Exact LLL, Wiener Attack
-- Implements: RSA, Wiener attack
+- Implements: Miller–Rabin, RSA, Wiener attack
 - Standards bodies: IETF
 - Added: 2026-10-06
 

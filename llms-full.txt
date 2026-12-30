@@ -2108,7 +2108,7 @@ Oblivious HTTP splits what is known: a relay sees your address and a gateway see
 - Categories: MPC & THRESHOLD
 - Topic: Proactive Secret Sharing
 - Tags: Shamir, Feldman VSS, HJKY 1995, Mobile Adversary
-- Implements: Feldman VSS, Pedersen commitment, Shamir secret sharing
+- Implements: Feldman VSS, Shamir secret sharing
 - Added: 2026-07-15
 
 Refresh secret shares without rebuilding the secret or changing its public key. A quorum kept from any one old epoch can still rebuild that same secret.
@@ -2705,8 +2705,8 @@ The hybrid post-quantum TLS key exchange X25519MLKEM768, with teaching Hello mes
 - Categories: POST-QUANTUM
 - Topic: Post-Quantum KEM
 - Tags: Scloud+, LWE KEM, BW32 Coding, Ternary Secrets
-- Implements: FrodoKEM, Keccak, LWE, ML-KEM, SHA-3, SHAKE
-- Standards bodies: ISO, NIST
+- Implements: Keccak, LWE, SHA-3, SHAKE
+- Standards bodies: NIST
 - Added: 2026-04-17
 
 China's cautious LWE-based key exchange with small ternary secrets and BW32 lattice coding, in a faithful but simplified browser model of the ePrint 2024/1306 design.

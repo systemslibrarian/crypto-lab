@@ -3821,10 +3821,12 @@
 
           <a class="project-card" data-category="POST-QUANTUM | ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-shor/" data-added="2026-04" data-added-on="2026-04-17" data-updated="2026-12"
             data-implements="Shor's algorithm@src/shor.ts:82"
-            data-comment-only="RSA@src/main.ts:593"
-            data-references="AES | BB84 | Diffie-Hellman | ECDH | ECDSA | Grover's algorithm | Kyber | ML-DSA | ML-KEM | P-256 | RSA | SHA-3 | SLH-DSA"
-            data-attacks="Discrete log@README.md:5 | Factoring@src/main.ts:423"
-            data-implementation="hand-rolled"
+            data-comment-only="RSA@src/main.ts:595"
+            data-references="AES | BB84 | Diffie-Hellman | EC point arithmetic | ECDH | ECDSA | Ed25519 | Grover's algorithm | Kyber | ML-DSA | ML-KEM | P-256 | RSA | SHA-3 | SLH-DSA | secp256k1"
+            data-attacks="Factoring@src/shor.ts:283"
+            data-implementation="TypeScript with BigInt: a classical simulation of Shor period finding with an exact QFT distribution, continued fractions and gcd post-processing; standard-library Python kit for the continued-fraction Challenge"
+            data-review-commit="ce730d8d3575a16823176792464e438ca797cf1d"
+            data-review-note="src/shor.ts runs Shor's algorithm end to end for N up to 9999 in a classical simulation: prechecks (even, prime, perfect power), a random base with the classical gcd shortcut, the order-finding register and its QFT distribution computed in src/qft.ts, a sampled measurement, continued fractions in src/arithmetic.ts, and the gcd(a^(r/2) +- 1, N) step; the Challenge reads twelve simulated measurements. Removed as a false credit: Discrete log (a README sentence; the lab factors only). Factoring is re-anchored from an explainer placeholder to the gcd step in src/shor.ts. The exhibit map now follows the page: the cost panel is titled Illustrative cost scales at RSA-2048, the ECC note Why Shor also threatens ECC, and the closing list What Shor threatens, and what needs other analysis. Not checked: the dated RSA-2048 and P-224 resource estimates beyond their stated sources."
             data-level="advanced"
            
            
@@ -6631,10 +6633,12 @@
 
           <a class="project-card" data-category="ENCRYPTION | SIGNATURES | ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-rsa-forge/" data-added="2026-04" data-added-on="2026-04-07" data-updated="2026-12"
             data-implements="AES@src/hybrid.ts:74 | AES-GCM@src/hybrid.ts:67 | Miller–Rabin@src/textbook.ts:38 | RSA@src/jwk.ts:7 | RSA-OAEP@src/oaep-encode.ts:65 | RSA-PSS@src/pss-encode.ts:51 | SHA-256@src/oaep-encode.ts:15"
-            data-references="ChaCha20 | ChaCha20-Poly1305 | Diffie-Hellman | Dilithium | ECDH | ECDSA | Ed25519 | Fujisaki-Okamoto transform | HQC | Kyber | ML-DSA | ML-KEM | P-256 | Poly1305 | Privacy Pass | Schnorr | Shamir secret sharing | Shor's algorithm | TLS 1.3 | X25519"
-            data-attacks="Brute force@README.md:5 | Chosen-ciphertext attack@src/glossary.ts:42 | Chosen-plaintext attack@src/determinism.ts:68 | Ciphertext malleability@src/glossary.ts:46 | Factoring@src/attacks.ts:76 | Fault injection@src/extension-panels.ts:36 | Known-plaintext attack@index.html:1515 | Nonce reuse@README.md:71 | Padding oracle@src/attacks.ts:857 | Side-channel (unspecified)@index.html:1582 | Signature malleability@src/attacks.ts:124"
+            data-references="Dilithium | ECDH | ECDSA | Ed25519 | Fujisaki-Okamoto transform | HQC | Kyber | ML-DSA | ML-KEM | P-256 | Privacy Pass | Shor's algorithm | TLS 1.3 | X25519"
+            data-attacks="Chosen-ciphertext attack@src/attacks.ts:515 | Ciphertext malleability@src/parity.ts:15 | Factoring@src/pitfalls.ts:24 | Fault injection@src/pitfalls.ts:8 | Padding oracle@src/attacks.ts:515 | Signature malleability@src/attacks.ts:124"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript with BigInt and WebCrypto: textbook RSA with Miller-Rabin, RSA-OAEP and RSA-PSS, and Hastad, Bleichenbacher, parity-oracle, CRT-fault, Seifert-fault, common-modulus and shared-modulus attacks; standard-library Python kit"
+            data-review-commit="52c51515b28e7b28a527d73e380d2a3f6e8ada61"
+            data-review-note="src/textbook.ts generates RSA keys with Miller-Rabin and BigInt; src/oaep*.ts and src/pss*.ts use WebCrypto RSA-OAEP and RSA-PSS at 2048 and 4096 bits and show the encodings; src/hybrid.ts wraps an AES-GCM key; src/attacks.ts runs Hastad's broadcast attack with CRT and an integer cube root, Bleichenbacher's PKCS #1 v1.5 padding-oracle attack, a toy multiplicative raw-RSA oracle, and checks the 2026 delayed-target paper's published values; src/pitfalls.ts factors a key from a simulated CRT fault and from a private pair on a shared modulus and runs the common-modulus attack; src/parity.ts recovers a plaintext from a one-bit parity oracle; src/seifert.ts runs Seifert's modulus-fault attack on toy keys. Checked: OAEP with SHA-256 holds k - 66 bytes. With the Python kit, the worked program won 10 of 10 unpadded games and none of 10 with OAEP, as predicted; the starter won none; the kit's tests pass; 90 Vitest tests pass. No fault was found. Removed as false credits: Brute force (the README introduction), Chosen-plaintext attack (an IND-CPA summary), Known-plaintext attack (a byte-grid caption), Nonce reuse (a README line) and Side-channel (unspecified) (a history note), and the Shamir secret sharing (RSA's authors) and Schnorr (an author in a citation) references. Factoring and Fault injection are re-anchored to the CRT-fault code, Padding oracle and Chosen-ciphertext attack to Bleichenbacher's attack, and Ciphertext malleability to the parity attack. Not checked: the 2026 paper's cost extrapolations."
             data-level="intermediate"
            
            
@@ -9779,10 +9783,12 @@
           </a>
 
           <a class="project-card" data-category="SIGNATURES | PRIVACY" href="https://systemslibrarian.github.io/crypto-lab-ring-sign/" data-added="2026-04" data-added-on="2026-04-12" data-updated="2026-12"
-            data-implements="ECDSA@src/group.ts:52 | Ed25519@src/ring.ts:436 | Hash-to-curve@src/ring.ts:170 | P-256@src/group.ts:89 | SHA-256@src/group.ts:53 | SHA-512@src/ring.ts:146"
-            data-references="BLS signatures | Bulletproofs | Direct Anonymous Attestation | EC point arithmetic | EdDSA | FROST | Pairing | Shamir secret sharing"
+            data-implements="ECDSA@src/group.ts:52 | Ed25519@src/ring.ts:262 | Hash-to-curve@src/ring.ts:170 | P-256@src/group.ts:89 | SHA-256@src/group.ts:53 | SHA-512@src/ring.ts:146"
+            data-references="Diffie-Hellman | Direct Anonymous Attestation | EC point arithmetic"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript with @noble/curves and WebCrypto: LSAG ring signatures over Ed25519 with key images, a manager-issued ECDSA P-256 credential model, and ring-size timing; standard-library Python kit with its own LSAG"
+            data-review-commit="22bdfcbb6ef02a5e46365a21602e7ba91cede8dd"
+            data-review-note="src/ring.ts implements LSAG over the Ed25519 group with @noble/curves: members from WebCrypto Ed25519 keys, a hash-to-curve key image, the challenge chain with SHA-512, verification, tampering and key-image reuse detection; src/group.ts is the manager-issued pseudonymous credential model with WebCrypto ECDSA P-256, opening by the manager; the size exhibit times signing and verification as the ring grows. With the Python kit, the single-signature program won 3 of 10 games (a guess, as stated), the key-image program 10 of 10, and the starters 5 of 10 each; the kit's tests pass with one skipped for a shared component that is not installed; 56 Vitest tests pass. No fault was found. Removed as false references: Shamir secret sharing (matched on Rivest, Shamir and Tauman), and Pairing, FROST and Bulletproofs (related-lab links). Ed25519 is re-anchored from a WebCrypto round-trip check to LSAG signing. Ring signatures have no vocabulary entry. Not checked: the Monero and Zcash summaries beyond the page's text."
             data-level="intermediate"
            
            
@@ -11143,12 +11149,14 @@
           </a>
 
           <a class="project-card" data-category="SIGNATURES | ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-schnorr-forge/" data-added="2026-07" data-added-on="2026-07-21" data-updated="2026-12"
-            data-implements="Schnorr@src/ui/attackPanel.ts:2 | secp256k1@src/schnorr/field.ts:12 | SHA-256@src/schnorr/bip340.ts:46"
+            data-implements="Schnorr@src/schnorr/bip340.ts:149 | secp256k1@src/schnorr/field.ts:12 | SHA-256@src/schnorr/bip340.ts:46"
             data-comment-only="EC point arithmetic@src/schnorr/field.ts:4 | FROST@src/schnorr/aggregate.ts:19 | Shamir secret sharing@src/schnorr/aggregate.ts:20"
-            data-references="EC point arithmetic | ECDSA | FROST | Schnorr identification | Shamir secret sharing"
-            data-attacks="Key recovery@src/ui/attackPanel.ts:100 | Nonce reuse@src/ui/attackPanel.ts:100 | Signature malleability@README.md:54"
+            data-references="EC point arithmetic | ECDSA | EdDSA | FROST | Fiat-Shamir | Schnorr identification"
+            data-attacks="Key recovery@src/schnorr/attack.ts:66 | Nonce reuse@src/schnorr/attack.ts:66"
             data-standards="NIST | SECG"
-            data-implementation="@noble"
+            data-implementation="TypeScript with @noble/curves: the BIP-340 layer (tagged hashes, nonces, signing, staged verification) with the official vectors, and nonce-reuse key recovery; standard-library Python kit with its own secp256k1"
+            data-review-commit="92bd78f8f2e8a83c4905dba7e88b6dc037e19e5f"
+            data-review-note="src/schnorr/bip340.ts hand-writes the BIP-340 layer over @noble/curves group arithmetic: tagged hashes, the challenge, deterministic and hedged nonce derivation, signing and a staged verifier that all 19 official vectors run through; src/schnorr/attack.ts signs two messages with one reused nonce and recovers x = (s1 - s2)(e1 - e2)^-1 mod n; aggregate.ts shows the naive linear combination. With the Python kit, the worked program won 10 of 10 reused-nonce games and none of 10 against BIP-340 nonces, as predicted; the starter won none; the kit's tests pass; 86 Vitest tests pass. No fault was found. Removed as false credits: Signature malleability and Malleability (unspecified) (a README note on encodings the verifier rejects) and Fault injection (a reading title), and the Shamir secret sharing reference (matched on Fiat-Shamir). Schnorr is re-anchored from the challenge to signing, and Key recovery and Nonce reuse from a challenge intro to the recovery. Not checked: the cited fault-attack paper."
             data-level="intermediate"
            
            
@@ -12440,12 +12448,14 @@
           </a>
 
           <a class="project-card" data-category="POST-QUANTUM" href="https://systemslibrarian.github.io/crypto-lab-scloud-vault/" data-added="2026-04" data-added-on="2026-04-17" data-updated="2026-12"
-            data-implements="FrodoKEM@src/crypto/params.ts:198 | Keccak@src/crypto/keccak.ts:45 | LWE@src/crypto/kem.ts:422 | ML-KEM@src/crypto/params.ts:204 | SHA-3@src/crypto/keccak.ts:152 | SHAKE@src/crypto/keccak.ts:140"
-            data-comment-only="AES@src/crypto/matrix.ts:9 | ECDH@src/crypto/params.ts:4 | Fujisaki-Okamoto transform@src/crypto/kem.ts:7 | Kyber@src/crypto/sampling.ts:12 | Reed-Muller@src/crypto/bw32.ts:12"
-            data-references="AES | Classic McEliece | Dilithium | ECDH | Falcon | Fujisaki-Okamoto transform | Garbled circuits | HQC | Kyber | NTRU | RSA | Reed-Muller | Ring-LWE | Shor's algorithm | TLS 1.3"
-            data-attacks="Chosen-ciphertext attack@src/exhibits/exhibit6.ts:73 | Chosen-plaintext attack@src/exhibits/exhibit5.ts:18 | Key recovery@src/exhibits/references.ts:26 | Lattice reduction@src/exhibits/references.ts:46 | Power analysis@src/exhibits/references.ts:26 | Side-channel (unspecified)@src/exhibits/references.ts:26"
-            data-standards="ISO | NIST"
-            data-implementation="hand-rolled"
+            data-implements="Keccak@src/crypto/keccak.ts:45 | LWE@src/crypto/kem.ts:234 | SHA-3@src/crypto/keccak.ts:152 | SHAKE@src/crypto/keccak.ts:140"
+            data-comment-only="AES@src/crypto/matrix.ts:9 | ECDH@src/crypto/params.ts:4 | Fujisaki-Okamoto transform@src/crypto/kem.ts:7 | Kyber@src/crypto/sampling.ts:12 | NTT@src/crypto/structure.ts:19 | Reed-Muller@src/crypto/bw32.ts:12"
+            data-references="AES | Classic McEliece | Dilithium | ECDH | Falcon | Fujisaki-Okamoto transform | HQC | Kyber | NTRU | NTT | RSA | Reed-Muller | Ring-LWE | SM3 | Shor's algorithm | TLS 1.3"
+            data-attacks="Chosen-ciphertext attack@src/exhibits/exhibit5.ts:55"
+            data-standards="NIST"
+            data-implementation="TypeScript, hand-written: a Scloud+-inspired matrix-LWE teaching KEM with BW32 coding, FO transform with implicit rejection, and its own Keccak, SHA3-256 and SHAKE"
+            data-review-commit="906db00cc0ff001fba6cb84859e968793abf4a13"
+            data-review-note="src/crypto/ is a Scloud+-inspired teaching KEM in TypeScript: hand-written Keccak with SHA3-256 and SHAKE, fixed-weight ternary secrets, matrix LWE keygen, the BW32 Barnes-Wall encoder and decoder, and an FO transform with re-encryption and implicit rejection; the page states that its dimensions, matrix expansion (SHAKE in place of the paper's AES-128 CTR) and byte format are not the paper's, and that the published sizes in src/crypto/params.ts are for comparison. Those sizes (pk 7,200, 11,136 and 18,744 bytes, sk 14,480, 21,968 and 37,304, ct 5,456, 10,832 and 16,916, ss 16, 24 and 32) were checked against Table 1 of draft-wang-tls-hybrid-ecdh-scloud-02. Removed as false credits: Chosen-plaintext attack (an IND-CPA glossary line), and Key recovery, Power analysis, Side-channel (unspecified), Timing side-channel and Lattice reduction (reading entries and an NGCC finding title); FrodoKEM and ML-KEM (implements credits on the comparison size tables) are removed; FROST (a MAMBA-Frost related-lab link) and Garbled circuits (an author named Yao) references are removed. LWE is re-anchored from the toy n=8 demo to keyGen, and Chosen-ciphertext attack from a comparison table row to the Tamper + Detect run. No Python kit. Not checked: the paper's security estimates and cycle counts."
             data-level="advanced"
            
            
@@ -16264,11 +16274,12 @@
           </a>
 
           <a class="project-card" data-category="SIGNATURES | ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-signed-bytes/" data-added="2026-07" data-added-on="2026-07-15" data-updated="2026-12"
-            data-implements="Ed25519@src/crypto/ed25519.ts:16 | SHA-256@src/core/hash.ts:6 | SHA-512@src/crypto/ed25519.ts:17"
-            data-references="WebAuthn"
-            data-attacks="Signature malleability@README.md:67"
+            data-implements="Ed25519@src/crypto/ed25519.ts:36 | SHA-256@src/core/hash.ts:6 | SHA-512@src/crypto/ed25519.ts:20"
+            data-references="EdDSA | SAML 2.0 | WebAuthn"
             data-standards="IETF | NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript with @noble/ed25519 and @noble/hashes: RFC 8785 JCS, a duplicate-key-aware JSON parser and Ed25519 signing over raw and canonical bytes; standard-library Python kit for two Challenges"
+            data-review-commit="5efb4016f40a05bc74773436baeb148ac7b71b83"
+            data-review-note="src/jcs/ implements RFC 8785 JSON canonicalization and src/json/ a duplicate-key-aware parser; src/crypto/ed25519.ts signs and verifies with @noble/ed25519 over SHA-512; the stages reorder keys, respell Unicode and numbers, inject duplicate keys and move the signature boundary, each with raw and canonical paths. Removed as false credits: Signature malleability (the page says it is not about Ed25519 verifier malleability) and Side-channel (unspecified) (the Ed25519 paper citation). Ed25519 is re-anchored from an import to sign() and SHA-512 to the line that installs it for Ed25519. Not checked: other canonicalization schemes the README compares."
             data-level="intermediate"
            
            
@@ -16810,11 +16821,12 @@
           </a>
 
           <a class="project-card" data-category="MPC & THRESHOLD" href="https://systemslibrarian.github.io/crypto-lab-reshare-circle/" data-added="2026-07" data-added-on="2026-07-15" data-updated="2026-12"
-            data-implements="Feldman VSS@src/reuse/vss.ts:228 | Pedersen commitment@src/reuse/vss.ts:261 | Shamir secret sharing@src/reuse/vss.ts:370"
+            data-implements="Feldman VSS@src/reshare/reshare.ts:216 | Shamir secret sharing@src/reshare/reshare.ts:137"
             data-comment-only="AES@src/reuse/shamir-math.ts:105 | Diffie-Hellman@src/reuse/shamir-math.ts:89 | ElGamal@src/reuse/shamir-math.ts:89"
-            data-references="FROST | ML-DSA"
-            data-attacks="Discrete log@src/ui/intro.ts:24"
-            data-implementation="hand-rolled"
+            data-references="ML-DSA | Pedersen commitment"
+            data-implementation="TypeScript with BigInt: HJKY proactive share refresh with Feldman-verified zero dealings in a 2048-bit group, committee redistribution, a mobile-adversary simulation and a small-field walkthrough; standard-library Python kit"
+            data-review-commit="7e3e640acf3aac7ef9b9ea793ae7e251c347031f"
+            data-review-note="src/reshare/reshare.ts runs the HJKY refresh in the RFC 3526 group 14 prime with g = 4 (the order-q subgroup): each party deals a zero-constant polynomial with Feldman commitments, every sub-share and the D0 = 1 check are verified, shares are added, and committees are redistributed from 3-of-5 to 4-of-7; src/reuse/ holds the Shamir and Feldman code copied from shamir-gate and vss-gate; the adversary panel plays a mobile attacker across epochs, and a small GF(1019) field drives the walkthrough. Checked: five dealers each sending five sub-shares make the 25 Feldman checks the page counts. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 60 Vitest tests pass. No fault was found. Removed as false credits: Pedersen commitment (copied vss-gate code this lab never calls) and Discrete log (an intro sentence), and the RSA (a paper title) and FROST (related-lab links) references. Feldman VSS is re-anchored to dealing verification and Shamir secret sharing to the initial dealing. Proactive secret sharing has no vocabulary entry. Not checked: the cited attack on proactive RSA beyond its title."
             data-level="advanced"
            
            
@@ -21666,11 +21678,14 @@
             </div>
           </a>
           <a class="project-card" data-category="ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-return-path/" data-added="2026-09" data-added-on="2026-09-29" data-updated="2026-12"
-            data-implements="Toy SPN@src/crypto/experiments.ts:23"
+            data-implements="Toy SPN@src/crypto/spn.ts:99"
+            data-unscanned="C/C++:1"
             data-comment-only="DES@src/crypto/spn.ts:18 | Shamir secret sharing@src/crypto/tables.ts:4 | STARK@src/crypto/experiments.ts:105"
-            data-references="AES | DES | KASUMI | MISTY1 | Shamir secret sharing"
-            data-attacks="Boomerang attack@src/crypto/failures.ts:40 | Brute force@src/ui/switchPanel.ts:423 | Chosen-ciphertext attack@src/ui/boomerangPanel.ts:289 | Chosen-plaintext attack@src/ui/boomerangPanel.ts:289 | Differential cryptanalysis@src/main.ts:44 | Impossible differential@src/main.ts:33 | Linear cryptanalysis@src/ui/cipherPanel.ts:134"
-            data-implementation="hand-rolled"
+            data-references="AES | DES | MISTY1"
+            data-attacks="Boomerang attack@src/crypto/experiments.ts:425 | Chosen-ciphertext attack@src/crypto/experiments.ts:425 | Chosen-plaintext attack@src/crypto/experiments.ts:425 | Differential cryptanalysis@src/crypto/experiments.ts:168 | Impossible differential@src/crypto/experiments.ts:312 | Key recovery@src/crypto/experiments.ts:312"
+            data-implementation="TypeScript: a toy 8-bit SPN, DDT and BCT tables, impossible-differential sieving and boomerang experiments with interval estimates; standard-library Python kit"
+            data-review-commit="bf1074aeebb4c2287edf99d58b84a72a346d5274"
+            data-review-note="src/crypto/spn.ts reimplements the biham-lens toy SPN (8-bit block, 16-bit key, up to six rounds) and the tests check it exhaustively against that lab's function; src/crypto/tables.ts builds the DDT and the boomerang connectivity table; src/crypto/experiments.ts measures differentials, impossible differentials and boomerang returns over sampled keys with Wilson intervals, sieves last-round subkeys with an impossible differential, and finds boomerang quartets; jobs and a worker run the larger experiments. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 169 Vitest tests pass. No fault was found. Removed as false credits: Brute force (the test suite checking table identities) and Linear cryptanalysis (a sentence about the sibling lab), and the Shamir secret sharing reference (matched on Biham and Shamir). Boomerang attack, Chosen-plaintext attack and Chosen-ciphertext attack are re-anchored to the boomerang experiment, which uses adaptive decryption queries; Impossible differential and Key recovery to the sieve; Differential cryptanalysis to the differential measurement; Toy SPN to the cipher. Not checked: the COCONUT98 history beyond the page's summary."
             data-level="advanced"
             target="_blank" rel="noopener" style="--accent: #9f88ff;">
             <div class="card-kicker">Differential Cryptanalysis</div>
@@ -22444,13 +22459,14 @@
             <div class="project-meta"><div class="stack"><span class="chip">SHA-1</span><span class="chip">DES</span><span class="chip">Triple-DES CBC</span><span class="chip">Retail MAC</span><span class="chip">ICAO Doc 9303</span><span class="chip">Offline Search</span></div><span class="arrow">&rarr;</span></div>
           </a>
           <a class="project-card" data-category="PROTOCOLS | ENCRYPTION" href="https://systemslibrarian.github.io/crypto-lab-quic-packet/" data-added="2026-11" data-added-on="2026-11-17" data-updated="2026-12"
-            data-implements="AES@src/quic/aead.ts:45 | AES-CTR@src/quic/hp.ts:49 | AES-GCM@src/quic/aead.ts:45 | ChaCha20@src/quic/chacha20.ts:48 | ChaCha20-Poly1305@src/quic/aead.ts:187 | HKDF@src/quic/hkdf.ts:39 | HMAC@src/quic/hkdf.ts:22 | Poly1305@src/quic/aead.ts:103 | SHA-256@src/quic/hkdf.ts:30"
+            data-implements="AES@src/quic/aead.ts:45 | AES-CTR@src/quic/hp.ts:49 | AES-GCM@src/quic/aead.ts:45 | ChaCha20@src/quic/chacha20.ts:48 | ChaCha20-Poly1305@src/quic/aead.ts:187 | HKDF@src/quic/hkdf.ts:39 | HMAC@src/quic/hkdf.ts:22 | Poly1305@src/quic/poly1305.ts:37 | SHA-256@src/quic/hkdf.ts:30"
             data-comment-only="SHA-384@src/quic/hkdf.ts:16 | TLS 1.3@src/quic/hkdf.ts:4"
             data-protocol-partial="TLS 1.3@src/quic/clienthello.ts:198"
             data-references="AES-CBC | AES-ECB | Encrypted Client Hello | TLS 1.3"
-            data-attacks="Malleability (unspecified)@README.md:27 | Side-channel (unspecified)@README.md:81 | Timing side-channel@README.md:81"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript: RFC 9001 Initial key derivation with HKDF over WebCrypto, AES-128-GCM and hand-written ChaCha20-Poly1305 packet protection, AES and ChaCha20 header protection, Retry integrity, and a passive observer"
+            data-review-commit="58ce6e79e1dcc49a34ccac548ef931fbdc8c1ab7"
+            data-review-note="src/quic/ rebuilds the four RFC 9001 Appendix A packets: the Initial secrets by HKDF-Extract and HKDF-Expand-Label over WebCrypto HMAC-SHA-256 from the published salt and the connection ID, AES-128-GCM payload protection with the packet-number nonce, the header-protection mask from one AES block reached through WebCrypto AES-CTR (WebCrypto has no AES-ECB), the ChaCha20 header-protection and ChaCha20-Poly1305 short-header packet with hand-written ChaCha20 and Poly1305, the Retry integrity tag, and an observer that opens a client Initial from its bytes alone. Checked: one Extract plus eight Expand-Label steps give the nine values the keys exhibit lists. 226 Vitest tests pass, with every expected value read from the RFC excerpt. No fault was found. Removed as false credits: Ciphertext malleability (a paper title), and Side-channel (unspecified) and Timing side-channel (a README passage on what header protection is for). Poly1305 is re-anchored from the key generation to the MAC itself. Not checked: the cited security proof."
             data-level="intermediate"
             target="_blank" rel="noopener" style="--accent: #d08c60;">
             <div class="card-kicker">QUIC Initial Keys</div>

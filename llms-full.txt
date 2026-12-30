@@ -2287,7 +2287,7 @@ With a shared issuer key, blinding stops the issuer matching the point it signed
 - Categories: PRIVACY, ATTACKS
 - Topic: Property-Preserving Encryption
 - Tags: AES-GCM-SIV, BCLO OPE, CLWW ORE, Inference Attacks
-- Implements: AES, AES-GCM, AES-SIV, HMAC, SHA-256
+- Implements: AES, AES-GCM, HMAC, SHA-256
 - Standards bodies: IETF, NIST
 - Added: 2026-09-11
 

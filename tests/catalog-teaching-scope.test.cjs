@@ -1959,12 +1959,12 @@ function checkEk09Lr02Scope(source, manifests = exhibitManifest, reviews = catal
   const lllOpening = openingFor(source, lll);
   assert.deepEqual(implementationsFor(source, lll), ['Algorithm SV', 'LWE', 'Merkle–Hellman']);
   assert.deepEqual(attacksFor(source, lll), ['Brute force', 'Lattice reduction']);
-  assert.match(lllOpening, /Lattice reduction@src\/bkz\.ts:446/,
+  assert.match(lllOpening, /Lattice reduction@src\/bkz\.ts:457/,
     'Lattice-reduction credit must point at the executable attackLWE entry point');
   assert.doesNotMatch(lllOpening, /Lattice reduction@playwright\.a11y\.config\.ts/,
     'The lab slug inside a Playwright base URL is not attack evidence');
-  assert.equal(reviews[lll].reviewedCommit || reviews[lll].commit, '4331c19d2dee19e5093458dfe35d0a6a7f49dfd7');
-  assert.ok(reviews[lll].addAttacks.includes('Lattice reduction@src/bkz.ts:446'));
+  assert.equal(reviews[lll].reviewedCommit || reviews[lll].commit, '9eb92e2d522f8aa55912eb4658f5d58eb094112a');
+  assert.ok(reviews[lll].addAttacks.includes('Lattice reduction@src/bkz.ts:457'));
   assert.match(reviews[lll].note, /overrides the scanner's false playwright\.a11y\.config\.ts anchor/);
   assert.equal(manifests.labs[lll].commit, reviews[lll].reviewedCommit || reviews[lll].commit,
     'the exhibit map records what a PERSON reviewed, so it tracks the frozen commit');
@@ -2017,9 +2017,9 @@ test('E-K-09 and L-R-02 scope controls reject scanner-only anchors and lost boun
   const macCard = /<a class="project-card"[^>]*href="https:\/\/systemslibrarian\.github\.io\/crypto-lab-mac-race\/"[\s\S]*?<\/a>/;
   for (const changed of [
     html.replace(lllCard, card => card.replace(
-      'Lattice reduction@src/bkz.ts:446',
+      'Lattice reduction@src/bkz.ts:457',
       'Lattice reduction@playwright.a11y.config.ts:10')),
-    html.replace(lllCard, card => card.replace(/Lattice reduction@src\/bkz\.ts:446(?: \| )?/, '')),
+    html.replace(lllCard, card => card.replace(/Lattice reduction@src\/bkz\.ts:457(?: \| )?/, '')),
     html.replace(macCard, card => card.replace('PMAC@src/pmac/pmac.ts:178', 'PMAC@src/pmac/panel.ts:9')),
     html.replace(macCard, card => card.replace('Brute force@src/poly1305.ts:142', 'Brute force@src/ui.ts:474')),
     html.replace(macCard, card => card.replace('Key recovery@src/poly1305.ts:148', 'Key recovery@src/ui.ts:474')),
@@ -2151,7 +2151,7 @@ test('scope control detects loss of Stego Suite encrypt-before-hide cryptography
 });
 
 test('scope control detects loss of the actual frequency-recovery exhibit', () => {
-  const mutated = html.replace(/Frequency analysis@src\/app.ts:\d+/, '');
+  const mutated = html.replace(/Frequency analysis@src\/attack\/frequency\.ts:\d+/, '');
   assert.notEqual(mutated, html, 'The mutation must remove the real catalog anchor');
   assert.throws(() => checkScope(mutated), assert.AssertionError);
 });
@@ -3723,15 +3723,15 @@ function checkOramVaultReview(source, manifests = exhibitManifest, reviewed = ca
   assert.match(opening, /valid unauthorized upload can land while every honest reader rejects it/);
 
   const review = reviewed[slug];
-  assert.equal(review.reviewedCommit || review.commit, 'ea127659ac6b340c7b22984041a8a2a3ad1cd8a0');
-  assert.equal(review.reviewed, '2026-10-29');
+  assert.equal(review.reviewedCommit || review.commit, 'a28106e9cda0525475c6c2aef5c6136cf1b721e3');
+  assert.equal(review.reviewed, '2026-12-30');
   assert.deepEqual(review.remove, ['Cache timing', 'Discrete log', 'Side-channel (unspecified)']);
   assert.deepEqual(review.removeReferences, ['FRI', 'Pairing']);
   assert.match(review.implementation, /bounded multi-client ORAM teaching implementations/);
 
   const mapped = manifests.labs[slug];
-  assert.equal(mapped.commit, 'ea127659ac6b340c7b22984041a8a2a3ad1cd8a0');
-  assert.equal(mapped.reviewed, '2026-10-27');
+  assert.equal(mapped.commit, 'a28106e9cda0525475c6c2aef5c6136cf1b721e3');
+  assert.equal(mapped.reviewed, '2026-12-30');
   assert.equal(mapped.reviewScope, 'complete');
   assert.deepEqual(mapped.exhibits.map((item) => item.id), [
     'access-pattern',
@@ -3925,14 +3925,14 @@ function checkSamlBindingReview(source, manifests = exhibitManifest, reviewed = 
   assert.match(opening, /not a complete SAML implementation or interoperability claim/);
 
   const review = reviewed[slug];
-  assert.equal(review.reviewedCommit || review.commit, '9c7a967fe9f7ed839889df93130e9ae24365d2ad');
-  assert.equal(review.reviewed, '2026-10-27');
+  assert.equal(review.reviewedCommit || review.commit, '30c7149000e7bd91fb2aeeb2f4769d31fe645092');
+  assert.equal(review.reviewed, '2026-12-30');
   assert.deepEqual(review.addAttacks, ['XML signature wrapping@src/saml/attacks.ts:116']);
   assert.deepEqual(review.remove, ['Man-in-the-middle']);
   assert.match(review.implementation, /bounded SAML profile, element-binding and replay-state teaching implementation/);
 
   const mapped = manifests.labs[slug];
-  assert.equal(mapped.commit, '9c7a967fe9f7ed839889df93130e9ae24365d2ad');
+  assert.equal(mapped.commit, '30c7149000e7bd91fb2aeeb2f4769d31fe645092');
   assert.equal(mapped.reviewScope, 'complete');
   assert.deepEqual(mapped.exhibits.map((item) => item.id), [
     'declared-profile',

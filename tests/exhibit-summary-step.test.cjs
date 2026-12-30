@@ -73,7 +73,7 @@ test('the workflow hands the tool a destination and parses nothing', () => {
 test('every row is present and the six counts sum to the lab total', () => {
   /* The real labels and a real partition. */
   const counts = [
-    ['current (pin or recorded check already at HEAD)', 131],
+    ['current (pin or recorded check already at HEAD)', 132],
     ['writable anchorsUnchangedAt', 0],
     ['STALE - anchored source changed', 106],
     ['REFUSED - unanchored panel source changed', 12],

@@ -1941,7 +1941,7 @@ Five hospitals compute a combined enrollment total without revealing any individ
 - Categories: SIGNATURES, PROTOCOLS, MPC & THRESHOLD
 - Topic: Threshold Signatures
 - Tags: FROST (RFC 9591), Ed25519, Nonce Commitments, VSS Commitments
-- Implements: BLS signatures, BLS12-381, Ed25519, FROST, Hash-to-curve, Pairing, SHA-512, Shamir secret sharing, Sum-check
+- Implements: BLS signatures, BLS12-381, Ed25519, FROST, Hash-to-curve, Pairing, SHA-512, Shamir secret sharing
 - Standards bodies: IETF, NIST
 - Added: 2026-04-05
 

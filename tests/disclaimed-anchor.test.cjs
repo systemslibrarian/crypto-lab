@@ -94,7 +94,7 @@ test('no removed credit has come back to a card', () => {
   const { cards } = readCards(html);
   const gone = {
     'crypto-lab-blind-oracle': ['Key recovery'],
-    'crypto-lab-fhe-arena': ['Chosen-plaintext attack'],
+    'crypto-lab-fhe-arena': ['Chosen-plaintext attack', 'Ciphertext malleability', 'Malleability (unspecified)'],
     'crypto-lab-bike-vault': ['Fault injection', 'Key recovery', 'Timing side-channel'],
     'crypto-lab-hqc-vault': ['Timing side-channel'],
     'crypto-lab-protocol-compose': ['Chosen-ciphertext attack'],

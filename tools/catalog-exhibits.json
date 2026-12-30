@@ -10807,13 +10807,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 2a02c59f611b..93fbc899b84b. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-e91": {
-      "commit": "31fa79cdef70a67758176f6d70236092a0233dd7",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "f3dc22f10698c649227c89faa924600877820e51",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "4082fdac4f0671c67c252edc73806092dca62076",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "bell-test-scenario",
@@ -10829,12 +10824,12 @@
             "sifted key"
           ],
           "evidence": [
-            "src/ui.ts:190",
-            "src/ui.ts:199",
-            "src/ui.ts:321",
-            "src/engine.ts:140",
-            "src/ui.ts:509",
-            "src/ui.ts:587"
+            "src/ui.ts:163",
+            "src/ui.ts:172",
+            "src/ui.ts:300",
+            "src/engine.ts:141",
+            "src/ui.ts:488",
+            "src/ui.ts:567"
           ],
           "limits": "A Bell violation under this idealized model is not a QKD key-security proof; the lab omits authenticated discussion, reconciliation, privacy amplification, finite-key security, and realistic device behavior.",
           "execution": "simulation",
@@ -10854,12 +10849,12 @@
             "QKD attack models"
           ],
           "evidence": [
-            "src/ui.ts:250",
-            "src/ui.ts:282",
+            "src/ui.ts:235",
+            "src/ui.ts:259",
             "src/engine.ts:18",
-            "src/engine.ts:140",
-            "src/ui.ts:518",
-            "src/ui.ts:592"
+            "src/engine.ts:141",
+            "src/ui.ts:497",
+            "src/ui.ts:572"
           ],
           "limits": "These are specified textbook channel models, not evidence that every eavesdropper is detected. Loss is independent and fair-sampling behavior is assumed.",
           "execution": "simulation",
@@ -10878,9 +10873,9 @@
             "Bell test"
           ],
           "evidence": [
-            "src/ui.ts:669",
-            "src/ui.ts:712",
-            "src/ui.ts:723",
+            "src/ui.ts:649",
+            "src/ui.ts:702",
+            "src/ui.ts:713",
             "src/engine.ts:1"
           ],
           "section": "The Bell test, explained",
@@ -10899,9 +10894,9 @@
             "prepare-and-measure"
           ],
           "evidence": [
-            "src/ui.ts:760",
-            "src/ui.ts:781",
-            "src/ui.ts:798"
+            "src/ui.ts:750",
+            "src/ui.ts:771",
+            "src/ui.ts:804"
           ],
           "section": "E91 vs BB84",
           "execution": "conceptual"
@@ -10918,9 +10913,9 @@
             "device-independent QKD"
           ],
           "evidence": [
-            "src/ui.ts:801",
-            "src/ui.ts:824",
-            "src/ui.ts:830"
+            "src/ui.ts:807",
+            "src/ui.ts:830",
+            "src/ui.ts:836"
           ],
           "section": "In the real world",
           "execution": "conceptual"
@@ -10936,9 +10931,9 @@
             "quantum security scope"
           ],
           "evidence": [
-            "src/ui.ts:835",
-            "src/ui.ts:866",
-            "src/ui.ts:886"
+            "src/ui.ts:841",
+            "src/ui.ts:873",
+            "src/ui.ts:893"
           ],
           "section": "Sources & further reading",
           "execution": "conceptual"
@@ -10959,10 +10954,10 @@
             "Bell statistic"
           ],
           "evidence": [
-            "src/ui.ts:674",
-            "src/ui.ts:678",
+            "src/ui.ts:664",
+            "src/ui.ts:668",
+            "src/ui.ts:670",
             "src/ui.ts:680",
-            "src/ui.ts:690",
             "src/postselection.ts:1",
             "src/postselection.ts:43"
           ],
@@ -10970,7 +10965,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 1d47ca1b8b41..31fa79cdef70. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 1d47ca1b8b41..31fa79cdef70. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-ec-point-arithmetic": {
       "commit": "f5869dc64b7b1a0abea2a6e993061a49f930640d",
@@ -13171,8 +13166,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — b9ef3e97fbed..19aa5fed455d. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-fhe-arena": {
-      "commit": "78985048259d144c4a80e91a64624a02f241c6e3",
-      "reviewed": "2026-10-22",
+      "commit": "10feb5b1fa628e7806b700f60cd3ff54b6793ad6",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "encrypt-add",
@@ -13187,11 +13182,11 @@
             "ciphertext noise"
           ],
           "evidence": [
-            "src/main.ts:94",
-            "src/main.ts:111",
-            "src/main.ts:113",
-            "src/main.ts:145",
-            "src/toyFhe.ts:132"
+            "src/main.ts:102",
+            "src/main.ts:119",
+            "src/main.ts:121",
+            "src/main.ts:153",
+            "src/toyFhe.ts:128"
           ],
           "section": "Exhibit 2 · Encrypt, Add, Decrypt — and See the Noise",
           "execution": "real-crypto",
@@ -13201,7 +13196,7 @@
           "id": "noise-budget",
           "title": "Noise Budget Exhaustion",
           "kind": "interactive",
-          "action": "Add, multiply, auto-multiply until failure, refresh, and attempt decryption.",
+          "action": "Add, multiply, auto-multiply until failure, use a trusted refresh while budget remains, and attempt decryption.",
           "outcome": "Plots noise magnitude and remaining bits, showing how correctness ceases to be guaranteed at overflow.",
           "concepts": [
             "BFV noise budget",
@@ -13210,12 +13205,12 @@
             "bootstrapping"
           ],
           "evidence": [
-            "src/main.ts:171",
-            "src/main.ts:178",
-            "src/main.ts:182",
-            "src/main.ts:200",
-            "src/main.ts:665",
-            "src/main.ts:688"
+            "src/main.ts:179",
+            "src/main.ts:186",
+            "src/main.ts:190",
+            "src/main.ts:208",
+            "src/main.ts:733",
+            "src/main.ts:756"
           ],
           "section": "Exhibit 3 · The Noise Budget: Add Is Cheap, Multiply Is Not",
           "execution": "simulation",
@@ -13233,11 +13228,11 @@
             "ciphertext size"
           ],
           "evidence": [
-            "src/main.ts:224",
-            "src/main.ts:242",
-            "src/main.ts:245",
-            "src/main.ts:712",
-            "src/main.ts:721"
+            "src/main.ts:231",
+            "src/main.ts:249",
+            "src/main.ts:252",
+            "src/main.ts:794",
+            "src/main.ts:803"
           ],
           "section": "Exhibit 4 · Multiply, Relinearize, and Pack (Batched Add)",
           "execution": "real-crypto",
@@ -13255,11 +13250,11 @@
             "BFV"
           ],
           "evidence": [
-            "src/main.ts:254",
-            "src/main.ts:259",
-            "src/main.ts:275",
-            "src/main.ts:277",
-            "src/main.ts:754"
+            "src/main.ts:261",
+            "src/main.ts:266",
+            "src/main.ts:282",
+            "src/main.ts:284",
+            "src/main.ts:846"
           ],
           "section": "Coefficient packing: one add, many values",
           "execution": "real-crypto",
@@ -13279,21 +13274,21 @@
             "noise budget"
           ],
           "evidence": [
-            "src/main.ts:283",
-            "src/main.ts:306",
-            "src/main.ts:310",
-            "src/main.ts:319",
-            "src/main.ts:788"
+            "src/main.ts:290",
+            "src/main.ts:313",
+            "src/main.ts:317",
+            "src/main.ts:326",
+            "src/main.ts:882"
           ],
           "section": "Exhibit 5 · BGV vs BFV vs TFHE — Choosing a Scheme",
           "execution": "conceptual",
-          "limits": "The parameter slider uses rough estimates and the benchmark is toy BFV, not production performance."
+          "limits": "The slider pairs published modulus bounds with the lab’s own depth heuristic and the benchmark is toy BFV, not production performance."
         },
         {
           "id": "vote-tally",
           "title": "Encrypted Vote Tally",
           "kind": "interactive",
-          "action": "Choose ballots, encrypt each vote, add ciphertexts, then decrypt only the total.",
+          "action": "Choose ballots, encrypt each vote before the server sees it, add ciphertexts, then decrypt only the total.",
           "outcome": "Displays a homomorphic sum without exposing individual votes to the modeled server.",
           "concepts": [
             "private tally",
@@ -13301,11 +13296,11 @@
             "BFV"
           ],
           "evidence": [
-            "src/main.ts:354",
-            "src/main.ts:362",
-            "src/main.ts:364",
-            "src/main.ts:869",
-            "src/main.ts:875"
+            "src/main.ts:361",
+            "src/main.ts:369",
+            "src/main.ts:371",
+            "src/main.ts:963",
+            "src/main.ts:969"
           ],
           "section": "Try it live: an encrypted vote tally",
           "execution": "real-crypto",
@@ -13326,14 +13321,14 @@
             "CKKS"
           ],
           "evidence": [
-            "src/main.ts:56",
-            "src/main.ts:58",
-            "src/main.ts:61",
-            "src/main.ts:70",
-            "src/main.ts:72",
-            "src/main.ts:73",
-            "src/main.ts:76",
-            "src/main.ts:85"
+            "src/main.ts:64",
+            "src/main.ts:66",
+            "src/main.ts:69",
+            "src/main.ts:78",
+            "src/main.ts:80",
+            "src/main.ts:81",
+            "src/main.ts:84",
+            "src/main.ts:93"
           ],
           "section": "Exhibit 1 · The Idea: Compute on Locked Boxes",
           "execution": "conceptual",
@@ -13353,19 +13348,20 @@
             "decryption feedback"
           ],
           "evidence": [
-            "src/main.ts:333",
-            "src/main.ts:334",
-            "src/main.ts:337",
-            "src/main.ts:339",
+            "src/main.ts:340",
             "src/main.ts:341",
-            "src/main.ts:345"
+            "src/main.ts:344",
+            "src/main.ts:346",
+            "src/main.ts:348",
+            "src/main.ts:352"
           ],
           "section": "Exhibit 6 · FHE in Production",
           "execution": "conceptual",
           "limits": "Application examples are explanatory; the separate ballot demo is the live computation."
         }
       ],
-      "reviewScope": "complete"
+      "reviewScope": "complete",
+      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-fold-gate": {
       "commit": "685ebde29ead1d18e9efea9bae9457a298f2d875",
@@ -13929,13 +13925,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — f91f460f5cda..c1af23edc94b. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-frost-threshold": {
-      "commit": "af4144413683bf923ef724d6fa68144b6cf134f8",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "c88d112b3479059587787b4e320de4a63ec39563",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "7786275e491697eaedce6e9488edd9f035093c80",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -13954,7 +13945,7 @@
             "Ed25519"
           ],
           "evidence": [
-            "src/main.ts:156",
+            "src/main.ts:190",
             "src/exhibits/keygen.ts:47",
             "src/exhibits/keygen.ts:65",
             "src/exhibits/keygen.ts:80"
@@ -13967,7 +13958,7 @@
           "section": "Participant Selection",
           "kind": "interactive",
           "execution": "real-crypto",
-          "action": "Toggle signers until exactly t are selected and continue.",
+          "action": "Toggle signers until at least t are selected and continue.",
           "outcome": "Shows a quorum needed to proceed and later permits another valid subset under the same group key.",
           "concepts": [
             "t-of-n quorum",
@@ -13978,7 +13969,7 @@
             "src/exhibits/subset.ts:9",
             "src/exhibits/subset.ts:25",
             "src/exhibits/subset.ts:29",
-            "src/exhibits/subset.ts:48"
+            "src/exhibits/subset.ts:49"
           ],
           "limits": "A scripted browser roster, not a distributed network or dealerless setup."
         },
@@ -13999,7 +13990,7 @@
             "src/exhibits/round1.ts:33",
             "src/exhibits/round1.ts:89",
             "src/exhibits/round1.ts:93",
-            "src/main.ts:165"
+            "src/main.ts:199"
           ],
           "limits": "The UI orchestrates the round in one browser; no transport or independent devices."
         },
@@ -14020,7 +14011,7 @@
           "evidence": [
             "src/exhibits/round2.ts:25",
             "src/exhibits/round2.ts:37",
-            "src/main.ts:166"
+            "src/main.ts:200"
           ],
           "limits": "Shares are generated by in-page parties; this does not model malicious transport."
         },
@@ -14039,8 +14030,8 @@
           ],
           "evidence": [
             "src/exhibits/aggregate.ts:20",
-            "src/exhibits/aggregate.ts:35",
-            "src/main.ts:168"
+            "src/exhibits/aggregate.ts:36",
+            "src/main.ts:207"
           ],
           "limits": "Correctness of the selected run is checked; this is not a general active-adversary security proof."
         },
@@ -14051,16 +14042,16 @@
           "kind": "comparison",
           "execution": "real-crypto",
           "action": "Pick and sign with a different threshold subset.",
-          "outcome": "Compares verified signatures under the same group public key without revealing signers from a signature alone.",
+          "outcome": "Compares verified signatures under the same group public key; the signature bytes carry no signer list.",
           "concepts": [
             "quorum interchangeability",
             "group public key",
             "signer privacy"
           ],
           "evidence": [
-            "src/exhibits/subset.ts:62",
-            "src/exhibits/subset.ts:108",
-            "src/exhibits/subset.ts:116"
+            "src/exhibits/subset.ts:63",
+            "src/exhibits/subset.ts:109",
+            "src/exhibits/subset.ts:117"
           ],
           "limits": "The UI retains local history for comparison; it is not a metadata privacy guarantee."
         },
@@ -14096,7 +14087,7 @@
           "section": "Nonce attack and binding consistency",
           "kind": "interactive",
           "execution": "real-crypto",
-          "action": "Reuse signing nonces to recover and forge, run a fresh-nonce control and binding-term consistency controls.",
+          "action": "Reuse each signer’s complete nonce pair in three sessions to recover the group key and forge, run a fresh-nonce control and binding-term consistency controls.",
           "outcome": "Displays key-recovery/forgery in the misuse example and contrast with checks under safe inputs.",
           "concepts": [
             "FROST nonce reuse",
@@ -14111,7 +14102,7 @@
             "src/exhibits/attacks-view.ts:90",
             "src/exhibits/attacks.ts:1"
           ],
-          "limits": "Attack harness is a separate TypeScript/noble construction; main signing walkthrough uses Rust/WASM FROST."
+          "limits": "Reusing only one nonce of the pair is a different analysis and is not run. Attack harness is a separate TypeScript/noble construction; main signing walkthrough uses Rust/WASM FROST."
         },
         {
           "id": "adaptive-research",
@@ -14138,7 +14129,7 @@
           "limits": "The cited preprint has distinct attack models; the 228/114 measurement is a successful subset search, not an end-to-end attack on this small browser signing lesson. This panel does not execute adaptive corruption."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 7b443db43957..af4144413683. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 7b443db43957..af4144413683. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-frozen-heart": {
       "commit": "513fa0f70cd776b8be081764a88ad5212f48dfff",
@@ -26147,8 +26138,8 @@
       "reviewScope": "complete"
     },
     "crypto-lab-model-breach": {
-      "commit": "d252c774179e95f365657fe296a04722d8c59aff",
-      "reviewed": "2026-10-22",
+      "commit": "870d1f99a8f87363e7993da157120659a7df6c57",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "threat-map",
@@ -26163,11 +26154,11 @@
             "HiAE"
           ],
           "evidence": [
-            "src/main.ts:67",
-            "src/main.ts:126",
-            "src/main.ts:195",
-            "src/main.ts:698",
-            "src/main.ts:825"
+            "src/main.ts:81",
+            "src/main.ts:150",
+            "src/main.ts:229",
+            "src/main.ts:742",
+            "src/main.ts:871"
           ],
           "section": "THE THREAT MODEL MAP",
           "execution": "conceptual"
@@ -26177,29 +26168,29 @@
           "title": "Decryption Oracle Candidate Elimination",
           "kind": "comparison",
           "action": "Try the same candidate list without and with a decryption oracle.",
-          "outcome": "Shows ciphertext-only observations leave candidates unresolved while acceptance of forged ciphertext narrows them.",
+          "outcome": "With only an intercepted ciphertext every candidate key implies some plaintext, so none is excluded; with a decryption oracle the same candidate is confirmed by a real accept.",
           "concepts": [
             "decryption oracle",
             "chosen-ciphertext query",
             "candidate elimination"
           ],
           "evidence": [
-            "src/main.ts:207",
-            "src/main.ts:222",
-            "src/main.ts:225",
-            "src/main.ts:233",
-            "src/main.ts:1023"
+            "src/main.ts:241",
+            "src/main.ts:261",
+            "src/main.ts:264",
+            "src/main.ts:272",
+            "src/main.ts:1073"
           ],
           "section": "WHY THE ORACLE CHANGES EVERYTHING",
           "execution": "real-crypto",
-          "limits": "Uses a reduced toy instance, not an attack at full HiAE parameters."
+          "limits": "Uses the four-block teaching cipher and withholds the known-plaintext test on purpose, not an attack at full HiAE parameters."
         },
         {
           "id": "toy-attack",
-          "title": "Toy HiAE Seed Recovery and Forgery",
+          "title": "Toy Seed Recovery and Forgery",
           "kind": "interactive",
-          "action": "Generate a reduced four-block instance, observe a zero-block keystream, search its small seed space, and query an exposed oracle.",
-          "outcome": "Reports recovered key candidates and accepted forgery only in an oracle-enabled scenario.",
+          "action": "Generate a four-block instance, observe the keystream of one known plaintext, try every seed of the disclosed small keyspace, and submit a forgery where the scenario has a decryption oracle.",
+          "outcome": "Recovers the one seed that reproduces the keystream in every scenario; a forgery is accepted only where a decryption oracle exists.",
           "concepts": [
             "HiAE",
             "keystream leakage",
@@ -26207,47 +26198,46 @@
             "forgery"
           ],
           "evidence": [
-            "src/main.ts:246",
-            "src/main.ts:253",
-            "src/main.ts:301",
-            "src/main.ts:372",
-            "src/main.ts:373",
-            "src/main.ts:389",
+            "src/main.ts:285",
+            "src/main.ts:292",
+            "src/main.ts:340",
+            "src/main.ts:409",
+            "src/main.ts:410",
+            "src/main.ts:426",
             "src/attack.ts:1"
           ],
-          "section": "LIVE SIMULATION — TOY HIAE (4-BLOCK REDUCED)",
+          "section": "LIVE SIMULATION — CUSTOM FOUR-BLOCK AESL TEACHING CIPHER",
           "execution": "simulation",
-          "limits": "Exhaustive 16-bit toy seed search is distinct from Hu’s full-size differential technique."
+          "limits": "The cipher is not a reduced HiAE, and trying up to 2^16 seeds is not Hu’s method."
         },
         {
           "id": "aesl-differential",
-          "title": "AESL Differential Step",
+          "title": "AESL Differential-Consistency Check",
           "kind": "interactive",
-          "action": "Run a fresh differential pair through AESL and inspect active S-box constraints.",
+          "action": "Run a fresh AESL input pair with a planted difference and inspect the active S-box constraints.",
           "outcome": "Counts DDT solutions and measures one-step candidate reduction against actual output.",
           "concepts": [
             "AES S-box DDT",
             "AESL",
-            "differential cryptanalysis",
-            "guess and determine"
+            "differential cryptanalysis"
           ],
           "evidence": [
-            "src/main.ts:329",
-            "src/main.ts:338",
-            "src/main.ts:344",
-            "src/main.ts:652",
+            "src/main.ts:368",
+            "src/main.ts:376",
+            "src/main.ts:382",
+            "src/main.ts:696",
             "src/differential.ts:1"
           ],
-          "section": "Run the paper's technique — the differential step, measured",
+          "section": "Run a seeded AESL differential-consistency check",
           "execution": "real-operation",
-          "limits": "Runs one AESL call with four active S-boxes, not the full attack or its reported complexity."
+          "limits": "One AESL call with four active S-boxes. The inactive bytes are supplied, so no unknown state is recovered and the paper’s attack is not run."
         },
         {
           "id": "security-contract",
           "title": "HiAE Security Contract",
           "kind": "explanation",
-          "action": "Read the model’s adversary conditions and distinguish full HiAE from the reduced toy.",
-          "outcome": "Separates a stated nonce-respecting claim from the extended decryption-oracle setting and shows which state representation the browser simulates.",
+          "action": "Read the model’s adversary conditions and distinguish full HiAE from the four-block teaching cipher.",
+          "outcome": "Separates a stated nonce-respecting claim from settings with a decryption oracle and shows which state representation the browser simulates.",
           "concepts": [
             "AEAD security model",
             "nonce-respecting adversary",
@@ -26255,14 +26245,14 @@
             "reduced model"
           ],
           "evidence": [
-            "src/main.ts:67",
-            "src/main.ts:79",
-            "src/main.ts:82",
-            "src/main.ts:89",
+            "src/main.ts:81",
             "src/main.ts:93",
-            "src/main.ts:102",
-            "src/main.ts:111",
-            "src/main.ts:119"
+            "src/main.ts:96",
+            "src/main.ts:105",
+            "src/main.ts:109",
+            "src/main.ts:121",
+            "src/main.ts:133",
+            "src/main.ts:141"
           ],
           "section": "THE SECURITY CONTRACT",
           "execution": "conceptual",
@@ -26273,7 +26263,7 @@
           "title": "HiAE Cryptanalysis and Response",
           "kind": "comparison",
           "action": "Review the attack papers and designer response, including the explicit claims each result does and does not establish.",
-          "outcome": "Separates extended-model cryptanalysis, computational cost, and the intended-model security claim.",
+          "outcome": "Separates two different attacks, their costs and their stated models from the designers’ scoped claim, and shows how the first paper’s framing changed.",
           "concepts": [
             "model-specific cryptanalysis",
             "AEAD adversary model",
@@ -26281,20 +26271,21 @@
             "security claim scope"
           ],
           "evidence": [
-            "src/main.ts:431",
-            "src/main.ts:435",
-            "src/main.ts:445",
-            "src/main.ts:451",
-            "src/main.ts:462",
             "src/main.ts:468",
-            "src/main.ts:475"
+            "src/main.ts:472",
+            "src/main.ts:485",
+            "src/main.ts:491",
+            "src/main.ts:516",
+            "src/main.ts:522",
+            "src/main.ts:529"
           ],
           "section": "THE ACADEMIC RECORD",
           "execution": "conceptual",
           "limits": "This panel recounts papers; the cited full attack complexities are not executed in the browser."
         }
       ],
-      "reviewScope": "complete"
+      "reviewScope": "complete",
+      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-mpcith-sign": {
       "commit": "bca17374af3b7f739bc57e4fa903b9bb312a1bfa",
@@ -36843,13 +36834,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 3380e4e50a79..bd6d11ce8988. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-shadow-vault": {
-      "commit": "79f2742ef7d9fe2ac6d6162ecf04ce7b22febbcf",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "37da55d3197df9755fc6d1bd22a9146fa6ca5437",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "c419651a2e81dc3b60c8249730797c4d9d5a0375",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "create",
@@ -36865,11 +36851,11 @@
             "fixed-size padding"
           ],
           "evidence": [
-            "index.html:193",
-            "index.html:211",
-            "index.html:230",
-            "index.html:294",
-            "src/ui/encrypt.ts:228",
+            "index.html:192",
+            "index.html:210",
+            "index.html:229",
+            "index.html:293",
+            "src/ui/encrypt.ts:229",
             "src/crypto/wasm.ts:1"
           ],
           "section": "REAL MESSAGE",
@@ -36888,15 +36874,15 @@
             "KDF parameters"
           ],
           "evidence": [
-            "index.html:255",
-            "index.html:269",
-            "index.html:274",
+            "index.html:254",
+            "index.html:268",
+            "index.html:273",
             "src/ui/params.ts:120",
             "src/ui/params.ts:164"
           ],
           "section": "ARGON2ID PARAMETERS",
           "execution": "real-values",
-          "limits": "The headerless container has no per-container salt; globally fixed role salts allow a reusable precomputed dictionary, so only passphrase entropy protects against that reuse."
+          "limits": "The headerless container has no per-container salt; globally fixed role salts allow a reusable precomputed dictionary, so only an unpredictable passphrase protects against that reuse."
         },
         {
           "id": "map",
@@ -36910,8 +36896,8 @@
             "slot offset"
           ],
           "evidence": [
-            "index.html:309",
-            "index.html:311",
+            "index.html:308",
+            "index.html:310",
             "src/ui/visualizer.ts:1"
           ],
           "section": "CONTAINER MAP",
@@ -36931,11 +36917,11 @@
             "role identification"
           ],
           "evidence": [
-            "index.html:321",
-            "index.html:324",
-            "src/ui/encrypt.ts:308",
-            "src/ui/encrypt.ts:346",
-            "src/ui/encrypt.ts:367"
+            "index.html:320",
+            "index.html:323",
+            "src/ui/encrypt.ts:309",
+            "src/ui/encrypt.ts:347",
+            "src/ui/encrypt.ts:368"
           ],
           "section": "THE COERCION SCENARIO",
           "execution": "real-crypto",
@@ -36954,12 +36940,12 @@
             "parameter recovery"
           ],
           "evidence": [
-            "index.html:360",
-            "index.html:396",
-            "src/ui/decrypt.ts:60",
-            "src/ui/decrypt.ts:129",
-            "src/ui/decrypt.ts:165",
-            "src/ui/decrypt.ts:208"
+            "index.html:359",
+            "index.html:393",
+            "src/ui/decrypt.ts:71",
+            "src/ui/decrypt.ts:150",
+            "src/ui/decrypt.ts:187",
+            "src/ui/decrypt.ts:229"
           ],
           "section": "MESSAGE",
           "execution": "real-crypto",
@@ -36978,18 +36964,18 @@
             "format metadata"
           ],
           "evidence": [
-            "index.html:176",
-            "index.html:440",
-            "index.html:450",
+            "index.html:462",
             "index.html:464",
-            "index.html:475"
+            "index.html:474",
+            "index.html:488",
+            "index.html:499"
           ],
           "section": "How Shadow Vault Works",
           "execution": "conceptual"
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 403cebb8c387..79f2742ef7d9. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 403cebb8c387..79f2742ef7d9. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-shamir-gate": {
       "commit": "b05e05d981b009bc114e3bb615f3083ec0cb7cf1",
@@ -44789,8 +44775,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — cda8c3aea867..283bcf1aac8a. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-web-of-trust": {
-      "commit": "5795c56389d4f44371dbe7e981953140a302c219",
-      "reviewed": "2026-10-22",
+      "commit": "88e0a37e6091f91446e03004101d7744456b48a1",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -44799,7 +44785,7 @@
           "section": "The keyring",
           "kind": "interactive",
           "execution": "real-crypto",
-          "action": "Generate a fresh browser keyring, add signed certifications, inspect signed payloads and revoke keys or certifications.",
+          "action": "Generate a fresh browser keyring, add signed certifications, inspect signed payloads and verify them live and revoke keys or certifications.",
           "outcome": "Shows genuine WebCrypto signatures and verifies them before the trust graph can count an edge.",
           "concepts": [
             "Web of Trust",
@@ -44810,12 +44796,12 @@
             "short key ID"
           ],
           "evidence": [
-            "src/ui.ts:131",
-            "src/ui.ts:153",
-            "src/ui.ts:159",
+            "src/ui.ts:149",
+            "src/ui.ts:175",
+            "src/ui.ts:181",
             "src/engine.ts:21",
-            "src/engine.ts:113",
-            "src/engine.ts:295"
+            "src/engine.ts:132",
+            "src/engine.ts:368"
           ],
           "limits": "Keys share one browser session; IDs are deliberately truncated to eight bytes and are not OpenPGP fingerprints or packets."
         },
@@ -44835,10 +44821,10 @@
             "GnuPG policy"
           ],
           "evidence": [
-            "src/ui.ts:460",
-            "src/ui.ts:467",
-            "src/ui.ts:495",
-            "src/engine.ts:295"
+            "src/ui.ts:487",
+            "src/ui.ts:494",
+            "src/ui.ts:522",
+            "src/engine.ts:368"
           ],
           "limits": "Owner trust is a personal policy judgment, distinct from a cryptographic certification."
         },
@@ -44849,7 +44835,7 @@
           "kind": "interactive",
           "execution": "real-crypto",
           "action": "Recompute key validity and select graph nodes to trace introducers and verified certifications.",
-          "outcome": "Reports valid and invalid keys under current threshold and depth policy, with traceable trust paths.",
+          "outcome": "Reports valid and invalid keys under current threshold and depth policy, with traceable trust paths and the rule that stopped each invalid key.",
           "concepts": [
             "Web of Trust validity",
             "verified certification",
@@ -44858,11 +44844,11 @@
             "graph"
           ],
           "evidence": [
-            "src/ui.ts:634",
-            "src/ui.ts:641",
-            "src/ui.ts:667",
-            "src/ui.ts:675",
-            "src/engine.ts:295"
+            "src/ui.ts:661",
+            "src/ui.ts:668",
+            "src/ui.ts:694",
+            "src/ui.ts:702",
+            "src/engine.ts:368"
           ],
           "limits": "Models GnuPG-style trust logic, not OpenPGP packet encoding or a production keyserver."
         },
@@ -44882,14 +44868,36 @@
             "keyserver flooding"
           ],
           "evidence": [
-            "src/ui.ts:1142",
-            "src/ui.ts:1180",
-            "src/ui.ts:1203",
-            "src/ui.ts:1241",
-            "src/ui.ts:1290",
-            "src/ui.ts:1333"
+            "src/ui.ts:1169",
+            "src/ui.ts:1207",
+            "src/ui.ts:1230",
+            "src/ui.ts:1268",
+            "src/ui.ts:1313",
+            "src/ui.ts:1366"
           ],
           "limits": "Fifty local signatures model an operational concern; timings are browser-specific and not an SKS reproduction."
+        },
+        {
+          "id": "independent-observers",
+          "title": "Two observers and one revocation",
+          "section": "Same signatures. Different received records.",
+          "kind": "interactive",
+          "execution": "real-crypto",
+          "action": "Copy one public keyring to two observers, issue a signed key revocation, deliver it to each separately, send a forged one, and change one observer’s owner trust.",
+          "outcome": "Each observer computes its own verdict from the records it has received. A forged revocation fails verification and is not stored, and a revocation changes nothing for an observer that has not received it.",
+          "concepts": [
+            "key revocation",
+            "public keyring copies",
+            "owner trust",
+            "record delivery"
+          ],
+          "evidence": [
+            "src/observer-ui.ts:9",
+            "src/observer-ui.ts:12",
+            "src/observer-ui.ts:48",
+            "src/observer-ui.ts:72"
+          ],
+          "limits": "Real signatures over invented records in one page. No keyserver, OpenPGP packets, reason codes or designated revokers."
         },
         {
           "id": "pki-contrast",
@@ -44907,10 +44915,10 @@
             "GnuPG trust vocabulary"
           ],
           "evidence": [
-            "src/ui.ts:1343",
-            "src/ui.ts:1369",
-            "src/ui.ts:1373",
-            "src/ui.ts:1381"
+            "src/ui.ts:1376",
+            "src/ui.ts:1402",
+            "src/ui.ts:1406",
+            "src/ui.ts:1414"
           ],
           "limits": "Comparison does not run a real CA chain or OpenPGP client."
         },
@@ -44929,14 +44937,15 @@
             "social trust"
           ],
           "evidence": [
-            "src/ui.ts:1391",
-            "src/ui.ts:1416",
-            "src/ui.ts:1421",
-            "src/ui.ts:1440"
+            "src/ui.ts:1424",
+            "src/ui.ts:1450",
+            "src/ui.ts:1455",
+            "src/ui.ts:1464"
           ],
           "limits": "Narrative examples are not live integrations; production key management needs a vetted OpenPGP implementation."
         }
-      ]
+      ],
+      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-webauthn": {
       "commit": "b9267eb6861c8a6793de2d492f37e0868c28e3d2",
@@ -46978,6 +46987,185 @@
       ],
       "reviewScope": "complete",
       "reviewNote": "Re-read 2026-12-29 with the source pin: all seven exhibits kept. Evidence lines in src/main.ts re-pointed; the three section tags that gained ids were placed by hand. The handshake limits now carry the page's own statement that one process constructs both peers. The Python Challenge is recorded in tools/challenge-manifest.json."
+    },
+    "crypto-lab-enclave-breach": {
+      "commit": "3f64f74d17a75fee203247fccd0ac54a878c4646",
+      "reviewed": "2026-12-30",
+      "reviewScope": "complete",
+      "reviewNote": "First map, made 2026-12-30 (AI-assisted) from a full read of the seven panel files, the enclave model, the observer, the recovery code and the Challenge definition.",
+      "exhibits": [
+        {
+          "id": "enclave-boundary",
+          "title": "What an enclave hides and what it does not",
+          "section": "What an enclave hides — and what it doesn't",
+          "kind": "explanation",
+          "execution": "conceptual",
+          "action": "Read why an operating system that cannot read enclave memory still learns which pages the enclave uses.",
+          "outcome": "Separates memory isolation from access-pattern privacy and lists the exhibits that follow.",
+          "concepts": [
+            "trusted enclave",
+            "memory isolation",
+            "page fault",
+            "controlled channel"
+          ],
+          "evidence": [
+            "src/ui/introPanel.ts:6",
+            "src/ui/introPanel.ts:8",
+            "src/ui/introPanel.ts:20"
+          ],
+          "limits": "The enclave, its pages and the operating system are a model in the browser, not Intel SGX."
+        },
+        {
+          "id": "enclave-program",
+          "title": "Modular exponentiation inside the enclave",
+          "section": "The enclave program",
+          "kind": "interactive",
+          "execution": "real-operation",
+          "action": "Enter a base, a secret exponent and a modulus, or draw a random 64-bit exponent, and run the program.",
+          "outcome": "Shows the result, checked by a second algorithm, and the squares and multiplies in order beside the page of each routine.",
+          "concepts": [
+            "square-and-multiply",
+            "modular exponentiation",
+            "code pages"
+          ],
+          "evidence": [
+            "src/ui/programPanel.ts:28",
+            "src/ui/programPanel.ts:41",
+            "src/ui/programPanel.ts:67",
+            "src/enclave/modexp.ts:22"
+          ],
+          "limits": "Textbook BigInt arithmetic. It is not an RSA or Diffie-Hellman implementation."
+        },
+        {
+          "id": "os-view",
+          "title": "The operating system’s view",
+          "section": "The OS view",
+          "kind": "explanation",
+          "execution": "simulation",
+          "action": "Read the page numbers that the last run gave to the operating system, first all of them and then only the square and multiply pages.",
+          "outcome": "The view holds page numbers and the public program label, with no exponent, result or branch label.",
+          "concepts": [
+            "page-fault trace",
+            "untrusted operating system",
+            "page granularity"
+          ],
+          "evidence": [
+            "src/ui/osPanel.ts:9",
+            "src/ui/osPanel.ts:23",
+            "src/enclave/model.ts:44",
+            "src/os/observer.ts:20"
+          ],
+          "limits": "The model keeps one page mapped at a time. A real processor keeps instruction and data pages mapped together."
+        },
+        {
+          "id": "recover-exponent",
+          "title": "Rebuild the exponent from page numbers",
+          "section": "Recover the exponent",
+          "kind": "interactive",
+          "execution": "simulation",
+          "action": "Choose whether the operating system captured the whole trace or lost its last faults, and compare the rebuilt bits with the true exponent.",
+          "outcome": "A whole trace gives every bit, and the loop page separates exponents 0 and 1. A cut trace gives only the leading bits that are certain.",
+          "concepts": [
+            "controlled-channel attack",
+            "side channel",
+            "exponent recovery",
+            "memory isolation"
+          ],
+          "evidence": [
+            "src/ui/recoverPanel.ts:21",
+            "src/ui/recoverPanel.ts:63",
+            "src/ui/recoverPanel.ts:78",
+            "src/attack/recover.ts:19"
+          ],
+          "limits": "An attack on the model only. Caches and speculative execution are not covered."
+        },
+        {
+          "id": "oblivious-rewrite",
+          "title": "A page-oblivious rewrite",
+          "section": "The oblivious rewrite",
+          "kind": "interactive",
+          "execution": "real-operation",
+          "action": "Run the version that squares and multiplies at all 64 positions and keeps the right value by arithmetic.",
+          "outcome": "The page trace equals the traces for exponents 0 and 2^64 − 1, the result stays correct, and the recovery finds nothing.",
+          "concepts": [
+            "data-oblivious computation",
+            "fixed exponent width",
+            "constant-time contrast"
+          ],
+          "evidence": [
+            "src/ui/obliviousPanel.ts:12",
+            "src/ui/obliviousPanel.ts:33",
+            "src/ui/obliviousPanel.ts:36",
+            "src/ui/obliviousPanel.ts:54",
+            "src/enclave/modexp-oblivious.ts:17"
+          ],
+          "limits": "Page-oblivious in this model and not constant-time."
+        },
+        {
+          "id": "login-counters",
+          "title": "Counting logins from data pages",
+          "section": "Xu et al.'s own example",
+          "kind": "interactive",
+          "execution": "simulation",
+          "action": "Generate 30 logins and put the two counters on separate pages or on one shared page.",
+          "outcome": "With separate pages the operating system reads both counts and their order. With a shared page it learns only the total.",
+          "concepts": [
+            "data-page faults",
+            "page layout",
+            "access pattern"
+          ],
+          "evidence": [
+            "src/ui/loginPanel.ts:10",
+            "src/ui/loginPanel.ts:19",
+            "src/ui/loginPanel.ts:31",
+            "src/enclave/countlogin.ts:17"
+          ],
+          "limits": "The paper’s Figure 2 rewritten as a model. Its attacks on real programs are described and not run."
+        },
+        {
+          "id": "scope-sources",
+          "title": "Scope and sources",
+          "section": "Scope & sources",
+          "kind": "explanation",
+          "execution": "conceptual",
+          "action": "Read what the lab leaves out and the four papers its exhibits cite.",
+          "outcome": "Names cache and transient-execution attacks, attestation, T-SGX and ZeroTrace as outside the model.",
+          "concepts": [
+            "Intel SGX",
+            "T-SGX",
+            "ZeroTrace",
+            "threat model scope"
+          ],
+          "evidence": [
+            "src/ui/scopePanel.ts:15",
+            "src/ui/scopePanel.ts:20",
+            "src/ui/scopePanel.ts:24"
+          ],
+          "limits": "Reading only. This review did not open the papers."
+        },
+        {
+          "id": "challenge",
+          "title": "Play the operating system in Python",
+          "section": "Challenge",
+          "kind": "interactive",
+          "execution": "simulation",
+          "action": "Write a program that picks two exponents, sees one run and says which exponent the enclave used, against the full trace, the fault count or the oblivious rewrite.",
+          "outcome": "Measures success and advantage with a 95% interval. Exponents 2 and 3 are told apart every time from the leaky program, and never better than by chance from the oblivious one.",
+          "concepts": [
+            "distinguishing game",
+            "fault count",
+            "Hamming weight",
+            "advantage"
+          ],
+          "evidence": [
+            "src/student-challenge.ts:132",
+            "src/student-challenge.ts:144",
+            "src/student-challenge.ts:163",
+            "src/attack/trace-challenge.ts:56"
+          ],
+          "limits": "The result holds only for an observer that sees page numbers or their count."
+        }
+      ]
     }
   }
 }

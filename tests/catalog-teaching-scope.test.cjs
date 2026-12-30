@@ -1251,11 +1251,11 @@ function checkModelBreachScope(source) {
   // Inspected 8558ee8cca7dcd38537adf621d75fee50b6b1a3e: README.md:142
   // describes a cited paper's separate nonce-misuse result. The demo's own
   // reduced-seed oracle model does not reuse a nonce or execute that attack.
+  // Re-read at 870d1f9 on 2026-12-30: the man-in-the-middle credit had matched
+  // "MITM key equation", a meet-in-the-middle step, and the lab dropped that text.
   const slug = 'crypto-lab-model-breach';
   assert.deepEqual(implementationsFor(source, slug), ['Toy HiAE']);
-  assert.deepEqual(attacksFor(source, slug), [
-    'Brute force', 'Key recovery', 'Man-in-the-middle',
-  ]);
+  assert.deepEqual(attacksFor(source, slug), ['Brute force', 'Key recovery']);
 }
 
 test('Model Breach separates cited nonce misuse from its executed toy oracle model', () => {

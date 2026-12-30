@@ -1577,9 +1577,9 @@ function checkMatsuiAd14Scope(source, manifest = exhibitManifest, reviewed = cat
   ]);
 
   const sourceReview = reviewed[slug];
-  assert.equal(sourceReview.reviewedCommit || sourceReview.commit, 'e861f2abb597d7b6961a450eef32138ed447e936');
+  assert.equal(sourceReview.reviewedCommit || sourceReview.commit, '9ad7cf606d5aa92cbe63f29fefdc0b493c1abfa6');
   assert.deepEqual(sourceReview.remove, ['Brute force', 'Fault injection']);
-  assert.deepEqual(sourceReview.removeReferences, ['Shamir secret sharing']);
+  assert.deepEqual(sourceReview.removeReferences, ['Shamir secret sharing', 'Simon', 'Enigma', 'Vigenere cipher']);
   assert.deepEqual(sourceReview.addAttacks, [
     'Chosen-plaintext attack@src/crypto/difflin.ts:310',
     'Differential cryptanalysis@src/crypto/difflin.ts:136',
@@ -1589,7 +1589,7 @@ function checkMatsuiAd14Scope(source, manifest = exhibitManifest, reviewed = cat
   ]);
 
   const mapped = manifest.labs[slug];
-  assert.equal(mapped.commit, 'fb59aa5c0e0578f6df79b64b28255db29ae17c36');
+  assert.equal(mapped.commit, '9ad7cf606d5aa92cbe63f29fefdc0b493c1abfa6');
   assert.equal(mapped.reviewScope, 'complete');
   assert.equal(mapped.exhibits.length, 11);
   const composition = mapped.exhibits.find(exhibit => exhibit.id === 'differential-linear-composition');

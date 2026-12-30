@@ -2400,7 +2400,7 @@ Protect a short secret with threshold secret sharing and Korean post-quantum cry
 - Categories: POST-QUANTUM, SIGNATURES
 - Topic: Korean PQC
 - Tags: AIMer, NTRU+, KpqC, Lattice
-- Implements: AIMer, NTRU+, SHA-256, SHAKE
+- Implements: AIMer, NTRU+, SHAKE
 - Standards bodies: NIST
 - Added: 2026-09-21
 
@@ -2525,7 +2525,7 @@ A cautious post-quantum key exchange built on plain learning-with-errors, withou
 - Categories: POST-QUANTUM
 - Topic: Code-Based KEM
 - Tags: BIKE, QC-MDPC, Post-Quantum, KEM
-- Implements: AES, AES-GCM, BIKE, SHA-256
+- Implements: AES, AES-GCM, BIKE, Hamming code, SHA-256
 - Standards bodies: NIST
 - Added: 2026-04-07
 

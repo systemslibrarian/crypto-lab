@@ -4851,5 +4851,196 @@
     ],
     "implementation": "TypeScript with @noble/curves: BIP-327 MuSig2 over secp256k1 with a hand-written BIP-340 verifier and the BIP test vectors, rogue-key, ROS and Wagner forgeries, and a toy curve over F_127; standard-library Python kit with its own secp256k1",
     "note": "src/musig/ implements BIP-327 MuSig2 over secp256k1 with @noble/curves group arithmetic: key aggregation with coefficients and the second-key rule, two-nonce generation and aggregation, partial signatures with per-signer verification, aggregation into a BIP-340 signature, a hand-written BIP-340 verifier cross-checked against noble's schnorr.verify, and the BIP-327 test vectors; rogue.ts mounts the rogue-key attack on naive aggregation and shows the coefficients defeat it; ros.ts forges against one-nonce two-round signing at full 256-bit width, and wagner.ts runs Wagner's k-list forgery with a truncated challenge; toycurve.ts draws y^2 = x^3 + 7 over F_127. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 292 Vitest tests pass. No fault was found. Removed as false credits: Discrete log (an input label), Key recovery and Nonce reuse (a README warning about a misuse the code prevents), Side-channel (unspecified) and Timing side-channel (disclaimers). Schnorr is re-anchored from an import to the BIP-340 verifier. MuSig2 and its attacks have no vocabulary entries. Not checked: the cited security proofs."
+  },
+  "crypto-lab-noise-pipe": {
+    "commit": "d0b851d25b0c4b1c23afea9e4ecb8e32466f37e7",
+    "range": "d0b851d25b0c4b1c23afea9e4ecb8e32466f37e7..d0b851d25b0c4b1c23afea9e4ecb8e32466f37e7",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "d0b851d25b0c4b1c23afea9e4ecb8e32466f37e7",
+    "reason": "First catalog pin, at the deployed main commit d0b851d25b0c4b1c23afea9e4ecb8e32466f37e7. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/scenario.py, python/oracle.py, python/solutions/which_attacks_succeed.py, python/starters/which_attacks_succeed.py, src/challenge/panel.ts, src/challenge/scenario-game.ts, src/challenge/which-attacks-succeed.ts, src/crypto.ts, src/main.ts, src/noise.ts, src/patterns.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Noise protocol@src/noise.ts:289"
+    ],
+    "addAttacks": [
+      "Man-in-the-middle@src/noise.ts:1039",
+      "Replay attack@src/noise.ts:1220"
+    ],
+    "removeReferences": [
+      "X3DH",
+      "MLS"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: Noise handshake state machines for thirteen patterns over @noble X25519, WebCrypto HMAC-SHA-256 and AES-256-GCM, with live tamper, nonce-reuse, static-swap, PSK, replay and forward-secrecy attacks; standard-library Python kit",
+    "note": "src/crypto.ts implements X25519 DH through @noble/curves, the Noise HKDF from HMAC-SHA-256 (section 4.3), and AES-256-GCM with the section 12.4 nonce, four zero bytes then a big-endian 64-bit counter; src/noise.ts holds CipherState, SymmetricState and HandshakeState and runs thirteen patterns (NN, NK, NX, KN, IN, KX, XN, XK, KK, IX, IK, XX, IKpsk2), with live attacks: a bit flip, a nonce reuse, a responder-static swap answered with the substituted private key, a PSK mismatch, a replay and a forward-secrecy check. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 95 Vitest tests pass. No fault was found. Removed as false references: X3DH and MLS (related-lab links). Noise protocol is re-anchored from the challenge to HandshakeState and Man-in-the-middle from a glossary entry to the static-key swap; Replay attack is credited to the replay simulation. Not checked: the WireGuard and Lightning mappings beyond the specifications cited."
+  },
+  "crypto-lab-noise-to-numbers": {
+    "commit": "091f6913bfc3b15803481222e22257aae6896ee1",
+    "range": "091f6913bfc3b15803481222e22257aae6896ee1..091f6913bfc3b15803481222e22257aae6896ee1",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "091f6913bfc3b15803481222e22257aae6896ee1",
+    "reason": "First catalog pin, at the deployed main commit 091f6913bfc3b15803481222e22257aae6896ee1. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, SPIKE.md, index.html, package.json, src/entropy/comparison.ts, src/entropy/counter-hash.ts, src/entropy/descriptive.ts, src/entropy/encoding.ts, src/entropy/estimator-notes.ts, src/entropy/inm-model.ts, src/entropy/keccak.ts, src/entropy/manifest.ts, src/entropy/parity.ts, src/entropy/prng.ts, src/entropy/thresholds.ts, src/entropy/types.ts, src/main.ts, src/reading.json, src/related.json, src/ui/assessPanel.ts, src/ui/breakPanel.ts, src/ui/comparisonPanel.ts, src/ui/conditionPanel.ts, src/ui/dom.ts, src/ui/figures.ts, src/ui/fixtureCard.ts, src/ui/honesty.ts, src/ui/inspectPanel.ts, src/ui/labels.ts, src/ui/padPanel.ts, src/ui/parityPanel.ts, src/ui/sourcePanel.ts, src/worker/descriptive.worker.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "One-time pad@src/ui/padPanel.ts:25"
+    ],
+    "removeReferences": [
+      "DSA",
+      "RSA"
+    ],
+    "implementation": "TypeScript: a modular entropy multiplier model, Keccak-f[1600] and SHA3-256, a SHA-256 counter stream, SP 800-90B fixture results, and a one-time-pad panel",
+    "note": "src/entropy/inm-model.ts transcribes the Infinite Noise updateA loop (noise added twice on the zero branch, clamping at the top of the call) with Irwin-Hall bell-shaped noise as a recorded divergence; keccak.ts is Keccak-f[1600] and SHA3-256 as the driver uses them; counter-hash.ts is SHA-256 over a little-endian counter; descriptive.ts and the fixtures carry the NIST SP 800-90B non-IID results; the pad panel XORs a message with the conditioned bytes. Checked: 0.919220 / 0.372625 is 2.47. 125 Vitest tests pass. No fault was found. Removed as false references: DSA (Debian's security advisory number DSA-1571-1) and RSA (a paper title). One-time pad is credited to the pad panel's XOR. Not checked: the 800-90B tool runs themselves, which the fixtures record."
+  },
+  "crypto-lab-noisy-parity": {
+    "commit": "001013d7a91f3ae8bd38b795719735164eee5974",
+    "range": "001013d7a91f3ae8bd38b795719735164eee5974..001013d7a91f3ae8bd38b795719735164eee5974",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "001013d7a91f3ae8bd38b795719735164eee5974",
+    "reason": "First catalog pin, at the deployed main commit 001013d7a91f3ae8bd38b795719735164eee5974. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/malicious_reader.py, python/solutions/man_in_the_middle.py, python/starters/malicious_reader.py, python/starters/man_in_the_middle.py, src/attack/chosen-challenge.ts, src/attack/exhaustive.ts, src/attack/false-tag.ts, src/attack/mitm.ts, src/challenge/hb-key-recovery.ts, src/lpn/bench.ts, src/lpn/bits.ts, src/lpn/gf2.ts, src/lpn/hb.ts, src/lpn/hbplus.ts, src/lpn/noise.ts, src/lpn/params.ts, src/lpn/rates.ts, src/lpn/rational.ts, src/lpn/seeded.ts, src/main.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui/dom.ts, src/ui/engine.ts, src/ui/panel-auth.ts, src/ui/panel-breakhb.ts, src/ui/panel-byhand.ts, src/ui/panel-eavesdrop.ts, src/ui/panel-hbplus-stops.ts, src/ui/panel-mitm.ts, src/ui/panel-negative.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "addAttacks": [
+      "Key recovery@src/attack/chosen-challenge.ts:43",
+      "Man-in-the-middle@src/attack/mitm.ts:75",
+      "Brute force@src/attack/exhaustive.ts:47"
+    ],
+    "removeReferences": [
+      "BIKE"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: HB and HB+ over LPN with exact binomial rates, GF(2) elimination, and malicious-reader, man-in-the-middle, false-tag and exhaustive attacks; standard-library Python kit",
+    "note": "src/lpn/ implements HB and HB+ rounds and sessions over GF(2), exact binomial false-reject and false-accept rates in rational arithmetic, and Gaussian elimination; src/attack/ runs the malicious-reader majority attack on HB, the same attack failing on HB+, the man-in-the-middle bit-by-bit recovery of x, the false-tag recovery of y, and an exhaustive passive search for k up to 16. Checked: with 80 rounds, noise 1/4 and threshold 20, an honest session is rejected with probability 0.4403 and a tampered session on a key bit of 1 is accepted with probability 9.5e-21. With the Python kit, both worked programs won 10 of 10 games and both starters none; the kit's tests pass; 92 Vitest tests pass. No fault was found. Removed as a false reference: BIKE (a related-lab link). Key recovery is re-anchored from an import to the HB attack and Man-in-the-middle from a bench label to the HB+ attack; Brute force is credited to the exhaustive search. HB, HB+ and LPN have no vocabulary entries. Not checked: the better published passive attacks the page names."
+  },
+  "crypto-lab-nonce-guard": {
+    "commit": "76e36f95d8b44cbfef1c6cad7bf6426fabcc2f1d",
+    "range": "76e36f95d8b44cbfef1c6cad7bf6426fabcc2f1d..76e36f95d8b44cbfef1c6cad7bf6426fabcc2f1d",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "76e36f95d8b44cbfef1c6cad7bf6426fabcc2f1d",
+    "reason": "First catalog pin, at the deployed main commit 76e36f95d8b44cbfef1c6cad7bf6426fabcc2f1d. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/aead.py, python/oracle.py, python/solutions/gcm.py, python/starters/gcm.py, src/challenge/nonce-reuse-forgery.ts, src/crypto.ts, src/forbidden.ts, src/gf128.ts, src/gf128poly.ts, src/main.ts, src/reading.json, src/related.json, src/student-challenge.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "GHASH@src/forbidden.ts:43"
+    ],
+    "addAttacks": [
+      "Nonce reuse@src/crypto.ts:205",
+      "Key recovery@src/forbidden.ts:181"
+    ],
+    "remove": [
+      "AES-SIV",
+      "Diffie-Hellman",
+      "Factoring",
+      "Birthday bound",
+      "Padding oracle"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: WebCrypto AES-GCM and @noble AES-GCM-SIV, GF(2^128) arithmetic with polynomial root finding, and the reused-nonce forbidden attack with tag forgery; standard-library Python kit with its own AEADs",
+    "note": "src/crypto.ts encrypts with WebCrypto AES-GCM and @noble/ciphers AES-GCM-SIV, and runs the reused-nonce attack; src/gf128.ts and gf128poly.ts are GF(2^128) arithmetic and polynomial root finding, cross-checked against noble's GHASH; src/forbidden.ts builds Joux's key equation from two ciphertexts and tags under one nonce, finds candidate H values, derives the mask and forges a tag that real AES-GCM accepts. With the Python kit, the worked program won 10 of 10 AES-GCM games and none of 10 AES-GCM-SIV games, as predicted; the starter won none; the kit's tests pass; 44 Vitest tests pass. No fault was found. Removed as false credits: AES-SIV (RFC 5297; the lab runs AES-GCM-SIV from RFC 8452, which has no vocabulary entry), Diffie-Hellman (a variable named dh for a degree), Factoring (polynomial root finding over GF(2^128)), Birthday bound (a README note on random-nonce limits) and Padding oracle (a related-lab link). Nonce reuse and Key recovery are re-anchored to the attack and the H recovery, and GHASH to the GHASH evaluation. Not checked: the wider-block GCM proposal beyond the dated note."
+  },
+  "crypto-lab-nonce-lattice": {
+    "commit": "1f790a9d9549f15b652a53bc89a6aca0c924a52d",
+    "range": "1f790a9d9549f15b652a53bc89a6aca0c924a52d..1f790a9d9549f15b652a53bc89a6aca0c924a52d",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "1f790a9d9549f15b652a53bc89a6aca0c924a52d",
+    "reason": "First catalog pin, at the deployed main commit 1f790a9d9549f15b652a53bc89a6aca0c924a52d. Read on 2026-12-30 (AI-assisted) at that exact commit: CONTRIBUTING.md, README.md, SECURITY.md, index.html, package.json, python/README.md, python/labkit/ecdsa.py, python/labkit/lll.py, python/oracle.py, python/solutions/leaky_signer.py, python/solutions/rfc6979_signer.py, python/starters/leaky_signer.py, python/starters/rfc6979_signer.py, src/analysis-worker.ts, src/analysis.ts, src/app-export.ts, src/app.d.ts, src/app.ts, src/attacks/hnp-builder.ts, src/attacks/recover-key.ts, src/boundary-worker.ts, src/boundary.ts, src/challenge/hnp-key-recovery.ts, src/config.ts, src/crypto/biased-nonce.ts, src/crypto/ecdsa.ts, src/crypto/fixture-rng.ts, src/crypto/modular.ts, src/curves/p256.ts, src/curves/secp256k1.ts, src/data/case-studies.ts, src/lattice/babai.ts, src/lattice/lll.ts, src/lattice/matrix.ts, src/main.ts, src/native-kit-notice.ts, src/presets/README.md, src/presets/index.ts, src/presets/p256-msb-24bits.ts, src/presets/repeated-nonce.ts, src/presets/rfc6979-defender.ts, src/presets/secp256k1-fixed-prefix.ts, src/presets/secp256k1-lsb-24bits.ts, src/presets/secp256k1-msb-24bits.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/types.ts, src/ui/attack-vs-defense-panel.ts, src/ui/basis-view.ts, src/ui/config-panel.ts, src/ui/diagnostics.ts, src/ui/escape.ts, src/ui/feasibility.ts, src/ui/lattice-projection.ts, src/ui/lattice-view.ts, src/ui/reality-labels.ts, src/ui/recovery-panel.ts, src/ui/signature-log.ts, verification/solve_hnp.py, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "ECDSA@src/crypto/ecdsa.ts:72"
+    ],
+    "addAttacks": [
+      "Key recovery@src/attacks/recover-key.ts:77",
+      "Lattice reduction@src/lattice/lll.ts:62",
+      "Nonce reuse@src/app.ts:354"
+    ],
+    "remove": [
+      "Factoring",
+      "Side-channel (unspecified)",
+      "Timing side-channel"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript with BigInt: ECDSA over secp256k1 and P-256 with leaky, reused and RFC 6979 nonces, a hidden-number lattice with exact LLL and Babai rounding, and a measured feasibility boundary; standard-library Python kit with its own ECDSA and LLL",
+    "note": "src/crypto/ecdsa.ts signs and verifies ECDSA over secp256k1 and P-256 written out on BigInt curves, with nonces that leak MSBs, LSBs or a prefix, repeat, or come from RFC 6979 HMAC-SHA-256; src/attacks/hnp-builder.ts builds the hidden-number lattice and recover-key.ts reduces it with the lab's exact-rational LLL and Babai nearest plane, validating each candidate against Q = dG; src/boundary.ts measures recovery at each leak size for the current signature count. With the Python kit, the worked program won 10 of 10 leaky-signer games and none of 10 against the RFC 6979 control, as predicted; the starters won none; the kit's tests pass; 59 Vitest tests pass. No fault was found. Removed as false credits: Factoring (the title of the LLL paper), Side-channel (unspecified) (a note on the RFC 6979 control) and Timing side-channel (a history card). ECDSA is re-anchored from an import to signing, Key recovery from a history card to the recovery, Lattice reduction from a sentence to LLL, and Nonce reuse to the two-signature derivation. Not checked: the cited real-world cases beyond the page's summaries."
+  },
+  "crypto-lab-ntru-classic": {
+    "commit": "a9679175ace22a9c400a07d86d2566e0be960cf2",
+    "range": "a9679175ace22a9c400a07d86d2566e0be960cf2..a9679175ace22a9c400a07d86d2566e0be960cf2",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "a9679175ace22a9c400a07d86d2566e0be960cf2",
+    "reason": "First catalog pin, at the deployed main commit a9679175ace22a9c400a07d86d2566e0be960cf2. Read on 2026-12-30 (AI-assisted) at that exact commit: CHANGELOG.md, README.md, index.html, package.json, python/README.md, python/labkit/lll.py, python/labkit/ntru.py, python/oracle.py, python/solutions/lattice_key.py, python/starters/lattice_key.py, src/challenge/lattice-key.ts, src/inverse.ts, src/lattice.ts, src/main.ts, src/ntru-lattice.ts, src/ntru.ts, src/polynomial.ts, src/reading.json, src/related.json, src/student-challenge.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "NTRU@src/ntru.ts:93"
+    ],
+    "addAttacks": [
+      "Lattice reduction@src/ntru-lattice.ts:100",
+      "Key recovery@src/ntru-lattice.ts:161"
+    ],
+    "remove": [
+      "Chosen-ciphertext attack",
+      "Factoring"
+    ],
+    "removeReferences": [
+      "Shamir secret sharing"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: raw HPS NTRU over Z[X]/(X^N - 1) with polynomial inversion and Hensel lifting, 2D Gauss-Lagrange reduction, and LLL on a small NTRU lattice; standard-library Python kit with its own NTRU and LLL",
+    "note": "src/polynomial.ts and src/inverse.ts implement Z[X]/(X^N - 1) with Int32Array convolution, inversion modulo 3 by extended Euclid and modulo 2048 by Hensel lifting; src/ntru.ts generates the raw HPS keys at N = 443, p = 3, q = 2048 with fixed weights 143, encrypts with e = r h + m and decrypts, with a base-3 byte encoding; src/lattice.ts runs 2D Gauss-Lagrange reduction and src/ntru-lattice.ts builds the NTRU lattice of a small key and reduces it with LLL. Checked: f in L(143, 142) has 285 nonzero coefficients of 443. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 78 Vitest tests pass. No fault was found. Removed as false credits: Chosen-ciphertext attack (Jaulmes and Joux's title) and Factoring (the LLL paper's title), and the Shamir secret sharing reference (matched on Coppersmith and Shamir). NTRU is re-anchored from the challenge to key generation and Lattice reduction to the LLL; Key recovery is credited to the small-key lattice attack. The exhibit map now follows the page's Exhibit 4 title and the attack button that reveals the computed LLL result. Not checked: the patent and standards dates beyond the sources the page cites."
+  },
+  "crypto-lab-opaque-gate": {
+    "commit": "a963d815c522a1fc4428a6daa92a987d888b197b",
+    "range": "a963d815c522a1fc4428a6daa92a987d888b197b..a963d815c522a1fc4428a6daa92a987d888b197b",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "a963d815c522a1fc4428a6daa92a987d888b197b",
+    "reason": "First catalog pin, at the deployed main commit a963d815c522a1fc4428a6daa92a987d888b197b. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/opaque.py, python/labkit/p256_oprf.py, python/oracle.py, python/solutions/with_oprf_key.py, python/solutions/without_oprf_key.py, python/starters/with_oprf_key.py, python/starters/without_oprf_key.py, python/wordlist.txt, src/ake.ts, src/challenge/offline-guessing.ts, src/envelope.ts, src/kdf.ts, src/main.ts, src/oprf.ts, src/reading.json, src/related.json, src/student-challenge.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "OPAQUE@src/envelope.ts:246",
+      "OPRF@src/oprf.ts:72"
+    ],
+    "addAttacks": [
+      "Dictionary attack@src/challenge/offline-guessing.ts:192"
+    ],
+    "remove": [
+      "Cache timing"
+    ],
+    "removeReferences": [
+      "X3DH",
+      "WebAuthn"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript with @noble/curves and @noble/hashes: OPAQUE per RFC 9807 with a P-256 OPRF, scrypt or identity stretching, internal-mode envelopes and the 3DH AKE; standard-library Python kit with its own P-256 OPRF",
+    "note": "src/oprf.ts is the P-256 OPRF of RFC 9497 (hash-to-curve, blind, blind-evaluate, finalize) on @noble/curves; src/envelope.ts and src/kdf.ts derive the randomized password with HKDF and HMAC-SHA-256, stretch it with scrypt (N = 2^15, r = 8) or the identity function, and store and recover the internal-mode envelope; src/ake.ts runs the 3DH AKE with its key schedule and MACs; the breach exhibit times real per-guess cost in the browser. With the Python kit, the worked program with the stolen OPRF key won 10 of 10 games, the one without it none of 10 (the stated best is 1 in 50), and the starters none; the kit's tests pass; 36 Vitest tests pass. No fault was found. Removed as false credits: Cache timing (a reading title), and the X3DH and WebAuthn references (related-lab links). OPAQUE is credited to registration, OPRF is re-anchored from the challenge helper to blind evaluation, and Dictionary attack from a verdict line to the offline-guessing challenge. The deployment exhibit now carries its current title. Not checked: the deployments the page lists beyond their links."
+  },
+  "crypto-lab-padding-oracle": {
+    "commit": "dfa03d02b8d60605ced1df083bc65e9d5a15f1cd",
+    "range": "dfa03d02b8d60605ced1df083bc65e9d5a15f1cd..dfa03d02b8d60605ced1df083bc65e9d5a15f1cd",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "dfa03d02b8d60605ced1df083bc65e9d5a15f1cd",
+    "reason": "First catalog pin, at the deployed main commit dfa03d02b8d60605ced1df083bc65e9d5a15f1cd. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/aes.py, python/oracle.py, python/solutions/leaky_server.py, python/starters/leaky_server.py, src/attack.ts, src/challenge-hints.ts, src/challenge/padding-recovery.ts, src/exploits.ts, src/input.ts, src/main.ts, src/oracle.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui.ts, src/visualizer.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "addAttacks": [
+      "Padding oracle@src/attack.ts:173",
+      "Chosen-ciphertext attack@src/attack.ts:79"
+    ],
+    "remove": [
+      "Chosen-plaintext attack",
+      "IV reuse",
+      "Known-plaintext attack",
+      "Man-in-the-middle",
+      "Timing side-channel",
+      "Cache timing",
+      "Side-channel (unspecified)",
+      "Ciphertext malleability"
+    ],
+    "removeReferences": [
+      "Shamir secret sharing"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript on WebCrypto: AES-CBC with PKCS#7 behind leaky, uniform and Encrypt-then-MAC servers, Vaudenay byte, block and full-ciphertext recovery, and an AES-GCM tamper check; standard-library Python kit with its own AES",
+    "note": "src/oracle.ts sets up WebCrypto AES-128-CBC sessions with PKCS#7 and the three servers (leaky, uniform-response, and Encrypt-then-MAC with HMAC-SHA-256); src/attack.ts recovers a byte from 256 candidate trials, a block, and the whole ciphertext, and runs the same recoverBlock against each server; the UI also shows AES-256-GCM rejecting a tampered ciphertext; src/exploits.ts is a descriptive list of historical exploits. With the Python kit, the worked program won 10 of 10 leaky-server games and none of 10 against Encrypt-then-MAC, as predicted; the starter won none; the kit's tests pass; 24 node tests and 15 Vitest tests pass. No fault was found. Removed as false credits: Chosen-plaintext attack, IV reuse, Known-plaintext attack, Man-in-the-middle and Timing side-channel (descriptions in the historical-exploit list), Cache timing and Side-channel (unspecified) (a reading title and a README note), and Ciphertext malleability (a README note on CMS), and the Shamir secret sharing reference (matched on Ronen, Paterson and Shamir). Padding oracle is re-anchored from the page's structured data to block recovery, and Chosen-ciphertext attack from the exploit list to byte recovery. The core-attack exhibit carries its current title. Not checked: the historical exploits beyond the page's summaries."
   }
 }

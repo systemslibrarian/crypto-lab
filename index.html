@@ -6985,11 +6985,13 @@
           </a>
 
           <a class="project-card" data-category="KEY EXCHANGE | PROTOCOLS" href="https://systemslibrarian.github.io/crypto-lab-noise-pipe/" data-added="2026-04" data-added-on="2026-04-07" data-updated="2026-12"
-            data-implements="AES@src/crypto.ts:103 | AES-GCM@src/crypto.ts:103 | Diffie-Hellman@src/crypto.ts:26 | HKDF@src/crypto.ts:59 | HMAC@src/crypto.ts:46 | Noise protocol@src/noise.ts:181 | SHA-256@src/crypto.ts:46 | X25519@src/crypto.ts:8"
-            data-references="BLAKE2 | ChaCha20 | ChaCha20-Poly1305 | Double Ratchet | EC point arithmetic | ECDH | Ed25519 | Encrypted Client Hello | ML-KEM | MLS | Poly1305 | TLS 1.3 | X3DH | secp256k1"
-            data-attacks="Man-in-the-middle@src/patterns.ts:566 | Nonce reuse@src/noise.ts:977"
+            data-implements="AES@src/crypto.ts:103 | AES-GCM@src/crypto.ts:103 | Diffie-Hellman@src/crypto.ts:26 | HKDF@src/crypto.ts:59 | HMAC@src/crypto.ts:46 | Noise protocol@src/noise.ts:289 | SHA-256@src/crypto.ts:46 | X25519@src/crypto.ts:8"
+            data-references="BLAKE2 | ChaCha20 | ChaCha20-Poly1305 | EC point arithmetic | ECDH | Ed25519 | Encrypted Client Hello | Poly1305 | TLS 1.3 | secp256k1"
+            data-attacks="Man-in-the-middle@src/noise.ts:1039 | Nonce reuse@src/noise.ts:977 | Replay attack@src/noise.ts:1220"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript: Noise handshake state machines for thirteen patterns over @noble X25519, WebCrypto HMAC-SHA-256 and AES-256-GCM, with live tamper, nonce-reuse, static-swap, PSK, replay and forward-secrecy attacks; standard-library Python kit"
+            data-review-commit="d0b851d25b0c4b1c23afea9e4ecb8e32466f37e7"
+            data-review-note="src/crypto.ts implements X25519 DH through @noble/curves, the Noise HKDF from HMAC-SHA-256 (section 4.3), and AES-256-GCM with the section 12.4 nonce, four zero bytes then a big-endian 64-bit counter; src/noise.ts holds CipherState, SymmetricState and HandshakeState and runs thirteen patterns (NN, NK, NX, KN, IN, KX, XN, XK, KK, IX, IK, XX, IKpsk2), with live attacks: a bit flip, a nonce reuse, a responder-static swap answered with the substituted private key, a PSK mismatch, a replay and a forward-secrecy check. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 95 Vitest tests pass. No fault was found. Removed as false references: X3DH and MLS (related-lab links). Noise protocol is re-anchored from the challenge to HandshakeState and Man-in-the-middle from a glossary entry to the static-key swap; Replay attack is credited to the replay simulation. Not checked: the WireGuard and Lightning mappings beyond the specifications cited."
             data-level="intermediate"
            
            
@@ -7386,11 +7388,13 @@
           </a>
 
           <a class="project-card" data-category="ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-padding-oracle/" data-added="2026-04" data-added-on="2026-04-07" data-updated="2026-12"
-            data-implements="AES@src/oracle.ts:96 | AES-CBC@src/oracle.ts:96 | AES-GCM@src/ui.ts:982 | HMAC@src/oracle.ts:82 | SHA-256@src/oracle.ts:116"
-            data-references="AES-CCM | AES-SIV | ChaCha20 | ChaCha20-Poly1305 | IPsec ESP | Poly1305 | SHA-1 | TLS 1.3"
-            data-attacks="Chosen-ciphertext attack@src/exploits.ts:50 | Chosen-plaintext attack@src/exploits.ts:167 | Ciphertext malleability@README.md:57 | IV reuse@src/exploits.ts:180 | Known-plaintext attack@src/exploits.ts:172 | Man-in-the-middle@src/exploits.ts:139 | Nonce reuse@README.md:72 | Padding oracle@index.html:41 | Side-channel (unspecified)@README.md:46 | Timing side-channel@src/exploits.ts:102"
+            data-implements="AES@src/oracle.ts:96 | AES-CBC@src/oracle.ts:96 | AES-GCM@src/ui.ts:1030 | HMAC@src/oracle.ts:82 | SHA-256@src/oracle.ts:116"
+            data-references="AES-CCM | ChaCha20 | ChaCha20-Poly1305 | IPsec ESP | Poly1305 | SHA-1 | TLS 1.3"
+            data-attacks="Chosen-ciphertext attack@src/attack.ts:79 | Malleability (unspecified)@README.md:107 | Padding oracle@src/attack.ts:173"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript on WebCrypto: AES-CBC with PKCS#7 behind leaky, uniform and Encrypt-then-MAC servers, Vaudenay byte, block and full-ciphertext recovery, and an AES-GCM tamper check; standard-library Python kit with its own AES"
+            data-review-commit="dfa03d02b8d60605ced1df083bc65e9d5a15f1cd"
+            data-review-note="src/oracle.ts sets up WebCrypto AES-128-CBC sessions with PKCS#7 and the three servers (leaky, uniform-response, and Encrypt-then-MAC with HMAC-SHA-256); src/attack.ts recovers a byte from 256 candidate trials, a block, and the whole ciphertext, and runs the same recoverBlock against each server; the UI also shows AES-256-GCM rejecting a tampered ciphertext; src/exploits.ts is a descriptive list of historical exploits. With the Python kit, the worked program won 10 of 10 leaky-server games and none of 10 against Encrypt-then-MAC, as predicted; the starter won none; the kit's tests pass; 24 node tests and 15 Vitest tests pass. No fault was found. Removed as false credits: Chosen-plaintext attack, IV reuse, Known-plaintext attack, Man-in-the-middle and Timing side-channel (descriptions in the historical-exploit list), Cache timing and Side-channel (unspecified) (a reading title and a README note), and Ciphertext malleability (a README note on CMS), and the Shamir secret sharing reference (matched on Ronen, Paterson and Shamir). Padding oracle is re-anchored from the page's structured data to block recovery, and Chosen-ciphertext attack from the exploit list to byte recovery. The core-attack exhibit carries its current title. Not checked: the historical exploits beyond the page's summaries."
             data-level="intermediate"
            
            
@@ -8877,12 +8881,14 @@
           </a>
 
           <a class="project-card" data-category="ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/" data-added="2026-04" data-added-on="2026-04-09" data-updated="2026-12"
-            data-implements="AES@src/crypto.ts:28 | AES-GCM@src/crypto.ts:28 | AES-SIV@src/crypto.ts:48 | Diffie-Hellman@src/gf128poly.ts:177 | GHASH@src/crypto.ts:302"
+            data-implements="AES@src/crypto.ts:28 | AES-GCM@src/crypto.ts:28 | GHASH@src/forbidden.ts:43"
             data-comment-only="AES-CTR@src/crypto.ts:101"
-            data-references="AES-CTR | Ascon | ChaCha20 | ChaCha20-Poly1305 | HKDF | HMAC | Poly1305 | SHA-256 | SHA-384 | TLS 1.3"
-            data-attacks="Birthday bound@README.md:46 | Factoring@src/main.ts:272 | Key recovery@src/main.ts:262 | Known-plaintext attack@src/crypto.ts:212 | Nonce reuse@src/crypto.ts:183 | Padding oracle@README.md:78"
-            data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-references="AES-CTR | Ascon | ChaCha20 | ChaCha20-Poly1305 | HKDF | Poly1305 | SHA-256 | SHA-384 | TLS 1.3"
+            data-attacks="Key recovery@src/forbidden.ts:181 | Known-plaintext attack@src/crypto.ts:212 | Nonce reuse@src/crypto.ts:205"
+            data-standards="NIST"
+            data-implementation="TypeScript: WebCrypto AES-GCM and @noble AES-GCM-SIV, GF(2^128) arithmetic with polynomial root finding, and the reused-nonce forbidden attack with tag forgery; standard-library Python kit with its own AEADs"
+            data-review-commit="76e36f95d8b44cbfef1c6cad7bf6426fabcc2f1d"
+            data-review-note="src/crypto.ts encrypts with WebCrypto AES-GCM and @noble/ciphers AES-GCM-SIV, and runs the reused-nonce attack; src/gf128.ts and gf128poly.ts are GF(2^128) arithmetic and polynomial root finding, cross-checked against noble's GHASH; src/forbidden.ts builds Joux's key equation from two ciphertexts and tags under one nonce, finds candidate H values, derives the mask and forges a tag that real AES-GCM accepts. With the Python kit, the worked program won 10 of 10 AES-GCM games and none of 10 AES-GCM-SIV games, as predicted; the starter won none; the kit's tests pass; 44 Vitest tests pass. No fault was found. Removed as false credits: AES-SIV (RFC 5297; the lab runs AES-GCM-SIV from RFC 8452, which has no vocabulary entry), Diffie-Hellman (a variable named dh for a degree), Factoring (polynomial root finding over GF(2^128)), Birthday bound (a README note on random-nonce limits) and Padding oracle (a related-lab link). Nonce reuse and Key recovery are re-anchored to the attack and the H recovery, and GHASH to the GHASH evaluation. Not checked: the wider-block GCM proposal beyond the dated note."
             data-level="intermediate"
            
            
@@ -10469,13 +10475,13 @@
           </a>
 
           <a class="project-card" data-category="KEY EXCHANGE | PRIVACY" href="https://systemslibrarian.github.io/crypto-lab-opaque-gate/" data-added="2026-04" data-added-on="2026-04-18" data-updated="2026-12"
-            data-implements="AES@src/kdf.ts:320 | AES-GCM@src/kdf.ts:320 | Diffie-Hellman@src/kdf.ts:268 | Hash-to-curve@src/oprf.ts:62 | HKDF@src/kdf.ts:123 | HMAC@src/kdf.ts:102 | OPRF@src/envelope.ts:112 | P-256@src/ake.ts:35 | scrypt@src/kdf.ts:193 | SHA-256@src/kdf.ts:97"
-            data-comment-only="OPAQUE@src/ake.ts:2"
-            data-protocol-partial="OPAQUE@src/ake.ts:82"
-            data-references="CPace | EC point arithmetic | OPAQUE | Pairing | RSA | SHA-512 | SRP | WebAuthn | X25519 | X3DH | bcrypt | ristretto255"
-            data-attacks="Dictionary attack@src/main.ts:586"
+            data-implements="AES@src/kdf.ts:320 | AES-GCM@src/kdf.ts:320 | Diffie-Hellman@src/kdf.ts:268 | Hash-to-curve@src/oprf.ts:62 | HKDF@src/kdf.ts:123 | HMAC@src/kdf.ts:102 | OPAQUE@src/envelope.ts:246 | OPRF@src/oprf.ts:72 | P-256@src/ake.ts:35 | scrypt@src/kdf.ts:193 | SHA-256@src/kdf.ts:97"
+            data-references="CPace | EC point arithmetic | Pairing | RSA | SHA-512 | SRP | bcrypt | ristretto255"
+            data-attacks="Dictionary attack@src/challenge/offline-guessing.ts:192"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript with @noble/curves and @noble/hashes: OPAQUE per RFC 9807 with a P-256 OPRF, scrypt or identity stretching, internal-mode envelopes and the 3DH AKE; standard-library Python kit with its own P-256 OPRF"
+            data-review-commit="a963d815c522a1fc4428a6daa92a987d888b197b"
+            data-review-note="src/oprf.ts is the P-256 OPRF of RFC 9497 (hash-to-curve, blind, blind-evaluate, finalize) on @noble/curves; src/envelope.ts and src/kdf.ts derive the randomized password with HKDF and HMAC-SHA-256, stretch it with scrypt (N = 2^15, r = 8) or the identity function, and store and recover the internal-mode envelope; src/ake.ts runs the 3DH AKE with its key schedule and MACs; the breach exhibit times real per-guess cost in the browser. With the Python kit, the worked program with the stolen OPRF key won 10 of 10 games, the one without it none of 10 (the stated best is 1 in 50), and the starters none; the kit's tests pass; 36 Vitest tests pass. No fault was found. Removed as false credits: Cache timing (a reading title), and the X3DH and WebAuthn references (related-lab links). OPAQUE is credited to registration, OPRF is re-anchored from the challenge helper to blind evaluation, and Dictionary attack from a verdict line to the offline-guessing challenge. The deployment exhibit now carries its current title. Not checked: the deployments the page lists beyond their links."
             data-level="advanced"
            
            
@@ -11892,11 +11898,13 @@
           </a>
 
           <a class="project-card" data-category="POST-QUANTUM | ENCRYPTION" href="https://systemslibrarian.github.io/crypto-lab-ntru-classic/" data-added="2026-04" data-added-on="2026-04-19" data-updated="2026-12"
-            data-implements="NTRU@src/main.ts:14"
+            data-implements="NTRU@src/ntru.ts:93"
             data-comment-only="RSA@src/polynomial.ts:16"
-            data-references="Dilithium | Falcon | FrodoKEM | Kyber | LWE | ML-KEM | NTT | RSA | Ring-LWE | Shor's algorithm"
-            data-attacks="Lattice reduction@src/main.ts:216"
-            data-implementation="hand-rolled"
+            data-references="Dilithium | Falcon | FrodoKEM | Kyber | LWE | ML-KEM | NTT | RSA | Ring-LWE"
+            data-attacks="Key recovery@src/ntru-lattice.ts:161 | Lattice reduction@src/ntru-lattice.ts:100"
+            data-implementation="TypeScript: raw HPS NTRU over Z[X]/(X^N - 1) with polynomial inversion and Hensel lifting, 2D Gauss-Lagrange reduction, and LLL on a small NTRU lattice; standard-library Python kit with its own NTRU and LLL"
+            data-review-commit="a9679175ace22a9c400a07d86d2566e0be960cf2"
+            data-review-note="src/polynomial.ts and src/inverse.ts implement Z[X]/(X^N - 1) with Int32Array convolution, inversion modulo 3 by extended Euclid and modulo 2048 by Hensel lifting; src/ntru.ts generates the raw HPS keys at N = 443, p = 3, q = 2048 with fixed weights 143, encrypts with e = r h + m and decrypts, with a base-3 byte encoding; src/lattice.ts runs 2D Gauss-Lagrange reduction and src/ntru-lattice.ts builds the NTRU lattice of a small key and reduces it with LLL. Checked: f in L(143, 142) has 285 nonzero coefficients of 443. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 78 Vitest tests pass. No fault was found. Removed as false credits: Chosen-ciphertext attack (Jaulmes and Joux's title) and Factoring (the LLL paper's title), and the Shamir secret sharing reference (matched on Coppersmith and Shamir). NTRU is re-anchored from the challenge to key generation and Lattice reduction to the LLL; Key recovery is credited to the small-key lattice attack. The exhibit map now follows the page's Exhibit 4 title and the attack button that reveals the computed LLL result. Not checked: the patent and standards dates beyond the sources the page cites."
             data-level="advanced"
            
            
@@ -12800,12 +12808,13 @@
           </a>
 
           <a class="project-card" data-category="ATTACKS | SIGNATURES" href="https://systemslibrarian.github.io/crypto-lab-nonce-lattice/" data-added="2026-04" data-added-on="2026-04-23" data-updated="2026-12"
-            data-implements="Babai rounding@src/lattice/babai.ts:37 | ECDSA@src/analysis.ts:4 | HMAC@src/crypto/biased-nonce.ts:27 | P-256@src/analysis.ts:6 | secp256k1@src/curves/secp256k1.ts:8 | SHA-256@src/crypto/biased-nonce.ts:27"
-            data-unscanned="Python:1"
-            data-references="EC point arithmetic | Kyber | LWE | ML-KEM | P-384"
-            data-attacks="Key recovery@src/app.ts:202 | Lattice reduction@src/app.ts:144 | Nonce reuse@src/app.ts:130 | Side-channel (unspecified)@src/app.ts:133 | Timing side-channel@src/app.ts:270"
+            data-implements="Babai rounding@src/lattice/babai.ts:37 | ECDSA@src/crypto/ecdsa.ts:72 | HMAC@src/crypto/biased-nonce.ts:27 | P-256@src/analysis.ts:6 | secp256k1@src/curves/secp256k1.ts:8 | SHA-256@src/crypto/biased-nonce.ts:27"
+            data-references="DSA | Diffie-Hellman | EC point arithmetic | Kyber | LWE | ML-KEM | P-384"
+            data-attacks="Key recovery@src/attacks/recover-key.ts:77 | Lattice reduction@src/lattice/lll.ts:62 | Nonce reuse@src/app.ts:354"
             data-standards="IETF | NIST | SECG"
-            data-implementation="@noble"
+            data-implementation="TypeScript with BigInt: ECDSA over secp256k1 and P-256 with leaky, reused and RFC 6979 nonces, a hidden-number lattice with exact LLL and Babai rounding, and a measured feasibility boundary; standard-library Python kit with its own ECDSA and LLL"
+            data-review-commit="1f790a9d9549f15b652a53bc89a6aca0c924a52d"
+            data-review-note="src/crypto/ecdsa.ts signs and verifies ECDSA over secp256k1 and P-256 written out on BigInt curves, with nonces that leak MSBs, LSBs or a prefix, repeat, or come from RFC 6979 HMAC-SHA-256; src/attacks/hnp-builder.ts builds the hidden-number lattice and recover-key.ts reduces it with the lab's exact-rational LLL and Babai nearest plane, validating each candidate against Q = dG; src/boundary.ts measures recovery at each leak size for the current signature count. With the Python kit, the worked program won 10 of 10 leaky-signer games and none of 10 against the RFC 6979 control, as predicted; the starters won none; the kit's tests pass; 59 Vitest tests pass. No fault was found. Removed as false credits: Factoring (the title of the LLL paper), Side-channel (unspecified) (a note on the RFC 6979 control) and Timing side-channel (a history card). ECDSA is re-anchored from an import to signing, Key recovery from a history card to the recovery, Lattice reduction from a sentence to LLL, and Nonce reuse to the two-signature derivation. Not checked: the cited real-world cases beyond the page's summaries."
             data-level="advanced"
            
            
@@ -21576,11 +21585,13 @@
             </div>
           </a>
           <a class="project-card" data-category="RANDOMNESS" href="https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/" data-added="2026-10" data-added-on="2026-10-01" data-updated="2026-12"
-            data-implements="Keccak@src/entropy/keccak.ts:52 | SHA-256@src/entropy/counter-hash.ts:85 | SHA-3@src/entropy/keccak.ts:230"
-            data-comment-only="One-time pad@src/ui/padPanel.ts:2 | SHAKE@src/entropy/keccak.ts:8"
-            data-references="CTR-DRBG | DSA | HMAC-DRBG | MD5 | One-time pad | Toeplitz extractor | von Neumann extractor"
+            data-implements="Keccak@src/entropy/keccak.ts:52 | One-time pad@src/ui/padPanel.ts:25 | SHA-256@src/entropy/counter-hash.ts:85 | SHA-3@src/entropy/keccak.ts:230"
+            data-comment-only="SHAKE@src/entropy/keccak.ts:8"
+            data-references="MD5"
             data-standards="NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript: a modular entropy multiplier model, Keccak-f[1600] and SHA3-256, a SHA-256 counter stream, SP 800-90B fixture results, and a one-time-pad panel"
+            data-review-commit="091f6913bfc3b15803481222e22257aae6896ee1"
+            data-review-note="src/entropy/inm-model.ts transcribes the Infinite Noise updateA loop (noise added twice on the zero branch, clamping at the top of the call) with Irwin-Hall bell-shaped noise as a recorded divergence; keccak.ts is Keccak-f[1600] and SHA3-256 as the driver uses them; counter-hash.ts is SHA-256 over a little-endian counter; descriptive.ts and the fixtures carry the NIST SP 800-90B non-IID results; the pad panel XORs a message with the conditioned bytes. Checked: 0.919220 / 0.372625 is 2.47. 125 Vitest tests pass. No fault was found. Removed as false references: DSA (Debian's security advisory number DSA-1571-1) and RSA (a paper title). One-time pad is credited to the pad panel's XOR. Not checked: the 800-90B tool runs themselves, which the fixtures record."
             data-level="advanced"
             target="_blank" rel="noopener" style="--accent: #ffb84d;">
             <div class="card-kicker">Entropy Assessment</div>
@@ -22376,9 +22387,11 @@
           <a class="project-card" data-category="PROTOCOLS | ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-noisy-parity/" data-added="2026-11" data-added-on="2026-11-15" data-updated="2026-12"
             data-implements="UNKNOWN"
             data-comment-only="MD5@mutations/run.mjs:16"
-            data-references="BIKE | MD5 | SHA-256"
-            data-attacks="Key recovery@src/ui/panel-negative.ts:97 | Man-in-the-middle@src/lpn/bench.ts:7"
-            data-implementation="UNKNOWN"
+            data-references="Diffie-Hellman | MD5 | RSA | SHA-256"
+            data-attacks="Brute force@src/attack/exhaustive.ts:47 | Key recovery@src/attack/chosen-challenge.ts:43 | Man-in-the-middle@src/attack/mitm.ts:75"
+            data-implementation="TypeScript: HB and HB+ over LPN with exact binomial rates, GF(2) elimination, and malicious-reader, man-in-the-middle, false-tag and exhaustive attacks; standard-library Python kit"
+            data-review-commit="001013d7a91f3ae8bd38b795719735164eee5974"
+            data-review-note="src/lpn/ implements HB and HB+ rounds and sessions over GF(2), exact binomial false-reject and false-accept rates in rational arithmetic, and Gaussian elimination; src/attack/ runs the malicious-reader majority attack on HB, the same attack failing on HB+, the man-in-the-middle bit-by-bit recovery of x, the false-tag recovery of y, and an exhaustive passive search for k up to 16. Checked: with 80 rounds, noise 1/4 and threshold 20, an honest session is rejected with probability 0.4403 and a tampered session on a key bit of 1 is accepted with probability 9.5e-21. With the Python kit, both worked programs won 10 of 10 games and both starters none; the kit's tests pass; 92 Vitest tests pass. No fault was found. Removed as a false reference: BIKE (a related-lab link). Key recovery is re-anchored from an import to the HB attack and Man-in-the-middle from a bench label to the HB+ attack; Brute force is credited to the exhaustive search. HB, HB+ and LPN have no vocabulary entries. Not checked: the better published passive attacks the page names."
             data-level="advanced"
             target="_blank" rel="noopener" style="--accent: #ffb84d;">
             <div class="card-kicker">LPN Tag Authentication</div>

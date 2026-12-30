@@ -26644,8 +26644,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-noise-pipe": {
-      "commit": "689e2b07a3662d0ae9c49594f3372ee7c7987768",
-      "reviewed": "2026-10-22",
+      "commit": "d0b851d25b0c4b1c23afea9e4ecb8e32466f37e7",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "patterns",
@@ -26661,12 +26661,12 @@
             "authentication properties"
           ],
           "evidence": [
-            "index.html:198",
+            "index.html:189",
+            "index.html:208",
             "index.html:217",
-            "index.html:226",
-            "index.html:231",
-            "src/ui.ts:373",
-            "src/ui.ts:472"
+            "index.html:222",
+            "src/ui.ts:379",
+            "src/ui.ts:484"
           ],
           "section": "Pattern Selector"
         },
@@ -26685,13 +26685,13 @@
             "transcript binding"
           ],
           "evidence": [
+            "index.html:246",
             "index.html:255",
-            "index.html:264",
-            "index.html:334",
-            "index.html:350",
-            "index.html:361",
-            "src/ui.ts:619",
-            "src/ui.ts:639"
+            "index.html:325",
+            "index.html:341",
+            "index.html:352",
+            "src/ui.ts:631",
+            "src/ui.ts:651"
           ],
           "limits": "The downloadable session-state JSON contains private keys and secrets; it is a teaching export, not a shareable public transcript.",
           "section": "Handshake Walkthrough"
@@ -26710,13 +26710,13 @@
             "rekeying"
           ],
           "evidence": [
-            "index.html:392",
-            "index.html:411",
-            "index.html:424",
-            "index.html:440",
-            "src/ui.ts:1021",
-            "src/ui.ts:1030",
-            "src/ui.ts:1073"
+            "index.html:383",
+            "index.html:402",
+            "index.html:415",
+            "index.html:431",
+            "src/ui.ts:1033",
+            "src/ui.ts:1042",
+            "src/ui.ts:1085"
           ],
           "section": "Transport Phase"
         },
@@ -26736,14 +26736,14 @@
             "forward secrecy"
           ],
           "evidence": [
-            "index.html:455",
-            "index.html:460",
-            "index.html:467",
-            "index.html:474",
-            "index.html:481",
-            "index.html:488",
-            "index.html:495",
-            "src/ui.ts:947"
+            "index.html:446",
+            "index.html:451",
+            "index.html:458",
+            "index.html:465",
+            "index.html:472",
+            "index.html:479",
+            "index.html:486",
+            "src/ui.ts:959"
           ],
           "limits": "Some attack effects depend on the selected pattern and whether it uses a PSK.",
           "section": "Break it"
@@ -26763,13 +26763,13 @@
             "handshake rounds"
           ],
           "evidence": [
-            "index.html:503",
-            "index.html:505",
-            "index.html:508",
-            "src/ui.ts:1254",
-            "src/ui.ts:1260",
-            "src/ui.ts:1303",
-            "src/ui.ts:1313"
+            "index.html:494",
+            "index.html:496",
+            "index.html:499",
+            "src/ui.ts:1266",
+            "src/ui.ts:1272",
+            "src/ui.ts:1315",
+            "src/ui.ts:1325"
           ],
           "section": "Pattern Comparison"
         },
@@ -26788,29 +26788,25 @@
             "PSK"
           ],
           "evidence": [
-            "index.html:517",
-            "index.html:519",
-            "src/ui.ts:1333",
-            "src/ui.ts:1341",
-            "src/ui.ts:1359",
-            "src/ui.ts:1368",
-            "src/ui.ts:1389",
-            "src/ui.ts:1394"
+            "index.html:508",
+            "index.html:510",
+            "src/ui.ts:1345",
+            "src/ui.ts:1353",
+            "src/ui.ts:1371",
+            "src/ui.ts:1380",
+            "src/ui.ts:1401",
+            "src/ui.ts:1406"
           ],
           "limits": "The runnable Noise lab uses browser AES-256-GCM and SHA-256; WireGuard uses ChaChaPoly and BLAKE2s.",
           "section": "WireGuard Deep Dive"
         }
       ],
-      "reviewScope": "complete"
+      "reviewScope": "complete",
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-noise-to-numbers": {
-      "commit": "59a7a67a283b8b652f9f56a7c9a386b7d115a21f",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "ad518431193303dcebaeffbfc10374fdfa754d7a",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "091f6913bfc3b15803481222e22257aae6896ee1",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -26874,11 +26870,11 @@
             "entropy diagnostics"
           ],
           "evidence": [
-            "src/ui/inspectPanel.ts:89",
-            "src/ui/inspectPanel.ts:111",
-            "src/ui/inspectPanel.ts:245",
-            "src/ui/inspectPanel.ts:359",
-            "src/ui/inspectPanel.ts:413"
+            "src/ui/inspectPanel.ts:90",
+            "src/ui/inspectPanel.ts:112",
+            "src/ui/inspectPanel.ts:261",
+            "src/ui/inspectPanel.ts:400",
+            "src/ui/inspectPanel.ts:454"
           ],
           "limits": "Descriptive statistics are not SP 800-90B entropy estimates; uploaded files stay local and have an input cap."
         },
@@ -26988,11 +26984,11 @@
             "min-entropy assessment limitation"
           ],
           "evidence": [
-            "src/ui/conditionPanel.ts:75",
-            "src/ui/conditionPanel.ts:83",
-            "src/ui/conditionPanel.ts:108",
-            "src/ui/conditionPanel.ts:165",
-            "src/ui/conditionPanel.ts:179"
+            "src/ui/conditionPanel.ts:73",
+            "src/ui/conditionPanel.ts:81",
+            "src/ui/conditionPanel.ts:106",
+            "src/ui/conditionPanel.ts:163",
+            "src/ui/conditionPanel.ts:177"
           ],
           "limits": "SHA-256 computation is real; the high assessment is a pinned native result on a published deterministic file, not a genuine secret entropy claim."
         },
@@ -27011,11 +27007,11 @@
             "Infinite Noise output multiplier"
           ],
           "evidence": [
-            "src/ui/conditionPanel.ts:220",
-            "src/ui/conditionPanel.ts:238",
-            "src/ui/conditionPanel.ts:298",
-            "src/ui/conditionPanel.ts:329",
-            "src/ui/conditionPanel.ts:353"
+            "src/ui/conditionPanel.ts:236",
+            "src/ui/conditionPanel.ts:254",
+            "src/ui/conditionPanel.ts:314",
+            "src/ui/conditionPanel.ts:349",
+            "src/ui/conditionPanel.ts:373"
           ],
           "limits": "Ledger uses a design/driver ceiling rather than measuring raw hardware entropy; initial sponge input may be a labeled placeholder until model bytes load."
         },
@@ -27034,10 +27030,10 @@
             "Keccak sponge"
           ],
           "evidence": [
-            "src/ui/conditionPanel.ts:419",
-            "src/ui/conditionPanel.ts:423",
-            "src/ui/conditionPanel.ts:439",
-            "src/ui/conditionPanel.ts:451"
+            "src/ui/conditionPanel.ts:441",
+            "src/ui/conditionPanel.ts:445",
+            "src/ui/conditionPanel.ts:461",
+            "src/ui/conditionPanel.ts:473"
           ],
           "limits": "Pinned native measurements of model-generated streams; a high conditioned-output figure cannot establish source entropy."
         },
@@ -27057,11 +27053,11 @@
             "secrecy versus statistical quality"
           ],
           "evidence": [
-            "src/ui/padPanel.ts:83",
-            "src/ui/padPanel.ts:113",
-            "src/ui/padPanel.ts:128",
-            "src/ui/padPanel.ts:156",
-            "src/ui/padPanel.ts:188"
+            "src/ui/padPanel.ts:82",
+            "src/ui/padPanel.ts:117",
+            "src/ui/padPanel.ts:140",
+            "src/ui/padPanel.ts:169",
+            "src/ui/padPanel.ts:204"
           ],
           "limits": "The pad construction is deliberately public and predictable; this is an insecurity demonstration, not secure OTP use."
         },
@@ -27080,10 +27076,10 @@
             "XOR algebra"
           ],
           "evidence": [
-            "src/ui/padPanel.ts:211",
-            "src/ui/padPanel.ts:222",
-            "src/ui/padPanel.ts:235",
-            "src/ui/padPanel.ts:266"
+            "src/ui/padPanel.ts:227",
+            "src/ui/padPanel.ts:249",
+            "src/ui/padPanel.ts:263",
+            "src/ui/padPanel.ts:297"
           ],
           "limits": "Demo uses a public deterministic pad and the common length prefix; the algebraic cancellation holds for any reused XOR pad."
         },
@@ -27120,8 +27116,8 @@
             "conditioning limits"
           ],
           "evidence": [
-            "index.html:211",
-            "index.html:212",
+            "index.html:209",
+            "index.html:210",
             "src/ui/honesty.ts:1"
           ]
         },
@@ -27149,7 +27145,7 @@
           "limits": "Analytic homogeneous first-order binary model with declared probabilities; not a hardware measurement, source assessment, independent-block certificate or hidden/unbounded-memory guarantee."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 4496fd24173a..59a7a67a283b. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-nonce-collision": {
       "commit": "56d18e63ed07c3e656752a1dcabbabfa33bfa749",
@@ -27396,13 +27392,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 6a879f002a78..56d18e63ed07. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-nonce-guard": {
-      "commit": "7410bf9fd343211a1fd5ecebd0a2eefef7e33542",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "fa2fc0f3806d9e8addb510964da0d824dfa67f40",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "76e36f95d8b44cbfef1c6cad7bf6426fabcc2f1d",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "reuse-compare",
@@ -27417,15 +27408,15 @@
             "AEAD misuse resistance"
           ],
           "evidence": [
-            "index.html:181",
-            "index.html:209",
-            "index.html:217",
-            "index.html:229",
-            "index.html:237",
-            "src/main.ts:123",
-            "src/main.ts:138",
-            "src/main.ts:359",
-            "src/main.ts:369"
+            "index.html:186",
+            "index.html:214",
+            "index.html:222",
+            "index.html:234",
+            "index.html:242",
+            "src/main.ts:134",
+            "src/main.ts:149",
+            "src/main.ts:389",
+            "src/main.ts:399"
           ],
           "section": "B — See It Break (Live Attack Demo)",
           "execution": "real-crypto",
@@ -27443,10 +27434,10 @@
             "confidentiality loss"
           ],
           "evidence": [
-            "index.html:251",
-            "index.html:280",
-            "index.html:283",
-            "src/main.ts:327"
+            "index.html:256",
+            "index.html:285",
+            "index.html:288",
+            "src/main.ts:357"
           ],
           "section": "C1 — Level 1: keystream reuse (confidentiality)",
           "execution": "real-values"
@@ -27464,11 +27455,11 @@
             "tag forgery"
           ],
           "evidence": [
-            "index.html:287",
-            "index.html:322",
-            "index.html:330",
-            "index.html:332",
-            "src/main.ts:233"
+            "index.html:292",
+            "index.html:327",
+            "index.html:335",
+            "index.html:337",
+            "src/main.ts:263"
           ],
           "section": "C2 — Level 2: authentication-key recovery (integrity)",
           "execution": "real-crypto",
@@ -27487,12 +27478,12 @@
             "deterministic reuse leakage"
           ],
           "evidence": [
-            "index.html:393",
-            "index.html:394",
-            "index.html:396",
-            "index.html:403",
-            "src/main.ts:138",
-            "src/main.ts:493"
+            "index.html:398",
+            "index.html:399",
+            "index.html:401",
+            "index.html:408",
+            "src/main.ts:149",
+            "src/main.ts:521"
           ],
           "section": "D3 — Tag-as-IV, Live: plaintext → tag → IV → ciphertext",
           "execution": "real-crypto",
@@ -27510,11 +27501,11 @@
             "AES-GCM IV"
           ],
           "evidence": [
-            "index.html:165",
-            "index.html:168",
-            "index.html:169",
             "index.html:170",
-            "index.html:173"
+            "index.html:173",
+            "index.html:174",
+            "index.html:175",
+            "index.html:178"
           ],
           "section": "A — What is a Nonce?",
           "execution": "conceptual"
@@ -27533,13 +27524,13 @@
             "equality leakage"
           ],
           "evidence": [
-            "index.html:339",
-            "index.html:343",
-            "index.html:346",
-            "index.html:347",
+            "index.html:344",
             "index.html:348",
-            "index.html:350",
-            "index.html:352"
+            "index.html:351",
+            "index.html:352",
+            "index.html:353",
+            "index.html:355",
+            "index.html:357"
           ],
           "section": "D0 — The synthetic-IV construction (RFC 8452)",
           "execution": "conceptual",
@@ -27557,12 +27548,12 @@
             "AES counter blocks"
           ],
           "evidence": [
-            "index.html:369",
-            "index.html:370",
-            "index.html:371",
             "index.html:374",
+            "index.html:375",
             "index.html:376",
-            "index.html:378"
+            "index.html:379",
+            "index.html:381",
+            "index.html:383"
           ],
           "section": "D1 — Key Derivation",
           "execution": "conceptual"
@@ -27580,11 +27571,11 @@
             "nonce reuse"
           ],
           "evidence": [
-            "index.html:382",
-            "index.html:383",
-            "index.html:384",
-            "index.html:385",
-            "index.html:389"
+            "index.html:387",
+            "index.html:388",
+            "index.html:389",
+            "index.html:390",
+            "index.html:394"
           ],
           "section": "D2 — POLYVAL Authentication (why the cancel trick dies)",
           "execution": "conceptual",
@@ -27595,7 +27586,7 @@
           "title": "GCM versus GCM-SIV Selection",
           "kind": "comparison",
           "action": "Compare nonce coordination, two-pass encryption, and use-case guidance in the tables and scenarios.",
-          "outcome": "Maps assured unique nonces, distributed encryptors, and key storage to different misuse and operational tradeoffs.",
+          "outcome": "Maps assured unique nonces, distributed encryptors, and stored data with fallible nonce coordination to different misuse and operational tradeoffs.",
           "concepts": [
             "AES-GCM",
             "AES-GCM-SIV",
@@ -27604,14 +27595,14 @@
             "key wrapping"
           ],
           "evidence": [
-            "index.html:413",
-            "index.html:416",
-            "index.html:430",
-            "index.html:439",
-            "index.html:441",
-            "index.html:445",
-            "index.html:449",
-            "index.html:455"
+            "index.html:418",
+            "index.html:421",
+            "index.html:435",
+            "index.html:444",
+            "index.html:446",
+            "index.html:450",
+            "index.html:454",
+            "index.html:460"
           ],
           "section": "E — When to Use Which",
           "execution": "conceptual",
@@ -27630,9 +27621,9 @@
             "GCM revision proposal"
           ],
           "evidence": [
-            "index.html:472",
-            "index.html:473",
-            "index.html:474"
+            "index.html:477",
+            "index.html:478",
+            "index.html:479"
           ],
           "section": "Under consideration: wider-block GCM",
           "execution": "conceptual",
@@ -27654,27 +27645,22 @@
             "deployment guidance"
           ],
           "evidence": [
-            "index.html:455",
-            "index.html:457",
-            "index.html:458",
-            "index.html:459",
             "index.html:460",
-            "index.html:461"
+            "index.html:462",
+            "index.html:463",
+            "index.html:464",
+            "index.html:465",
+            "index.html:466"
           ],
           "limits": "The panel attempts no SIV forgery and measures no security bound. Status and deployment statements describe this pinned page, not a live survey; nonce uniqueness remains the recommended policy."
         }
       ],
       "reviewScope": "selected",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 1cbd17d6fbb2..7410bf9fd343. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (3 anchors re-pointed, 0 by unique text match and 3 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-nonce-lattice": {
-      "commit": "53975bc18c6676421efa81ce33b8ed28118848d3",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "a195348852b7dc310f0969a1d8d7a790efc450fc",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "1f790a9d9549f15b652a53bc89a6aca0c924a52d",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -27716,8 +27702,8 @@
             "modular inverse"
           ],
           "evidence": [
-            "src/app.ts:386",
-            "src/app.ts:390",
+            "src/app.ts:363",
+            "src/app.ts:367",
             "src/ui/config-panel.ts:16",
             "src/presets/repeated-nonce.ts:1"
           ],
@@ -27742,7 +27728,7 @@
             "src/ui/lattice-view.ts:114",
             "src/ui/lattice-view.ts:156",
             "src/ui/basis-view.ts:20",
-            "src/ui/recovery-panel.ts:62",
+            "src/ui/recovery-panel.ts:68",
             "src/analysis.ts:57"
           ],
           "limits": "Success depends on leak strength, signatures and solver bounds; a projected lattice is a visualization, not a proof of recovery."
@@ -27762,11 +27748,11 @@
             "empirical boundary"
           ],
           "evidence": [
-            "src/ui/feasibility.ts:96",
-            "src/ui/feasibility.ts:247",
+            "src/ui/feasibility.ts:99",
+            "src/ui/feasibility.ts:250",
             "src/boundary.ts:40",
-            "src/boundary.ts:80",
-            "src/boundary.ts:137"
+            "src/boundary.ts:85",
+            "src/boundary.ts:142"
           ],
           "limits": "Measured probes are finite and configuration-specific; a failure to recover in a sweep is not a general security bound."
         },
@@ -27786,20 +27772,20 @@
             "nonce side-channel defense"
           ],
           "evidence": [
-            "src/app.ts:214",
-            "src/app.ts:249",
-            "src/app.ts:301",
-            "src/app.ts:360",
-            "src/app.ts:424"
+            "src/app.ts:197",
+            "src/app.ts:237",
+            "src/app.ts:289",
+            "src/app.ts:338",
+            "src/app.ts:401"
           ],
           "limits": "Historical discussion is explanatory; this page does not reproduce each cited real-world exploit."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 5d59d3ba2d58..53975bc18c66. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (18 anchors re-pointed, 0 by unique text match and 18 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-ntru-classic": {
-      "commit": "df32c561aaa46be4032edbb152722b86ee4fa985",
-      "reviewed": "2026-10-22",
+      "commit": "a9679175ace22a9c400a07d86d2566e0be960cf2",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -27817,11 +27803,11 @@
             "key generation"
           ],
           "evidence": [
-            "src/main.ts:74",
-            "src/main.ts:78",
-            "src/ntru.ts:46",
-            "src/ntru.ts:64",
-            "src/ntru.ts:75"
+            "src/main.ts:86",
+            "src/main.ts:90",
+            "src/ntru.ts:93",
+            "src/ntru.ts:111",
+            "src/ntru.ts:122"
           ],
           "limits": "Fixed small teaching parameters; not standardized NTRU KEM or deployable encryption.",
           "section": "Exhibit 1: Build the Keypair"
@@ -27841,13 +27827,13 @@
             "ciphertext tampering"
           ],
           "evidence": [
-            "src/main.ts:102",
-            "src/main.ts:106",
             "src/main.ts:115",
-            "src/main.ts:116",
-            "src/main.ts:117",
-            "src/main.ts:200",
-            "src/ntru.ts:92"
+            "src/main.ts:119",
+            "src/main.ts:128",
+            "src/main.ts:129",
+            "src/main.ts:130",
+            "src/main.ts:213",
+            "src/ntru.ts:148"
           ],
           "limits": "Bare classic NTRU encryption is not authenticated; ciphertext tampering can change or invalidate plaintext.",
           "section": "Exhibit 2: Encrypt and Decrypt"
@@ -27857,7 +27843,7 @@
           "title": "Reduce a lattice basis and attack a small NTRU key",
           "kind": "interactive",
           "execution": "real-operation",
-          "action": "Apply or autoplay reduction steps, then generate a small key and run LLL on its NTRU lattice.",
+          "action": "Apply or autoplay 2D reduction steps, then generate a small key and reveal the LLL result computed on its NTRU lattice.",
           "outcome": "Shows short vectors and whether a reduced vector corresponds to the small private key.",
           "concepts": [
             "NTRU lattice",
@@ -27866,11 +27852,11 @@
             "key recovery"
           ],
           "evidence": [
-            "src/main.ts:210",
-            "src/main.ts:218",
-            "src/main.ts:219",
+            "src/main.ts:223",
             "src/main.ts:231",
-            "src/main.ts:234",
+            "src/main.ts:232",
+            "src/main.ts:244",
+            "src/main.ts:247",
             "src/ntru-lattice.ts:1"
           ],
           "limits": "The attack runs on deliberately small keys; reducing real secure NTRU parameters is much harder.",
@@ -27881,8 +27867,8 @@
           "title": "Compare NTRU and Kyber constructions",
           "kind": "comparison",
           "execution": "conceptual",
-          "action": "Inspect the side-by-side construction comparison.",
-          "outcome": "Contrasts NTRU’s ring polynomial approach with Kyber’s module-LWE design.",
+          "action": "Inspect the side-by-side comparison of the raw NTRU profile and ML-KEM-768.",
+          "outcome": "Contrasts the raw NTRU ring-polynomial profile with ML-KEM-768’s module-LWE design.",
           "concepts": [
             "NTRU",
             "Kyber",
@@ -27890,11 +27876,11 @@
             "post-quantum encryption"
           ],
           "evidence": [
-            "src/main.ts:255",
-            "src/main.ts:256"
+            "src/main.ts:268",
+            "src/main.ts:269"
           ],
           "limits": "The comparison is explanatory and does not implement or rank production ML-KEM security.",
-          "section": "Exhibit 4: NTRU Classic vs Kyber"
+          "section": "Exhibit 4: Raw NTRU teaching profile vs ML-KEM-768"
         },
         {
           "id": "ntru-history",
@@ -27911,15 +27897,16 @@
             "ML-KEM"
           ],
           "evidence": [
-            "src/main.ts:277",
-            "src/main.ts:279",
-            "src/main.ts:285",
-            "src/main.ts:286",
-            "src/main.ts:288"
+            "src/main.ts:291",
+            "src/main.ts:293",
+            "src/main.ts:299",
+            "src/main.ts:301",
+            "src/main.ts:304"
           ],
           "limits": "Historical context only, not a recommendation of NTRU Classic parameters."
         }
-      ]
+      ],
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-oblivious-shelf": {
       "commit": "6344ee393386c8c8eb4ece14cd25d47c4726bc5b",
@@ -28093,8 +28080,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-opaque-gate": {
-      "commit": "6fffc04fec90bb396016dfa12f8bd0a9f862823f",
-      "reviewed": "2026-10-22",
+      "commit": "a963d815c522a1fc4428a6daa92a987d888b197b",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -28113,9 +28100,9 @@
             "aPAKE"
           ],
           "evidence": [
-            "src/main.ts:425",
-            "src/main.ts:426",
-            "src/main.ts:455"
+            "src/main.ts:435",
+            "src/main.ts:436",
+            "src/main.ts:465"
           ],
           "limits": "Map is explanatory; exact acceptance is established in the following live exhibits."
         },
@@ -28134,10 +28121,10 @@
             "database breach"
           ],
           "evidence": [
-            "src/main.ts:538",
-            "src/main.ts:567",
-            "src/main.ts:609",
-            "src/main.ts:1317"
+            "src/main.ts:548",
+            "src/main.ts:578",
+            "src/main.ts:621",
+            "src/main.ts:1343"
           ],
           "limits": "This overview alone overstates breach resistance if the per-user OPRF key also leaks; Exhibit 4 actually tests offline guesses and finds a weak password."
         },
@@ -28157,9 +28144,9 @@
             "server obliviousness"
           ],
           "evidence": [
-            "src/main.ts:627",
-            "src/main.ts:680",
-            "src/main.ts:770",
+            "src/main.ts:639",
+            "src/main.ts:695",
+            "src/main.ts:802",
             "src/oprf.ts:1"
           ],
           "limits": "The browser runs both roles; it does not reproduce an independent network or guarantee endpoint secrecy."
@@ -28180,9 +28167,9 @@
             "scrypt"
           ],
           "evidence": [
-            "src/main.ts:1257",
-            "src/main.ts:1309",
-            "src/main.ts:1324",
+            "src/main.ts:1283",
+            "src/main.ts:1335",
+            "src/main.ts:1350",
             "src/envelope.ts:1",
             "src/kdf.ts:1"
           ],
@@ -28206,9 +28193,9 @@
             "forward secrecy"
           ],
           "evidence": [
-            "src/main.ts:1365",
-            "src/main.ts:1417",
-            "src/main.ts:1248",
+            "src/main.ts:1392",
+            "src/main.ts:1444",
+            "src/main.ts:1274",
             "src/ake.ts:1"
           ],
           "limits": "A browser protocol trace, not production networking; leaking one session key is a controlled experiment."
@@ -28229,18 +28216,18 @@
             "envelope recovery"
           ],
           "evidence": [
-            "src/main.ts:1827",
-            "src/main.ts:1857",
-            "src/main.ts:1875",
-            "src/main.ts:1888",
-            "src/main.ts:1925"
+            "src/main.ts:1872",
+            "src/main.ts:1903",
+            "src/main.ts:1921",
+            "src/main.ts:1934",
+            "src/main.ts:1970"
           ],
           "limits": "The true password is intentionally placed last in a tiny dictionary; timings are single-browser measurements with scrypt N=2^15, below recommended production cost."
         },
         {
           "id": "deployment-context",
           "title": "OPAQUE deployment context",
-          "section": "Exhibit 5: Real-World Deployments & Library Context",
+          "section": "Exhibit 5: Published & Adjacent Systems",
           "kind": "explanation",
           "execution": "conceptual",
           "action": "Read application and library integration examples.",
@@ -28252,13 +28239,14 @@
             "credential reuse"
           ],
           "evidence": [
-            "src/main.ts:1995",
-            "src/main.ts:1996",
-            "src/main.ts:2035"
+            "src/main.ts:2041",
+            "src/main.ts:2042",
+            "src/main.ts:2086"
           ],
           "limits": "Integration context is illustrative; no vendor system or production client is contacted."
         }
-      ]
+      ],
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-oram-vault": {
       "commit": "a28106e9cda0525475c6c2aef5c6136cf1b721e3",
@@ -29259,8 +29247,8 @@
       "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-padding-oracle": {
-      "commit": "c3806072edec3fe143f48bfcd5e7511bda1797f5",
-      "reviewed": "2026-10-22",
+      "commit": "dfa03d02b8d60605ced1df083bc65e9d5a15f1cd",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -29277,11 +29265,11 @@
             "ciphertext malleability"
           ],
           "evidence": [
-            "index.html:250",
-            "index.html:305",
-            "index.html:332",
-            "index.html:347",
-            "index.html:356",
+            "index.html:257",
+            "index.html:312",
+            "index.html:339",
+            "index.html:354",
+            "index.html:363",
             "src/oracle.ts:25",
             "src/oracle.ts:90"
           ],
@@ -29301,15 +29289,15 @@
             "padding oracle"
           ],
           "evidence": [
-            "index.html:401",
-            "index.html:403",
-            "index.html:461",
-            "index.html:465",
-            "index.html:500",
+            "index.html:408",
+            "index.html:410",
+            "index.html:468",
+            "index.html:472",
+            "index.html:507",
             "src/attack.ts:1"
           ],
           "limits": "Query count varies with padding collisions and validation checks.",
-          "section": "Single Byte Recovery — The Core Attack"
+          "section": "Byte-by-Byte Recovery — The Core Attack"
         },
         {
           "id": "full-block",
@@ -29325,12 +29313,12 @@
             "byte-wise recovery"
           ],
           "evidence": [
-            "index.html:534",
-            "index.html:536",
-            "index.html:571",
-            "index.html:575",
-            "index.html:600",
-            "index.html:610",
+            "index.html:541",
+            "index.html:543",
+            "index.html:578",
+            "index.html:582",
+            "index.html:607",
+            "index.html:617",
             "src/attack.ts:1"
           ],
           "limits": "The attack requires repeated chosen-ciphertext oracle access.",
@@ -29349,10 +29337,10 @@
             "plaintext recovery"
           ],
           "evidence": [
-            "index.html:632",
-            "index.html:634",
-            "index.html:668",
-            "index.html:672",
+            "index.html:639",
+            "index.html:641",
+            "index.html:675",
+            "index.html:679",
             "src/attack.ts:1"
           ],
           "limits": "This is a controlled vulnerable oracle and not an attack on an arbitrary external service.",
@@ -29372,9 +29360,9 @@
             "HMAC"
           ],
           "evidence": [
-            "index.html:820",
-            "index.html:821",
-            "index.html:836",
+            "index.html:828",
+            "index.html:829",
+            "index.html:846",
             "src/oracle.ts:25",
             "src/oracle.ts:38",
             "src/oracle.ts:90"
@@ -29396,10 +29384,10 @@
             "tamper rejection"
           ],
           "evidence": [
-            "index.html:871",
-            "index.html:872",
-            "index.html:879",
-            "index.html:883",
+            "index.html:881",
+            "index.html:882",
+            "index.html:889",
+            "index.html:893",
             "src/exploits.ts:1"
           ],
           "limits": "Authenticated encryption requires correct nonce and key management as well as tag checking.",
@@ -29420,11 +29408,11 @@
             "TLS 1.3 AEAD"
           ],
           "evidence": [
-            "index.html:722",
             "index.html:729",
             "index.html:736",
+            "index.html:743",
             "src/exploits.ts:39",
-            "src/exploits.ts:95",
+            "src/exploits.ts:94",
             "src/exploits.ts:124"
           ],
           "limits": "Historical cards only; lab attack execution is in panels one through four."
@@ -29444,15 +29432,16 @@
             "authentication before decrypt"
           ],
           "evidence": [
-            "index.html:916",
-            "index.html:918",
+            "index.html:926",
             "index.html:928",
-            "index.html:934",
-            "index.html:947"
+            "index.html:938",
+            "index.html:944",
+            "index.html:957"
           ],
           "limits": "Static decision table; not a security proof or deployment checklist."
         }
-      ]
+      ],
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-paillier-gate": {
       "commit": "6d73ec5564b75e3a595a74a0623e0b60380f6dfa",

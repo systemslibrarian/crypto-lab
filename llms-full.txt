@@ -418,7 +418,7 @@ Get the same key back from noisy readings, as long as they stay within the corre
 - Categories: RANDOMNESS
 - Topic: Entropy Assessment
 - Tags: SP 800-90B, Min-Entropy, Keccak-f[1600], Modelled Noise Source
-- Implements: Keccak, SHA-256, SHA-3
+- Implements: Keccak, One-time pad, SHA-256, SHA-3
 - Standards bodies: NIST
 - Added: 2026-10-01
 
@@ -1386,7 +1386,7 @@ Model how certificate chains are trusted, and what happens with a compromised CA
 - Categories: KEY EXCHANGE, PRIVACY
 - Topic: Password-Authenticated Key Exchange
 - Tags: OPAQUE, OPRF, 3DH, HKDF
-- Implements: AES, AES-GCM, Diffie-Hellman, Hash-to-curve, HKDF, HMAC, OPRF, P-256, scrypt, SHA-256
+- Implements: AES, AES-GCM, Diffie-Hellman, Hash-to-curve, HKDF, HMAC, OPAQUE, OPRF, P-256, scrypt, SHA-256
 - Standards bodies: IETF, NIST
 - Added: 2026-04-18
 
@@ -3092,8 +3092,8 @@ Measure real timing leaks in your browser: string comparison, HMAC checking, RSA
 - Categories: ATTACKS
 - Topic: Nonce Misuse Resistance
 - Tags: AES-GCM, AES-GCM-SIV, RFC 8452, Synthetic IV
-- Implements: AES, AES-GCM, AES-SIV, Diffie-Hellman, GHASH
-- Standards bodies: IETF, NIST
+- Implements: AES, AES-GCM, GHASH
+- Standards bodies: NIST
 - Added: 2026-04-09
 
 Reuse a nonce in AES-GCM and watch an attacker recover the keystream and the GHASH authentication key. Then see how AES-GCM-SIV (RFC 8452) builds a synthetic IV that limits the damage from the same mistake.

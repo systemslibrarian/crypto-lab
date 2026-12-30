@@ -2514,15 +2514,15 @@ test('paper-extension exhibit maps keep their reviewed UI sections, not merely n
   assert.doesNotMatch(abortRetry.action, /five-attempt/);
 
   const stark = exhibitManifest.labs['crypto-lab-stark-tower'];
-  assert.equal(stark.commit, '51b29f35a0c593b724c1925d2bbc1c2fcd1fd0af');
+  assert.equal(stark.commit, 'f825c5b36ba55b852aa4d780bbf1b8bb5d7e4380');
   assert.deepEqual(stark.exhibits.find((item) => item.id === 'stark-proof').evidence.filter((at) => at.startsWith('index.html:')),
-    ['index.html:401', 'index.html:403', 'index.html:404', 'index.html:418', 'index.html:419', 'index.html:420']);
+    ['index.html:427', 'index.html:429', 'index.html:430', 'index.html:444', 'index.html:445', 'index.html:446']);
   assert.deepEqual(stark.exhibits.find((item) => item.id === 'zk-masking').evidence.filter((at) => at.startsWith('index.html:')),
-    ['index.html:452', 'index.html:454', 'index.html:456', 'index.html:463', 'index.html:472']);
+    ['index.html:478', 'index.html:480', 'index.html:482', 'index.html:489', 'index.html:498']);
   assert.deepEqual(stark.exhibits.find((item) => item.id === 'stark-deployments').evidence,
-    ['index.html:496', 'index.html:498', 'index.html:501', 'index.html:505', 'index.html:509', 'index.html:513']);
+    ['index.html:522', 'index.html:524', 'index.html:527', 'index.html:531', 'index.html:535', 'index.html:539']);
   assert.deepEqual(stark.exhibits.find((item) => item.id === 'stark-size-tradeoff').evidence.filter((at) => at.startsWith('index.html:')),
-    ['index.html:354', 'index.html:359', 'index.html:370', 'index.html:373', 'index.html:376', 'index.html:380', 'index.html:404']);
+    ['index.html:379', 'index.html:385', 'index.html:396', 'index.html:399', 'index.html:402', 'index.html:406', 'index.html:430']);
 });
 
 test('PR-06 ledger attributes CL084 correctly and retains the implemented retry cap', () => {
@@ -2624,11 +2624,11 @@ test('STARK Tower card pins executable Fiat-Shamir and current implementation an
   const opening = openingFor(html, 'crypto-lab-stark-tower');
   const implementations = implementationsFor(html, 'crypto-lab-stark-tower');
   assert.deepEqual(implementations, ['Fiat-Shamir', 'FRI', 'Merkle tree', 'SHA-256', 'STARK']);
-  assert.match(opening, /Fiat-Shamir@src\/stark\.ts:421/);
-  assert.match(opening, /FRI@src\/stark\.ts:754/);
+  assert.match(opening, /Fiat-Shamir@src\/stark\.ts:422/);
+  assert.match(opening, /FRI@src\/stark\.ts:755/);
   assert.match(opening, /Merkle tree@src\/merkle\.ts:72/);
   assert.match(opening, /SHA-256@src\/merkle\.ts:55/);
-  assert.match(opening, /STARK@src\/stark\.ts:189/);
+  assert.match(opening, /STARK@src\/stark\.ts:190/);
   assert.doesNotMatch(opening, /data-attacks=/);
   assert.doesNotMatch(opening, /data-comment-only="[^"]*Fiat-Shamir/);
   assertPinAgreement(html, 'crypto-lab-stark-tower');

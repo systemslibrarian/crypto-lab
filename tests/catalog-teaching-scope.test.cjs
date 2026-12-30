@@ -1763,9 +1763,10 @@ function checkSumcheckGkrScope(source, manifest = exhibitManifest) {
     'GKR',
     'Miller–Rabin',
     'RSA',
-    'RSA-PSS',
     'Schnorr',
+    'Schnorr identification',
     'SHA-256',
+    'Sigma protocol',
     'Sum-check',
   ]);
   assert.match(opening, /GKR@js\/gkr\.js:207/);
@@ -1776,7 +1777,7 @@ function checkSumcheckGkrScope(source, manifest = exhibitManifest) {
   assert.ok(chipsFor(source, slug).includes('GKR'));
 
   const mapped = manifest.labs[slug];
-  assert.equal(mapped.commit, 'df4db000b0c8ec2ecbc33fea39505de42f036a4e');
+  assert.equal(mapped.commit, 'f427bba4993ecd0a4da46d9d4051ca6cd32e9060');
   assert.equal(mapped.reviewScope, 'complete');
   assert.equal(mapped.exhibits.length, 10);
   const lesson = mapped.exhibits.find(exhibit => exhibit.id === 'sumcheck-gkr');
@@ -1788,7 +1789,7 @@ function checkSumcheckGkrScope(source, manifest = exhibitManifest) {
   assert.match(lesson.outcome, /two wiring-identity reductions/);
   assert.match(lesson.outcome, /terminal multilinear-extension evaluation/);
   for (const anchor of [
-    'index.html:238',
+    'index.html:240',
     'exhibits/sumcheck-gkr.html:66',
     'exhibits/sumcheck-gkr.html:216',
     'js/sumcheck.js:89',

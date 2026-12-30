@@ -42093,13 +42093,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-timing-oracle": {
-      "commit": "837d9e1a4ebd13defd8e306d2896b9d2ed57d65a",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "f087eb4ee192a530765795786be36def899f95a9",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "b929fe8e8266d9bc66cf2526bcf7b8935a6ca4cf",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -42117,10 +42112,10 @@
             "fixed-work comparison"
           ],
           "evidence": [
-            "src/ui.ts:158",
-            "src/ui.ts:178",
-            "src/ui.ts:185",
-            "src/ui.ts:340",
+            "src/ui.ts:171",
+            "src/ui.ts:191",
+            "src/ui.ts:198",
+            "src/ui.ts:354",
             "src/mechanism.ts:57",
             "src/mechanism.ts:104"
           ],
@@ -42142,11 +42137,11 @@
             "constant-work code"
           ],
           "evidence": [
-            "src/ui.ts:170",
-            "src/ui.ts:196",
-            "src/ui.ts:205",
-            "src/ui.ts:400",
-            "src/ui.ts:473",
+            "src/ui.ts:183",
+            "src/ui.ts:209",
+            "src/ui.ts:218",
+            "src/ui.ts:414",
+            "src/ui.ts:487",
             "src/strcmp.ts:1"
           ],
           "limits": "This calibrates known prefixes and does not recover an unknown secret; coarse timers and noise can obscure leakage, while the overlay is modeled."
@@ -42166,11 +42161,11 @@
             "timing calibration"
           ],
           "evidence": [
-            "src/ui.ts:216",
-            "src/ui.ts:225",
             "src/ui.ts:229",
-            "src/ui.ts:234",
-            "src/ui.ts:537",
+            "src/ui.ts:238",
+            "src/ui.ts:242",
+            "src/ui.ts:247",
+            "src/ui.ts:551",
             "src/hmac.ts:37",
             "src/hmac.ts:49",
             "src/hmac.ts:91"
@@ -42180,7 +42175,7 @@
         {
           "id": "rsa-bit-timing",
           "title": "Panel 3 — RSA Private Key Bit Leakage",
-          "section": "Panel 3 — RSA Private Key Bit Leakage",
+          "section": "Panel 3 — RSA Key-Bit Timing (mechanism demonstration)",
           "kind": "comparison",
           "execution": "real-operation",
           "action": "Generate a toy RSA key, replay its bit-schedule animation and measure naive square-and-multiply against a ladder with one selected exponent bit forced to zero or one.",
@@ -42193,10 +42188,10 @@
             "Hamming weight"
           ],
           "evidence": [
-            "src/ui.ts:241",
-            "src/ui.ts:245",
-            "src/ui.ts:249",
-            "src/ui.ts:624",
+            "src/ui.ts:254",
+            "src/ui.ts:258",
+            "src/ui.ts:262",
+            "src/ui.ts:638",
             "src/rsa.ts:25",
             "src/rsa.ts:64",
             "src/rsa.ts:205"
@@ -42206,7 +42201,7 @@
         {
           "id": "cache-timing",
           "title": "Panel 4 — Cache-Timing Attack",
-          "section": "Panel 4 — Cache-Timing Attack",
+          "section": "Panel 4 — Cache Timing (mechanism demonstration)",
           "kind": "comparison",
           "execution": "real-operation",
           "action": "Measure repeated hot-array accesses before and after touching a large eviction array, then inspect distributions and the fixed latency diagram.",
@@ -42218,10 +42213,10 @@
             "WebCrypto backend"
           ],
           "evidence": [
-            "src/ui.ts:273",
-            "src/ui.ts:280",
-            "src/ui.ts:288",
-            "src/ui.ts:691",
+            "src/ui.ts:286",
+            "src/ui.ts:294",
+            "src/ui.ts:302",
+            "src/ui.ts:705",
             "src/cache.ts:31",
             "src/cache.ts:45",
             "src/cache.ts:55"
@@ -42243,16 +42238,16 @@
             "timing-attack history"
           ],
           "evidence": [
-            "src/ui.ts:299",
-            "src/ui.ts:301",
-            "src/ui.ts:307",
-            "src/ui.ts:309",
-            "src/ui.ts:316"
+            "src/ui.ts:313",
+            "src/ui.ts:315",
+            "src/ui.ts:321",
+            "src/ui.ts:323",
+            "src/ui.ts:330"
           ],
           "limits": "Managed-runtime execution can vary despite a uniform source-level schedule; production needs vetted native primitives and appropriate system design."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — b206d1b9265d..837d9e1a4ebd. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-timing-sidechannel": {
       "commit": "c829b010ca540e63ccf545283f04ce1d1d1c271b",
@@ -42423,13 +42418,8 @@
       "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — bc2e93f8cd15..63d042cf351d. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (3 anchors re-pointed, 0 by unique text match and 3 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-tls-handshake": {
-      "commit": "90b911ec970a352083cfad8c97381ac3d75352a9",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "00e1ccd85fe5b7b55f57ba630225592c6e1b931b",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "766f30ca420a0e7626dd177a9fd55b161073269b",
+      "reviewed": "2026-12-30",
       "reviewScope": "selected",
       "exhibits": [
         {
@@ -42449,10 +42439,10 @@
             "Finished MAC"
           ],
           "evidence": [
-            "src/main.ts:262",
-            "src/main.ts:171",
-            "src/main.ts:909",
-            "src/main.ts:917",
+            "src/main.ts:267",
+            "src/main.ts:176",
+            "src/main.ts:977",
+            "src/main.ts:985",
             "src/handshake.ts:336"
           ],
           "limits": "An educational TLS simulation, not an interoperable network stack: both endpoints run in one JavaScript context, certificate parsing is not X.509, and handshake-key badges do not mean each message was record-encrypted."
@@ -42472,8 +42462,8 @@
             "TLS 1.3 Finished"
           ],
           "evidence": [
-            "src/main.ts:231",
-            "src/main.ts:923",
+            "src/main.ts:236",
+            "src/main.ts:991",
             "src/handshake.ts:336",
             "src/handshake.ts:423",
             "src/handshake.ts:454"
@@ -42495,9 +42485,9 @@
             "forward secrecy"
           ],
           "evidence": [
-            "src/main.ts:303",
-            "src/main.ts:292",
-            "src/main.ts:917",
+            "src/main.ts:308",
+            "src/main.ts:297",
+            "src/main.ts:985",
             "src/handshake.ts:351",
             "src/handshake.ts:352"
           ],
@@ -42519,9 +42509,9 @@
             "active MITM"
           ],
           "evidence": [
-            "src/main.ts:348",
-            "src/main.ts:401",
-            "src/main.ts:954",
+            "src/main.ts:364",
+            "src/main.ts:417",
+            "src/main.ts:1022",
             "src/handshake.ts:819"
           ],
           "limits": "The cryptographic chain uses a teaching encoding, not X.509, and omits hostname, validity and revocation checks. The separate service-routing exercise compares declared DNS-name fixtures."
@@ -42541,9 +42531,9 @@
             "forward secrecy"
           ],
           "evidence": [
-            "src/main.ts:432",
-            "src/main.ts:469",
-            "src/main.ts:917"
+            "src/main.ts:454",
+            "src/main.ts:491",
+            "src/main.ts:985"
           ],
           "limits": "The leaf key persists only for the page lifetime and the no-PSK Early Secret is a protocol constant, not an ephemeral secret."
         },
@@ -42563,7 +42553,7 @@
             "nonce uniqueness"
           ],
           "evidence": [
-            "src/main.ts:510",
+            "src/main.ts:532",
             "src/handshake.ts:713",
             "src/handshake.ts:726",
             "src/handshake.ts:734"
@@ -42587,9 +42577,9 @@
             "0-RTT"
           ],
           "evidence": [
-            "src/main.ts:610",
-            "src/main.ts:984",
-            "src/main.ts:989",
+            "src/main.ts:632",
+            "src/main.ts:1052",
+            "src/main.ts:1057",
             "src/resumption-lab.ts:248"
           ],
           "limits": "The ticket's opaque server contents are a labeled in-memory teaching format, not a prescribed TLS wire format."
@@ -42610,8 +42600,8 @@
             "ephemeral DH"
           ],
           "evidence": [
-            "src/main.ts:649",
-            "src/main.ts:994",
+            "src/main.ts:671",
+            "src/main.ts:1062",
             "src/resumption-lab.ts:279",
             "src/attack/stek-leak.ts:28"
           ],
@@ -42632,9 +42622,9 @@
             "freshness"
           ],
           "evidence": [
-            "src/main.ts:671",
-            "src/main.ts:1007",
-            "src/main.ts:1013",
+            "src/main.ts:693",
+            "src/main.ts:1075",
+            "src/main.ts:1081",
             "src/resumption-lab.ts:326",
             "src/antireplay.ts:58"
           ],
@@ -42653,8 +42643,8 @@
             "forward secrecy"
           ],
           "evidence": [
-            "src/main.ts:126",
-            "src/main.ts:129"
+            "src/main.ts:131",
+            "src/main.ts:134"
           ],
           "section": "What TLS 1.3 Gives You",
           "execution": "conceptual"
@@ -42672,8 +42662,8 @@
             "HKDF-Expand-Label"
           ],
           "evidence": [
-            "src/main.ts:590",
-            "src/main.ts:601",
+            "src/main.ts:612",
+            "src/main.ts:623",
             "src/resumption-lab.ts:217"
           ],
           "section": "Act A · Ticket → PSK",
@@ -42693,9 +42683,9 @@
             "0-RTT"
           ],
           "evidence": [
-            "src/main.ts:719",
-            "src/main.ts:724",
-            "src/main.ts:734"
+            "src/main.ts:741",
+            "src/main.ts:746",
+            "src/main.ts:756"
           ],
           "section": "TLS 1.3 vs 1.2 & Takeaways",
           "execution": "conceptual"
@@ -42714,10 +42704,10 @@
             "HKDF"
           ],
           "evidence": [
-            "src/main.ts:751",
-            "src/main.ts:788",
-            "src/main.ts:765",
-            "src/main.ts:777"
+            "src/main.ts:773",
+            "src/main.ts:810",
+            "src/main.ts:787",
+            "src/main.ts:799"
           ],
           "section": "Scope — What This Demo Does and Does Not Model",
           "execution": "conceptual"
@@ -42742,13 +42732,13 @@
             "src/service-binding-ui.ts:47",
             "src/service-binding.ts:57",
             "src/service-binding.ts:125",
-            "src/main.ts:835",
-            "src/main.ts:1019"
+            "src/main.ts:842",
+            "src/main.ts:1087"
           ],
           "limits": "Service names, certificate DNS names and ALPN values are synthetic fixtures. The cryptographic admission gate uses the current simulator’s actual verifier results, but no SNI/ALPN bytes enter its handshake transcript. There is no X.509/SAN parser, wildcard or IDNA validation, network TLS negotiation, application parser, or real ALPACA exploit. Missing ALPN is rejected under the exercise’s explicit application policy; wrong-service admission is not proof of exploitation."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 55a3cfaea247..90b911ec970a. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-token-tell": {
       "commit": "b62d82f705da79d6f89fba964619eb921a4c96a5",
@@ -43213,13 +43203,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 85daf46b1bc0..b62d82f705da. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (10 anchors re-pointed, 0 by unique text match and 10 by arithmetic over the diff's hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-traitor-trace": {
-      "commit": "0f728615aba2e06f1c42cba4751dc015863e8bbf",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "377f81725db501fb36af51a25b343117a03897e5",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "7b46533b30263775344fbceccf1e75bb2e02e8f7",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -43237,11 +43222,11 @@
             "revocation cost"
           ],
           "evidence": [
-            "index.html:215",
-            "src/ui/naive.ts:24",
-            "src/ui/naive.ts:43",
-            "src/ui/naive.ts:70",
-            "src/ui/naive.ts:88"
+            "index.html:230",
+            "src/ui/naive.ts:22",
+            "src/ui/naive.ts:65",
+            "src/ui/naive.ts:92",
+            "src/ui/naive.ts:110"
           ],
           "limits": "Sixteen toy subscribers; reissue and headers are local browser operations."
         },
@@ -43262,11 +43247,11 @@
             "AES-256-GCM"
           ],
           "evidence": [
-            "index.html:225",
-            "src/ui/cover.ts:51",
-            "src/ui/cover.ts:142",
-            "src/ui/cover.ts:181",
-            "src/ui/cover.ts:219",
+            "index.html:240",
+            "src/ui/cover.ts:57",
+            "src/ui/cover.ts:210",
+            "src/ui/cover.ts:288",
+            "src/ui/cover.ts:326",
             "src/core/broadcast.ts:1"
           ],
           "limits": "Subscriber keys are local and transparent; sixteen leaves do not establish production performance."
@@ -43286,22 +43271,22 @@
             "revoked receiver"
           ],
           "evidence": [
-            "src/ui/cover.ts:228",
-            "src/ui/cover.ts:258",
-            "src/ui/cover.ts:275",
-            "src/ui/cover.ts:305",
-            "src/ui/cover.ts:317"
+            "src/ui/cover.ts:338",
+            "src/ui/cover.ts:372",
+            "src/ui/cover.ts:389",
+            "src/ui/cover.ts:422",
+            "src/ui/cover.ts:434"
           ],
           "limits": "The UI can inspect every key by design; endpoint compromise is outside the construction."
         },
         {
           "id": "pirate-trace",
           "title": "Build and identify a pirate decoder",
-          "section": "The tracing — name the leaker",
+          "section": "The tracing — identify a candidate credential",
           "kind": "interactive",
           "execution": "real-crypto",
           "action": "Copy chosen subscriber keys into a software decoder, run crafted encrypted probes and revoke an accused key.",
-          "outcome": "Displays a binary-search transcript, identified key set and trace-and-revoke loop.",
+          "outcome": "Displays a binary-search transcript, candidate credential and trace-and-revoke loop.",
           "concepts": [
             "traitor tracing",
             "black-box decoder",
@@ -43310,11 +43295,11 @@
             "revocation"
           ],
           "evidence": [
-            "index.html:237",
-            "src/ui/trace.ts:37",
-            "src/ui/trace.ts:104",
-            "src/ui/trace.ts:140",
-            "src/ui/trace.ts:164",
+            "index.html:253",
+            "src/ui/trace.ts:38",
+            "src/ui/trace.ts:111",
+            "src/ui/trace.ts:147",
+            "src/ui/trace.ts:171",
             "src/core/trace.ts:1"
           ],
           "limits": "Single-traitor guarantee applies to this deterministic tracer model, not an arbitrary stateful pirate."
@@ -43326,7 +43311,7 @@
           "kind": "interactive",
           "execution": "real-crypto",
           "action": "Pool two revoked key sets, inspect a distinguishing probe and run 25 traces under greedy or evasive decoder behavior.",
-          "outcome": "Pooled revoked keys stay excluded; an evasive coalition can induce false accusations in this simple tracer.",
+          "outcome": "Pooled revoked keys stay excluded; an evasive coalition can make this simple tracer name a credential whose keys were absent from the decoder.",
           "concepts": [
             "collusion",
             "subset revocation",
@@ -43335,11 +43320,11 @@
             "false accusation"
           ],
           "evidence": [
-            "index.html:249",
-            "src/ui/collusion.ts:20",
-            "src/ui/collusion.ts:84",
-            "src/ui/collusion.ts:86",
-            "src/ui/collusion.ts:188",
+            "index.html:265",
+            "src/ui/collusion.ts:21",
+            "src/ui/collusion.ts:85",
+            "src/ui/collusion.ts:87",
+            "src/ui/collusion.ts:190",
             "src/ui/collusion.ts:212"
           ],
           "limits": "Full NNL collusion tracing is discussed but not implemented; this binary-search tracer has narrower guarantees."
@@ -43359,14 +43344,14 @@
             "endpoint leakage"
           ],
           "evidence": [
-            "index.html:262",
-            "index.html:277",
-            "index.html:293"
+            "index.html:279",
+            "index.html:293",
+            "index.html:314"
           ],
           "limits": "AACS and 200-institution database are explanatory examples; no deployed infrastructure is contacted."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 6c7317d718c1..0f728615aba2. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (5 anchors re-pointed, 0 by unique text match and 5 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-twist-trap": {
       "commit": "7e8fa2625064050e40ae31fef4466aeb1eb140dd",
@@ -44198,13 +44183,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-vss-gate": {
-      "commit": "283bcf1aac8a6bbbb337221a7e80a7bf67984b12",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "a4ea049a5915e74de8973146e28a680386bf54db",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "6d79c271a62b7b4e6c4da330d6c638ec7d441f85",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "guide",
@@ -44220,11 +44200,11 @@
             "commitment hiding"
           ],
           "evidence": [
-            "src/main.ts:180",
-            "src/main.ts:182",
             "src/main.ts:185",
+            "src/main.ts:187",
             "src/main.ts:190",
-            "src/main.ts:195"
+            "src/main.ts:195",
+            "src/main.ts:200"
           ],
           "section": "Which protocol do I need?",
           "execution": "conceptual"
@@ -44242,13 +44222,13 @@
             "dealer tampering"
           ],
           "evidence": [
-            "src/main.ts:221",
-            "src/main.ts:225",
-            "src/main.ts:228",
-            "src/main.ts:234",
-            "src/main.ts:241",
-            "src/main.ts:245",
-            "src/main.ts:1298"
+            "src/main.ts:226",
+            "src/main.ts:230",
+            "src/main.ts:233",
+            "src/main.ts:239",
+            "src/main.ts:246",
+            "src/main.ts:250",
+            "src/main.ts:1327"
           ],
           "section": "Lab Controls",
           "execution": "real-values",
@@ -44266,10 +44246,10 @@
             "dishonest dealer"
           ],
           "evidence": [
-            "src/main.ts:393",
-            "src/main.ts:399",
-            "src/main.ts:405",
-            "src/main.ts:425"
+            "src/main.ts:398",
+            "src/main.ts:404",
+            "src/main.ts:410",
+            "src/main.ts:430"
           ],
           "section": "The picture: shares are points on a curve",
           "execution": "simulation",
@@ -44288,11 +44268,11 @@
             "share authenticity"
           ],
           "evidence": [
-            "src/main.ts:714",
-            "src/main.ts:723",
-            "src/main.ts:735",
-            "src/main.ts:744",
-            "src/main.ts:1372",
+            "src/main.ts:719",
+            "src/main.ts:728",
+            "src/main.ts:740",
+            "src/main.ts:749",
+            "src/main.ts:1401",
             "src/vss.ts:288"
           ],
           "section": "Break Shamir",
@@ -44312,13 +44292,13 @@
             "secret leakage"
           ],
           "evidence": [
-            "src/main.ts:795",
-            "src/main.ts:802",
-            "src/main.ts:808",
-            "src/main.ts:825",
-            "src/main.ts:843",
-            "src/main.ts:849",
-            "src/main.ts:1388",
+            "src/main.ts:800",
+            "src/main.ts:807",
+            "src/main.ts:813",
+            "src/main.ts:830",
+            "src/main.ts:847",
+            "src/main.ts:853",
+            "src/main.ts:1417",
             "src/vss.ts:228",
             "src/vss.ts:264"
           ],
@@ -44340,14 +44320,14 @@
             "equivocation"
           ],
           "evidence": [
-            "src/main.ts:896",
-            "src/main.ts:903",
-            "src/main.ts:908",
-            "src/main.ts:914",
-            "src/main.ts:928",
-            "src/main.ts:939",
-            "src/main.ts:946",
-            "src/main.ts:1410",
+            "src/main.ts:900",
+            "src/main.ts:907",
+            "src/main.ts:912",
+            "src/main.ts:918",
+            "src/main.ts:932",
+            "src/main.ts:944",
+            "src/main.ts:951",
+            "src/main.ts:1439",
             "src/vss.ts:276"
           ],
           "section": "Pedersen Upgrade",
@@ -44368,11 +44348,11 @@
             "share overhead"
           ],
           "evidence": [
-            "src/main.ts:1011",
-            "src/main.ts:1018",
-            "src/main.ts:1024",
-            "src/main.ts:1049",
-            "src/main.ts:1053"
+            "src/main.ts:1016",
+            "src/main.ts:1023",
+            "src/main.ts:1029",
+            "src/main.ts:1054",
+            "src/main.ts:1058"
           ],
           "section": "Side-by-Side Comparison",
           "execution": "real-values",
@@ -44392,12 +44372,12 @@
             "availability"
           ],
           "evidence": [
-            "src/main.ts:1088",
-            "src/main.ts:1091",
-            "src/main.ts:1107",
-            "src/main.ts:1130",
-            "src/main.ts:1133",
-            "src/main.ts:1151",
+            "src/main.ts:1093",
+            "src/main.ts:1096",
+            "src/main.ts:1112",
+            "src/main.ts:1135",
+            "src/main.ts:1138",
+            "src/main.ts:1156",
             "src/vss.ts:42",
             "src/vss.ts:124"
           ],
@@ -44406,7 +44386,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — cda8c3aea867..283bcf1aac8a. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-web-of-trust": {
       "commit": "88e0a37e6091f91446e03004101d7744456b48a1",
@@ -44582,8 +44562,8 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-webauthn": {
-      "commit": "b9267eb6861c8a6793de2d492f37e0868c28e3d2",
-      "reviewed": "2026-10-22",
+      "commit": "45f709fb91eb758310100fcc645eca1792c24966",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "register",
@@ -44622,11 +44602,11 @@
             "signature counter"
           ],
           "evidence": [
-            "src/ui.ts:425",
-            "src/ui.ts:444",
-            "src/ui.ts:445",
-            "src/ui.ts:246",
-            "src/engine.ts:303"
+            "src/ui.ts:427",
+            "src/ui.ts:446",
+            "src/ui.ts:447",
+            "src/ui.ts:248",
+            "src/engine.ts:305"
           ],
           "section": "Log in"
         },
@@ -44644,12 +44624,12 @@
             "cloned credential detection"
           ],
           "evidence": [
-            "src/ui.ts:670",
-            "src/ui.ts:695",
-            "src/ui.ts:696",
-            "src/ui.ts:697",
-            "src/ui.ts:698",
-            "src/ui.ts:699"
+            "src/ui.ts:677",
+            "src/ui.ts:702",
+            "src/ui.ts:703",
+            "src/ui.ts:704",
+            "src/ui.ts:705",
+            "src/ui.ts:706"
           ],
           "limits": "Counter-based clone detection is limited, especially with authenticators that do not increment a per-credential counter.",
           "section": "Break it (and watch each attack fail)"
@@ -44668,11 +44648,11 @@
             "signCount tamper"
           ],
           "evidence": [
-            "src/ui.ts:925",
-            "src/ui.ts:948",
-            "src/ui.ts:949",
-            "src/ui.ts:950",
-            "src/ui.ts:955"
+            "src/ui.ts:932",
+            "src/ui.ts:955",
+            "src/ui.ts:956",
+            "src/ui.ts:957",
+            "src/ui.ts:962"
           ],
           "section": "Try tampering with a good assertion"
         },
@@ -44690,10 +44670,10 @@
             "passkey authentication"
           ],
           "evidence": [
-            "src/ui.ts:166",
-            "src/live.ts:605",
-            "src/live.ts:609",
-            "src/live.ts:631",
+            "src/ui.ts:168",
+            "src/live.ts:603",
+            "src/live.ts:607",
+            "src/live.ts:629",
             "src/live.ts:649"
           ],
           "limits": "Requires a secure origin and an available browser authenticator; no external identity service is part of the teaching flow.",
@@ -44713,11 +44693,11 @@
             "authenticatorData"
           ],
           "evidence": [
-            "src/ui.ts:238",
-            "src/ui.ts:246",
-            "src/ui.ts:251",
-            "src/ui.ts:268",
+            "src/ui.ts:240",
+            "src/ui.ts:248",
+            "src/ui.ts:253",
             "src/ui.ts:270",
+            "src/ui.ts:272",
             "src/ui.ts:297",
             "src/ui.ts:305"
           ],
@@ -44738,15 +44718,15 @@
             "WebAuthn flags"
           ],
           "evidence": [
-            "src/ui.ts:1034",
-            "src/ui.ts:1038",
-            "src/ui.ts:1043",
-            "src/ui.ts:1057",
-            "src/ui.ts:1061",
-            "src/ui.ts:1087",
-            "src/ui.ts:1108",
-            "src/ui.ts:1136",
-            "src/ui.ts:1143"
+            "src/ui.ts:1044",
+            "src/ui.ts:1048",
+            "src/ui.ts:1053",
+            "src/ui.ts:1067",
+            "src/ui.ts:1071",
+            "src/ui.ts:1097",
+            "src/ui.ts:1118",
+            "src/ui.ts:1146",
+            "src/ui.ts:1153"
           ],
           "limits": "Flags and authenticator selection are modeled in the teaching engine; the real browser ceremony is separate.",
           "section": "Discoverable credentials and User Verification"
@@ -44765,12 +44745,12 @@
             "passkeys"
           ],
           "evidence": [
-            "src/ui.ts:1187",
-            "src/ui.ts:1191",
+            "src/ui.ts:1197",
             "src/ui.ts:1201",
-            "src/ui.ts:1213",
-            "src/ui.ts:1217",
-            "src/ui.ts:1228"
+            "src/ui.ts:1211",
+            "src/ui.ts:1223",
+            "src/ui.ts:1227",
+            "src/ui.ts:1238"
           ],
           "section": "Passwords vs passkeys"
         },
@@ -44788,19 +44768,20 @@
             "production boundary"
           ],
           "evidence": [
-            "src/ui.ts:125",
-            "src/ui.ts:129",
-            "src/ui.ts:134",
-            "src/ui.ts:138",
-            "src/ui.ts:142",
-            "src/ui.ts:145",
-            "src/ui.ts:149"
+            "src/ui.ts:127",
+            "src/ui.ts:131",
+            "src/ui.ts:136",
+            "src/ui.ts:140",
+            "src/ui.ts:144",
+            "src/ui.ts:147",
+            "src/ui.ts:151"
           ],
           "limits": "The scope cards are explanatory; they do not themselves execute the missing production controls.",
           "section": "What this teaching demo does not show"
         }
       ],
-      "reviewScope": "complete"
+      "reviewScope": "complete",
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-wep-crack": {
       "commit": "2cfb1ec3b4ad703e8639af2c0dd2ccdf5359c223",
@@ -45221,8 +45202,8 @@
       "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 8febff3132c4..15bed1668ab1. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (3 anchors re-pointed, 0 by unique text match and 3 by arithmetic over the diff's hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-world-ciphers": {
-      "commit": "2f58a4d5e1801a0a9900ed529edd969dc3b8f938",
-      "reviewed": "2026-11-19",
+      "commit": "e2c5d612fa2b78a1ff46377803af5419f1946ac5",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -45239,10 +45220,10 @@
             "interoperability"
           ],
           "evidence": [
-            "index.html:234",
-            "index.html:235",
-            "index.html:243",
-            "src/main.ts:727",
+            "index.html:238",
+            "index.html:239",
+            "index.html:247",
+            "src/main.ts:755",
             "src/ciphers/test-vectors.ts:1",
             "src/ciphers/registry.ts:62"
           ],
@@ -45263,12 +45244,12 @@
             "AES comparison"
           ],
           "evidence": [
-            "index.html:273",
-            "index.html:310",
-            "index.html:311",
-            "index.html:318",
-            "index.html:323",
-            "src/main.ts:139",
+            "index.html:277",
+            "index.html:314",
+            "index.html:315",
+            "index.html:322",
+            "index.html:327",
+            "src/main.ts:150",
             "src/ciphers/camellia.ts:1"
           ],
           "limits": "ECB and CBC examples are confidentiality-only and require appropriate key, IV and authentication handling.",
@@ -45288,11 +45269,11 @@
             "involution"
           ],
           "evidence": [
-            "index.html:380",
-            "index.html:409",
-            "index.html:410",
-            "index.html:436",
-            "index.html:482",
+            "index.html:384",
+            "index.html:413",
+            "index.html:414",
+            "index.html:440",
+            "index.html:486",
             "src/ciphers/aria.ts:1"
           ],
           "limits": "Block-cipher output alone provides no message authentication.",
@@ -45312,11 +45293,11 @@
             "block encryption"
           ],
           "evidence": [
-            "index.html:506",
-            "index.html:531",
-            "index.html:532",
-            "index.html:543",
-            "index.html:568",
+            "index.html:510",
+            "index.html:535",
+            "index.html:536",
+            "index.html:547",
+            "index.html:573",
             "src/ciphers/sm4-trace.ts:1"
           ],
           "limits": "Round animation is explanatory; security is not measured from one trace.",
@@ -45335,10 +45316,10 @@
             "key schedule"
           ],
           "evidence": [
-            "index.html:614",
-            "index.html:640",
-            "index.html:641",
-            "src/main.ts:564",
+            "index.html:620",
+            "index.html:646",
+            "index.html:647",
+            "src/main.ts:593",
             "src/ciphers/registry.ts:1"
           ],
           "limits": "Single-cipher demonstrations do not provide authentication or justify selecting a deployment mode.",
@@ -45358,10 +45339,10 @@
             "256-bit key"
           ],
           "evidence": [
-            "index.html:681",
-            "index.html:709",
-            "index.html:710",
-            "src/main.ts:601",
+            "index.html:687",
+            "index.html:715",
+            "index.html:716",
+            "src/main.ts:631",
             "src/ciphers/registry.ts:1"
           ],
           "limits": "The demo is not a complete authenticated encryption protocol.",
@@ -45380,10 +45361,10 @@
             "symmetric encryption"
           ],
           "evidence": [
-            "index.html:756",
-            "index.html:785",
-            "index.html:786",
-            "src/main.ts:638",
+            "index.html:762",
+            "index.html:791",
+            "index.html:792",
+            "src/main.ts:669",
             "src/ciphers/registry.ts:1"
           ],
           "limits": "The block primitive does not by itself authenticate data.",
@@ -45403,11 +45384,11 @@
             "PKCS#7"
           ],
           "evidence": [
-            "index.html:837",
-            "index.html:875",
-            "index.html:876",
-            "src/main.ts:687",
-            "src/main.ts:707",
+            "index.html:843",
+            "index.html:881",
+            "index.html:882",
+            "src/main.ts:715",
+            "src/main.ts:735",
             "src/ciphers/registry.ts:1"
           ],
           "limits": "CBC needs an unpredictable IV and separate authentication for secure use.",
@@ -45426,10 +45407,10 @@
             "block cipher comparison"
           ],
           "evidence": [
-            "index.html:931",
-            "index.html:955",
-            "index.html:956",
-            "src/main.ts:786",
+            "index.html:939",
+            "index.html:963",
+            "index.html:964",
+            "src/main.ts:814",
             "src/ciphers/registry.ts:62"
           ],
           "limits": "One bit-flip sample is not a statistical test or security guarantee.",
@@ -45449,12 +45430,12 @@
             "mode of operation"
           ],
           "evidence": [
-            "index.html:976",
-            "index.html:1002",
-            "index.html:1017",
-            "index.html:1036",
-            "src/main.ts:866",
-            "src/main.ts:983"
+            "index.html:984",
+            "index.html:1010",
+            "index.html:1025",
+            "index.html:1044",
+            "src/main.ts:894",
+            "src/main.ts:1011"
           ],
           "limits": "CBC without authentication remains malleable; the image view demonstrates pattern leakage, not complete mode security.",
           "section": "Exhibit 9 — Why Mode Matters: ECB vs CBC"
@@ -45476,9 +45457,9 @@
             "SEED"
           ],
           "evidence": [
-            "index.html:1070",
-            "index.html:1073",
-            "index.html:1110",
+            "index.html:1078",
+            "index.html:1081",
+            "index.html:1118",
             "src/ciphers/registry.ts:62"
           ],
           "limits": "Static comparison is educational context; choosing a cipher also depends on standards, implementation and protocol needs.",
@@ -45500,23 +45481,23 @@
             "interoperability"
           ],
           "evidence": [
-            "index.html:167",
-            "index.html:1169",
-            "index.html:1170",
-            "index.html:1183",
-            "index.html:1233",
-            "index.html:1243",
-            "index.html:1270"
+            "index.html:170",
+            "index.html:1177",
+            "index.html:1178",
+            "index.html:1191",
+            "index.html:1241",
+            "index.html:1251",
+            "index.html:1278"
           ],
           "limits": "Text only: SM2 and ECDSA are not implemented in this lab, no NGCC candidate is assessed, and the status line is dated November 2026.",
           "section": "Panel — National Standards: Same Families, Separate Specifications"
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — f6a0495b1840..0360cc159a21. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (33 anchors re-pointed, 0 by unique text match and 33 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-world-hashes": {
-      "commit": "d794482ff15eb8bf2a4767257ee99d194dc7ad65",
-      "reviewed": "2026-11-19",
+      "commit": "7e66b2f6bc88db626563f42e09089b909a3cfc4b",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "intro",
@@ -45532,10 +45513,10 @@
             "avalanche effect"
           ],
           "evidence": [
-            "src/main.ts:472",
-            "src/main.ts:490",
-            "src/main.ts:492",
-            "src/main.ts:498"
+            "src/main.ts:480",
+            "src/main.ts:498",
+            "src/main.ts:500",
+            "src/main.ts:506"
           ],
           "section": "Start here — what is a cryptographic hash?",
           "execution": "real-crypto",
@@ -45554,12 +45535,12 @@
             "avalanche"
           ],
           "evidence": [
-            "src/main.ts:759",
-            "src/main.ts:785",
-            "src/main.ts:793",
+            "src/main.ts:763",
+            "src/main.ts:789",
             "src/main.ts:797",
-            "src/main.ts:811",
-            "src/main.ts:818",
+            "src/main.ts:801",
+            "src/main.ts:815",
+            "src/main.ts:824",
             "src/hashes.ts:83"
           ],
           "section": "Exhibit 1 — SM3 (China)",
@@ -45578,11 +45559,11 @@
             "S-box"
           ],
           "evidence": [
-            "src/main.ts:849",
-            "src/main.ts:857",
-            "src/main.ts:864",
-            "src/main.ts:874",
-            "src/main.ts:890",
+            "src/main.ts:855",
+            "src/main.ts:863",
+            "src/main.ts:870",
+            "src/main.ts:880",
+            "src/main.ts:896",
             "src/hashes.ts:83"
           ],
           "section": "Exhibit 2 — Streebog (Russia)",
@@ -45601,11 +45582,11 @@
             "output transformation"
           ],
           "evidence": [
-            "src/main.ts:921",
-            "src/main.ts:931",
-            "src/main.ts:938",
-            "src/main.ts:948",
-            "src/main.ts:969",
+            "src/main.ts:927",
+            "src/main.ts:939",
+            "src/main.ts:946",
+            "src/main.ts:956",
+            "src/main.ts:977",
             "src/hashes.ts:83"
           ],
           "section": "Exhibit 3 — Kupyna (Ukraine)",
@@ -45626,11 +45607,11 @@
             "national hash standards"
           ],
           "evidence": [
-            "src/main.ts:1362",
-            "src/main.ts:1363",
+            "src/main.ts:1370",
             "src/main.ts:1371",
             "src/main.ts:1379",
-            "src/main.ts:1385",
+            "src/main.ts:1387",
+            "src/main.ts:1393",
             "src/bash.ts:115",
             "src/lsh.ts:233"
           ],
@@ -45652,11 +45633,11 @@
             "test provenance"
           ],
           "evidence": [
-            "src/main.ts:343",
-            "src/main.ts:371",
-            "src/main.ts:375",
-            "src/main.ts:392",
-            "src/main.ts:401",
+            "src/main.ts:351",
+            "src/main.ts:379",
+            "src/main.ts:383",
+            "src/main.ts:400",
+            "src/main.ts:409",
             "src/hashes.ts:159",
             "src/bash.ts:234",
             "src/lsh.ts:389"
@@ -45679,12 +45660,12 @@
             "SM3"
           ],
           "evidence": [
-            "src/main.ts:1184",
-            "src/main.ts:1188",
-            "src/main.ts:1194",
-            "src/main.ts:1205",
-            "src/main.ts:1216",
+            "src/main.ts:1192",
+            "src/main.ts:1196",
+            "src/main.ts:1202",
+            "src/main.ts:1213",
             "src/main.ts:1224",
+            "src/main.ts:1232",
             "src/length-extension.ts:310"
           ],
           "section": "Exhibit 5 — Break it: length extension, for real",
@@ -45705,10 +45686,10 @@
             "hidden state"
           ],
           "evidence": [
-            "src/main.ts:1235",
-            "src/main.ts:1257",
-            "src/main.ts:1268",
-            "src/main.ts:1103",
+            "src/main.ts:1243",
+            "src/main.ts:1265",
+            "src/main.ts:1276",
+            "src/main.ts:1111",
             "src/length-extension.ts:502"
           ],
           "section": "The same attack against the constructions that resist it",
@@ -45728,10 +45709,10 @@
             "digest width"
           ],
           "evidence": [
-            "src/main.ts:1276",
-            "src/main.ts:1287",
-            "src/main.ts:1291",
-            "src/main.ts:1302",
+            "src/main.ts:1284",
+            "src/main.ts:1295",
+            "src/main.ts:1299",
+            "src/main.ts:1310",
             "src/collision-search.ts:22",
             "src/collision-search.ts:80"
           ],
@@ -45752,12 +45733,12 @@
             "implementation maturity"
           ],
           "evidence": [
-            "src/main.ts:1407",
             "src/main.ts:1415",
-            "src/main.ts:1430",
+            "src/main.ts:1423",
             "src/main.ts:1438",
-            "src/main.ts:1443",
-            "src/main.ts:1463"
+            "src/main.ts:1446",
+            "src/main.ts:1451",
+            "src/main.ts:1471"
           ],
           "section": "Exhibit 6 — Seven-Way Comparison and Decision Tree",
           "execution": "conceptual",
@@ -45778,30 +45759,26 @@
             "interoperability"
           ],
           "evidence": [
-            "src/main.ts:24",
-            "src/main.ts:1522",
-            "src/main.ts:1525",
-            "src/main.ts:1536",
-            "src/main.ts:1586",
-            "src/main.ts:1596",
-            "src/main.ts:1630",
-            "src/main.ts:1680"
+            "src/main.ts:30",
+            "src/main.ts:1530",
+            "src/main.ts:1533",
+            "src/main.ts:1544",
+            "src/main.ts:1599",
+            "src/main.ts:1609",
+            "src/main.ts:1643",
+            "src/main.ts:1695"
           ],
           "section": "Exhibit 7 — National standards: same families, separate specifications",
           "execution": "conceptual",
           "limits": "Text only: it computes nothing, assesses no NGCC candidate, and its status line is dated November 2026."
         }
       ],
-      "reviewScope": "complete"
+      "reviewScope": "complete",
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-x3dh-wire": {
-      "commit": "d44b7cc0c2ad5f6bfbac85cd9358196b1c94bfea",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "ebe714d4d247e239eb1edd9442549412c0a64e8f",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "aa0ba1fec30d1e9bfdb660346a5a3f0cb89c458f",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "tamper-signed-prekey",
@@ -45817,11 +45794,11 @@
             "signature verification"
           ],
           "evidence": [
-            "src/ui.ts:198",
-            "src/ui.ts:199",
-            "src/x3dh.ts:273",
-            "src/x3dh.ts:279",
-            "src/ui.ts:210"
+            "src/ui.ts:201",
+            "src/ui.ts:202",
+            "src/x3dh.ts:277",
+            "src/x3dh.ts:283",
+            "src/ui.ts:213"
           ],
           "execution": "real-crypto",
           "section": "Break it yourself"
@@ -45840,12 +45817,12 @@
             "bundle substitution"
           ],
           "evidence": [
-            "src/ui.ts:200",
-            "src/ui.ts:253",
-            "src/x3dh.ts:251",
-            "src/x3dh.ts:302",
-            "src/x3dh.ts:323",
-            "src/ui.ts:625"
+            "src/ui.ts:203",
+            "src/ui.ts:258",
+            "src/x3dh.ts:255",
+            "src/x3dh.ts:306",
+            "src/x3dh.ts:327",
+            "src/ui.ts:637"
           ],
           "limits": "The trusted fingerprint is a teaching fixture; real users must authenticate identities independently. The unpinned continuation demonstrates the failure and is not a secure protocol path.",
           "execution": "real-crypto",
@@ -45865,10 +45842,10 @@
             "forward secrecy"
           ],
           "evidence": [
-            "src/ui.ts:201",
-            "src/ui.ts:227",
-            "src/x3dh.ts:275",
-            "src/x3dh.ts:300"
+            "src/ui.ts:204",
+            "src/ui.ts:230",
+            "src/x3dh.ts:279",
+            "src/x3dh.ts:304"
           ],
           "limits": "This teaching contrast does not constitute a forward-secrecy proof.",
           "execution": "real-crypto",
@@ -45887,13 +45864,13 @@
             "AEAD authentication"
           ],
           "evidence": [
-            "src/ui.ts:202",
-            "src/x3dh.ts:292",
-            "src/x3dh.ts:309",
-            "src/x3dh.ts:314",
-            "src/ui.ts:624"
+            "src/ui.ts:205",
+            "src/x3dh.ts:296",
+            "src/x3dh.ts:313",
+            "src/x3dh.ts:318",
+            "src/ui.ts:636"
           ],
-          "limits": "The initial-message demonstration omits X3DH's identity-key associated data, explicitly disclosed in src/ui.ts:628.",
+          "limits": "The initial-message demonstration omits X3DH's identity-key associated data, which the page discloses in Panel 5.",
           "execution": "real-crypto",
           "section": "Break it yourself"
         },
@@ -45911,11 +45888,11 @@
             "safety number"
           ],
           "evidence": [
-            "src/ui.ts:239",
-            "src/ui.ts:244",
-            "src/ui.ts:249",
-            "src/ui.ts:256",
-            "src/ui.ts:265"
+            "src/ui.ts:242",
+            "src/ui.ts:247",
+            "src/ui.ts:253",
+            "src/ui.ts:261",
+            "src/ui.ts:272"
           ],
           "section": "Panel 1: Key Registry — offered prekey bundle",
           "execution": "real-crypto"
@@ -45924,7 +45901,7 @@
           "id": "alice-init",
           "title": "Alice Initiates Asynchronously",
           "kind": "interactive",
-          "action": "Advance to Alice’s fresh identity and ephemeral keys and the fetched public prekey bundle while Bob is offline.",
+          "action": "Advance to Alice’s long-term identity key, her fresh ephemeral key and the fetched public prekey bundle while Bob is offline.",
           "outcome": "The panel shows which public fields Alice receives before computing the first-session DH terms.",
           "concepts": [
             "asynchronous key agreement",
@@ -45932,10 +45909,10 @@
             "prekey bundle"
           ],
           "evidence": [
-            "src/ui.ts:287",
-            "src/ui.ts:290",
-            "src/ui.ts:293",
-            "src/ui.ts:300"
+            "src/ui.ts:294",
+            "src/ui.ts:297",
+            "src/ui.ts:300",
+            "src/ui.ts:307"
           ],
           "section": "Panel 2: Alice Initiates",
           "execution": "real-crypto"
@@ -45955,11 +45932,11 @@
             "commutativity"
           ],
           "evidence": [
-            "src/ui.ts:432",
-            "src/ui.ts:440",
-            "src/ui.ts:478",
-            "src/ui.ts:483",
-            "src/ui.ts:492"
+            "src/ui.ts:439",
+            "src/ui.ts:450",
+            "src/ui.ts:488",
+            "src/ui.ts:495",
+            "src/ui.ts:504"
           ],
           "section": "Panel 3: Four DH Operations",
           "execution": "real-crypto"
@@ -45977,11 +45954,11 @@
             "shared secret"
           ],
           "evidence": [
-            "src/ui.ts:547",
-            "src/ui.ts:555",
-            "src/ui.ts:576",
-            "src/ui.ts:580",
-            "src/ui.ts:596"
+            "src/ui.ts:539",
+            "src/ui.ts:566",
+            "src/ui.ts:587",
+            "src/ui.ts:591",
+            "src/ui.ts:607"
           ],
           "section": "Panel 4: KDF → Shared Secret",
           "execution": "real-crypto"
@@ -45998,10 +45975,10 @@
             "Double Ratchet"
           ],
           "evidence": [
-            "src/ui.ts:612",
-            "src/ui.ts:617",
-            "src/ui.ts:625",
-            "src/ui.ts:636"
+            "src/ui.ts:623",
+            "src/ui.ts:628",
+            "src/ui.ts:637",
+            "src/ui.ts:664"
           ],
           "section": "Panel 5: Handoff to Double Ratchet",
           "execution": "real-crypto",
@@ -46009,7 +45986,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 2d2d5b13bcb1..d44b7cc0c2ad. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-zk-arena": {
       "commit": "bdead8c23c9d8d436be6366a5bcb60108678a4e4",
@@ -46210,8 +46187,8 @@
       "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 214c05725a19..577dec16bbe8. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-zk-proof-lab": {
-      "commit": "df4db000b0c8ec2ecbc33fea39505de42f036a4e",
-      "reviewed": "2026-10-25",
+      "commit": "f427bba4993ecd0a4da46d9d4051ca6cd32e9060",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "cave",
@@ -46226,7 +46203,7 @@
             "soundness amplification"
           ],
           "evidence": [
-            "index.html:197",
+            "index.html:199",
             "exhibits/cave.html:121",
             "exhibits/cave.html:122",
             "js/cave.js:69",
@@ -46248,7 +46225,7 @@
             "verifier challenge"
           ],
           "evidence": [
-            "index.html:203",
+            "index.html:205",
             "exhibits/graph-coloring.html:139",
             "exhibits/graph-coloring.html:140",
             "exhibits/graph-coloring.html:141",
@@ -46293,7 +46270,7 @@
             "witness extraction"
           ],
           "evidence": [
-            "index.html:209",
+            "index.html:211",
             "exhibits/schnorr.html:160",
             "exhibits/schnorr.html:162",
             "exhibits/schnorr.html:163",
@@ -46318,12 +46295,12 @@
             "commit-reveal auction"
           ],
           "evidence": [
-            "index.html:215",
+            "index.html:217",
             "exhibits/commit-reveal.html:128",
             "exhibits/commit-reveal.html:129",
             "exhibits/commit-reveal.html:130",
-            "js/commit.js:115",
-            "js/commit.js:196"
+            "js/commit.js:124",
+            "js/commit.js:216"
           ],
           "section": "Hash Commit-Reveal"
         },
@@ -46341,7 +46318,7 @@
             "toy hash collision"
           ],
           "evidence": [
-            "index.html:221",
+            "index.html:223",
             "exhibits/fiat-shamir.html:126",
             "exhibits/fiat-shamir.html:127",
             "js/fiat-shamir.js:150",
@@ -46365,7 +46342,7 @@
             "SHA-256 digest"
           ],
           "evidence": [
-            "index.html:227",
+            "index.html:229",
             "exhibits/snark.html:123",
             "exhibits/snark.html:124",
             "exhibits/snark.html:130",
@@ -46418,8 +46395,8 @@
           "evidence": [
             "exhibits/transcript-lab.html:66",
             "exhibits/transcript-lab.html:90",
-            "js/transcript-lab.js:227",
-            "js/transcript-lab.js:235"
+            "js/transcript-lab.js:229",
+            "js/transcript-lab.js:237"
           ],
           "section": "Transcript Replay Lab"
         },
@@ -46439,7 +46416,7 @@
             "verifiable computation"
           ],
           "evidence": [
-            "index.html:238",
+            "index.html:240",
             "exhibits/sumcheck-gkr.html:66",
             "exhibits/sumcheck-gkr.html:69",
             "exhibits/sumcheck-gkr.html:76",
@@ -46460,7 +46437,8 @@
           "limits": "The page executes an interactive proof, not zero knowledge or a SNARK. The fixed two-layer adaptation enumerates six gates and omits GKR's uniformity machinery, sublinear verifier and general theorem; seeded challenges are replay controls and do not satisfy the displayed soundness premise."
         }
       ],
-      "reviewScope": "complete"
+      "reviewScope": "complete",
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-ipsec-ike": {
       "commit": "fe0cb1aef02a5dddff59378b4ae3fcd13f75f492",

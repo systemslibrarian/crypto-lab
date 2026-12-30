@@ -1794,7 +1794,7 @@ Work out the same six digits on a phone and a website, watch them expire, and se
 - Categories: ZERO-KNOWLEDGE
 - Topic: Zero-Knowledge Proofs
 - Tags: Schnorr, SHA-256 Commitments, Fiat-Shamir, zk-SNARK, Sum-check, GKR
-- Implements: Fiat-Shamir, GKR, Miller–Rabin, RSA, RSA-PSS, Schnorr, SHA-256, Sum-check
+- Implements: Fiat-Shamir, GKR, Miller–Rabin, RSA, Schnorr, Schnorr identification, SHA-256, Sigma protocol, Sum-check
 - Standards bodies: IETF, NIST
 - Added: 2026-04-03
 

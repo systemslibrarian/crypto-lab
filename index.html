@@ -4278,12 +4278,14 @@
           </a>
 
           <a class="project-card" data-category="ZERO-KNOWLEDGE" href="https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/" data-added="2026-04" data-added-on="2026-04-03" data-updated="2026-12"
-            data-implements="Fiat-Shamir@js/fiat-shamir.js:181 | GKR@js/gkr.js:207 | Miller–Rabin@js/field.js:39 | RSA@js/sigma.js:334 | RSA-PSS@js/sigma.js:335 | Schnorr@js/schnorr.js:46 | SHA-256@js/shared.js:358 | Sum-check@js/sumcheck.js:89"
+            data-implements="Fiat-Shamir@js/fiat-shamir.js:51 | GKR@js/gkr.js:207 | Miller–Rabin@js/field.js:48 | RSA@js/sigma.js:334 | Schnorr@js/shared.js:274 | Schnorr identification@js/schnorr.js:199 | SHA-256@js/shared.js:358 | Sigma protocol@js/sigma.js:196 | Sum-check@js/sumcheck.js:89"
             data-comment-only="Babai rounding@js/sumcheck.js:5 | SHAKE@js/shared.js:413 | Shamir secret sharing@js/sigma.js:428"
-            data-references="Babai rounding | Bulletproofs | Diffie-Hellman | FRI | Fujisaki-Okamoto transform | Groth16 | Halo2 | PLONK | Pedersen commitment | STARK | Schnorr identification | Shamir secret sharing | Sigma protocol | secp256k1"
-            data-attacks="Brute force@js/extractor.js:169 | Discrete log@README.md:42 | Key recovery@README.md:87 | Nonce reuse@README.md:87"
+            data-references="Babai rounding | Bulletproofs | Diffie-Hellman | FRI | Halo2 | PLONK | Pedersen commitment | SHA-512 | STARK | secp256k1"
+            data-attacks="Brute force@js/extractor.js:169 | Key recovery@js/shared.js:331 | Nonce reuse@js/shared.js:331"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="JavaScript with BigInt and WebCrypto: graph-colouring ZKP with extractors, Schnorr identification, Fiat-Shamir, Okamoto and GQ proofs with rewind extractors, and sum-check and GKR; standard-library Python kit for two Challenges"
+            data-review-commit="f427bba4993ecd0a4da46d9d4051ca6cd32e9060"
+            data-review-note="js/ runs the exhibits in plain JavaScript: graph 3-colouring with WebCrypto SHA-256 commitments and two extractor attacks (a bounded brute-force preimage search and a transcript-consistency count), Schnorr identification over a toy group with nonce-leak key recovery, hash commit-reveal, a Fiat-Shamir proof, Okamoto and Guillou-Quisquater proofs in the RFC 3526 2048-bit group and an RSA modulus with rewind extractors, and sum-check and GKR over a prime field with Miller-Rabin; the zk-SNARK exhibit is conceptual and says so. Schnorr identification and Sigma protocol are added; Schnorr is re-anchored to the verifier, Fiat-Shamir to the hashed challenge, and Miller-Rabin to the prime test. Key recovery and Nonce reuse are re-anchored from a build brief to recoverSchnorrSecret, which the nonce-leak exhibit and the Challenge use. Removed as false credits: RSA-PSS (WebCrypto RSA-PSS is used only to generate a modulus), Discrete log (a README caution), and the Fujisaki-Okamoto transform (matched on Okamoto) and Shamir secret sharing (matched on Fiat-Shamir) references. Not checked: the SNARK systems the conceptual exhibit names."
             data-level="advanced"
            
            
@@ -4847,10 +4849,11 @@
           </a>
 
           <a class="project-card" data-category="PROTOCOLS | MPC & THRESHOLD" href="https://systemslibrarian.github.io/crypto-lab-vss-gate/" data-added="2026-04" data-added-on="2026-04-12" data-updated="2026-12"
-            data-implements="Feldman VSS@src/main.ts:1388 | Pedersen commitment@src/main.ts:1410 | Shamir secret sharing@src/main.ts:695"
+            data-implements="Feldman VSS@src/vss.ts:228 | Pedersen commitment@src/vss.ts:319 | Shamir secret sharing@src/vss.ts:288"
             data-references="BLS signatures | ECDSA | FROST | Hash-to-curve | Pairing"
-            data-attacks="Discrete log@src/main.ts:843 | Side-channel (unspecified)@src/main.ts:1110"
-            data-implementation="hand-rolled"
+            data-implementation="TypeScript with BigInt: Shamir sharing, Feldman VSS and Pedersen VSS over the RFC 3526 2048-bit group, with a toy group for equivocation; standard-library Python kit"
+            data-review-commit="6d79c271a62b7b4e6c4da330d6c638ec7d441f85"
+            data-review-note="src/vss.ts implements Shamir sharing, Feldman VSS (commitments g^a_j, check g^y = prod C_j^(i^j)) and Pedersen VSS (g^f_j h^r_j) in BigInt over the RFC 3526 group-14 safe prime, with Lagrange reconstruction, a cheating dealer, Feldman's homomorphism, and Pedersen equivocation over a toy group (p = 2039) where log_g(h) is known on purpose; the page and README state that the 2048-bit h is derived deterministically, so its discrete log is knowable and this is not a secure Pedersen setup. Implementation credits are re-anchored from UI button bindings to the protocol code in src/vss.ts. Removed as false credits: Discrete log (a sentence about recovering C_0) and Side-channel (unspecified) (a threat-model bullet). Not checked: the DKG and threshold-signature systems the learning path names."
             data-level="advanced"
            
            
@@ -5685,12 +5688,13 @@
           </a>
 
           <a class="project-card" data-category="ENCRYPTION" href="https://systemslibrarian.github.io/crypto-lab-world-ciphers/" data-added="2026-04" data-added-on="2026-04-12" data-updated="2026-12"
-            data-implements="AES@src/main.ts:128 | AES-CBC@src/main.ts:190 | ARIA@src/main.ts:212 | Camellia@src/ciphers/camellia.ts:58 | Kuznyechik@src/ciphers/registry.ts:70 | SEED@src/ciphers/registry.ts:44 | SM4@src/ciphers/sm4-trace.ts:101"
-            data-comment-only="NTT@src/ciphers/camellia.ts:3 | Toy SPN@src/ciphers/aria.ts:4"
-            data-references="Ascon | ChaCha20 | ECDSA | Grover's algorithm | Kupyna | ML-DSA | ML-KEM | NTT | P-256 | SHA-256 | Serpent | Streebog | TLS 1.3 | Toy SPN"
-            data-attacks="Birthday bound@index.html:728 | Nonce reuse@README.md:107 | Power analysis@index.html:94"
+            data-implements="AES@src/main.ts:191 | AES-CBC@src/main.ts:191 | ARIA@src/ciphers/aria.ts:282 | Camellia@src/ciphers/camellia.ts:214 | Kuznyechik@src/ciphers/registry.ts:70 | SEED@src/ciphers/registry.ts:44 | SM4@src/ciphers/sm4-trace.ts:101"
+            data-comment-only="AES-CCM@src/main.ts:693 | NTT@src/ciphers/camellia.ts:3 | Toy SPN@src/ciphers/aria.ts:4"
+            data-references="AES-CCM | Ascon | ChaCha20 | ECDSA | Grover's algorithm | ML-DSA | ML-KEM | NTT | P-256 | RSA | SHA-256 | Serpent | Streebog | TLS 1.3"
             data-standards="GOST | IETF | ISO | NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript: hand-written Camellia and ARIA and an SM4 round tracer, with SM4, Kuznyechik, Kalyna, BelT, SEED and AES-CBC from libraries, all checked against published vectors"
+            data-review-commit="e2c5d612fa2b78a1ff46377803af5419f1946ac5"
+            data-review-note="src/ciphers/camellia.ts and src/ciphers/aria.ts are hand-written Camellia and ARIA, and src/ciphers/sm4-trace.ts traces SM4 rounds by hand; src/ciphers/registry.ts runs SM4 from gm-crypto, Kuznyechik, Kalyna-128/256 and BelT from @li0ard, SEED from kisa-seed, and AES-CBC from @noble/ciphers for the Camellia comparison, and the page checks every cipher against its published vector at load. NIST IR 8547's October 2026 final status, which the README cites, was checked. Implementation credits are re-anchored from DOM bindings to the cipher code. Removed as false credits: Birthday bound (a sentence on data limits), Nonce reuse (a README line) and Power analysis (matched on SPA in a comment), and the Cheon attack (an RFC 4269 author) and Toy SPN (the SPN glossary term) references. Kalyna and BelT have no vocabulary entries. No Python kit. Not checked: the library ciphers' internals beyond their vectors."
             data-level="intermediate"
            
            
@@ -6912,11 +6916,14 @@
           </a>
 
           <a class="project-card" data-category="KEY EXCHANGE | PROTOCOLS" href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/" data-added="2026-04" data-added-on="2026-04-07" data-updated="2026-12"
-            data-implements="AES@src/x3dh.ts:179 | AES-GCM@src/x3dh.ts:190 | Diffie-Hellman@src/kdf.ts:66 | Ed25519@src/xeddsa.ts:43 | EdDSA@src/xeddsa.ts:136 | HKDF@src/kdf.ts:37 | HMAC@src/kdf.ts:21 | SHA-256@src/kdf.ts:31 | SHA-512@src/xeddsa.ts:145 | X25519@src/x3dh.ts:59 | X3DH@src/x3dh.ts:165"
+            data-implements="AES@src/x3dh.ts:184 | AES-GCM@src/x3dh.ts:195 | Diffie-Hellman@src/kdf.ts:66 | Ed25519@src/xeddsa.ts:163 | EdDSA@src/xeddsa.ts:136 | HKDF@src/kdf.ts:37 | HMAC@src/kdf.ts:21 | SHA-256@src/kdf.ts:31 | SHA-512@src/xeddsa.ts:145 | X25519@src/x3dh.ts:144 | X3DH@src/x3dh.ts:170"
             data-comment-only="EC point arithmetic@src/xeddsa.ts:84"
-            data-references="Double Ratchet | ECDH | ML-KEM | MLS | PQXDH | X448"
+            data-references="Double Ratchet | ML-KEM | MLS | PQXDH | X448"
+            data-attacks="Man-in-the-middle@src/x3dh.ts:256"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript with @noble/curves and WebCrypto: X3DH over X25519 with HKDF-SHA-256 and AES-GCM, hand-written XEdDSA, and a bundle-substitution attack; standard-library Python kit"
+            data-review-commit="aa0ba1fec30d1e9bfdb660346a5a3f0cb89c458f"
+            data-review-note="src/x3dh.ts runs X3DH with X25519 from @noble/curves (DH1 to DH4, the 32-byte 0xFF prefix, HKDF-SHA-256 from src/kdf.ts over WebCrypto HMAC) and protects the first message with AES-GCM, without the specification's associated data, as the page discloses; src/xeddsa.ts hand-writes XEdDSA signing and verification over the Edwards form; the substitute-bundle scenario lets an attacker who replaces the whole bundle read the first message unless Alice checks a pinned identity key. Man-in-the-middle is added for the bundle substitution. X3DH is re-anchored from the Challenge mount to deriveX3dhSharedSecret, X25519 to the DH function and Ed25519 from an import to xeddsaVerify. The exhibit map now follows the page: Alice's identity key is long-term, and F is prepended to KM before HKDF. Not checked: the Signal post-quantum successor PQXDH, which the page cites."
             data-level="intermediate"
            
            
@@ -7488,10 +7495,12 @@
 
           <a class="project-card" data-category="ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-timing-oracle/" data-added="2026-04" data-added-on="2026-04-07" data-updated="2026-12"
             data-implements="HMAC@src/hmac.ts:60 | Montgomery ladder@src/rsa.ts:64 | RSA@src/rsa.ts:156 | RSA-PSS@src/rsa.ts:183 | SHA-256@src/hmac.ts:70"
-            data-references="AES | AES-GCM | Argon2 | Diffie-Hellman | HQC | ML-KEM | bcrypt | scrypt"
-            data-attacks="Cache timing@src/cache.ts:12 | Fault injection@README.md:51 | Key recovery@README.md:25 | Padding oracle@README.md:48 | Side-channel (unspecified)@src/ui.ts:146 | Timing side-channel@src/animate.ts:269"
+            data-references="AES | Argon2 | Diffie-Hellman | HQC | bcrypt | scrypt"
+            data-attacks="Cache timing@src/cache.ts:31 | Timing side-channel@src/strcmp.ts:45"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript with BigInt and WebCrypto: early-exit and uniform-work comparators, HMAC-SHA-256 verification timing, toy RSA with square-and-multiply and a Montgomery ladder, and a cache-eviction benchmark; standard-library Python kit"
+            data-review-commit="b929fe8e8266d9bc66cf2526bcf7b8935a6ca4cf"
+            data-review-note="src/strcmp.ts times an early-exit string compare against a uniform-work one, src/hmac.ts a WebCrypto HMAC-SHA-256 verification with both comparators, src/rsa.ts toy RSA with naive square-and-multiply against a Montgomery ladder (and a WebCrypto RSA-PSS reference), and src/cache.ts hot against evicted array access; src/mechanism.ts gives the exact operation counts behind the animations and the Challenge's noise model. Timing side-channel is re-anchored from a caption to the early-exit comparator and Cache timing from a type to the cache benchmark. Removed as false credits: Key recovery (a README sentence; the Challenge recovers a MAC, not a key), Padding oracle (a related-lab link), Fault injection (a README line), Side-channel (unspecified) (the page subtitle) and the Shamir secret sharing reference (matched on Osvik, Shamir and Tromer). The exhibit map follows the renamed Panel 3 and Panel 4. Not checked: the historical attacks Panel 5 summarizes."
             data-level="advanced"
            
            
@@ -8335,12 +8344,14 @@
           </a>
 
           <a class="project-card" data-category="HASHING & KDFS" href="https://systemslibrarian.github.io/crypto-lab-world-hashes/" data-added="2026-04" data-added-on="2026-04-12" data-updated="2026-12"
-            data-implements="HMAC@src/length-extension.ts:514 | Kupyna@src/main.ts:250 | SHA-256@src/length-extension.ts:77 | SHA-3@src/main.ts:246 | SHA-512@src/main.ts:245 | SM3@src/length-extension.ts:125 | Streebog@src/main.ts:248"
+            data-implements="HMAC@src/length-extension.ts:514 | Kupyna@src/hashes.ts:42 | SHA-256@src/length-extension.ts:77 | SHA-3@src/hashes.ts:38 | SHA-512@src/hashes.ts:37 | SM3@src/length-extension.ts:125 | Streebog@src/hashes.ts:40"
             data-comment-only="Argon2@src/length-extension.ts:38 | BLAKE3@src/length-extension.ts:37 | Pairing@src/bash.ts:84 | SHA-1@src/length-extension.ts:38"
-            data-references="AES | BLAKE3 | CMAC | Camellia | ECDSA | GHASH | Keccak | Kuznyechik | ML-DSA | ML-KEM | Merkle tree | P-256 | Poly1305 | SLH-DSA | SM2"
-            data-attacks="Birthday bound@src/collision-search.ts:180 | Length extension@src/length-extension.ts:310"
+            data-references="AES | BLAKE3 | ECDSA | Keccak | Kuznyechik | MD5 | ML-DSA | ML-KEM | Merkle tree | P-256 | RSA | SLH-DSA | SM2"
+            data-attacks="Birthday bound@src/collision-search.ts:80 | Length extension@src/length-extension.ts:310"
             data-standards="DSTU | IETF | ISO | NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript: SM3, Streebog, Kupyna, SHA-256, SHA-512 and SHA-3 from libraries, hand-written Bash-256 and LSH-256, a length-extension attack and truncated-digest collision search; standard-library Python kit"
+            data-review-commit="7e66b2f6bc88db626563f42e09089b909a3cfc4b"
+            data-review-note="src/hashes.ts runs SM3 (sm-crypto), Streebog and Kupyna (@li0ard), SHA-256, SHA-512 and SHA-3 (@noble/hashes), and hand-written Bash-256 (src/bash.ts, because the library wrapper gets the rate wrong) and LSH-256 (src/lsh.ts), each checked against published vectors; src/length-extension.ts mounts a real length-extension attack on SHA-256 and SM3 next to HMAC; src/collision-search.ts finds truncated-digest collisions for the birthday exhibit and the Challenge. Implementation credits are re-anchored from DOM bindings to src/hashes.ts, and Birthday bound from a caption to the collision search. Removed as a false credit: Discrete log (the van Oorschot and Wiener title). Bash and LSH have no vocabulary entries. Not checked: the NGCC hash-track status line, dated November 2026."
             data-level="intermediate"
            
            
@@ -13735,10 +13746,13 @@
           </a>
 
           <a class="project-card" data-category="PROTOCOLS | KEY EXCHANGE" href="https://systemslibrarian.github.io/crypto-lab-webauthn/" data-added="2026-06" data-added-on="2026-06-09" data-updated="2026-12"
-            data-implements="ECDSA@src/engine.ts:17 | P-256@src/engine.ts:17 | SHA-256@src/engine.ts:46 | WebAuthn@src/live.ts:311"
-            data-references="Ed25519 | Kerberos"
+            data-implements="ECDSA@src/engine.ts:155 | P-256@src/engine.ts:18 | SHA-256@src/engine.ts:47 | WebAuthn@src/engine.ts:231"
+            data-references="Kerberos | OPAQUE | Schnorr"
+            data-attacks="Replay attack@src/ui.ts:779"
             data-standards="NIST | W3C"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript with WebCrypto: a WebAuthn authenticator and relying-party model with ECDSA P-256, phishing, replay, tamper and clone attacks, and a real-passkey path that parses CBOR, COSE and DER; standard-library Python kit"
+            data-review-commit="45f709fb91eb758310100fcc645eca1792c24966"
+            data-review-note="src/engine.ts models a WebAuthn authenticator and relying party with WebCrypto ECDSA P-256 over SHA-256: registration, assertions over authenticatorData and SHA-256(clientDataJSON), and the challenge, origin, RP ID hash, signature and counter checks; src/ui.ts runs phishing, replay, tampering and cloned-authenticator attacks against them; src/live.ts calls navigator.credentials and parses CBOR, COSE and DER from a real passkey. ECDSA is re-anchored from the algorithm constant to signing, and WebAuthn from a support check to verifyAssertion. Replay attack is added for the replay run, which the challenge check refuses. Removed as a false credit: Side-channel (unspecified) (the EUCLEAK reading entry). Phishing and authenticator cloning have no vocabulary entries. Not checked: attestation formats, which the page leaves out."
             data-level="intermediate"
            
            
@@ -15760,12 +15774,14 @@
           </a>
 
           <a class="project-card" data-category="KEY EXCHANGE | PROTOCOLS" href="https://systemslibrarian.github.io/crypto-lab-tls-handshake/" data-added="2026-06" data-added-on="2026-06-28" data-updated="2026-12"
-            data-implements="AES@src/primitives.ts:241 | AES-GCM@src/primitives.ts:241 | Ed25519@src/primitives.ts:124 | HKDF@src/primitives.ts:152 | HMAC@src/primitives.ts:88 | SHA-256@src/primitives.ts:83 | TLS 1.3@src/antireplay.ts:101 | X25519@src/primitives.ts:105"
+            data-implements="AES@src/primitives.ts:241 | AES-GCM@src/primitives.ts:241 | Ed25519@src/primitives.ts:124 | HKDF@src/primitives.ts:152 | HMAC@src/primitives.ts:88 | SHA-256@src/primitives.ts:83 | TLS 1.3@src/handshake.ts:336 | X25519@src/primitives.ts:105"
             data-comment-only="ECDH@src/handshake.ts:271"
-            data-references="ECDH | ML-KEM | RC4 | RSA"
-            data-attacks="Man-in-the-middle@src/handshake.ts:595 | Side-channel (unspecified)@brief-extension.md:84"
+            data-references="BLS signatures | BLS12-381 | Diffie-Hellman | ECDH | ECDSA | EdDSA | ML-KEM | Merkle tree | P-256 | P-384 | Pairing | RC4 | RSA | Schnorr | secp256k1"
+            data-attacks="Man-in-the-middle@src/handshake.ts:819 | Replay attack@src/attack/replay.ts:15"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript with @noble/curves and WebCrypto: a TLS 1.3 full handshake and PSK resumption with X25519, Ed25519, the HKDF key schedule, HMAC Finished and AES-128-GCM, 0-RTT replay and STEK-leak attacks; standard-library Python kit"
+            data-review-commit="766f30ca420a0e7626dd177a9fd55b161073269b"
+            data-review-note="src/handshake.ts runs a TLS 1.3 (RFC 9846) full handshake in the page: X25519 key shares, an Ed25519 model certificate chain and CertificateVerify, the HKDF key schedule with HKDF-Expand-Label and Derive-Secret, HMAC Finished, and AES-128-GCM records, with three MITM strategies; src/resumption.ts, src/clienthello-psk.ts and src/zerortt.ts derive ticket PSKs, compute truncated-ClientHello binders and protect 0-RTT data; src/attack/ replays early data against five server policies and exploits a leaked STEK. The phase checks match 13 RFC 8448 resumption assertions (303 assertions in all). The December 2026 status notes (the NSA advisory of 2 December, Chrome's P-256 CA distrust, the Ethereum Foundation BN254 warning and the Anthropic and OpenAI statement of 5 December) were checked against published reports, and RFC 9846 against the RFC Editor. Man-in-the-middle is re-anchored from a caption to runMitmAttempt; Replay attack is added for the 0-RTT replay; TLS 1.3 is re-anchored to runFullHandshake. Removed as a false credit: Side-channel (unspecified) (a build brief). Not checked: HelloRetryRequest and X.509 encoding, which the page omits."
             data-level="intermediate"
            
            
@@ -17624,10 +17640,11 @@
           <a class="project-card" data-category="ENCRYPTION | PROTOCOLS" href="https://systemslibrarian.github.io/crypto-lab-traitor-trace/" data-added="2026-07" data-added-on="2026-07-16" data-updated="2026-12"
             data-implements="AES@src/core/primitives.ts:17 | AES-GCM@src/core/primitives.ts:64 | HKDF@src/core/primitives.ts:27 | HMAC@src/core/primitives.ts:43 | SHA-256@src/core/primitives.ts:27"
             data-comment-only="Shamir secret sharing@src/core/sd.ts:28"
-            data-references="MLS | Shamir secret sharing"
-            data-attacks="Side-channel (unspecified)@SECURITY.md:18"
+            data-references="MLS"
             data-standards="IETF | NIST"
-            data-implementation="hand-rolled"
+            data-implementation="TypeScript with WebCrypto: NNL Complete Subtree and Subset Difference broadcast encryption with HKDF and HMAC-SHA-256 key derivation, AES-256-GCM wraps, and a black-box binary-search traitor tracer; standard-library Python kit"
+            data-review-commit="7b46533b30263775344fbceccf1e75bb2e02e8f7"
+            data-review-note="src/core/ builds Naor-Naor-Lotspiech broadcast encryption over a 16-leaf tree: Complete Subtree with HKDF-SHA-256 node keys (five path keys per subscriber) and Subset Difference with HMAC-SHA-256 GGM-style labels (ten labels plus a full-set key), covers within r log2(N/r) and 2r-1 entries, AES-256-GCM key wraps and payloads through WebCrypto, and a black-box binary-search tracer with crafted probe headers; the UI adds the naive designs, collusion runs and the trace-and-revoke loop. Removed as false credits: Side-channel (unspecified) (SECURITY.md) and the Shamir secret sharing reference (matched on Halevy-Shamir layered SD). Broadcast encryption, subset cover and traitor tracing have no vocabulary entries. The exhibit map now follows the page: the tracing exhibit names a candidate credential, and the collusion verdict names a credential whose keys were absent from the decoder rather than a person. Not checked: AACS, which the page describes."
             data-level="advanced"
            
            

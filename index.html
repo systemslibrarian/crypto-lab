@@ -3897,11 +3897,13 @@
           </a>
 
           <a class="project-card" data-category="POST-QUANTUM | ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-grover/" data-added="2026-04" data-added-on="2026-04-17" data-updated="2026-12"
-            data-implements="AES@src/aes-impact.ts:71 | Grover's algorithm@src/grover.ts:73"
-            data-references="BB84 | Diffie-Hellman | HMAC | MD5 | ML-DSA | ML-KEM | RSA | SHA-1 | SHA-256 | SHA-3 | SHA-384 | SHA-512 | Shor's algorithm"
-            data-attacks="Birthday bound@src/main.ts:1462 | Brute force@src/main.ts:938 | Collision attack@docs/TEACHING.md:74 | Discrete log@src/main.ts:1149 | Factoring@src/main.ts:1149"
+            data-implements="AES@src/aes-impact.ts:71 | Grover's algorithm@src/grover.ts:100"
+            data-references="Diffie-Hellman | MD5 | ML-DSA | ML-KEM | RSA | SHA-1 | SHA-256 | SHA-3 | SHA-384 | SHA-512 | Shor's algorithm"
+            data-attacks="Brute force@src/grover.ts:100"
             data-standards="NIST"
-            data-implementation="hand-rolled"
+            data-implementation="TypeScript: exact classical simulation of Grover amplitude amplification with oracle and diffusion sub-steps; standard-library Python kit"
+            data-review-commit="e5214a7c386db56933b9248930b2b6293911eb94"
+            data-review-note="src/grover.ts simulates Grover's algorithm classically with exact amplitudes: theta = asin(1/sqrt N), the closed form sin^2((2k+1) theta), the optimal count floor(pi/(4 theta)), and the oracle and diffusion sub-steps, which the tests show agree with the closed form; src/aes-impact.ts gives the idealized 2^(k/2) query counts. The Challenge was checked: with one marked item in at least 4, one iteration always raises the success rate, and with 40,000 measurements the standard deviation of a rate is at most 0.0025, so the 0.02 tolerance is at least 8 of them. With the Python kit, the worked program won 20 of 20 games and the starter none; the kit's tests pass; 43 Vitest tests pass. No fault was found. Removed as false credits: Collision attack (a teaching-guide misconception line), Discrete log and Factoring (a sentence about what Shor breaks), and the BB84 (a related-lab link) and HMAC references. Brute force is re-anchored from quiz text to the simulation. Not checked: the NIST FAQ, the CNSA profile and the resource-estimate papers beyond what the page quotes."
             data-level="advanced"
            
            
@@ -7940,12 +7942,14 @@
           </a>
 
           <a class="project-card" data-category="POST-QUANTUM | SIGNATURES" href="https://systemslibrarian.github.io/crypto-lab-falcon-seal/" data-added="2026-04" data-added-on="2026-04-07" data-updated="2026-12"
-            data-implements="Babai rounding@src/babai.ts:32 | Falcon@src/falcon.ts:187 | NTRU@src/trapdoor.ts:306 | NTT@src/ntt.ts:45 | SHA-256@src/falcon.ts:141"
+            data-implements="Babai rounding@src/babai.ts:29 | Falcon@src/falcon.ts:187 | NTRU@src/trapdoor.ts:306 | NTT@src/ntt.ts:45 | SHA-256@src/falcon.ts:141"
             data-comment-only="Gaussian mechanism@src/trapdoor.ts:40 | ML-DSA@src/compare.ts:6 | SLH-DSA@src/compare.ts:7"
-            data-references="Dilithium | Gaussian mechanism | Hash-to-curve | Kyber | LWE | ML-DSA | SLH-DSA | SPHINCS+ | UOV"
-            data-attacks="Key recovery@src/ui.ts:401 | Side-channel (unspecified)@src/ui.ts:738 | Timing side-channel@src/ui.ts:493"
+            data-references="Dilithium | GGH | LWE | ML-DSA | SLH-DSA | SPHINCS+"
+            data-attacks="Timing side-channel@src/attack.ts:92"
             data-standards="NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript: negacyclic NTT and NTRU public keys at Falcon sizes with a labelled forgeable signer; exact BigInt NTRU trapdoor and Babai signing at n = 8; falcon-crypto WebAssembly Falcon-1024; synthetic sampler timing model"
+            data-review-commit="37788806281546778ca4ab3b0832b50b429d8474"
+            data-review-note="The lab keeps three layers apart and says so on every panel. Layer A (src/falcon.ts) computes real NTRU public keys h = g/f with the negacyclic NTT of src/ntt.ts at Falcon-512 and Falcon-1024 sizes, while its signer is deliberately forgeable and never reads f or g; Layer B (src/trapdoor.ts) solves the NTRU equation fG - gF = q exactly at n = 8, signs by Babai round-off with the full basis and verifies s1 + s2 h = c mod q with the norm bound; Layer C (src/real-falcon.ts) runs the falcon-crypto WebAssembly build of the PQClean Falcon-1024 reference, whose 1,332-byte signature buffer and 1,793- and 2,305-byte keys were measured under Node 22. src/attack.ts is the labelled synthetic timing model. There is no Python kit. 55 Vitest tests pass. No fault was found. Removed as false credits: Cache timing, Fault injection, Key recovery and Side-channel (unspecified) (paper titles and dated warning notes about other implementations), and the Gaussian mechanism, Hash-to-curve, EC point arithmetic, UOV and Kyber references (a related-lab link and matches outside the page's text). Timing side-channel is re-anchored from prose to the synthetic timing model. The exhibit map's Panel 3 section and the timing-model action follow the renamed heading and button. Not checked: the 2026 preprints and the FIPS 206 status beyond what the page quotes."
             data-level="advanced"
            
            
@@ -19438,13 +19442,14 @@
           </a>
 
           <a class="project-card" data-category="ENCRYPTION" href="https://systemslibrarian.github.io/crypto-lab-feistel-forge/" data-added="2026-08" data-added-on="2026-08-21" data-updated="2026-12"
-            data-implements="DES@src/attacks/lubyRackoff.ts:46"
-            data-unscanned="Python:4"
+            data-implements="DES@src/des/des.ts:167"
             data-comment-only="3DES@src/attacks/mitm.ts:17 | SHA-256@src/des/vectors.ts:10 | Toy SPN@src/des/feistel.ts:9"
-            data-references="3DES | AES | AES-GCM | Blowfish | Camellia | FF1 | KASUMI | MISTY1 | SHA-256 | Serpent | Simon | Speck | Toy SPN | Twofish"
-            data-attacks="Birthday bound@src/ui/mitmPanel.ts:296 | Brute force@src/attacks/complement.ts:138 | Chosen-plaintext attack@src/ui/complementPanel.ts:173 | Collision attack@src/reading.ts:28 | Differential cryptanalysis@README.md:324 | Key recovery@src/student-challenge.ts:55 | Known-plaintext attack@src/attacks/sweet32.ts:354 | Man-in-the-middle@src/challenge/feistel-recovery.ts:10 | Nonce reuse@src/ui/sweet32Panel.ts:590 | Padding oracle@README.md:235 | Side-channel (unspecified)@README.md:236"
+            data-references="3DES | AES | AES-GCM | Blowfish | Camellia | FF1 | KASUMI | MISTY1 | Simon | Speck | Twofish"
+            data-attacks="Birthday bound@src/attacks/sweet32.ts:61 | Brute force@src/attacks/complement.ts:138 | Chosen-plaintext attack@src/ui/complementPanel.ts:173 | Collision attack@src/attacks/sweet32.ts:351 | Key recovery@src/attacks/mitm.ts:111 | Known-plaintext attack@src/attacks/sweet32.ts:354"
             data-standards="NIST"
-            data-implementation="hand-rolled"
+            data-implementation="TypeScript: hand-written bit-level DES with CAVP vectors; complementation search, double-DES meet-in-the-middle, Sweet32 collision recovery and Luby-Rackoff distinguishers; standard-library Python kit with its own DES"
+            data-review-commit="94e7095ee951b5d74a4232ddc67b3a782bf6184b"
+            data-review-note="src/des/ hand-writes FIPS 46-3 DES at the bit level (IP and FP, PC-1 and PC-2 with the rotation table, E, the eight S-boxes and P) and runs all 299 archived NIST CAVP vectors in both directions; src/attacks/ runs the complementation race over a reduced keyspace, the double-DES meet-in-the-middle over a reduced keyspace with a second pair as sieve, the Sweet32 birthday arithmetic with a measured truncated-collision rate and an arranged full collision that recovers a CBC cookie by XOR, and the Luby-Rackoff distinguishers. Checked: each S-box has exactly four preimages per output, so f maps 4^8 = 65,536 expanded inputs to each 32-bit value; 2^32 blocks under one 64-bit block give 1 - e^-0.5, about 39%; the Challenge's 256 + 256 + 2 = 514 queries. With the Python kit, the worked program won 10 of 10 games and the starter none of 5; the kit's tests pass; 289 Vitest tests pass. No fault was found. Removed as false credits: Man-in-the-middle (the attack is meet-in-the-middle, which the catalogue vocabulary does not name), Differential cryptanalysis and Nonce reuse (related-lab links), Padding oracle and Side-channel (unspecified) (the README's list of what is not modelled), and the Serpent, SHA-256 and Toy SPN references (a related-lab link, the archive digest and a sentence about SPN designs). DES is re-anchored from a PRF wrapper to block encryption, Key recovery from an export filename to the meet-in-the-middle search, and Birthday bound and Collision attack from prose and a paper title to the Sweet32 code. Not checked: the NIST status pages and the Sweet32 paper beyond what the page quotes."
             data-level="intermediate"
            
            
@@ -21581,12 +21586,14 @@
             </div>
           </a>
           <a class="project-card" data-category="ATTACKS | ENCRYPTION" href="https://systemslibrarian.github.io/crypto-lab-glass-box/" data-added="2026-09" data-added-on="2026-09-29" data-updated="2026-12"
-            data-implements="AES@src/aes/aes-ref.ts:162 | White-box AES@src/lab.worker.ts:64"
+            data-implements="AES@src/aes/aes-ref.ts:162 | White-box AES@src/wb/wb-gen.ts:326"
             data-comment-only="AES-ECB@src/lab.worker.ts:118 | Encrypted Client Hello@src/attack/bge.ts:4"
-            data-references="AES-CBC | DES | Encrypted Client Hello"
-            data-attacks="BGE attack@src/lab.worker.ts:26 | Chosen-plaintext attack@src/ui/diagram.ts:87 | Collision attack@src/main.ts:2053 | Differential computation analysis@src/attack/dca.ts:408 | Differential fault analysis@src/main.ts:2053 | Power analysis@src/main.ts:1797 | Side-channel (unspecified)@README.md:60 | Timing side-channel@README.md:304"
+            data-references="AES-CBC"
+            data-attacks="BGE attack@src/attack/bge.ts:182 | Chosen-plaintext attack@src/challenge/dca-recovery.ts:195 | Differential computation analysis@src/attack/dca.ts:400 | Key recovery@src/attack/dca.ts:400"
             data-standards="NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript: hand-written AES-128, a Chow-style white-box table network with encodings and mixing bijections, difference-of-means DCA and BGE step A1 in a Web Worker; Python kit with the cryptography package for reference AES"
+            data-review-commit="f3076b4de4c6cd209ed8ebdec66505b175d9bc61"
+            data-review-note="src/aes/ hand-writes AES-128 with the S-box built from the GF(2^8) inverse and the FIPS 197 affine map; src/wb/wb-gen.ts compiles a key into a Chow-style table network (T-boxes with Ty_i for MixColumns, nibble XOR tables, random 4-bit encodings and 8x8 and 32x32 GF(2) mixing bijections) that src/wb/wb-run.ts runs and the page checks against WebCrypto and FIPS 197 Appendix C.1; src/attack/dca.ts runs difference-of-means DCA over the recorded table outputs with the SubBytes and inverse targets and the rank-extremity distinguisher; src/attack/bge.ts runs BGE step A1 on the tables. Checked: 144 + 16 + 144 + 1,728 tables is 2,032, and at 4, 1, 4 and 1 bytes per entry they come to 741,376 bytes, the 724 KiB stated; 832 kbits over 500 runs is 1,664 bits per trace; 2 of 256 ranks is 0.8%; 79 of 250 networks redrawn is about one in three. With the Python kit (cryptography 46.0.3 for the reference AES), the worked program recovered 10 of 10 keys and the starter none of 5; the kit's tests pass; 157 Vitest tests pass. No fault was found. Removed as false credits: Collision attack and Differential fault analysis (an out-of-scope list), Power analysis (a quotation), Side-channel (unspecified) (the threat-model sentence) and Timing side-channel (a related-lab link), and the DES and Encrypted Client Hello references. White-box AES is re-anchored from a type import to the network compiler, BGE attack from an import line to step A1, and Differential computation analysis and Key recovery to the DCA run. Not checked: the cited papers beyond the sections the README names."
             data-level="advanced"
             target="_blank" rel="noopener" style="--accent: #35d6bb;">
             <div class="card-kicker">White-Box Crypto</div>
@@ -22387,10 +22394,12 @@
           <a class="project-card" data-category="PROTOCOLS | PRIVACY" href="https://systemslibrarian.github.io/crypto-lab-exposure-notification/" data-added="2026-11" data-added-on="2026-11-17" data-updated="2026-12"
             data-implements="AES@src/crypto/primitives.ts:38 | AES-CTR@src/crypto/primitives.ts:38 | HKDF@src/crypto/hkdf.ts:16 | HMAC@src/crypto/primitives.ts:22 | SHA-256@src/crypto/primitives.ts:18"
             data-comment-only="AES-CBC@src/crypto/primitives.ts:67 | Diffie-Hellman@src/model/design.ts:17"
-            data-references="AES-CBC | AES-GCM | Argon2 | ChaCha20 | ChaCha20-Poly1305 | Diffie-Hellman | PBKDF2 | Pairing | Poly1305 | Private set intersection | Schnorr | scrypt"
-            data-attacks="Ciphertext malleability@README.md:85"
+            data-references="AES-CBC | AES-GCM | ChaCha20-Poly1305 | Diffie-Hellman"
+            data-attacks="Ciphertext malleability@src/ui/exhibit6-metadata.ts:128 | Replay attack@src/model/relay.ts:38"
             data-standards="IETF | NIST"
-            data-implementation="hand-rolled"
+            data-implementation="TypeScript: WebCrypto HMAC-SHA-256, SHA-256 and AES-128/256-CTR with a hand-written HKDF; the Apple/Google and two DP-3T schedules; simulated phones, relay and observer; standard-library Python kit with HMAC in place of AES"
+            data-review-commit="12f4b2f591b2fc57ff2a1ed919ba4d0c52b45fcd"
+            data-review-note="src/crypto/ builds the Apple/Google schedule on WebCrypto: a hand-written HKDF-SHA-256 for RPIK and AEMK with the EN-RPIK and EN-AEMK labels, each Rolling Proximity Identifier as one AES-128 block over EN-RPI, six zero bytes and the interval as a little-endian uint32, and the metadata under AES-128-CTR with the identifier as the counter block; and the two DP-3T designs (the hashed day-seed chain with the PRF and PRG of 96 identifiers, and the per-epoch seed with the leftmost 128 bits of its hash). src/model/ runs the phones, the relay, the time rules (plus or minus two hours for Apple/Google, a day and an epoch for DP-3T) and the linkage observer; the metadata panel flips a ciphertext bit with no tag to catch it (bit 4 of the power byte is the 16 dB shift). The Challenge's 182 equally likely answer lists are C(8,3)+C(8,4)+C(8,5). With the Python kit (HMAC in place of AES), the worked program won 20 of 20 games and the starter none; the kit's tests pass; 157 Vitest tests pass. No fault was found. Removed as false references: Pairing, Private set intersection and Schnorr (the build brief), MD5 (a paper title), RSA, and ChaCha20 and Poly1305 (parts of a compound name). Ciphertext malleability is re-anchored from the README to the metadata flip, and Replay attack from the Challenge goal to the relay model. Not checked: the DP-3T white paper, the Apple/Google specification and Vaudenay's analysis beyond what the page quotes."
             data-level="intermediate"
             target="_blank" rel="noopener" style="--accent: #8fb339;">
             <div class="card-kicker">Contact Tracing</div>

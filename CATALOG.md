@@ -198,7 +198,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### HMAC
 
 - **Implemented by:** [Phantom Vault](https://systemslibrarian.github.io/crypto-lab-phantom-vault/) `src/crypto/hmac-drbg.ts:36`; [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) `src/algorithms/hmac-drbg.ts:21`; [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/) `src/crypto/hmac-drbg.ts:20`; [Iron Letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/) `src/crypto/suci.ts:92`; [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) `demos/iron-serpent/src/mac.ts:48`; [Downgrade Wire](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/) `src/negotiation/transcript.ts:19`; [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/) `demos/babel-hash/src/crypto/hmac.ts:9`; [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) `src/kdf.ts:21`; [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/) `src/crypto.ts:46`; [IPsec / IKE](https://systemslibrarian.github.io/crypto-lab-ipsec-ike/) `src/protocol/primitives.ts:19`; [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/) `src/challenge/lecture/primitives.ts:67`; [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) `src/pbkdf2.ts:105`; [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/) `src/oracle.ts:82`; [Timing Oracle](https://systemslibrarian.github.io/crypto-lab-timing-oracle/) `src/hmac.ts:60`; [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/) `src/length-extension.ts:514`; [Protocol Compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/) `src/compose.ts:95`; [J-UNIWARD](https://systemslibrarian.github.io/crypto-lab-j-uniward/) `src/steg/Embedder.ts:168`; [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) `src/kdf.ts:102`; [VRF Gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/) `src/ecvrf.ts:92`; [ECDSA Forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/) `src/rfc6979.ts:88`; [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/) `src/authenticated.ts:83`; [IBE Gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/) `src/certificateless.ts:142`; [ORAM Vault](https://systemslibrarian.github.io/crypto-lab-oram-vault/) `src/hierarchical/client.ts:185`; [Paillier Gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/) `src/ballots.ts:67`; [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) `src/primitives.ts:71`; [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/) `src/kms/forward-secure-log.ts:220`; [Nonce Lattice](https://systemslibrarian.github.io/crypto-lab-nonce-lattice/) `src/crypto/biased-nonce.ts:27`; [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/) `src/crypto/etype-aes256.ts:59`; [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) `src/bpp/cbc-and-mac.ts:24`; [Bitcoin Wallet](https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/) `src/engine.ts:272`; [JWT Forge](https://systemslibrarian.github.io/crypto-lab-jwt-forge/) `src/jwt/sign.ts:66`; [Bitcoin Script](https://systemslibrarian.github.io/crypto-lab-bitcoin-script/) `src/engine.ts:21`; [PAKE Gate](https://systemslibrarian.github.io/crypto-lab-pake-gate/) `src/pake/hashes.ts:17`; [Shamir vs FROST](https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/) `src/ui/shamir-panel.ts:544`; [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) `src/primitives.ts:88`; [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) `src/kem/callers.ts:38`; [Time Trust](https://systemslibrarian.github.io/crypto-lab-time-trust/) `src/crypto/hmac.ts:10`; [SPAKE Gate](https://systemslibrarian.github.io/crypto-lab-spake-gate/) `src/spake/transcript.ts:42`; [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/) `src/crypto/hmac.ts:6`; [Salamander](https://systemslibrarian.github.io/crypto-lab-salamander/) `src/crypto/aes.ts:104`; [Traitor Trace](https://systemslibrarian.github.io/crypto-lab-traitor-trace/) `src/core/primitives.ts:43`; [Encrochat](https://systemslibrarian.github.io/crypto-lab-encrochat/) `src/crypto/primitives.ts:70`; [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/) `src/core/prf.ts:25`; [Context Ward](https://systemslibrarian.github.io/crypto-lab-context-ward/) `src/primitives.ts:16`; [Regex Veil — FTE](https://systemslibrarian.github.io/crypto-lab-fte/) `src/schedule.ts:156`; [Sphinx Mix](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/) `src/sphinx/kdf.ts:19`; [Attestation Gate](https://systemslibrarian.github.io/crypto-lab-attestation-gate/) `src/core/hmac.ts:15`; [Distance Bounding](https://systemslibrarian.github.io/crypto-lab-distance-bounding/) `src/db/sha256.ts:113`; [Order Leak](https://systemslibrarian.github.io/crypto-lab-order-leak/) `src/ppe/ope-bclo.ts:31`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/game/lecture/primitives.ts:32`; [Hash Hunt](https://systemslibrarian.github.io/crypto-lab-hash-hunt/) `src/mac/hashAndMac.ts:2`; [TESLA Broadcast](https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/) `src/crypto/hmac.ts:4`; [Anamorphic Channel](https://systemslibrarian.github.io/crypto-lab-anamorphic/) `src/anamorphic.ts:178`; [Honey Encryption](https://systemslibrarian.github.io/crypto-lab-honey-encryption/) `src/he/hmac.ts:38`; [Subverted Cipher](https://systemslibrarian.github.io/crypto-lab-subverted-cipher/) `src/subverted/prf.ts:21`; [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) `src/quic/hkdf.ts:22`; [Exposure Notification](https://systemslibrarian.github.io/crypto-lab-exposure-notification/) `src/crypto/primitives.ts:22`; [Your Authenticator App](https://systemslibrarian.github.io/crypto-lab-authenticator-app/) `src/codes/totp.ts:31`
-- **Also referenced by:** *Quantum Vault KpqC*, *Key Lifecycle*, *Grover*, *Shadow Vault*, *Kyber Vault*, *SPHINCS+ Ledger*, *AES Modes*, *Hash Zoo*, *KDF Arena*, *Poly1305 MAC*, *Nonce Guard*, *Stego Suite*, *Bcrypt Forge*, *Threshold Decrypt*, *Hybrid Sign*, *HQC Timing*, *Collision Vault*, *Timing Side-Channel*, *Ablation Wire*, *Beacon Lock*, *Simon's Period*, *Stream Ward*, *KMAC Gate*, *Drift Key*, *AKE Ladder*, *Dedup Vault*, *Who Can Read This*
+- **Also referenced by:** *Quantum Vault KpqC*, *Key Lifecycle*, *Shadow Vault*, *Kyber Vault*, *SPHINCS+ Ledger*, *AES Modes*, *Hash Zoo*, *KDF Arena*, *Poly1305 MAC*, *Nonce Guard*, *Stego Suite*, *Bcrypt Forge*, *Threshold Decrypt*, *Hybrid Sign*, *HQC Timing*, *Collision Vault*, *Timing Side-Channel*, *Ablation Wire*, *Beacon Lock*, *Simon's Period*, *Stream Ward*, *KMAC Gate*, *Drift Key*, *AKE Ladder*, *Dedup Vault*, *Who Can Read This*
 
 #### KMAC
 
@@ -213,7 +213,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Poly1305
 
 - **Implemented by:** [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/) `src/poly1305.ts:110`; [Poly1305 MAC](https://systemslibrarian.github.io/crypto-lab-poly1305-mac/) `src/poly-math.ts:43`; [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) `src/bpp/chachapoly.ts:40`; [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) `src/crypto/aead.ts:48`; [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) `src/hpke/aead.ts:51`; [Blind Relay](https://systemslibrarian.github.io/crypto-lab-blind-relay/) `src/ohttp/response.ts:91`; [Stream Ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/) `src/stream/chained.ts:120`; [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) `src/quic/aead.ts:103`
-- **Also referenced by:** *Quantum Vault KpqC*, *Shadow Vault*, *RSA Forge*, *Noise Pipe*, *Format Ward*, *Padding Oracle*, *ChaCha20 Stream*, *Hash Zoo*, *World Hashes*, *KDF Arena*, *Nonce Guard*, *Protocol Compose*, *Harvest Vault*, *AEGIS Gate*, *Ascon*, *MLS Group*, *Vigenère Break*, *OTP Vault*, *Blind Hello*, *Salamander*, *Ablation Wire*, *Beacon Lock*, *Shelf Oracle*, *HTTPS Padlock*, *Exposure Notification*
+- **Also referenced by:** *Quantum Vault KpqC*, *Shadow Vault*, *RSA Forge*, *Noise Pipe*, *Format Ward*, *Padding Oracle*, *ChaCha20 Stream*, *Hash Zoo*, *World Hashes*, *KDF Arena*, *Nonce Guard*, *Protocol Compose*, *Harvest Vault*, *AEGIS Gate*, *Ascon*, *MLS Group*, *Vigenère Break*, *OTP Vault*, *Blind Hello*, *Salamander*, *Ablation Wire*, *Beacon Lock*, *Shelf Oracle*, *HTTPS Padlock*
 
 ### MPC
 
@@ -230,7 +230,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Private set intersection
 
 - **Implemented by:** [PSI Gate](https://systemslibrarian.github.io/crypto-lab-psi-gate/) `src/oprf-psi.ts:92`
-- **Also referenced by:** *Garbled Gate*, *OT Gate*, *ORAM Vault*, *Card Trick*, *Search Vault*, *Shelf Oracle*, *Exposure Notification*
+- **Also referenced by:** *Garbled Gate*, *OT Gate*, *ORAM Vault*, *Card Trick*, *Search Vault*, *Shelf Oracle*
 
 ### PAKE
 
@@ -286,7 +286,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Kyber
 
 - **Implemented by:** [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) `demos/kyber-vault/src/benchmark.ts:49`; [KyberSlash](https://systemslibrarian.github.io/crypto-lab-kyberslash/) `src/timing-model.ts:200`; [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/) `src/ui/exhibitSchemes.ts:118`
-- **Also referenced by:** *Quantum Vault KpqC*, *BB84*, *Shor*, *Dilithium Seal*, *Ratchet Wire*, *Hybrid Wire*, *Educational RSA*, *RSA Forge*, *McEliece Gate*, *Frodo Vault*, *BIKE Vault*, *HQC Vault*, *Falcon Seal*, *Harvest Vault*, *Isogeny Gate*, *Lattice Fault*, *LLL Break*, *Harvest Timeline*, *HQC Timing Break*, *Hybrid Sign*, *NTRU Classic*, *PQ Rotation*, *PQ TLS Handshake*, *Scloud+ Vault*, *Nonce Lattice*, *Jevil*, *Ciphertext Mirror*, *PQ Families*, *Key Exchange*, *Hybrid Guide*, *LWE Hints*, *Syndrome Drain*, *Hybrid PQC*, *KEM Trap*, *HPKE Envelope*, *PQXDH Wire*, *PQ Chooser*, *What Is PQC*, *Vector Gate*
+- **Also referenced by:** *Quantum Vault KpqC*, *BB84*, *Shor*, *Dilithium Seal*, *Ratchet Wire*, *Hybrid Wire*, *Educational RSA*, *RSA Forge*, *McEliece Gate*, *Frodo Vault*, *BIKE Vault*, *HQC Vault*, *Harvest Vault*, *Isogeny Gate*, *Lattice Fault*, *LLL Break*, *Harvest Timeline*, *HQC Timing Break*, *Hybrid Sign*, *NTRU Classic*, *PQ Rotation*, *PQ TLS Handshake*, *Scloud+ Vault*, *Nonce Lattice*, *Jevil*, *Ciphertext Mirror*, *PQ Families*, *Key Exchange*, *Hybrid Guide*, *LWE Hints*, *Syndrome Drain*, *Hybrid PQC*, *KEM Trap*, *HPKE Envelope*, *PQXDH Wire*, *PQ Chooser*, *What Is PQC*, *Vector Gate*
 
 #### ML-KEM
 
@@ -358,14 +358,14 @@ A lab in *italics* references the algorithm without implementing it.
 #### UOV
 
 - **Implemented by:** [Multivariate UOV](https://systemslibrarian.github.io/crypto-lab-multivariate/) `src/attack.ts:46`; [MAYO Seal](https://systemslibrarian.github.io/crypto-lab-mayo-seal/) `src/mayo/uov.ts:167`
-- **Also referenced by:** *Falcon Seal*, *Isogeny Gate*, *MPCitH Sign*, *HAWK*, *PQ Families*, *PQ Chooser*
+- **Also referenced by:** *Isogeny Gate*, *MPCitH Sign*, *HAWK*, *PQ Families*, *PQ Chooser*
 
 ### QKD
 
 #### BB84
 
 - **Implemented by:** [BB84](https://systemslibrarian.github.io/crypto-lab-bb84/) `src/bb84.ts:204`; [Quantum Link](https://systemslibrarian.github.io/crypto-lab-quantum-link/) `src/engine.ts:149`
-- **Also referenced by:** *Shor*, *Grover*, *Harvest Vault*, *OTP Vault*, *E91*, *Quantum Entropy*
+- **Also referenced by:** *Shor*, *Harvest Vault*, *OTP Vault*, *E91*, *Quantum Entropy*
 
 #### E91
 
@@ -438,8 +438,8 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### DES
 
-- **Implemented by:** [Feistel Forge](https://systemslibrarian.github.io/crypto-lab-feistel-forge/) `src/attacks/lubyRackoff.ts:46`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/game/lecture/des/des.ts:176`; [Passport Key](https://systemslibrarian.github.io/crypto-lab-passport-key/) `src/bac/des.ts:222`
-- **Also referenced by:** *Export Grade*, *Iron Serpent*, *Shamir Gate*, *Dead Sea Cipher*, *Biham Lens*, *Hash Zoo*, *HAWK*, *Matsui Line*, *Sphinx Mix*, *Glass Box*, *Return Path*, *Lightweight Bench*, *Boolean Function Bench*
+- **Implemented by:** [Feistel Forge](https://systemslibrarian.github.io/crypto-lab-feistel-forge/) `src/des/des.ts:167`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/game/lecture/des/des.ts:176`; [Passport Key](https://systemslibrarian.github.io/crypto-lab-passport-key/) `src/bac/des.ts:222`
+- **Also referenced by:** *Export Grade*, *Iron Serpent*, *Shamir Gate*, *Dead Sea Cipher*, *Biham Lens*, *Hash Zoo*, *HAWK*, *Matsui Line*, *Sphinx Mix*, *Return Path*, *Lightweight Bench*, *Boolean Function Bench*
 
 #### KASUMI
 
@@ -479,7 +479,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Serpent
 
 - **Implemented by:** [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) `demos/iron-serpent/src/serpent-ctr.ts:13`
-- **Also referenced by:** *Export Grade*, *Kyber Vault*, *World Ciphers*, *Dead Sea Cipher*, *Biham Lens*, *Hybrid Wire*, *Babel Hash*, *Matsui Line*, *Feistel Forge*
+- **Also referenced by:** *Export Grade*, *Kyber Vault*, *World Ciphers*, *Dead Sea Cipher*, *Biham Lens*, *Hybrid Wire*, *Babel Hash*, *Matsui Line*
 
 #### Simon
 
@@ -582,7 +582,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Gaussian mechanism
 
 - **Implemented by:** [HAWK](https://systemslibrarian.github.io/crypto-lab-hawk/) `src/gaussian.ts:108`; [DP Noise](https://systemslibrarian.github.io/crypto-lab-dp-noise/) `src/dp/discrete.ts:40`
-- **Also referenced by:** *Frodo Vault*, *Falcon Seal*, *GGH Trapdoor*, *Proof Tally*
+- **Also referenced by:** *Frodo Vault*, *GGH Trapdoor*, *Proof Tally*
 
 #### Laplace mechanism
 
@@ -638,7 +638,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Hash-to-curve
 
 - **Implemented by:** [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/) `src/dkg/group.ts:30`; [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) `src/ats/bls-ats.ts:163`; [Ring Sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/) `src/ring.ts:170`; [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) `src/oprf.ts:62`; [IBE Gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/) `src/pairing.ts:58`; [PSI Gate](https://systemslibrarian.github.io/crypto-lab-psi-gate/) `src/group.ts:167`; [Credential Veil](https://systemslibrarian.github.io/crypto-lab-credential-veil/) `src/bbs/generators.ts:18`; [Icy DVRF](https://systemslibrarian.github.io/crypto-lab-icy-dvrf/) `src/dvrf/group.ts:61`; [Beacon Lock](https://systemslibrarian.github.io/crypto-lab-beacon-lock/) `src/core/bls.ts:63`; [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/) `src/muse/core.ts:276`; [Polynomial Forge](https://systemslibrarian.github.io/crypto-lab-polynomial-forge/) `src/crypto/bls.ts:171`; [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/) `src/fabesa/fabesa.ts:200`; [Attestation Gate](https://systemslibrarian.github.io/crypto-lab-attestation-gate/) `src/daa/groups.ts:39`; [Privacy Pass](https://systemslibrarian.github.io/crypto-lab-privacy-pass/) `src/oprf/voprf.ts:47`; [Fold Gate](https://systemslibrarian.github.io/crypto-lab-fold-gate/) `src/commit/pedersen.ts:10`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/schemes/elgamal.ts:29`; [Pulse Chain](https://systemslibrarian.github.io/crypto-lab-pulse-chain/) `src/drand/verify.ts:85`; [Signature Gate](https://systemslibrarian.github.io/crypto-lab-confirmer-signatures/) `research/real-pairing/core.mjs:84`
-- **Also referenced by:** *VSS Gate*, *Falcon Seal*, *Pairing Gate*, *Commit Gate*, *VRF Gate*, *Key Mirror*, *SM9 Forge*, *Function Key*, *Predicate Gate*
+- **Also referenced by:** *VSS Gate*, *Pairing Gate*, *Commit Gate*, *VRF Gate*, *Key Mirror*, *SM9 Forge*, *Function Key*, *Predicate Gate*
 
 #### Montgomery ladder
 
@@ -745,7 +745,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### SHA-256
 
 - **Implemented by:** [Quantum Vault KpqC](https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/) `web-demo/src/crypto/keywrap.ts:49`; [Subliminal Channels](https://systemslibrarian.github.io/crypto-lab-subliminal-channels/) `src/ecdsa/channel.ts:15`; [Phantom Vault](https://systemslibrarian.github.io/crypto-lab-phantom-vault/) `src/crypto/hmac-drbg.ts:42`; [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) `src/algorithms/chacha20-drbg.ts:151`; [TC26 Pair](https://systemslibrarian.github.io/crypto-lab-tc26-pair/) `src/fixtures.ts:65`; [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/) `src/crypto/utils.ts:38`; [BB84](https://systemslibrarian.github.io/crypto-lab-bb84/) `src/bb84.ts:193`; [Iron Letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/) `src/crypto/ecies.ts:142`; [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/) `crate/src/lib.rs:17`; [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) `js/shared.js:358`; [STARK Tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/) `src/merkle.ts:55`; [Garbled Gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/) `src/yao.ts:255`; [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) `src/crypto/seal.ts:49`; [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) `ratchet-wire/src/crypto/hkdf.ts:53`; [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) `demos/kyber-vault/src/crypto/hybrid.ts:43`; [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) `demos/iron-serpent/src/mac.ts:25`; [SPHINCS+ Ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/) `demos/sphincs-ledger/src/crypto/fors.ts:59`; [Downgrade Wire](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/) `src/negotiation/transcript.ts:60`; [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/) `demos/babel-hash/src/crypto/length-extension.ts:61`; [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) `src/oaep-encode.ts:15`; [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) `src/kdf.ts:31`; [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/) `src/crypto.ts:46`; [IPsec / IKE](https://systemslibrarian.github.io/crypto-lab-ipsec-ike/) `src/protocol/primitives.ts:19`; [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/) `src/challenge/lecture/primitives.ts:67`; [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) `src/pbkdf2.ts:41`; [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/) `src/oracle.ts:116`; [Timing Oracle](https://systemslibrarian.github.io/crypto-lab-timing-oracle/) `src/hmac.ts:70`; [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) `src/mceliece.ts:81`; [Frodo Vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/) `src/main.ts:244`; [BIKE Vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/) `src/bike.ts:244`; [HQC Vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) `src/hqc.ts:261`; [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) `src/falcon.ts:141`; [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/) `src/ecdsa.ts:53`; [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) `src/hasher.ts:265`; [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/) `src/length-extension.ts:77`; [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) `src/record-design.ts:73`; [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/) `src/ext/base.ts:78`; [LMS Ledger](https://systemslibrarian.github.io/crypto-lab-lms-ledger/) `src/lms.ts:72`; [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) `src/merkle.ts:93`; [Stego Suite](https://systemslibrarian.github.io/crypto-lab-stego-suite/) `src/lib/crypto.ts:15`; [GG20 Wallet](https://systemslibrarian.github.io/crypto-lab-gg20-wallet/) `src/gg20.ts:360`; [Bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/) `src/crypto-worker.ts:75`; [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/) `src/blind.ts:265`; [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/) `src/hashcommit.ts:46`; [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/) `src/ct.ts:110`; [Protocol Compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/) `src/compose.ts:52`; [Ring Sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/) `src/group.ts:53`; [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) `src/elgamal.ts:98`; [J-UNIWARD](https://systemslibrarian.github.io/crypto-lab-j-uniward/) `src/kdf.ts:23`; [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) `src/transcript.ts:98`; [MPCitH Sign](https://systemslibrarian.github.io/crypto-lab-mpcith-sign/) `src/mpcith.ts:160`; [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) `src/kdf.ts:97`; [VRF Gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/) `src/beacon.ts:23`; [Ascon](https://systemslibrarian.github.io/crypto-lab-ascon/) `src/ui/benchmark.ts:111`; [Dilithium Reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/) `src/mldsa-primitives.ts:74`; [ECDSA Forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/) `src/rfc6979.ts:83`; [Schnorr Forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/) `src/schnorr/bip340.ts:46`; [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/) `src/authenticated.ts:62`; [Harvest Timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) `src/rekey.ts:198`; [HAWK](https://systemslibrarian.github.io/crypto-lab-hawk/) `src/hawk.ts:139`; [IBE Gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/) `src/certificateless.ts:128`; [LMS/XMSS](https://systemslibrarian.github.io/crypto-lab-lms-xmss/) `src/lmots.ts:22`; [ORAM Vault](https://systemslibrarian.github.io/crypto-lab-oram-vault/) `src/multiclient/protocol.ts:219`; [Paillier Gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/) `src/ballots.ts:67`; [PQ Rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/) `src/hybrid-cert.ts:70`; [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) `src/primitives.ts:66`; [PSI Gate](https://systemslibrarian.github.io/crypto-lab-psi-gate/) `src/oprf-psi.ts:96`; [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/) `src/crypto/kdf.ts:1`; [Nonce Lattice](https://systemslibrarian.github.io/crypto-lab-nonce-lattice/) `src/crypto/biased-nonce.ts:27`; [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/) `src/protocols/needham-schroeder.ts:34`; [MLS Group](https://systemslibrarian.github.io/crypto-lab-mls-group/) `src/crypto/ciphersuite.ts:36`; [ZK Arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/) `src/schnorr.ts:121`; [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/) `src/crypto.ts:35`; [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) `src/pairing.ts:52`; [Web of Trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/) `src/engine.ts:34`; [WebAuthn](https://systemslibrarian.github.io/crypto-lab-webauthn/) `src/engine.ts:46`; [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) `src/bpp/cbc-and-mac.ts:34`; [Bitcoin Wallet](https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/) `src/engine.ts:44`; [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) `demos/collision-vault/src/hashing/index.ts:79`; [JWT Forge](https://systemslibrarian.github.io/crypto-lab-jwt-forge/) `src/jwt/keys.ts:41`; [Hybrid Guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/) `src/engine.ts:50`; [Bitcoin Script](https://systemslibrarian.github.io/crypto-lab-bitcoin-script/) `src/engine.ts:59`; [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/) `src/engine.ts:331`; [Hybrid PQC](https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/) `src/crypto/kem.ts:19`; [Merkle Proofs](https://systemslibrarian.github.io/crypto-lab-merkle-proofs/) `src/merkle/hash.ts:21`; [PAKE Gate](https://systemslibrarian.github.io/crypto-lab-pake-gate/) `src/pake/hashes.ts:22`; [Shamir vs FROST](https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/) `src/ui/shamir-panel.ts:544`; [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) `src/primitives.ts:83`; [VDF](https://systemslibrarian.github.io/crypto-lab-vdf/) `src/vdf/wesolowski.ts:53`; [Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/) `src/pki/certgen.ts:77`; [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) `src/kem/callers.ts:22`; [Signed Bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/) `src/core/hash.ts:6`; [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) `src/hpke/kdf.ts:8`; [Blind Relay](https://systemslibrarian.github.io/crypto-lab-blind-relay/) `src/ohttp/response.ts:68`; [Key Mirror](https://systemslibrarian.github.io/crypto-lab-key-mirror/) `src/core/sha256.ts:3`; [SPAKE Gate](https://systemslibrarian.github.io/crypto-lab-spake-gate/) `src/spake/transcript.ts:38`; [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/) `src/crypto/hmac.ts:6`; [Salamander](https://systemslibrarian.github.io/crypto-lab-salamander/) `src/crypto/aes.ts:104`; [Credential Veil](https://systemslibrarian.github.io/crypto-lab-credential-veil/) `src/bbs/ciphersuite.ts:91`; [SPDZ Forge](https://systemslibrarian.github.io/crypto-lab-spdz-forge/) `src/spdz/cavp-sha256-vectors.ts:37`; [Traitor Trace](https://systemslibrarian.github.io/crypto-lab-traitor-trace/) `src/core/primitives.ts:27`; [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/) `src/dilithium/toyDilithium.ts:81`; [Encrochat](https://systemslibrarian.github.io/crypto-lab-encrochat/) `src/crypto/primitives.ts:70`; [MuSig Gate](https://systemslibrarian.github.io/crypto-lab-musig-gate/) `src/musig/field.ts:178`; [Ablation Wire](https://systemslibrarian.github.io/crypto-lab-ablation-wire/) `codetalker-core/src/kdf.rs:5`; [Accumulator](https://systemslibrarian.github.io/crypto-lab-accumulator/) `src/core/hashToPrime.ts:58`; [Beacon Lock](https://systemslibrarian.github.io/crypto-lab-beacon-lock/) `src/core/beacon.ts:92`; [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/) `src/core/prf.ts:37`; [Simon's Period](https://systemslibrarian.github.io/crypto-lab-simon-period/) `src/crypto/prp.ts:36`; [Stream Ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/) `src/stream/chained.ts:81`; [KMAC Gate](https://systemslibrarian.github.io/crypto-lab-kmac-gate/) `src/demo/naive-mac.ts:22`; [Token Tell](https://systemslibrarian.github.io/crypto-lab-token-tell/) `src/c2pa/manifest.ts:97`; [Context Ward](https://systemslibrarian.github.io/crypto-lab-context-ward/) `src/primitives.ts:12`; [Regex Veil — FTE](https://systemslibrarian.github.io/crypto-lab-fte/) `src/handshake.ts:143`; [Shelf Oracle](https://systemslibrarian.github.io/crypto-lab-shelf-oracle/) `src/pir/records.ts:80`; [Rekey Relay](https://systemslibrarian.github.io/crypto-lab-rekey-relay/) `src/crypto/kem.ts:46`; [Polynomial Forge](https://systemslibrarian.github.io/crypto-lab-polynomial-forge/) `src/crypto/kzg.ts:115`; [DNSSEC Chain](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/) `src/dnssec/crypto.ts:53`; [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/) `src/fame/kem.ts:56`; [Sphinx Mix](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/) `src/sphinx/kdf.ts:14`; [Attestation Gate](https://systemslibrarian.github.io/crypto-lab-attestation-gate/) `src/core/hmac.ts:15`; [Distance Bounding](https://systemslibrarian.github.io/crypto-lab-distance-bounding/) `src/db/sha256.ts:40`; [Privacy Pass](https://systemslibrarian.github.io/crypto-lab-privacy-pass/) `src/oprf/voprf.ts:25`; [Order Leak](https://systemslibrarian.github.io/crypto-lab-order-leak/) `src/ppe/ope-bclo.ts:2`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/game/lecture/primitives.ts:27`; [Ghost Commit](https://systemslibrarian.github.io/crypto-lab-ghost-commit/) `src/git/objects.ts:16`; [Point Ledger](https://systemslibrarian.github.io/crypto-lab-point-ledger/) `src/fuzz.ts:125`; [Drift Key](https://systemslibrarian.github.io/crypto-lab-drift-key/) `src/crypto/kdf.ts:34`; [Noise to Numbers](https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/) `src/entropy/counter-hash.ts:85`; [Pulse Chain](https://systemslibrarian.github.io/crypto-lab-pulse-chain/) `src/drand/verify.ts:48`; [PQ Chooser](https://systemslibrarian.github.io/crypto-lab-pq-chooser/) `src/bench/runner.ts:288`; [Adaptor Gate](https://systemslibrarian.github.io/crypto-lab-adaptor-gate/) `src/crypto/vectors.ts:23`; [Locks and Keys](https://systemslibrarian.github.io/crypto-lab-locks-and-keys/) `src/crypto/pair.ts:35`; [HTTPS Padlock](https://systemslibrarian.github.io/crypto-lab-https-padlock/) `src/pki/parse.ts:114`; [Good Randomness](https://systemslibrarian.github.io/crypto-lab-good-randomness/) `src/crypto/seeded.ts:66`; [Vector Gate](https://systemslibrarian.github.io/crypto-lab-vector-gate/) `src/bench/primitives.ts:21`; [Signature Gate](https://systemslibrarian.github.io/crypto-lab-confirmer-signatures/) `research/real-pairing/core.mjs:74`; [Hash Hunt](https://systemslibrarian.github.io/crypto-lab-hash-hunt/) `src/hash/truncate.ts:3`; [TESLA Broadcast](https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/) `src/crypto/sha256.ts:1`; [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/) `src/crypto.ts:8`; [Dedup Vault](https://systemslibrarian.github.io/crypto-lab-dedup-vault/) `src/crypto/bytes.ts:72`; [DC-net](https://systemslibrarian.github.io/crypto-lab-dc-net/) `src/dcnet/commitment.ts:148`; [SAML Binding](https://systemslibrarian.github.io/crypto-lab-saml-binding/) `src/saml/keys.ts:33`; [Lattice IBE](https://systemslibrarian.github.io/crypto-lab-lattice-ibe/) `src/hash.ts:21`; [Anamorphic Channel](https://systemslibrarian.github.io/crypto-lab-anamorphic/) `src/anamorphic.ts:309`; [Honey Encryption](https://systemslibrarian.github.io/crypto-lab-honey-encryption/) `src/he/hmac.ts:38`; [Subverted Cipher](https://systemslibrarian.github.io/crypto-lab-subverted-cipher/) `src/subverted/prf.ts:32`; [LtHash](https://systemslibrarian.github.io/crypto-lab-lthash/) `src/ui/deployedPanel.ts:41`; [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) `src/quic/hkdf.ts:30`; [Exposure Notification](https://systemslibrarian.github.io/crypto-lab-exposure-notification/) `src/crypto/primitives.ts:18`; [Cold Boot](https://systemslibrarian.github.io/crypto-lab-cold-boot/) `src/cold/sha256.ts:28`; [Consensus Arena](https://systemslibrarian.github.io/crypto-lab-consensus-arena/) `src/pow/mine.ts:32`; [Verifiable Ballot](https://systemslibrarian.github.io/crypto-lab-verifiable-ballot/) `src/group/hash.ts:43`; [PUF Gate](https://systemslibrarian.github.io/crypto-lab-puf-gate/) `src/puf/model.ts:84`; [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) `src/crypto/record.ts:25`; [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) `src/record.ts:24`; [Who Can Read This](https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/) `src/crypto/lock.ts:51`; [How Strong Is a Password](https://systemslibrarian.github.io/crypto-lab-password-strength/) `src/words/lists.ts:16`; [Your Authenticator App](https://systemslibrarian.github.io/crypto-lab-authenticator-app/) `src/ui/panels.ts:6`
-- **Also referenced by:** *Key Lifecycle*, *KpqC Pair*, *Grover*, *SNARK Arena*, *FROST Threshold*, *World Ciphers*, *Dead Sea Cipher*, *Hybrid Wire*, *Educational RSA*, *Format Ward*, *ChaCha20 Stream*, *Poly1305 MAC*, *Nonce Guard*, *Pairing Gate*, *AEGIS Gate*, *Hybrid Sign*, *Bulletproofs*, *Vigenère Break*, *OTP Vault*, *Multivariate UOV*, *Time-Lock Puzzle*, *Time Trust*, *Blind Hello*, *Feistel Forge*, *Proof Tally*, *Sleeve Check*, *Lattice Builder*, *Covert Channel Studio*, *MGM Mode*, *SAT Break*, *SM9 Forge*, *Function Key*, *What Is PQC*, *LFSR Forge*, *RSA Small Roots*, *AES Anatomy*, *Rank Metric*, *Weak Curves*, *Noisy Parity*, *Boolean Function Bench*
+- **Also referenced by:** *Key Lifecycle*, *KpqC Pair*, *Grover*, *SNARK Arena*, *FROST Threshold*, *World Ciphers*, *Dead Sea Cipher*, *Hybrid Wire*, *Educational RSA*, *Format Ward*, *ChaCha20 Stream*, *Poly1305 MAC*, *Nonce Guard*, *Pairing Gate*, *AEGIS Gate*, *Hybrid Sign*, *Bulletproofs*, *Vigenère Break*, *OTP Vault*, *Multivariate UOV*, *Time-Lock Puzzle*, *Time Trust*, *Blind Hello*, *Proof Tally*, *Sleeve Check*, *Lattice Builder*, *Covert Channel Studio*, *MGM Mode*, *SAT Break*, *SM9 Forge*, *Function Key*, *What Is PQC*, *LFSR Forge*, *RSA Small Roots*, *AES Anatomy*, *Rank Metric*, *Weak Curves*, *Noisy Parity*, *Boolean Function Bench*
 
 #### SHA-3
 
@@ -933,7 +933,7 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### Babai rounding
 
-- **Implemented by:** [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) `src/babai.ts:32`; [HAWK](https://systemslibrarian.github.io/crypto-lab-hawk/) `src/main.ts:959`; [Nonce Lattice](https://systemslibrarian.github.io/crypto-lab-nonce-lattice/) `src/lattice/babai.ts:37`; [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/) `src/lattice/vec2.ts:81`; [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) `src/basis.ts:78`
+- **Implemented by:** [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) `src/babai.ts:29`; [HAWK](https://systemslibrarian.github.io/crypto-lab-hawk/) `src/main.ts:959`; [Nonce Lattice](https://systemslibrarian.github.io/crypto-lab-nonce-lattice/) `src/lattice/babai.ts:37`; [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/) `src/lattice/vec2.ts:81`; [Lattice Builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) `src/basis.ts:78`
 - **Also referenced by:** *ZK Proof Lab*, *GGH Trapdoor*
 
 ### lattice arithmetic
@@ -948,7 +948,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### GGH
 
 - **Implemented by:** [GGH Trapdoor](https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/) `src/lattice/keygen.ts:72`
-- **Also referenced by:** *Dilithium Reject*, *RSA Small Roots*, *Lattice IBE*, *Circuit Gate*
+- **Also referenced by:** *Falcon Seal*, *Dilithium Reject*, *RSA Small Roots*, *Lattice IBE*, *Circuit Gate*
 
 ### lattice problem
 
@@ -987,7 +987,7 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### White-box AES
 
-- **Implemented by:** [Glass Box](https://systemslibrarian.github.io/crypto-lab-glass-box/) `src/lab.worker.ts:64`
+- **Implemented by:** [Glass Box](https://systemslibrarian.github.io/crypto-lab-glass-box/) `src/wb/wb-gen.ts:326`
 - **Also referenced by:** —
 
 ### oblivious PRF
@@ -1014,7 +1014,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Pairing
 
 - **Implemented by:** [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) `src/ats/bls-ats.ts:205`; [Pairing Gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/) `src/main.ts:127`; [IBE Gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/) `src/ibe.ts:176`; [Credential Veil](https://systemslibrarian.github.io/crypto-lab-credential-veil/) `src/bbs/ciphersuite.ts:152`; [Beacon Lock](https://systemslibrarian.github.io/crypto-lab-beacon-lock/) `src/core/bls.ts:66`; [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/) `src/muse/core.ts:143`; [Rekey Relay](https://systemslibrarian.github.io/crypto-lab-rekey-relay/) `src/crypto/group.ts:41`; [Polynomial Forge](https://systemslibrarian.github.io/crypto-lab-polynomial-forge/) `src/crypto/bls.ts:83`; [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/) `src/fame/bls.ts:191`; [Attestation Gate](https://systemslibrarian.github.io/crypto-lab-attestation-gate/) `src/daa/groups.ts:177`; [Pulse Chain](https://systemslibrarian.github.io/crypto-lab-pulse-chain/) `src/drand/verify.ts:86`; [SM9 Forge](https://systemslibrarian.github.io/crypto-lab-sm9-forge/) `src/sm9/encrypt.ts:223`; [Signature Gate](https://systemslibrarian.github.io/crypto-lab-confirmer-signatures/) `research/real-pairing/core.mjs:92`; [Weak Curves](https://systemslibrarian.github.io/crypto-lab-weak-curves/) `src/attack/mov.ts:20`; [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) `src/crypto/group.ts:124`
-- **Also referenced by:** *Quantum Vault KpqC*, *STARK Tower*, *SNARK Arena*, *VSS Gate*, *Dilithium Seal*, *Hybrid Wire*, *Curve Lens*, *Merkle Vault*, *Blind Sign*, *Ring Sign*, *OPAQUE Gate*, *Curve448*, *Harvest Timeline*, *MLS Group*, *ZK Arena*, *PQ Families*, *Key Exchange*, *Hybrid Guide*, *Syndrome Drain*, *Chain of Trust*, *Quantum Entropy*, *Icy DVRF*, *MuSig Gate*, *Ablation Wire*, *Accumulator*, *Context Ward*, *Masked Core*, *Covert Channel Studio*, *Point Ledger*, *PQ Chooser*, *Agreeing in Public*, *Lattice IBE*, *Exposure Notification*, *Circuit Gate*
+- **Also referenced by:** *Quantum Vault KpqC*, *STARK Tower*, *SNARK Arena*, *VSS Gate*, *Dilithium Seal*, *Hybrid Wire*, *Curve Lens*, *Merkle Vault*, *Blind Sign*, *Ring Sign*, *OPAQUE Gate*, *Curve448*, *Harvest Timeline*, *MLS Group*, *ZK Arena*, *PQ Families*, *Key Exchange*, *Hybrid Guide*, *Syndrome Drain*, *Chain of Trust*, *Quantum Entropy*, *Icy DVRF*, *MuSig Gate*, *Ablation Wire*, *Accumulator*, *Context Ward*, *Masked Core*, *Covert Channel Studio*, *Point Ledger*, *PQ Chooser*, *Agreeing in Public*, *Lattice IBE*, *Circuit Gate*
 
 ### pairing curve
 
@@ -1028,12 +1028,12 @@ A lab in *italics* references the algorithm without implementing it.
 #### Argon2
 
 - **Implemented by:** [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/) `public/shadow_vault_crypto.js:12`; [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) `demos/iron-serpent/src/kdf.ts:48`; [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) `src/argon2.ts:32`; [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) `src/bench.ts:133`
-- **Also referenced by:** *Quantum Vault KpqC*, *Phantom Vault*, *Babel Hash*, *Timing Oracle*, *Hash Zoo*, *Bcrypt Forge*, *Harvest Timeline*, *Merkle Proofs*, *Key Mirror*, *Exposure Notification*
+- **Also referenced by:** *Quantum Vault KpqC*, *Phantom Vault*, *Babel Hash*, *Timing Oracle*, *Hash Zoo*, *Bcrypt Forge*, *Harvest Timeline*, *Merkle Proofs*, *Key Mirror*
 
 #### PBKDF2
 
 - **Implemented by:** [Quantum Vault KpqC](https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/) `web-demo/src/crypto/keywrap.ts:49`; [Phantom Vault](https://systemslibrarian.github.io/crypto-lab-phantom-vault/) `src/crypto/pbkdf2.ts:32`; [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) `demos/dead-sea-cipher/src/ciphers/aes.ts:49`; [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) `src/pbkdf2.ts:20`; [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) `src/bench.ts:101`; [Stego Suite](https://systemslibrarian.github.io/crypto-lab-stego-suite/) `src/lib/crypto.ts:15`; [Bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/) `src/crypto-client.ts:108`; [J-UNIWARD](https://systemslibrarian.github.io/crypto-lab-j-uniward/) `src/kdf.ts:45`; [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/) `src/crypto/pbkdf2-string2key.ts:10`; [Bitcoin Wallet](https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/) `src/engine.ts:190`; [SPAKE Gate](https://systemslibrarian.github.io/crypto-lab-spake-gate/) `src/spake/password.ts:48`; [Regex Veil — FTE](https://systemslibrarian.github.io/crypto-lab-fte/) `src/schedule.ts:42`; [Honey Encryption](https://systemslibrarian.github.io/crypto-lab-honey-encryption/) `src/he/pbkdf2.ts:24`
-- **Also referenced by:** *Shadow Vault*, *Babel Hash*, *Hash Zoo*, *Exposure Notification*
+- **Also referenced by:** *Shadow Vault*, *Babel Hash*, *Hash Zoo*
 
 #### bcrypt
 
@@ -1043,7 +1043,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### scrypt
 
 - **Implemented by:** [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) `src/scrypt.ts:51`; [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) `src/bench.ts:114`; [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) `src/kdf.ts:193`
-- **Also referenced by:** *Phantom Vault*, *Shadow Vault*, *Babel Hash*, *Timing Oracle*, *Hash Zoo*, *Bcrypt Forge*, *Exposure Notification*
+- **Also referenced by:** *Phantom Vault*, *Shadow Vault*, *Babel Hash*, *Timing Oracle*, *Hash Zoo*, *Bcrypt Forge*
 
 ### permutation
 
@@ -1110,7 +1110,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Encrypted Client Hello
 
 - **Implemented by:** [Blind Hello](https://systemslibrarian.github.io/crypto-lab-blind-hello/) `src/ech/ech.ts:44`
-- **Also referenced by:** *Noise Pipe*, *HPKE Envelope*, *DNSSEC Chain*, *Glass Box*, *HTTPS Padlock*, *QUIC Packet*
+- **Also referenced by:** *Noise Pipe*, *HPKE Envelope*, *DNSSEC Chain*, *HTTPS Padlock*, *QUIC Packet*
 
 #### IKEv2
 
@@ -1212,7 +1212,7 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### Grover's algorithm
 
-- **Implemented by:** [Grover](https://systemslibrarian.github.io/crypto-lab-grover/) `src/grover.ts:73`
+- **Implemented by:** [Grover](https://systemslibrarian.github.io/crypto-lab-grover/) `src/grover.ts:100`
 - **Also referenced by:** *Quantum Vault KpqC*, *Export Grade*, *Shor*, *Dilithium Seal*, *World Ciphers*, *Dead Sea Cipher*, *SPHINCS+ Ledger*, *Babel Hash*, *AES Modes*, *McEliece Gate*, *Pairing Gate*, *Harvest Vault*, *Harvest Timeline*, *Hybrid Sign*, *PQ Families*, *Key Exchange*, *E91*, *Simon's Period*, *Polynomial Forge*, *Hash Hunt*
 
 #### Shor's algorithm
@@ -1310,7 +1310,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Schnorr
 
 - **Implemented by:** [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) `js/schnorr.js:46`; [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/) `src/ecblind.ts:36`; [Schnorr Forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/) `src/ui/attackPanel.ts:2`; [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) `src/app.ts:807`; [ZK Arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/) `src/ui.ts:1064`; [PAKE Gate](https://systemslibrarian.github.io/crypto-lab-pake-gate/) `src/pake/schnorr-nizk.ts:27`; [Frozen Heart](https://systemslibrarian.github.io/crypto-lab-frozen-heart/) `src/schnorr/verify.ts:49`; [MuSig Gate](https://systemslibrarian.github.io/crypto-lab-musig-gate/) `src/musig/bip340.ts:14`; [Adaptor Gate](https://systemslibrarian.github.io/crypto-lab-adaptor-gate/) `src/crypto/attacks.ts:8`
-- **Also referenced by:** *Quantum Vault KpqC*, *STARK Tower*, *SNARK Arena*, *DKG Gate*, *FROST Threshold*, *Dilithium Seal*, *Shamir Gate*, *RSA Forge*, *Curve Lens*, *Pairing Gate*, *GG20 Wallet*, *ECDSA Forge*, *IBE Gate*, *Threshold ML-DSA*, *PQ Families*, *Web of Trust*, *SSH Handshake*, *Bitcoin Wallet*, *Bitcoin Script*, *Shamir vs FROST*, *Credential Veil*, *Ablation Wire*, *Rekey Relay*, *Sphinx Mix*, *Pulse Chain*, *Function Key*, *Locks and Keys*, *RSA Small Roots*, *Signature Gate*, *AKE Ladder*, *Exposure Notification*, *Boolean Function Bench*, *Consensus Arena*
+- **Also referenced by:** *Quantum Vault KpqC*, *STARK Tower*, *SNARK Arena*, *DKG Gate*, *FROST Threshold*, *Dilithium Seal*, *Shamir Gate*, *RSA Forge*, *Curve Lens*, *Pairing Gate*, *GG20 Wallet*, *ECDSA Forge*, *IBE Gate*, *Threshold ML-DSA*, *PQ Families*, *Web of Trust*, *SSH Handshake*, *Bitcoin Wallet*, *Bitcoin Script*, *Shamir vs FROST*, *Credential Veil*, *Ablation Wire*, *Rekey Relay*, *Sphinx Mix*, *Pulse Chain*, *Function Key*, *Locks and Keys*, *RSA Small Roots*, *Signature Gate*, *AKE Ladder*, *Boolean Function Bench*, *Consensus Arena*
 
 ### signature format
 
@@ -1338,7 +1338,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### ChaCha20
 
 - **Implemented by:** [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) `src/algorithms/chacha20-drbg.ts:57`; [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/) `src/cipher.ts:14`; [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) `src/bpp/chachapoly.ts:40`; [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) `src/crypto/chacha20.ts:44`; [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) `src/hpke/aead.ts:51`; [Blind Relay](https://systemslibrarian.github.io/crypto-lab-blind-relay/) `src/ohttp/response.ts:91`; [Stream Ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/) `src/stream/chained.ts:120`; [Shelf Oracle](https://systemslibrarian.github.io/crypto-lab-shelf-oracle/) `src/pir/chacha20.ts:123`; [Sphinx Mix](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/) `src/sphinx/kat/vectors.ts:57`; [Good Randomness](https://systemslibrarian.github.io/crypto-lab-good-randomness/) `src/crypto/chacha20.ts:86`; [Next Number](https://systemslibrarian.github.io/crypto-lab-next-number/) `src/gen/chacha.ts:5`; [QUIC Packet](https://systemslibrarian.github.io/crypto-lab-quic-packet/) `src/quic/chacha20.ts:48`
-- **Also referenced by:** *Quantum Vault KpqC*, *Shadow Vault*, *Iron Serpent*, *World Ciphers*, *Biham Lens*, *RSA Forge*, *Curve Lens*, *Noise Pipe*, *MAC Race*, *Format Ward*, *Padding Oracle*, *KDF Arena*, *Poly1305 MAC*, *Nonce Guard*, *Protocol Compose*, *Harvest Vault*, *AEGIS Gate*, *Ascon*, *MLS Group*, *Vigenère Break*, *OTP Vault*, *Blind Hello*, *Salamander*, *Ablation Wire*, *Beacon Lock*, *Matsui Line*, *HTTPS Padlock*, *WEP Crack*, *LFSR Forge*, *Exposure Notification*
+- **Also referenced by:** *Quantum Vault KpqC*, *Shadow Vault*, *Iron Serpent*, *World Ciphers*, *Biham Lens*, *RSA Forge*, *Curve Lens*, *Noise Pipe*, *MAC Race*, *Format Ward*, *Padding Oracle*, *KDF Arena*, *Poly1305 MAC*, *Nonce Guard*, *Protocol Compose*, *Harvest Vault*, *AEGIS Gate*, *Ascon*, *MLS Group*, *Vigenère Break*, *OTP Vault*, *Blind Hello*, *Salamander*, *Ablation Wire*, *Beacon Lock*, *Matsui Line*, *HTTPS Padlock*, *WEP Crack*, *LFSR Forge*
 
 #### RC4
 
@@ -1384,7 +1384,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Toy SPN
 
 - **Implemented by:** [Biham Lens](https://systemslibrarian.github.io/crypto-lab-biham-lens/) `src/crypto/spn.ts:95`; [Matsui Line](https://systemslibrarian.github.io/crypto-lab-matsui-line/) `src/crypto/spn.ts:66`; [Return Path](https://systemslibrarian.github.io/crypto-lab-return-path/) `src/crypto/experiments.ts:23`; [SAT Break](https://systemslibrarian.github.io/crypto-lab-sat-break/) `src/crypto/spn.ts:99`
-- **Also referenced by:** *World Ciphers*, *Feistel Forge*, *Lightweight Bench*, *Boolean Function Bench*
+- **Also referenced by:** *World Ciphers*, *Lightweight Bench*, *Boolean Function Bench*
 
 ### threshold signature
 
@@ -2120,7 +2120,7 @@ scanner does not read, so there is no finding either way. `could not look` is no
 `nothing there`, and collapsing the two would publish "implements nothing" about source
 nobody opened. `crypto-lab-enclave-breach` (Python:9)
 
-**Partially unread (70)** — some bundled source or binary remains opaque
+**Partially unread (69)** — some bundled source or binary remains opaque
 to this index; the algorithm list is a floor rather than a total.
 
 ### Ablation Wire
@@ -6594,10 +6594,11 @@ Exposure notification as deployed in 2020: the Apple/Google key schedule beside 
 
 - **Card topics (discovery only):** HKDF-SHA-256, HMAC-SHA-256, AES-128, Apple/Google Schedule, DP-3T, On-Device Matching — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/primitives.ts:38`, AES-CTR `src/crypto/primitives.ts:38`, HKDF `src/crypto/hkdf.ts:16`, HMAC `src/crypto/primitives.ts:22`, SHA-256 `src/crypto/primitives.ts:18`
-- **References:** AES-CBC, AES-GCM, Argon2, ChaCha20, ChaCha20-Poly1305, Diffie-Hellman, PBKDF2, Pairing, Poly1305, Private set intersection, Schnorr, scrypt
-- **Attacks shown:** Ciphertext malleability `README.md:85`
+- **Source review:** [12f4b2f591b2](https://github.com/systemslibrarian/crypto-lab-exposure-notification/commit/12f4b2f591b2fc57ff2a1ed919ba4d0c52b45fcd) — src/crypto/ builds the Apple/Google schedule on WebCrypto: a hand-written HKDF-SHA-256 for RPIK and AEMK with the EN-RPIK and EN-AEMK labels, each Rolling Proximity Identifier as one AES-128 block over EN-RPI, six zero bytes and the interval as a little-endian uint32, and the metadata under AES-128-CTR with the identifier as the counter block; and the two DP-3T designs (the hashed day-seed chain with the PRF and PRG of 96 identifiers, and the per-epoch seed with the leftmost 128 bits of its hash). src/model/ runs the phones, the relay, the time rules (plus or minus two hours for Apple/Google, a day and an epoch for DP-3T) and the linkage observer; the metadata panel flips a ciphertext bit with no tag to catch it (bit 4 of the power byte is the 16 dB shift). The Challenge's 182 equally likely answer lists are C(8,3)+C(8,4)+C(8,5). With the Python kit (HMAC in place of AES), the worked program won 20 of 20 games and the starter none; the kit's tests pass; 157 Vitest tests pass. No fault was found. Removed as false references: Pairing, Private set intersection and Schnorr (the build brief), MD5 (a paper title), RSA, and ChaCha20 and Poly1305 (parts of a compound name). Ciphertext malleability is re-anchored from the README to the metadata flip, and Replay attack from the Challenge goal to the relay model. Not checked: the DP-3T white paper, the Apple/Google specification and Vaudenay's analysis beyond what the page quotes.
+- **References:** AES-CBC, AES-GCM, ChaCha20-Poly1305, Diffie-Hellman
+- **Attacks shown:** Ciphertext malleability `src/ui/exhibit6-metadata.ts:128`, Replay attack `src/model/relay.ts:38`
 - **Standards body:** IETF, NIST
-- **Implementation:** hand-rolled
+- **Implementation:** TypeScript: WebCrypto HMAC-SHA-256, SHA-256 and AES-128/256-CTR with a hand-written HKDF; the Apple/Google and two DP-3T schedules; simulated phones, relay and observer; standard-library Python kit with HMAC in place of AES
 - **Exhibit map:** NOT REVIEWED — no source-backed panel inventory yet; inspect the current lab before ruling out a concept.
 
 ### Factor Forge
@@ -6672,74 +6673,75 @@ Run seven classical factoring methods on the same integer, then use the Python C
 Falcon's compact lattice signatures, built on NTRU and fast Fourier sampling, compared with ML-DSA and SLH-DSA, with warnings about how implementations go wrong.
 
 - **Card topics (discovery only):** Falcon, FN-DSA, NTRU, FFT Sampling, Post-Quantum — labels do not establish what any section runs.
-- **Implements:** Babai rounding `src/babai.ts:32`, Falcon `src/falcon.ts:187`, NTRU `src/trapdoor.ts:306`, NTT `src/ntt.ts:45`, SHA-256 `src/falcon.ts:141`
-- **References:** Dilithium, Gaussian mechanism, Hash-to-curve, Kyber, LWE, ML-DSA, SLH-DSA, SPHINCS+, UOV
-- **Attacks shown:** Key recovery `src/ui.ts:401`, Side-channel (unspecified) `src/ui.ts:738`, Timing side-channel `src/ui.ts:493`
+- **Implements:** Babai rounding `src/babai.ts:29`, Falcon `src/falcon.ts:187`, NTRU `src/trapdoor.ts:306`, NTT `src/ntt.ts:45`, SHA-256 `src/falcon.ts:141`
+- **Source review:** [377888062815](https://github.com/systemslibrarian/crypto-lab-falcon-seal/commit/37788806281546778ca4ab3b0832b50b429d8474) — The lab keeps three layers apart and says so on every panel. Layer A (src/falcon.ts) computes real NTRU public keys h = g/f with the negacyclic NTT of src/ntt.ts at Falcon-512 and Falcon-1024 sizes, while its signer is deliberately forgeable and never reads f or g; Layer B (src/trapdoor.ts) solves the NTRU equation fG - gF = q exactly at n = 8, signs by Babai round-off with the full basis and verifies s1 + s2 h = c mod q with the norm bound; Layer C (src/real-falcon.ts) runs the falcon-crypto WebAssembly build of the PQClean Falcon-1024 reference, whose 1,332-byte signature buffer and 1,793- and 2,305-byte keys were measured under Node 22. src/attack.ts is the labelled synthetic timing model. There is no Python kit. 55 Vitest tests pass. No fault was found. Removed as false credits: Cache timing, Fault injection, Key recovery and Side-channel (unspecified) (paper titles and dated warning notes about other implementations), and the Gaussian mechanism, Hash-to-curve, EC point arithmetic, UOV and Kyber references (a related-lab link and matches outside the page's text). Timing side-channel is re-anchored from prose to the synthetic timing model. The exhibit map's Panel 3 section and the timing-model action follow the renamed heading and button. Not checked: the 2026 preprints and the FIPS 206 status beyond what the page quotes.
+- **References:** Dilithium, GGH, LWE, ML-DSA, SLH-DSA, SPHINCS+
+- **Attacks shown:** Timing side-channel `src/attack.ts:92`
 - **Standards body:** NIST
-- **Implementation:** WebCrypto
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [1f73389cf4dc](https://github.com/systemslibrarian/crypto-lab-falcon-seal/commit/1f73389cf4dcd2a8510c30c35d8edd6b09156c36) reviewed 2026-11-17; 9 mapped sections.
+- **Implementation:** TypeScript: negacyclic NTT and NTRU public keys at Falcon sizes with a labelled forgeable signer; exact BigInt NTRU trapdoor and Babai signing at n = 8; falcon-crypto WebAssembly Falcon-1024; synthetic sampler timing model
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [377888062815](https://github.com/systemslibrarian/crypto-lab-falcon-seal/commit/37788806281546778ca4ab3b0832b50b429d8474) reviewed 2026-12-30; 9 mapped sections.
   - **Illustrative NTRU Public-Key Generation** (`illustrative-keygen`; interactive; real-values)
     - **Visible section:** Panel 2 — Falcon Key Generation
     - **Learner action:** Choose a parameter set and generate short f,g and a public h through negacyclic ring inversion.
     - **Observed result:** The code computes a genuine NTRU-form public key while exposing the missing full trapdoor completion required for signing.
     - **Concepts taught:** Falcon key generation; NTRU inversion; negacyclic NTT; trapdoor completion
     - **Limits:** The (F,G) completion and real Falcon sampling are absent here; the illustrative Panel 3 signer never reads the private key.
-    - **Evidence at pinned commit:** `src/ui.ts:612`, `src/ui.ts:614`, `src/ui.ts:617`, `src/ui.ts:637`
+    - **Evidence at pinned commit:** `src/ui.ts:626`, `src/ui.ts:628`, `src/ui.ts:631`, `src/ui.ts:653`
   - **Illustrative signing and public-key-only forgery** (`illustrative-sign-and-forge`; interactive; real-operation)
-    - **Visible section:** Panel 3 — Sign and Verify
+    - **Visible section:** Panel 3 — Illustrative Signing and Verification
     - **Learner action:** Generate an illustrative keypair, sign and verify a message, run the tamper test, then try the short-vector forgery with only the public key.
     - **Observed result:** Displays a generated signature and norm check; message tampering is rejected, while the short-vector forgery may pass this panel's illustrative verifier because the signer never uses the private trapdoor.
     - **Concepts taught:** Falcon; NTRU public key; lattice signature; norm bound; signature verification; public-key-only forgery; illustrative verifier
     - **Limits:** This panel's signing flow is intentionally forgeable and is not Falcon or an unforgeability demonstration; it never reads the private trapdoor. The real Falcon WASM run is a separate panel.
-    - **Evidence at pinned commit:** `src/ui.ts:646`, `src/ui.ts:651`, `src/ui.ts:683`, `src/ui.ts:1044`, `src/ui.ts:1079`, `src/ui.ts:1113`, `src/ui.ts:1304`, `src/falcon.ts:264`, `src/falcon.ts:319`, `src/falcon.ts:420`
+    - **Evidence at pinned commit:** `src/ui.ts:662`, `src/ui.ts:667`, `src/ui.ts:700`, `src/ui.ts:1145`, `src/ui.ts:1189`, `src/ui.ts:1261`, `src/ui.ts:1459`, `src/falcon.ts:264`, `src/falcon.ts:319`, `src/falcon.ts:420`
   - **NTRU Lattice and Basis Trapdoor** (`lattice-primer`; interactive; simulation)
     - **Visible section:** Panel 1 — NTRU Lattice Primer
     - **Learner action:** Place a lattice target and compare closest-vector decoding with short private and long public bases.
     - **Observed result:** The small geometric model shows the basis asymmetry used to motivate trapdoor signing.
     - **Concepts taught:** NTRU lattice; short basis; closest-vector problem; Falcon trapdoor
     - **Limits:** This small visual analogy is not the n=512/1024 Fast Fourier Sampler.
-    - **Evidence at pinned commit:** `src/ui.ts:585`, `src/ui.ts:598`, `src/ui.ts:602`, `src/ui.ts:605`
+    - **Evidence at pinned commit:** `src/ui.ts:594`, `src/ui.ts:611`, `src/ui.ts:615`, `src/ui.ts:618`
   - **Simulated sampler timing and correlation attack** (`sampler-timing-model`; comparison; simulation)
     - **Visible section:** Panel 5 — Side-Channels, Use Cases, and Warnings
-    - **Learner action:** Toggle leaky versus constant-time simulated sampler, run 512 samples, then run the attack over 200 simulated signatures.
+    - **Learner action:** Toggle the leaky or constant-time simulated sampler, run 512 samples, then compare 25,600 synthetic samples.
     - **Observed result:** Plots modeled timing strata and a round-by-round correlation and distribution estimate; the chosen timing formula creates a leak in leaky mode and flattens it in constant-time mode.
     - **Concepts taught:** Falcon; Gaussian sampler; timing side channel; constant-time sampling; Pearson correlation; simulated leakage
     - **Limits:** No browser clock or physical leakage is measured. The leaky/flat timing formulas predetermine this model's outcome; it does not reproduce the cited hardware power attacks or certify an implementation's side-channel resistance. The 28 October 2026 Kim et al. preprint reports combined profiled power leaks against evaluated hardware implementations despite a constant-time CLZ conversion; its 38-of-50-key result within 200 signatures is not reproduced by this timing model or evidence against the browser build.
-    - **Evidence at pinned commit:** `src/ui.ts:771`, `src/ui.ts:775`, `src/ui.ts:803`, `src/ui.ts:813`, `src/ui.ts:1023`, `src/ui.ts:1179`, `src/ui.ts:1251`, `src/ui.ts:1264`, `src/ntru.ts:120`, `src/attack.ts:92`, `src/ui.ts:789`
+    - **Evidence at pinned commit:** `src/ui.ts:790`, `src/ui.ts:794`, `src/ui.ts:822`, `src/ui.ts:832`, `src/ui.ts:1121`, `src/ui.ts:1334`, `src/ui.ts:1406`, `src/ui.ts:1419`, `src/ntru.ts:120`, `src/attack.ts:92`, `src/ui.ts:807`
   - **Falcon, ML-DSA, and SLH-DSA Comparison** (`scheme-comparison`; comparison; real-values)
     - **Visible section:** Panel 4 — Falcon vs ML-DSA vs SLH-DSA
     - **Learner action:** Compare size bars and published category 1/2 and category 5 rows while editing the message length.
     - **Observed result:** The table separates signature size, algorithmic assumptions, and implementation complexity across the three schemes.
     - **Concepts taught:** Falcon; ML-DSA; SLH-DSA; signature size; NIST category
     - **Limits:** Published values and indicative timing are not same-hardware measurements; the smallest ML-DSA set targets category 2.
-    - **Evidence at pinned commit:** `src/ui.ts:703`, `src/ui.ts:713`, `src/ui.ts:717`, `src/ui.ts:738`, `src/ui.ts:761`
+    - **Evidence at pinned commit:** `src/ui.ts:720`, `src/ui.ts:730`, `src/ui.ts:734`, `src/ui.ts:756`, `src/ui.ts:779`
   - **Single-trace Falcon key-expansion leakage** (`single-trace-expansion`; explanation; conceptual)
-    - **Visible section:** Panel 5: sampler timing model
+    - **Visible section:** Panel 5 — Side-Channels, Use Cases, and Warnings
     - **Learner action:** Read the dated physical-attack note before using the timing controls.
     - **Observed result:** Separates one-trace PQClean Falcon-512 sign_dyn key recovery on Cortex-M4 from the optimized assembly result of 53 of 100 keys with ten traces; identifies secret-key expansion before sampling.
     - **Concepts taught:** Falcon; secret-key expansion; power analysis; implementation leakage
     - **Limits:** Cited hardware result under physical observation, accepted to TCHES 2027; no mathematical break or demonstrated browser vulnerability. This lab does not reproduce the attack.
-    - **Evidence at pinned commit:** `src/ui.ts:788`
+    - **Evidence at pinned commit:** `src/ui.ts:805`
   - **Falcon References and Fidelity Warnings** (`sources`; explanation; conceptual)
     - **Visible section:** References and Notes
     - **Learner action:** Inspect references and the explicit boundary between illustrative signing, toy n=8 trapdoor signing, and real WebAssembly Falcon.
     - **Observed result:** The source notes prevent a norm-only illustrative verifier from being mistaken for unforgeable Falcon.
     - **Concepts taught:** FN-DSA; implementation fidelity; Falcon reference implementation
-    - **Evidence at pinned commit:** `src/ui.ts:614`, `src/ui.ts:645`, `src/ui.ts:844`, `src/ui.ts:865`, `src/ui.ts:868`
+    - **Evidence at pinned commit:** `src/ui.ts:628`, `src/ui.ts:661`, `src/ui.ts:863`, `src/ui.ts:882`, `src/ui.ts:885`
   - **NTRU trapdoor signing versus incomplete-key attempts** (`toy-ntru-trapdoor`; comparison; real-operation)
     - **Visible section:** Panel 7 — Real NTRU trapdoor at toy scale (n = 8, Babai round-off)
     - **Learner action:** Generate an n=8 trapdoor key, sign with its full basis, then try an incomplete basis, a public-key-only forgery and a damaged coefficient of F.
     - **Observed result:** Checks the exact NTRU equation, verifies the full-basis signature against the public key and norm bound, and displays how missing or damaged trapdoor information affects signing attempts.
     - **Concepts taught:** Falcon; NTRU equation; trapdoor basis; Babai round-off; lattice norm; incomplete basis; signature forgery
     - **Limits:** The n=8 lattice offers no security; Babai round-off is an NTRUSign-style teaching mechanism with known leakage, not Falcon's Gaussian sampler or production signer.
-    - **Evidence at pinned commit:** `src/trapdoor-panel.ts:70`, `src/trapdoor-panel.ts:92`, `src/trapdoor-panel.ts:310`, `src/trapdoor-panel.ts:321`, `src/trapdoor-panel.ts:330`, `src/trapdoor-panel.ts:334`, `src/trapdoor-panel.ts:360`, `src/trapdoor-panel.ts:385`, `src/trapdoor-panel.ts:406`, `src/trapdoor.ts:313`, `src/trapdoor.ts:507`, `src/trapdoor.ts:554`
+    - **Evidence at pinned commit:** `src/trapdoor-panel.ts:47`, `src/trapdoor-panel.ts:78`, `src/trapdoor-panel.ts:292`, `src/trapdoor-panel.ts:298`, `src/trapdoor-panel.ts:328`, `src/trapdoor-panel.ts:329`, `src/trapdoor-panel.ts:357`, `src/trapdoor-panel.ts:381`, `src/trapdoor-panel.ts:402`, `src/trapdoor.ts:316`, `src/trapdoor.ts:510`, `src/trapdoor.ts:557`
   - **Run Falcon-1024 reference WebAssembly** (`wasm-falcon`; interactive; real-crypto)
     - **Visible section:** Panel 6 — Run Real Falcon (WebAssembly)
     - **Learner action:** Enter a message and click Run real Falcon-1024 on your message.
     - **Observed result:** Loads the falcon-crypto WASM module, generates a keypair, signs and verifies the message, rejects a tampered message, and reports the measured key/signature byte lengths and operation times.
     - **Concepts taught:** Falcon-1024; post-quantum signatures; WebAssembly; key generation; signature verification; tamper rejection; signature size
     - **Limits:** Uses the packaged Falcon-1024 reference WASM path only, with its padded signature wrapper; timings vary by device and loading may fail offline or without WebAssembly. It is separate from the page's illustrative signer and toy trapdoor.
-    - **Evidence at pinned commit:** `src/ui.ts:844`, `src/ui.ts:851`, `src/ui.ts:1378`, `src/ui.ts:1382`, `src/ui.ts:1385`, `src/real-falcon.ts:44`, `src/real-falcon.ts:50`, `src/real-falcon.ts:52`, `src/real-falcon.ts:54`, `src/real-falcon.ts:56`
+    - **Evidence at pinned commit:** `src/ui.ts:863`, `src/ui.ts:870`, `src/ui.ts:1555`, `src/ui.ts:1563`, `src/ui.ts:1567`, `src/real-falcon.ts:45`, `src/real-falcon.ts:51`, `src/real-falcon.ts:53`, `src/real-falcon.ts:55`, `src/real-falcon.ts:57`
 
 ### Feistel Forge
 
@@ -6748,59 +6750,59 @@ Falcon's compact lattice signatures, built on NTRU and fast Fourier sampling, co
 Step through real DES rounds, recover both keys in a reduced-space 2DES Python Challenge, and separate meet-in-the-middle work from the 64-bit Sweet32 collision boundary.
 
 - **Card topics (discovery only):** DES, Feistel Network, Meet-in-the-Middle, Sweet32 — labels do not establish what any section runs.
-- **Implements:** DES `src/attacks/lubyRackoff.ts:46`
-- **Partially unread:** Python:4 — source or compiled binary not fully available for review here.
-- **References:** 3DES, AES, AES-GCM, Blowfish, Camellia, FF1, KASUMI, MISTY1, SHA-256, Serpent, Simon, Speck, Toy SPN, Twofish
-- **Attacks shown:** Birthday bound `src/ui/mitmPanel.ts:296`, Brute force `src/attacks/complement.ts:138`, Chosen-plaintext attack `src/ui/complementPanel.ts:173`, Collision attack `src/reading.ts:28`, Differential cryptanalysis `README.md:324`, Key recovery `src/student-challenge.ts:55`, Known-plaintext attack `src/attacks/sweet32.ts:354`, Man-in-the-middle `src/challenge/feistel-recovery.ts:10`, Nonce reuse `src/ui/sweet32Panel.ts:590`, Padding oracle `README.md:235`, Side-channel (unspecified) `README.md:236`
+- **Implements:** DES `src/des/des.ts:167`
+- **Source review:** [94e7095ee951](https://github.com/systemslibrarian/crypto-lab-feistel-forge/commit/94e7095ee951b5d74a4232ddc67b3a782bf6184b) — src/des/ hand-writes FIPS 46-3 DES at the bit level (IP and FP, PC-1 and PC-2 with the rotation table, E, the eight S-boxes and P) and runs all 299 archived NIST CAVP vectors in both directions; src/attacks/ runs the complementation race over a reduced keyspace, the double-DES meet-in-the-middle over a reduced keyspace with a second pair as sieve, the Sweet32 birthday arithmetic with a measured truncated-collision rate and an arranged full collision that recovers a CBC cookie by XOR, and the Luby-Rackoff distinguishers. Checked: each S-box has exactly four preimages per output, so f maps 4^8 = 65,536 expanded inputs to each 32-bit value; 2^32 blocks under one 64-bit block give 1 - e^-0.5, about 39%; the Challenge's 256 + 256 + 2 = 514 queries. With the Python kit, the worked program won 10 of 10 games and the starter none of 5; the kit's tests pass; 289 Vitest tests pass. No fault was found. Removed as false credits: Man-in-the-middle (the attack is meet-in-the-middle, which the catalogue vocabulary does not name), Differential cryptanalysis and Nonce reuse (related-lab links), Padding oracle and Side-channel (unspecified) (the README's list of what is not modelled), and the Serpent, SHA-256 and Toy SPN references (a related-lab link, the archive digest and a sentence about SPN designs). DES is re-anchored from a PRF wrapper to block encryption, Key recovery from an export filename to the meet-in-the-middle search, and Birthday bound and Collision attack from prose and a paper title to the Sweet32 code. Not checked: the NIST status pages and the Sweet32 paper beyond what the page quotes.
+- **References:** 3DES, AES, AES-GCM, Blowfish, Camellia, FF1, KASUMI, MISTY1, Simon, Speck, Twofish
+- **Attacks shown:** Birthday bound `src/attacks/sweet32.ts:61`, Brute force `src/attacks/complement.ts:138`, Chosen-plaintext attack `src/ui/complementPanel.ts:173`, Collision attack `src/attacks/sweet32.ts:351`, Key recovery `src/attacks/mitm.ts:111`, Known-plaintext attack `src/attacks/sweet32.ts:354`
 - **Standards body:** NIST
-- **Implementation:** hand-rolled
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [19aa5fed455d](https://github.com/systemslibrarian/crypto-lab-feistel-forge/commit/19aa5fed455db1da5d3651907f70e7b28b2dd861) reviewed 2026-11-15; 7 mapped sections.
+- **Implementation:** TypeScript: hand-written bit-level DES with CAVP vectors; complementation search, double-DES meet-in-the-middle, Sweet32 collision recovery and Luby-Rackoff distinguishers; standard-library Python kit with its own DES
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [94e7095ee951](https://github.com/systemslibrarian/crypto-lab-feistel-forge/commit/94e7095ee951b5d74a4232ddc67b3a782bf6184b) reviewed 2026-12-30; 7 mapped sections.
   - **DES complementation** (`complement`; interactive; real-crypto)
     - **Visible section:** Complementation
     - **Learner action:** Compute encryption of a key/plaintext and their bitwise complements, then race toy searches.
     - **Observed result:** Check the complementation identity and its work-factor implication.
     - **Concepts taught:** DES complementation property; complementary key; key search
-    - **Evidence at pinned commit:** `index.html:198`, `src/ui/complementPanel.ts:80`, `src/ui/complementPanel.ts:116`, `src/ui/complementPanel.ts:212`, `src/ui/complementPanel.ts:219`
+    - **Evidence at pinned commit:** `index.html:194`, `src/ui/complementPanel.ts:80`, `src/ui/complementPanel.ts:116`, `src/ui/complementPanel.ts:212`, `src/ui/complementPanel.ts:219`
   - **Double DES meet in the middle** (`mitm`; interactive; real-crypto)
     - **Visible section:** 2DES Meet-in-the-Middle
     - **Learner action:** Run a bounded key search on two known pairs with fresh hidden victim keys.
     - **Observed result:** Recover candidate key pairs by joining forward encryption and backward decryption results.
     - **Concepts taught:** Double DES; meet-in-the-middle attack; time-memory tradeoff
     - **Limits:** The runnable keyspace is scaled down; full DES cost is projected.
-    - **Evidence at pinned commit:** `index.html:199`, `src/ui/mitmPanel.ts:88`, `src/ui/mitmPanel.ts:180`, `src/ui/mitmPanel.ts:205`, `src/ui/mitmPanel.ts:221`
+    - **Evidence at pinned commit:** `index.html:195`, `src/ui/mitmPanel.ts:88`, `src/ui/mitmPanel.ts:180`, `src/ui/mitmPanel.ts:205`, `src/ui/mitmPanel.ts:221`
   - **One Feistel round** (`one-round`; interactive; real-crypto)
     - **Visible section:** One Round
     - **Learner action:** Choose a block, key and round function, step through DES round values and undo a round.
     - **Observed result:** Inspect halves, subkey, F output and XOR; decryption reverses a round without inverting F.
     - **Concepts taught:** Feistel network; DES round function; reversibility; round keys
-    - **Evidence at pinned commit:** `index.html:196`, `src/ui/roundPanel.ts:132`, `src/ui/roundPanel.ts:181`, `src/ui/roundPanel.ts:272`, `src/ui/roundPanel.ts:298`
+    - **Evidence at pinned commit:** `index.html:192`, `src/ui/roundPanel.ts:132`, `src/ui/roundPanel.ts:181`, `src/ui/roundPanel.ts:272`, `src/ui/roundPanel.ts:298`
   - **Feistel round-count experiment** (`round-count`; interactive; simulation)
     - **Visible section:** How Many Rounds?
     - **Learner action:** Select random or DES round functions, number of rounds and trials, then run a distinguishing matrix.
     - **Observed result:** Compare empirical distinguisher rates and a four-round shared-function fixture.
     - **Concepts taught:** Luby–Rackoff; pseudorandom permutation; round count; distinguishers
     - **Limits:** Finite toy experiments illustrate distinguishers rather than proving PRP security.
-    - **Evidence at pinned commit:** `index.html:202`, `src/ui/roundsPanel.ts:15`, `src/ui/roundsPanel.ts:19`, `src/ui/roundsPanel.ts:105`, `src/ui/roundsPanel.ts:107`
+    - **Evidence at pinned commit:** `index.html:198`, `src/ui/roundsPanel.ts:15`, `src/ui/roundsPanel.ts:19`, `src/ui/roundsPanel.ts:105`, `src/ui/roundsPanel.ts:107`
   - **DES round trip and weak keys** (`same-circuit`; interactive; real-crypto)
     - **Visible section:** Same Circuit Both Ways
     - **Learner action:** Encrypt and decrypt a block under a key, then choose a weak or semi-weak DES key.
     - **Observed result:** Compare recovered plaintext and unusual weak-key behavior.
     - **Concepts taught:** DES; Feistel decryption; weak keys; key schedule
-    - **Evidence at pinned commit:** `index.html:197`, `src/ui/circuitPanel.ts:111`, `src/ui/circuitPanel.ts:137`, `src/ui/circuitPanel.ts:236`, `src/ui/circuitPanel.ts:281`
+    - **Evidence at pinned commit:** `index.html:193`, `src/ui/circuitPanel.ts:111`, `src/ui/circuitPanel.ts:137`, `src/ui/circuitPanel.ts:236`, `src/ui/circuitPanel.ts:281`
   - **Birthday collision and CBC cookie recovery** (`sweet32`; interactive; simulation)
     - **Visible section:** Sweet32
     - **Learner action:** Measure truncated DES collisions and run a simulated CBC stream cookie-recovery experiment.
     - **Observed result:** Inspect collision counts and how a colliding attacker-controlled block can expose a secret block.
     - **Concepts taught:** Sweet32; birthday bound; 64-bit block collisions; CBC cookie recovery
     - **Limits:** The collision measurement uses truncated outputs and the cookie scenario is a local model.
-    - **Evidence at pinned commit:** `index.html:200`, `src/ui/sweet32Panel.ts:252`, `src/ui/sweet32Panel.ts:286`, `src/ui/sweet32Panel.ts:331`, `src/ui/sweet32Panel.ts:334`
+    - **Evidence at pinned commit:** `index.html:196`, `src/ui/sweet32Panel.ts:252`, `src/ui/sweet32Panel.ts:286`, `src/ui/sweet32Panel.ts:331`, `src/ui/sweet32Panel.ts:334`
   - **Archived NIST DES vector runner** (`vectors`; comparison; real-crypto)
     - **Visible section:** Checking the cipher against NIST
     - **Learner action:** Run all known-answer vector families again and inspect per-row encrypt and decrypt checks.
     - **Observed result:** Compare local DES ECB/CBC results with archived published ciphertext and plaintext answers in both directions.
     - **Concepts taught:** DES test vectors; known-answer testing; ECB; CBC; NIST validation history
     - **Limits:** The source standards are withdrawn; matching historical vectors checks implementation agreement, not present-day DES security.
-    - **Evidence at pinned commit:** `index.html:212`, `src/ui/vectorsPanel.ts:49`, `src/ui/vectorsPanel.ts:55`, `src/ui/vectorsPanel.ts:75`, `src/ui/vectorsPanel.ts:79`, `src/ui/vectorsPanel.ts:92`, `src/ui/vectorsPanel.ts:125`, `src/ui/vectorsPanel.ts:133`, `src/ui/vectorsPanel.ts:146`, `src/ui/vectorsPanel.ts:206`
+    - **Evidence at pinned commit:** `index.html:209`, `src/ui/vectorsPanel.ts:49`, `src/ui/vectorsPanel.ts:55`, `src/ui/vectorsPanel.ts:75`, `src/ui/vectorsPanel.ts:79`, `src/ui/vectorsPanel.ts:92`, `src/ui/vectorsPanel.ts:125`, `src/ui/vectorsPanel.ts:133`, `src/ui/vectorsPanel.ts:146`, `src/ui/vectorsPanel.ts:206`
 
 ### FHE Arena
 
@@ -7496,61 +7498,62 @@ Commit a sample API key, delete it, and compare a clean checkout with reachable 
 Chow-style white-box AES-128 hides your key inside 2,032 encoded lookup tables, then two attacks get it out: differential computation analysis reads the key from execution traces, and BGE step A1 strips the encodings.
 
 - **Card topics (discovery only):** White-Box AES, Chow 2002, DCA, BGE Attack — labels do not establish what any section runs.
-- **Implements:** AES `src/aes/aes-ref.ts:162`, White-box AES `src/lab.worker.ts:64`
-- **References:** AES-CBC, DES, Encrypted Client Hello
-- **Attacks shown:** BGE attack `src/lab.worker.ts:26`, Chosen-plaintext attack `src/ui/diagram.ts:87`, Collision attack `src/main.ts:2053`, Differential computation analysis `src/attack/dca.ts:408`, Differential fault analysis `src/main.ts:2053`, Power analysis `src/main.ts:1797`, Side-channel (unspecified) `README.md:60`, Timing side-channel `README.md:304`
+- **Implements:** AES `src/aes/aes-ref.ts:162`, White-box AES `src/wb/wb-gen.ts:326`
+- **Source review:** [f3076b4de4c6](https://github.com/systemslibrarian/crypto-lab-glass-box/commit/f3076b4de4c6cd209ed8ebdec66505b175d9bc61) — src/aes/ hand-writes AES-128 with the S-box built from the GF(2^8) inverse and the FIPS 197 affine map; src/wb/wb-gen.ts compiles a key into a Chow-style table network (T-boxes with Ty_i for MixColumns, nibble XOR tables, random 4-bit encodings and 8x8 and 32x32 GF(2) mixing bijections) that src/wb/wb-run.ts runs and the page checks against WebCrypto and FIPS 197 Appendix C.1; src/attack/dca.ts runs difference-of-means DCA over the recorded table outputs with the SubBytes and inverse targets and the rank-extremity distinguisher; src/attack/bge.ts runs BGE step A1 on the tables. Checked: 144 + 16 + 144 + 1,728 tables is 2,032, and at 4, 1, 4 and 1 bytes per entry they come to 741,376 bytes, the 724 KiB stated; 832 kbits over 500 runs is 1,664 bits per trace; 2 of 256 ranks is 0.8%; 79 of 250 networks redrawn is about one in three. With the Python kit (cryptography 46.0.3 for the reference AES), the worked program recovered 10 of 10 keys and the starter none of 5; the kit's tests pass; 157 Vitest tests pass. No fault was found. Removed as false credits: Collision attack and Differential fault analysis (an out-of-scope list), Power analysis (a quotation), Side-channel (unspecified) (the threat-model sentence) and Timing side-channel (a related-lab link), and the DES and Encrypted Client Hello references. White-box AES is re-anchored from a type import to the network compiler, BGE attack from an import line to step A1, and Differential computation analysis and Key recovery to the DCA run. Not checked: the cited papers beyond the sections the README names.
+- **References:** AES-CBC
+- **Attacks shown:** BGE attack `src/attack/bge.ts:182`, Chosen-plaintext attack `src/challenge/dca-recovery.ts:195`, Differential computation analysis `src/attack/dca.ts:400`, Key recovery `src/attack/dca.ts:400`
 - **Standards body:** NIST
-- **Implementation:** WebCrypto
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [d5ff9942f6b2](https://github.com/systemslibrarian/crypto-lab-glass-box/commit/d5ff9942f6b2970c8054cf8fcc638461a8a9f2ba) reviewed 2026-11-15; 7 mapped sections.
+- **Implementation:** TypeScript: hand-written AES-128, a Chow-style white-box table network with encodings and mixing bijections, difference-of-means DCA and BGE step A1 in a Web Worker; Python kit with the cryptography package for reference AES
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [f3076b4de4c6](https://github.com/systemslibrarian/crypto-lab-glass-box/commit/f3076b4de4c6cd209ed8ebdec66505b175d9bc61) reviewed 2026-12-30; 7 mapped sections.
   - **BGE Algebraic Step A1** (`algebraic-step`; interactive; real-operation)
     - **Visible section:** The algebraic route, which needs no traces at all
     - **Learner action:** Run the first algebraic recovery step against built tables.
     - **Observed result:** Shows an encoding relation recovered without recorded execution traces.
     - **Concepts taught:** BGE attack; table composition; algebraic cryptanalysis; white-box AES
     - **Limits:** Only step A1 is executed; the rest of BGE is explained, not run.
-    - **Evidence at pinned commit:** `src/main.ts:1894`, `src/main.ts:1926`, `src/main.ts:1934`, `src/main.ts:1802`
+    - **Evidence at pinned commit:** `src/main.ts:1970`, `src/main.ts:2002`, `src/main.ts:2010`, `src/main.ts:1873`
   - **Build a Chow White-Box AES Program** (`build-white-box`; interactive; real-crypto)
     - **Visible section:** Build the glass box
     - **Learner action:** Choose or generate an AES-128 key and build the table network.
     - **Observed result:** Shows compiled tables and independent AES checks for the resulting program.
     - **Concepts taught:** white-box AES; Chow table network; T-box; internal encoding
     - **Limits:** The program intentionally contains a recoverable key in the browser.
-    - **Evidence at pinned commit:** `src/main.ts:600`, `src/main.ts:610`, `src/main.ts:632`, `src/main.ts:638`, `src/main.ts:476`
+    - **Evidence at pinned commit:** `src/main.ts:658`, `src/main.ts:668`, `src/main.ts:690`, `src/main.ts:696`, `src/main.ts:545`
   - **Differential Computation Analysis** (`dca`; interactive; real-operation)
     - **Visible section:** Take the key out of the trace
     - **Learner action:** Choose the attack surface, bit prediction, and trace count, then run the key-recovery analysis.
     - **Observed result:** Scores candidates using difference of means and reports recovered bytes with confidence and trace data.
     - **Concepts taught:** differential computation analysis; key recovery; difference of means; AES S-box
     - **Limits:** A failed run at one trace count is not evidence that a scheme is secure.
-    - **Evidence at pinned commit:** `src/main.ts:1301`, `src/main.ts:1315`, `src/main.ts:1344`, `src/main.ts:1354`, `src/main.ts:1015`
+    - **Evidence at pinned commit:** `src/main.ts:1377`, `src/main.ts:1391`, `src/main.ts:1421`, `src/main.ts:1431`, `src/main.ts:1088`
   - **External Encoding Placement Sweep** (`encoding-placement`; comparison; real-operation)
     - **Visible section:** What actually stops it: where the encoding lives
     - **Learner action:** Move encodings inside or outside the program and measure combinations across attack surfaces.
     - **Observed result:** Shows when the trace-based hypotheses remain available and when external data hides them.
     - **Concepts taught:** external encoding; white-box boundary; DCA hypothesis
     - **Limits:** The result is scoped to this construction and DCA; outside encodings do not defeat the algebraic attack.
-    - **Evidence at pinned commit:** `src/main.ts:1723`, `src/main.ts:1742`, `src/main.ts:444`, `src/main.ts:449`, `src/main.ts:1501`
+    - **Evidence at pinned commit:** `src/main.ts:1788`, `src/main.ts:1807`, `src/main.ts:478`, `src/main.ts:483`, `src/main.ts:1555`
   - **Instrumented Table-Lookup Trace** (`trace`; interactive; real-values)
     - **Visible section:** Make the program tell on itself
     - **Learner action:** Choose a trace count and record table outputs while encrypting random inputs.
     - **Observed result:** Displays bit-level recordings used as the attack surface.
     - **Concepts taught:** software trace; table lookup; white-box threat model
     - **Limits:** The page instruments itself; it does not attach a debugger to an external binary.
-    - **Evidence at pinned commit:** `src/main.ts:808`, `src/main.ts:824`, `src/main.ts:830`, `src/main.ts:833`, `src/main.ts:706`
+    - **Evidence at pinned commit:** `src/main.ts:870`, `src/main.ts:886`, `src/main.ts:892`, `src/main.ts:895`, `src/main.ts:765`
   - **Later Algebraic and Statistical Attacks** (`white-box-later-attacks`; explanation; conceptual)
     - **Visible section:** What came after
     - **Learner action:** Read the final act’s research map for improved BGE work and DCA against wider encodings.
     - **Observed result:** Places the live trace and table attacks alongside follow-on results, while explaining why nibble width is not a general security boundary.
     - **Concepts taught:** white-box AES; BGE cryptanalysis; differential computation analysis; wide internal encoding; attack evolution
     - **Limits:** Later attacks are summarized with primary sources, not reproduced by the live program.
-    - **Evidence at pinned commit:** `src/main.ts:1963`, `src/main.ts:1968`, `src/main.ts:1974`, `src/main.ts:1975`, `src/main.ts:1978`, `src/main.ts:1980`, `src/main.ts:1983`
+    - **Evidence at pinned commit:** `src/main.ts:2039`, `src/main.ts:2044`, `src/main.ts:2050`, `src/main.ts:2051`, `src/main.ts:2054`, `src/main.ts:2056`, `src/main.ts:2059`
   - **White-Box Attacker and Encoded Table Network** (`white-box-threat`; explanation; conceptual)
     - **Visible section:** The attacker owns the machine
     - **Learner action:** Read the first act’s machine-owner threat model and lookup-table explanation.
     - **Observed result:** Explains why Chow-style AES embeds the key into tables and scrambles intermediate wires when an attacker can read and trace the running program.
     - **Concepts taught:** white-box cryptography; key-embedded lookup tables; internal encoding; software extraction; execution traces
     - **Limits:** The lab builds a specific Chow-style construction; the threat model does not imply security of arbitrary white-box designs.
-    - **Evidence at pinned commit:** `src/main.ts:353`, `src/main.ts:358`, `src/main.ts:361`, `src/main.ts:367`, `src/main.ts:371`, `src/main.ts:381`
+    - **Evidence at pinned commit:** `src/main.ts:387`, `src/main.ts:392`, `src/main.ts:395`, `src/main.ts:401`, `src/main.ts:405`, `src/main.ts:415`
 
 ### Good Randomness
 
@@ -7628,40 +7631,41 @@ Compare two 32-byte keys using four checks on their bytes. A browser-generated k
 See how Grover's quantum search speeds up guessing a secret key: watch the chance of the right answer rise and fall, and why that moves AES-128 users to AES-256.
 
 - **Card topics (discovery only):** Grover's Algorithm, Amplitude Amplification, Phase Kickback, AES Key Search — labels do not establish what any section runs.
-- **Implements:** AES `src/aes-impact.ts:71`, Grover's algorithm `src/grover.ts:73`
-- **References:** BB84, Diffie-Hellman, HMAC, MD5, ML-DSA, ML-KEM, RSA, SHA-1, SHA-256, SHA-3, SHA-384, SHA-512, Shor's algorithm
-- **Attacks shown:** Birthday bound `src/main.ts:1462`, Brute force `src/main.ts:938`, Collision attack `docs/TEACHING.md:74`, Discrete log `src/main.ts:1149`, Factoring `src/main.ts:1149`
+- **Implements:** AES `src/aes-impact.ts:71`, Grover's algorithm `src/grover.ts:100`
+- **Source review:** [e5214a7c386d](https://github.com/systemslibrarian/crypto-lab-grover/commit/e5214a7c386db56933b9248930b2b6293911eb94) — src/grover.ts simulates Grover's algorithm classically with exact amplitudes: theta = asin(1/sqrt N), the closed form sin^2((2k+1) theta), the optimal count floor(pi/(4 theta)), and the oracle and diffusion sub-steps, which the tests show agree with the closed form; src/aes-impact.ts gives the idealized 2^(k/2) query counts. The Challenge was checked: with one marked item in at least 4, one iteration always raises the success rate, and with 40,000 measurements the standard deviation of a rate is at most 0.0025, so the 0.02 tolerance is at least 8 of them. With the Python kit, the worked program won 20 of 20 games and the starter none; the kit's tests pass; 43 Vitest tests pass. No fault was found. Removed as false credits: Collision attack (a teaching-guide misconception line), Discrete log and Factoring (a sentence about what Shor breaks), and the BB84 (a related-lab link) and HMAC references. Brute force is re-anchored from quiz text to the simulation. Not checked: the NIST FAQ, the CNSA profile and the resource-estimate papers beyond what the page quotes.
+- **References:** Diffie-Hellman, MD5, ML-DSA, ML-KEM, RSA, SHA-1, SHA-256, SHA-3, SHA-384, SHA-512, Shor's algorithm
+- **Attacks shown:** Brute force `src/grover.ts:100`
 - **Standards body:** NIST
-- **Implementation:** hand-rolled
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [614729ea843c](https://github.com/systemslibrarian/crypto-lab-grover/commit/614729ea843c0a168d87793ad8395a13a2b9d2b8) reviewed 2026-11-15; 4 mapped sections.
+- **Implementation:** TypeScript: exact classical simulation of Grover amplitude amplification with oracle and diffusion sub-steps; standard-library Python kit
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [e5214a7c386d](https://github.com/systemslibrarian/crypto-lab-grover/commit/e5214a7c386db56933b9248930b2b6293911eb94) reviewed 2026-12-30; 4 mapped sections.
   - **Classical vs Quantum Search** (`classical-quantum`; comparison; simulation)
     - **Visible section:** Classical vs Quantum Search
     - **Learner action:** Compare classical random search to idealized Grover iteration counts for selected search sizes.
     - **Observed result:** The panel contrasts linear classical queries with square-root quantum oracle scaling.
     - **Concepts taught:** unstructured search; quadratic quantum speedup; oracle query complexity
     - **Limits:** Query-complexity comparison does not include the physical cost of a fault-tolerant oracle.
-    - **Evidence at pinned commit:** `src/main.ts:1403`, `src/main.ts:1407`, `src/main.ts:1413`, `src/grover.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:1425`, `src/main.ts:1429`, `src/main.ts:1435`, `src/grover.ts:1`
   - **Grover’s Algorithm — Amplitude Amplification** (`guided-amplification`; interactive; simulation)
     - **Visible section:** Grover’s Algorithm — Amplitude Amplification
     - **Learner action:** Choose a search size and target, step oracle and diffusion or auto-run, change the algebra/geometry/amplitude view and measure repeatedly.
     - **Observed result:** Visualizes amplitude rotation, increasing target probability and overshooting after too many iterations.
     - **Concepts taught:** Grover algorithm; amplitude amplification; oracle phase flip; diffusion operator; measurement probability
     - **Limits:** A classical state-vector simulation of small search spaces, not a quantum device or practical AES key search.
-    - **Evidence at pinned commit:** `src/main.ts:1305`, `src/main.ts:1315`, `src/main.ts:1320`, `src/main.ts:1357`, `src/main.ts:1378`, `src/grover.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:1327`, `src/main.ts:1337`, `src/main.ts:1342`, `src/main.ts:1379`, `src/main.ts:1400`, `src/grover.ts:1`
   - **Guided Lesson** (`lesson-challenge`; interactive; simulation)
     - **Visible section:** Guided Lesson
     - **Learner action:** Follow the five lesson stages and try the challenge mode after inspecting assumptions and glossary.
     - **Observed result:** The tutorial changes the live simulation through search, oracle, diffusion, rotation and overshoot stages.
     - **Concepts taught:** Grover rotation; overshoot; quantum threat model
     - **Limits:** The challenge and glossary reinforce the same simulator; no additional algorithm is implemented.
-    - **Evidence at pinned commit:** `src/main.ts:1013`, `src/main.ts:1024`, `src/main.ts:1049`, `src/main.ts:1291`, `src/main.ts:1561`, `src/main.ts:1568`
+    - **Evidence at pinned commit:** `src/main.ts:1021`, `src/main.ts:1032`, `src/main.ts:1057`, `src/main.ts:1313`, `src/main.ts:1579`, `src/main.ts:1586`
   - **Impact on Symmetric Cryptography** (`symmetric-impact`; comparison; real-values)
     - **Visible section:** Impact on Symmetric Cryptography
     - **Learner action:** Inspect AES key-size guidance, Grover-versus-Shor distinction and the cost of a reversible oracle.
     - **Observed result:** The page relates ideal quadratic key-search speedup to AES security estimates while naming circuit and hardware overhead.
     - **Concepts taught:** AES-128; AES-256; quantum key search; Grover versus Shor; reversible oracle
     - **Limits:** Ideal oracle counts are not wall-clock attack forecasts; physical quantum resources and parallelization alter feasibility.
-    - **Evidence at pinned commit:** `src/main.ts:1429`, `src/main.ts:1460`, `src/main.ts:1472`, `src/main.ts:1492`, `src/main.ts:1525`, `src/aes-impact.ts:1`
+    - **Evidence at pinned commit:** `src/main.ts:1451`, `src/main.ts:1483`, `src/main.ts:1489`, `src/main.ts:1509`, `src/main.ts:1542`, `src/aes-impact.ts:1`
 
 ### Harvest Timeline
 

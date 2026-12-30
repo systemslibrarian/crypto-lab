@@ -12645,14 +12645,14 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 5849f2d4b424..c01023065741. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-falcon-seal": {
-      "commit": "1f73389cf4dcd2a8510c30c35d8edd6b09156c36",
-      "reviewed": "2026-11-17",
+      "commit": "37788806281546778ca4ab3b0832b50b429d8474",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
           "id": "illustrative-sign-and-forge",
           "title": "Illustrative signing and public-key-only forgery",
-          "section": "Panel 3 — Sign and Verify",
+          "section": "Panel 3 — Illustrative Signing and Verification",
           "kind": "interactive",
           "execution": "real-operation",
           "action": "Generate an illustrative keypair, sign and verify a message, run the tamper test, then try the short-vector forgery with only the public key.",
@@ -12667,13 +12667,13 @@
             "illustrative verifier"
           ],
           "evidence": [
-            "src/ui.ts:646",
-            "src/ui.ts:651",
-            "src/ui.ts:683",
-            "src/ui.ts:1044",
-            "src/ui.ts:1079",
-            "src/ui.ts:1113",
-            "src/ui.ts:1304",
+            "src/ui.ts:662",
+            "src/ui.ts:667",
+            "src/ui.ts:700",
+            "src/ui.ts:1145",
+            "src/ui.ts:1189",
+            "src/ui.ts:1261",
+            "src/ui.ts:1459",
             "src/falcon.ts:264",
             "src/falcon.ts:319",
             "src/falcon.ts:420"
@@ -12686,7 +12686,7 @@
           "section": "Panel 5 — Side-Channels, Use Cases, and Warnings",
           "kind": "comparison",
           "execution": "simulation",
-          "action": "Toggle leaky versus constant-time simulated sampler, run 512 samples, then run the attack over 200 simulated signatures.",
+          "action": "Toggle the leaky or constant-time simulated sampler, run 512 samples, then compare 25,600 synthetic samples.",
           "outcome": "Plots modeled timing strata and a round-by-round correlation and distribution estimate; the chosen timing formula creates a leak in leaky mode and flattens it in constant-time mode.",
           "concepts": [
             "Falcon",
@@ -12697,17 +12697,17 @@
             "simulated leakage"
           ],
           "evidence": [
-            "src/ui.ts:771",
-            "src/ui.ts:775",
-            "src/ui.ts:803",
-            "src/ui.ts:813",
-            "src/ui.ts:1023",
-            "src/ui.ts:1179",
-            "src/ui.ts:1251",
-            "src/ui.ts:1264",
+            "src/ui.ts:790",
+            "src/ui.ts:794",
+            "src/ui.ts:822",
+            "src/ui.ts:832",
+            "src/ui.ts:1121",
+            "src/ui.ts:1334",
+            "src/ui.ts:1406",
+            "src/ui.ts:1419",
             "src/ntru.ts:120",
             "src/attack.ts:92",
-            "src/ui.ts:789"
+            "src/ui.ts:807"
           ],
           "limits": "No browser clock or physical leakage is measured. The leaky/flat timing formulas predetermine this model's outcome; it does not reproduce the cited hardware power attacks or certify an implementation's side-channel resistance. The 28 October 2026 Kim et al. preprint reports combined profiled power leaks against evaluated hardware implementations despite a constant-time CLZ conversion; its 38-of-50-key result within 200 signatures is not reproduced by this timing model or evidence against the browser build."
         },
@@ -12729,16 +12729,16 @@
             "signature size"
           ],
           "evidence": [
-            "src/ui.ts:844",
-            "src/ui.ts:851",
-            "src/ui.ts:1378",
-            "src/ui.ts:1382",
-            "src/ui.ts:1385",
-            "src/real-falcon.ts:44",
-            "src/real-falcon.ts:50",
-            "src/real-falcon.ts:52",
-            "src/real-falcon.ts:54",
-            "src/real-falcon.ts:56"
+            "src/ui.ts:863",
+            "src/ui.ts:870",
+            "src/ui.ts:1555",
+            "src/ui.ts:1563",
+            "src/ui.ts:1567",
+            "src/real-falcon.ts:45",
+            "src/real-falcon.ts:51",
+            "src/real-falcon.ts:53",
+            "src/real-falcon.ts:55",
+            "src/real-falcon.ts:57"
           ],
           "limits": "Uses the packaged Falcon-1024 reference WASM path only, with its padded signature wrapper; timings vary by device and loading may fail offline or without WebAssembly. It is separate from the page's illustrative signer and toy trapdoor."
         },
@@ -12760,18 +12760,18 @@
             "signature forgery"
           ],
           "evidence": [
-            "src/trapdoor-panel.ts:70",
-            "src/trapdoor-panel.ts:92",
-            "src/trapdoor-panel.ts:310",
-            "src/trapdoor-panel.ts:321",
-            "src/trapdoor-panel.ts:330",
-            "src/trapdoor-panel.ts:334",
-            "src/trapdoor-panel.ts:360",
-            "src/trapdoor-panel.ts:385",
-            "src/trapdoor-panel.ts:406",
-            "src/trapdoor.ts:313",
-            "src/trapdoor.ts:507",
-            "src/trapdoor.ts:554"
+            "src/trapdoor-panel.ts:47",
+            "src/trapdoor-panel.ts:78",
+            "src/trapdoor-panel.ts:292",
+            "src/trapdoor-panel.ts:298",
+            "src/trapdoor-panel.ts:328",
+            "src/trapdoor-panel.ts:329",
+            "src/trapdoor-panel.ts:357",
+            "src/trapdoor-panel.ts:381",
+            "src/trapdoor-panel.ts:402",
+            "src/trapdoor.ts:316",
+            "src/trapdoor.ts:510",
+            "src/trapdoor.ts:557"
           ],
           "limits": "The n=8 lattice offers no security; Babai round-off is an NTRUSign-style teaching mechanism with known leakage, not Falcon's Gaussian sampler or production signer."
         },
@@ -12788,10 +12788,10 @@
             "Falcon trapdoor"
           ],
           "evidence": [
-            "src/ui.ts:585",
-            "src/ui.ts:598",
-            "src/ui.ts:602",
-            "src/ui.ts:605"
+            "src/ui.ts:594",
+            "src/ui.ts:611",
+            "src/ui.ts:615",
+            "src/ui.ts:618"
           ],
           "section": "Panel 1 — NTRU Lattice Primer",
           "execution": "simulation",
@@ -12810,10 +12810,10 @@
             "trapdoor completion"
           ],
           "evidence": [
-            "src/ui.ts:612",
-            "src/ui.ts:614",
-            "src/ui.ts:617",
-            "src/ui.ts:637"
+            "src/ui.ts:626",
+            "src/ui.ts:628",
+            "src/ui.ts:631",
+            "src/ui.ts:653"
           ],
           "section": "Panel 2 — Falcon Key Generation",
           "execution": "real-values",
@@ -12833,11 +12833,11 @@
             "NIST category"
           ],
           "evidence": [
-            "src/ui.ts:703",
-            "src/ui.ts:713",
-            "src/ui.ts:717",
-            "src/ui.ts:738",
-            "src/ui.ts:761"
+            "src/ui.ts:720",
+            "src/ui.ts:730",
+            "src/ui.ts:734",
+            "src/ui.ts:756",
+            "src/ui.ts:779"
           ],
           "section": "Panel 4 — Falcon vs ML-DSA vs SLH-DSA",
           "execution": "real-values",
@@ -12855,11 +12855,11 @@
             "Falcon reference implementation"
           ],
           "evidence": [
-            "src/ui.ts:614",
-            "src/ui.ts:645",
-            "src/ui.ts:844",
-            "src/ui.ts:865",
-            "src/ui.ts:868"
+            "src/ui.ts:628",
+            "src/ui.ts:661",
+            "src/ui.ts:863",
+            "src/ui.ts:882",
+            "src/ui.ts:885"
           ],
           "section": "References and Notes",
           "execution": "conceptual"
@@ -12867,7 +12867,7 @@
         {
           "id": "single-trace-expansion",
           "title": "Single-trace Falcon key-expansion leakage",
-          "section": "Panel 5: sampler timing model",
+          "section": "Panel 5 — Side-Channels, Use Cases, and Warnings",
           "action": "Read the dated physical-attack note before using the timing controls.",
           "outcome": "Separates one-trace PQClean Falcon-512 sign_dyn key recovery on Cortex-M4 from the optimized assembly result of 53 of 100 keys with ten traces; identifies secret-key expansion before sampling.",
           "concepts": [
@@ -12880,20 +12880,15 @@
           "kind": "explanation",
           "execution": "conceptual",
           "evidence": [
-            "src/ui.ts:788"
+            "src/ui.ts:805"
           ]
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 0942243dfe91..8f5709c94a2f. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range. 2026-11-17 targeted research-note review: checked the new cited explanation and the intervening UI/source diff; existing anchors were remapped by unchanged source lines, except the inspected Polygon historical-deployment paragraph and parameter-card markup. Retained earlier exhibit coverage; this is not a new full cryptographic audit. No algorithm or parameter changes."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-feistel-forge": {
-      "commit": "19aa5fed455db1da5d3651907f70e7b28b2dd861",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "fd64e97a4fd4b58bf26f4f7d2ad8fa919bb6f467",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "94e7095ee951b5d74a4232ddc67b3a782bf6184b",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "one-round",
@@ -12909,7 +12904,7 @@
             "round keys"
           ],
           "evidence": [
-            "index.html:196",
+            "index.html:192",
             "src/ui/roundPanel.ts:132",
             "src/ui/roundPanel.ts:181",
             "src/ui/roundPanel.ts:272",
@@ -12931,7 +12926,7 @@
             "key schedule"
           ],
           "evidence": [
-            "index.html:197",
+            "index.html:193",
             "src/ui/circuitPanel.ts:111",
             "src/ui/circuitPanel.ts:137",
             "src/ui/circuitPanel.ts:236",
@@ -12952,7 +12947,7 @@
             "key search"
           ],
           "evidence": [
-            "index.html:198",
+            "index.html:194",
             "src/ui/complementPanel.ts:80",
             "src/ui/complementPanel.ts:116",
             "src/ui/complementPanel.ts:212",
@@ -12973,7 +12968,7 @@
             "time-memory tradeoff"
           ],
           "evidence": [
-            "index.html:199",
+            "index.html:195",
             "src/ui/mitmPanel.ts:88",
             "src/ui/mitmPanel.ts:180",
             "src/ui/mitmPanel.ts:205",
@@ -12996,7 +12991,7 @@
             "CBC cookie recovery"
           ],
           "evidence": [
-            "index.html:200",
+            "index.html:196",
             "src/ui/sweet32Panel.ts:252",
             "src/ui/sweet32Panel.ts:286",
             "src/ui/sweet32Panel.ts:331",
@@ -13019,7 +13014,7 @@
             "distinguishers"
           ],
           "evidence": [
-            "index.html:202",
+            "index.html:198",
             "src/ui/roundsPanel.ts:15",
             "src/ui/roundsPanel.ts:19",
             "src/ui/roundsPanel.ts:105",
@@ -13043,7 +13038,7 @@
             "NIST validation history"
           ],
           "evidence": [
-            "index.html:212",
+            "index.html:209",
             "src/ui/vectorsPanel.ts:49",
             "src/ui/vectorsPanel.ts:55",
             "src/ui/vectorsPanel.ts:75",
@@ -13059,7 +13054,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — b9ef3e97fbed..19aa5fed455d. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-fhe-arena": {
       "commit": "10feb5b1fa628e7806b700f60cd3ff54b6793ad6",
@@ -15286,13 +15281,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 20980596237d..4187af85a062. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (2 anchors re-pointed, 0 by unique text match and 2 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-glass-box": {
-      "commit": "d5ff9942f6b2970c8054cf8fcc638461a8a9f2ba",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "ed66718d7047c41b82f4c939de623ad9a67ffb37",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "f3076b4de4c6cd209ed8ebdec66505b175d9bc61",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "build-white-box",
@@ -15307,11 +15297,11 @@
             "internal encoding"
           ],
           "evidence": [
-            "src/main.ts:600",
-            "src/main.ts:610",
-            "src/main.ts:632",
-            "src/main.ts:638",
-            "src/main.ts:476"
+            "src/main.ts:658",
+            "src/main.ts:668",
+            "src/main.ts:690",
+            "src/main.ts:696",
+            "src/main.ts:545"
           ],
           "section": "Build the glass box",
           "execution": "real-crypto",
@@ -15329,11 +15319,11 @@
             "white-box threat model"
           ],
           "evidence": [
-            "src/main.ts:808",
-            "src/main.ts:824",
-            "src/main.ts:830",
-            "src/main.ts:833",
-            "src/main.ts:706"
+            "src/main.ts:870",
+            "src/main.ts:886",
+            "src/main.ts:892",
+            "src/main.ts:895",
+            "src/main.ts:765"
           ],
           "section": "Make the program tell on itself",
           "execution": "real-values",
@@ -15352,11 +15342,11 @@
             "AES S-box"
           ],
           "evidence": [
-            "src/main.ts:1301",
-            "src/main.ts:1315",
-            "src/main.ts:1344",
-            "src/main.ts:1354",
-            "src/main.ts:1015"
+            "src/main.ts:1377",
+            "src/main.ts:1391",
+            "src/main.ts:1421",
+            "src/main.ts:1431",
+            "src/main.ts:1088"
           ],
           "section": "Take the key out of the trace",
           "execution": "real-operation",
@@ -15374,11 +15364,11 @@
             "DCA hypothesis"
           ],
           "evidence": [
-            "src/main.ts:1723",
-            "src/main.ts:1742",
-            "src/main.ts:444",
-            "src/main.ts:449",
-            "src/main.ts:1501"
+            "src/main.ts:1788",
+            "src/main.ts:1807",
+            "src/main.ts:478",
+            "src/main.ts:483",
+            "src/main.ts:1555"
           ],
           "section": "What actually stops it: where the encoding lives",
           "execution": "real-operation",
@@ -15397,10 +15387,10 @@
             "white-box AES"
           ],
           "evidence": [
-            "src/main.ts:1894",
-            "src/main.ts:1926",
-            "src/main.ts:1934",
-            "src/main.ts:1802"
+            "src/main.ts:1970",
+            "src/main.ts:2002",
+            "src/main.ts:2010",
+            "src/main.ts:1873"
           ],
           "section": "The algebraic route, which needs no traces at all",
           "execution": "real-operation",
@@ -15420,12 +15410,12 @@
             "execution traces"
           ],
           "evidence": [
-            "src/main.ts:353",
-            "src/main.ts:358",
-            "src/main.ts:361",
-            "src/main.ts:367",
-            "src/main.ts:371",
-            "src/main.ts:381"
+            "src/main.ts:387",
+            "src/main.ts:392",
+            "src/main.ts:395",
+            "src/main.ts:401",
+            "src/main.ts:405",
+            "src/main.ts:415"
           ],
           "section": "The attacker owns the machine",
           "execution": "conceptual",
@@ -15445,13 +15435,13 @@
             "attack evolution"
           ],
           "evidence": [
-            "src/main.ts:1963",
-            "src/main.ts:1968",
-            "src/main.ts:1974",
-            "src/main.ts:1975",
-            "src/main.ts:1978",
-            "src/main.ts:1980",
-            "src/main.ts:1983"
+            "src/main.ts:2039",
+            "src/main.ts:2044",
+            "src/main.ts:2050",
+            "src/main.ts:2051",
+            "src/main.ts:2054",
+            "src/main.ts:2056",
+            "src/main.ts:2059"
           ],
           "section": "What came after",
           "execution": "conceptual",
@@ -15459,7 +15449,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 5c9781fb7a98..d5ff9942f6b2. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-good-randomness": {
       "commit": "5c3e084712ffdb762053c9943cc69fe58364106b",
@@ -15656,13 +15646,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 0935bc22058c..5c3e084712ff. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-grover": {
-      "commit": "614729ea843c0a168d87793ad8395a13a2b9d2b8",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "0aff9058abf7ba2121e4359f53da400ae2c98d6b",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "e5214a7c386db56933b9248930b2b6293911eb94",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -15681,11 +15666,11 @@
             "measurement probability"
           ],
           "evidence": [
-            "src/main.ts:1305",
-            "src/main.ts:1315",
-            "src/main.ts:1320",
-            "src/main.ts:1357",
-            "src/main.ts:1378",
+            "src/main.ts:1327",
+            "src/main.ts:1337",
+            "src/main.ts:1342",
+            "src/main.ts:1379",
+            "src/main.ts:1400",
             "src/grover.ts:1"
           ],
           "limits": "A classical state-vector simulation of small search spaces, not a quantum device or practical AES key search."
@@ -15704,9 +15689,9 @@
             "oracle query complexity"
           ],
           "evidence": [
-            "src/main.ts:1403",
-            "src/main.ts:1407",
-            "src/main.ts:1413",
+            "src/main.ts:1425",
+            "src/main.ts:1429",
+            "src/main.ts:1435",
             "src/grover.ts:1"
           ],
           "limits": "Query-complexity comparison does not include the physical cost of a fault-tolerant oracle."
@@ -15727,11 +15712,11 @@
             "reversible oracle"
           ],
           "evidence": [
-            "src/main.ts:1429",
-            "src/main.ts:1460",
-            "src/main.ts:1472",
-            "src/main.ts:1492",
-            "src/main.ts:1525",
+            "src/main.ts:1451",
+            "src/main.ts:1483",
+            "src/main.ts:1489",
+            "src/main.ts:1509",
+            "src/main.ts:1542",
             "src/aes-impact.ts:1"
           ],
           "limits": "Ideal oracle counts are not wall-clock attack forecasts; physical quantum resources and parallelization alter feasibility."
@@ -15750,17 +15735,17 @@
             "quantum threat model"
           ],
           "evidence": [
-            "src/main.ts:1013",
-            "src/main.ts:1024",
-            "src/main.ts:1049",
-            "src/main.ts:1291",
-            "src/main.ts:1561",
-            "src/main.ts:1568"
+            "src/main.ts:1021",
+            "src/main.ts:1032",
+            "src/main.ts:1057",
+            "src/main.ts:1313",
+            "src/main.ts:1579",
+            "src/main.ts:1586"
           ],
           "limits": "The challenge and glossary reinforce the same simulator; no additional algorithm is implemented."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — b7289773147c..614729ea843c. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-harvest-timeline": {
       "commit": "a14f1892cd2591eb690de4f06da8d0fb1c0d7221",

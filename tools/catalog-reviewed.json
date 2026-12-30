@@ -4207,5 +4207,145 @@
     ],
     "implementation": "TypeScript: hand-written SHA-256, HMAC-SHA-256 and HMAC_DRBG; modelled boot entropy, VM clone and fork; seed enumeration against the real DRBG; standard-library Python kit",
     "note": "src/crypto/ hand-writes SHA-256, HMAC-SHA-256 and the SP 800-90A HMAC_DRBG mechanism and reproduces the FIPS 180-4, RFC 4231 and eight NIST CAVP vectors; src/model/ copies complete DRBG state for the clone and fork panels and models a failed-source raw reseed separately from the public reseed, which rejects short input before changing state; src/entropy/ derives the seed as SHA-256 of MAC, boot time and PID and enumerates it against the real DRBG. The historical figures were checked against the papers' abstracts as remembered: 32,768 PIDs on three platforms under three .rnd conditions gives 294,912 Debian keys per size, and 0.75%, 0.50%, 0.03% and 1.03% from Mining Your Ps and Qs. The Challenge's 12 unknown bits give 4,096 candidates and a 1-in-4,096 blind confirm. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 51 Vitest tests pass. No fault was found. Removed as a false credit: Nonce reuse (a link to the sibling ECDSA lab; the clone panel shows identical nonces but leaves key recovery to that lab). Brute force and Key recovery are re-anchored from panel text and a platform interface to the seed enumeration. The exhibit map's reseed section and action follow the renamed panel. Not checked: the papers themselves and the SP 800-90C note beyond what the page quotes."
+  },
+  "crypto-lab-exposure-notification": {
+    "commit": "12f4b2f591b2fc57ff2a1ed919ba4d0c52b45fcd",
+    "range": "12f4b2f591b2fc57ff2a1ed919ba4d0c52b45fcd..12f4b2f591b2fc57ff2a1ed919ba4d0c52b45fcd",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "12f4b2f591b2fc57ff2a1ed919ba4d0c52b45fcd",
+    "reason": "First catalog pin, at the deployed main commit 12f4b2f591b2fc57ff2a1ed919ba4d0c52b45fcd. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/scenario.py, python/oracle.py, python/solutions/which_matches_are_false.py, python/starters/which_matches_are_false.py, src/challenge/panel.ts, src/challenge/scenario-game.ts, src/challenge/which-matches-are-false.ts, src/claim.ts, src/crypto/bytes.ts, src/crypto/dp3t.ts, src/crypto/gaen.ts, src/crypto/hkdf.ts, src/crypto/primitives.ts, src/crypto/random.ts, src/crypto/vectors.ts, src/main.ts, src/model/design.ts, src/model/match.ts, src/model/observer.ts, src/model/relay.ts, src/model/scenario.ts, src/model/world.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui/exhibit1-schedule.ts, src/ui/exhibit2-chain.ts, src/ui/exhibit3-matching.ts, src/ui/exhibit4-relay.ts, src/ui/exhibit5-linkage.ts, src/ui/exhibit6-metadata.ts, src/ui/render.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "addAttacks": [
+      "Ciphertext malleability@src/ui/exhibit6-metadata.ts:128",
+      "Replay attack@src/model/relay.ts:38"
+    ],
+    "removeReferences": [
+      "Pairing",
+      "Private set intersection",
+      "Schnorr",
+      "MD5",
+      "RSA",
+      "ChaCha20",
+      "Poly1305"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: WebCrypto HMAC-SHA-256, SHA-256 and AES-128/256-CTR with a hand-written HKDF; the Apple/Google and two DP-3T schedules; simulated phones, relay and observer; standard-library Python kit with HMAC in place of AES",
+    "note": "src/crypto/ builds the Apple/Google schedule on WebCrypto: a hand-written HKDF-SHA-256 for RPIK and AEMK with the EN-RPIK and EN-AEMK labels, each Rolling Proximity Identifier as one AES-128 block over EN-RPI, six zero bytes and the interval as a little-endian uint32, and the metadata under AES-128-CTR with the identifier as the counter block; and the two DP-3T designs (the hashed day-seed chain with the PRF and PRG of 96 identifiers, and the per-epoch seed with the leftmost 128 bits of its hash). src/model/ runs the phones, the relay, the time rules (plus or minus two hours for Apple/Google, a day and an epoch for DP-3T) and the linkage observer; the metadata panel flips a ciphertext bit with no tag to catch it (bit 4 of the power byte is the 16 dB shift). The Challenge's 182 equally likely answer lists are C(8,3)+C(8,4)+C(8,5). With the Python kit (HMAC in place of AES), the worked program won 20 of 20 games and the starter none; the kit's tests pass; 157 Vitest tests pass. No fault was found. Removed as false references: Pairing, Private set intersection and Schnorr (the build brief), MD5 (a paper title), RSA, and ChaCha20 and Poly1305 (parts of a compound name). Ciphertext malleability is re-anchored from the README to the metadata flip, and Replay attack from the Challenge goal to the relay model. Not checked: the DP-3T white paper, the Apple/Google specification and Vaudenay's analysis beyond what the page quotes."
+  },
+  "crypto-lab-falcon-seal": {
+    "commit": "37788806281546778ca4ab3b0832b50b429d8474",
+    "range": "37788806281546778ca4ab3b0832b50b429d8474..37788806281546778ca4ab3b0832b50b429d8474",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "37788806281546778ca4ab3b0832b50b429d8474",
+    "reason": "First catalog pin, at the deployed main commit 37788806281546778ca4ab3b0832b50b429d8474. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, src/attack.ts, src/babai.ts, src/compare.ts, src/falcon.ts, src/main.ts, src/ntru.ts, src/ntt.ts, src/quiz-state.ts, src/reading.json, src/real-falcon.ts, src/related.json, src/tour.ts, src/trapdoor-panel.ts, src/trapdoor.ts, src/ui.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "addAttacks": [
+      "Timing side-channel@src/attack.ts:92"
+    ],
+    "remove": [
+      "Cache timing",
+      "Fault injection",
+      "Key recovery",
+      "Side-channel (unspecified)"
+    ],
+    "removeReferences": [
+      "Gaussian mechanism",
+      "Hash-to-curve",
+      "EC point arithmetic",
+      "UOV",
+      "Kyber"
+    ],
+    "implementation": "TypeScript: negacyclic NTT and NTRU public keys at Falcon sizes with a labelled forgeable signer; exact BigInt NTRU trapdoor and Babai signing at n = 8; falcon-crypto WebAssembly Falcon-1024; synthetic sampler timing model",
+    "note": "The lab keeps three layers apart and says so on every panel. Layer A (src/falcon.ts) computes real NTRU public keys h = g/f with the negacyclic NTT of src/ntt.ts at Falcon-512 and Falcon-1024 sizes, while its signer is deliberately forgeable and never reads f or g; Layer B (src/trapdoor.ts) solves the NTRU equation fG - gF = q exactly at n = 8, signs by Babai round-off with the full basis and verifies s1 + s2 h = c mod q with the norm bound; Layer C (src/real-falcon.ts) runs the falcon-crypto WebAssembly build of the PQClean Falcon-1024 reference, whose 1,332-byte signature buffer and 1,793- and 2,305-byte keys were measured under Node 22. src/attack.ts is the labelled synthetic timing model. There is no Python kit. 55 Vitest tests pass. No fault was found. Removed as false credits: Cache timing, Fault injection, Key recovery and Side-channel (unspecified) (paper titles and dated warning notes about other implementations), and the Gaussian mechanism, Hash-to-curve, EC point arithmetic, UOV and Kyber references (a related-lab link and matches outside the page's text). Timing side-channel is re-anchored from prose to the synthetic timing model. The exhibit map's Panel 3 section and the timing-model action follow the renamed heading and button. Not checked: the 2026 preprints and the FIPS 206 status beyond what the page quotes."
+  },
+  "crypto-lab-feistel-forge": {
+    "commit": "94e7095ee951b5d74a4232ddc67b3a782bf6184b",
+    "range": "94e7095ee951b5d74a4232ddc67b3a782bf6184b..94e7095ee951b5d74a4232ddc67b3a782bf6184b",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "94e7095ee951b5d74a4232ddc67b3a782bf6184b",
+    "reason": "First catalog pin, at the deployed main commit 94e7095ee951b5d74a4232ddc67b3a782bf6184b. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, extension-handoff.md, index.html, package.json, python/README.md, python/oracle.py, python/solutions/meet_in_the_middle.py, python/starters/recover.py, rounds-local-measurement.json, src/attacks/complement.ts, src/attacks/lubyRackoff.ts, src/attacks/mitm.ts, src/attacks/sweet32.ts, src/challenge/feistel-recovery.ts, src/des/bytes.ts, src/des/des.ts, src/des/feistel.ts, src/des/modes.ts, src/des/tables.ts, src/des/types.ts, src/des/vectors.ts, src/des/weakKeys.ts, src/main.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui/circuitPanel.ts, src/ui/complementPanel.ts, src/ui/dom.ts, src/ui/mitmPanel.ts, src/ui/roundPanel.ts, src/ui/roundsPanel.ts, src/ui/sweet32Panel.ts, src/ui/vectorsPanel.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "DES@src/des/des.ts:167"
+    ],
+    "addAttacks": [
+      "Key recovery@src/attacks/mitm.ts:111",
+      "Birthday bound@src/attacks/sweet32.ts:61",
+      "Collision attack@src/attacks/sweet32.ts:351"
+    ],
+    "remove": [
+      "Man-in-the-middle",
+      "Differential cryptanalysis",
+      "Nonce reuse",
+      "Padding oracle",
+      "Side-channel (unspecified)"
+    ],
+    "removeReferences": [
+      "Serpent",
+      "SHA-256",
+      "Toy SPN"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: hand-written bit-level DES with CAVP vectors; complementation search, double-DES meet-in-the-middle, Sweet32 collision recovery and Luby-Rackoff distinguishers; standard-library Python kit with its own DES",
+    "note": "src/des/ hand-writes FIPS 46-3 DES at the bit level (IP and FP, PC-1 and PC-2 with the rotation table, E, the eight S-boxes and P) and runs all 299 archived NIST CAVP vectors in both directions; src/attacks/ runs the complementation race over a reduced keyspace, the double-DES meet-in-the-middle over a reduced keyspace with a second pair as sieve, the Sweet32 birthday arithmetic with a measured truncated-collision rate and an arranged full collision that recovers a CBC cookie by XOR, and the Luby-Rackoff distinguishers. Checked: each S-box has exactly four preimages per output, so f maps 4^8 = 65,536 expanded inputs to each 32-bit value; 2^32 blocks under one 64-bit block give 1 - e^-0.5, about 39%; the Challenge's 256 + 256 + 2 = 514 queries. With the Python kit, the worked program won 10 of 10 games and the starter none of 5; the kit's tests pass; 289 Vitest tests pass. No fault was found. Removed as false credits: Man-in-the-middle (the attack is meet-in-the-middle, which the catalogue vocabulary does not name), Differential cryptanalysis and Nonce reuse (related-lab links), Padding oracle and Side-channel (unspecified) (the README's list of what is not modelled), and the Serpent, SHA-256 and Toy SPN references (a related-lab link, the archive digest and a sentence about SPN designs). DES is re-anchored from a PRF wrapper to block encryption, Key recovery from an export filename to the meet-in-the-middle search, and Birthday bound and Collision attack from prose and a paper title to the Sweet32 code. Not checked: the NIST status pages and the Sweet32 paper beyond what the page quotes."
+  },
+  "crypto-lab-glass-box": {
+    "commit": "f3076b4de4c6cd209ed8ebdec66505b175d9bc61",
+    "range": "f3076b4de4c6cd209ed8ebdec66505b175d9bc61..f3076b4de4c6cd209ed8ebdec66505b175d9bc61",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "f3076b4de4c6cd209ed8ebdec66505b175d9bc61",
+    "reason": "First catalog pin, at the deployed main commit f3076b4de4c6cd209ed8ebdec66505b175d9bc61. Read on 2026-12-30 (AI-assisted) at that exact commit: .prettierrc.json, README.md, index.html, package.json, python/README.md, python/oracle.py, python/requirements.txt, python/solutions/difference_of_means.py, python/starters/recover.py, src/aes/aes-ref.ts, src/aes/gf.ts, src/attack/bge.ts, src/attack/dca.ts, src/challenge/dca-recovery.ts, src/lab.worker.ts, src/main.ts, src/math/gf2.ts, src/protocol.ts, src/reading.json, src/reading.ts, src/related.json, src/student-challenge.ts, src/ui/diagram.ts, src/ui/dom.ts, src/ui/evidence.ts, src/ui/plots.ts, src/wb/encoding.ts, src/wb/layout.ts, src/wb/remote-enc.ts, src/wb/rng.ts, src/wb/types.ts, src/wb/wb-gen.ts, src/wb/wb-run.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "White-box AES@src/wb/wb-gen.ts:326"
+    ],
+    "addAttacks": [
+      "BGE attack@src/attack/bge.ts:182",
+      "Differential computation analysis@src/attack/dca.ts:400",
+      "Key recovery@src/attack/dca.ts:400"
+    ],
+    "remove": [
+      "Collision attack",
+      "Differential fault analysis",
+      "Power analysis",
+      "Side-channel (unspecified)",
+      "Timing side-channel"
+    ],
+    "removeReferences": [
+      "DES",
+      "Encrypted Client Hello"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: hand-written AES-128, a Chow-style white-box table network with encodings and mixing bijections, difference-of-means DCA and BGE step A1 in a Web Worker; Python kit with the cryptography package for reference AES",
+    "note": "src/aes/ hand-writes AES-128 with the S-box built from the GF(2^8) inverse and the FIPS 197 affine map; src/wb/wb-gen.ts compiles a key into a Chow-style table network (T-boxes with Ty_i for MixColumns, nibble XOR tables, random 4-bit encodings and 8x8 and 32x32 GF(2) mixing bijections) that src/wb/wb-run.ts runs and the page checks against WebCrypto and FIPS 197 Appendix C.1; src/attack/dca.ts runs difference-of-means DCA over the recorded table outputs with the SubBytes and inverse targets and the rank-extremity distinguisher; src/attack/bge.ts runs BGE step A1 on the tables. Checked: 144 + 16 + 144 + 1,728 tables is 2,032, and at 4, 1, 4 and 1 bytes per entry they come to 741,376 bytes, the 724 KiB stated; 832 kbits over 500 runs is 1,664 bits per trace; 2 of 256 ranks is 0.8%; 79 of 250 networks redrawn is about one in three. With the Python kit (cryptography 46.0.3 for the reference AES), the worked program recovered 10 of 10 keys and the starter none of 5; the kit's tests pass; 157 Vitest tests pass. No fault was found. Removed as false credits: Collision attack and Differential fault analysis (an out-of-scope list), Power analysis (a quotation), Side-channel (unspecified) (the threat-model sentence) and Timing side-channel (a related-lab link), and the DES and Encrypted Client Hello references. White-box AES is re-anchored from a type import to the network compiler, BGE attack from an import line to step A1, and Differential computation analysis and Key recovery to the DCA run. Not checked: the cited papers beyond the sections the README names."
+  },
+  "crypto-lab-grover": {
+    "commit": "e5214a7c386db56933b9248930b2b6293911eb94",
+    "range": "e5214a7c386db56933b9248930b2b6293911eb94..e5214a7c386db56933b9248930b2b6293911eb94",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "e5214a7c386db56933b9248930b2b6293911eb94",
+    "reason": "First catalog pin, at the deployed main commit e5214a7c386db56933b9248930b2b6293911eb94. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/scenario.py, python/oracle.py, python/solutions/best_iterations.py, python/starters/best_iterations.py, smoke.mjs, src/aes-impact.ts, src/challenge/best-iterations.ts, src/challenge/panel.ts, src/challenge/scenario-game.ts, src/exhibit-strip.ts, src/grover.ts, src/main.ts, src/reading.json, src/related.json, src/student-challenge.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Grover's algorithm@src/grover.ts:100"
+    ],
+    "addAttacks": [
+      "Brute force@src/grover.ts:100"
+    ],
+    "remove": [
+      "Collision attack",
+      "Discrete log",
+      "Factoring"
+    ],
+    "removeReferences": [
+      "BB84",
+      "HMAC"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: exact classical simulation of Grover amplitude amplification with oracle and diffusion sub-steps; standard-library Python kit",
+    "note": "src/grover.ts simulates Grover's algorithm classically with exact amplitudes: theta = asin(1/sqrt N), the closed form sin^2((2k+1) theta), the optimal count floor(pi/(4 theta)), and the oracle and diffusion sub-steps, which the tests show agree with the closed form; src/aes-impact.ts gives the idealized 2^(k/2) query counts. The Challenge was checked: with one marked item in at least 4, one iteration always raises the success rate, and with 40,000 measurements the standard deviation of a rate is at most 0.0025, so the 0.02 tolerance is at least 8 of them. With the Python kit, the worked program won 20 of 20 games and the starter none; the kit's tests pass; 43 Vitest tests pass. No fault was found. Removed as false credits: Collision attack (a teaching-guide misconception line), Discrete log and Factoring (a sentence about what Shor breaks), and the BB84 (a related-lab link) and HMAC references. Brute force is re-anchored from quiz text to the simulation. Not checked: the NIST FAQ, the CNSA profile and the resource-estimate papers beyond what the page quotes."
   }
 }

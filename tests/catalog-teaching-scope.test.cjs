@@ -3640,8 +3640,8 @@ test('Oblivious Shelf controls reject stale pins, whole-record claims, stronger 
 
 function checkCompressionLeakReview(manifests = exhibitManifest) {
   const mapped = manifests.labs['crypto-lab-compression-leak'];
-  assert.equal(mapped.commit, '9f9c83e0d60ea18671c65fcf1510a95dc847f4b9');
-  assert.equal(mapped.reviewed, '2026-10-26');
+  assert.equal(mapped.commit, '1654264c1b1abee3c18f24e51be2fa3b8054735f');
+  assert.equal(mapped.reviewed, '2026-12-30');
   assert.equal(mapped.reviewScope, 'complete');
   assert.deepEqual(mapped.exhibits.map((item) => item.id), [
     'length-oracle',
@@ -3655,8 +3655,8 @@ function checkCompressionLeakReview(manifests = exhibitManifest) {
   assert.match(probe.outcome, /16-byte authentication tag/);
   assert.match(probe.outcome, /decrypt-and-authenticate check remains valid/);
   assert.doesNotMatch(probe.outcome, /Reports raw, compressed and ciphertext byte counts/);
-  assert.ok(probe.evidence.includes('src/crypto/oracle.ts:40'));
-  assert.ok(probe.evidence.includes('src/crypto/oracle.ts:42'));
+  assert.ok(probe.evidence.includes('src/crypto/oracle.ts:54'));
+  assert.ok(probe.evidence.includes('src/crypto/oracle.ts:57'));
 
   const boundary = mapped.exhibits.find((item) => item.id === 'authenticated-length-boundary');
   assert.equal(boundary.section, 'What passed, and what failed?');

@@ -6719,8 +6719,8 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — b2cadf431b80..1a9721b09f49. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-compression-leak": {
-      "commit": "9f9c83e0d60ea18671c65fcf1510a95dc847f4b9",
-      "reviewed": "2026-10-26",
+      "commit": "1654264c1b1abee3c18f24e51be2fa3b8054735f",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -6739,12 +6739,12 @@
             "BREACH mechanism"
           ],
           "evidence": [
-            "src/main.ts:4",
+            "src/main.ts:6",
             "src/crypto/oracle.ts:8",
-            "src/crypto/oracle.ts:20",
-            "src/crypto/oracle.ts:40",
-            "src/crypto/oracle.ts:41",
-            "src/crypto/oracle.ts:42"
+            "src/crypto/oracle.ts:34",
+            "src/crypto/oracle.ts:54",
+            "src/crypto/oracle.ts:55",
+            "src/crypto/oracle.ts:57"
           ],
           "limits": "Synthetic local response; no TLS/network probe or general secret recovery."
         },
@@ -6764,11 +6764,11 @@
             "length leakage"
           ],
           "evidence": [
-            "src/main.ts:4",
+            "src/main.ts:6",
             "src/crypto/oracle.ts:6",
-            "src/crypto/oracle.ts:31",
-            "src/crypto/oracle.ts:41",
-            "src/crypto/oracle.ts:44"
+            "src/crypto/oracle.ts:45",
+            "src/crypto/oracle.ts:55",
+            "src/crypto/oracle.ts:59"
           ],
           "limits": "Shorter is not guaranteed to mean correct; compressor ties, response variation and padding can alter observations. Separate contexts do not hide length generally."
         },
@@ -6787,19 +6787,20 @@
             "inconclusive evidence"
           ],
           "evidence": [
-            "src/main.ts:4",
-            "src/main.ts:10",
-            "src/main.ts:11",
-            "src/main.ts:12",
-            "src/main.ts:17",
-            "src/crypto/oracle.ts:39",
-            "src/crypto/oracle.ts:40",
-            "src/crypto/oracle.ts:41",
-            "src/crypto/oracle.ts:42"
+            "src/main.ts:6",
+            "src/main.ts:40",
+            "src/main.ts:45",
+            "src/main.ts:46",
+            "src/main.ts:53",
+            "src/crypto/oracle.ts:53",
+            "src/crypto/oracle.ts:54",
+            "src/crypto/oracle.ts:55",
+            "src/crypto/oracle.ts:57"
           ],
           "limits": "The page observes synthetic local ciphertext lengths, not HTTP or TLS records, network noise or arbitrary secret recovery; equal lengths do not prove secrecy."
         }
-      ]
+      ],
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-confirmer-signatures": {
       "commit": "986098a10f99c53163079f4c59a04e1c6db3afb1",
@@ -25743,13 +25744,8 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — cfa173ebf01c..91582981e277. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-misty-lens": {
-      "commit": "c3eb23f84dc23e2251b34dc5fae5b5e959fe79b9",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "3963b20d2758212eb7a1a3a643ab1cdad0bdcd13",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "7e61643b7a32595f808ab91dd592a7df7327efdf",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -25823,29 +25819,29 @@
             "src/ui/attackPane.ts:101",
             "src/attack/relatedKey.ts:1"
           ],
-          "limits": "Requires access to four related-key encryption/decryption oracles and pinned right quartets; this is a reduced seven-round distinguisher, not a full network compromise."
+          "limits": "Requires access to four related-key encryption/decryption oracles and pinned right quartets, picked because they work for KASUMI, so the one MISTY1 miss is not evidence of resistance; this is a reduced seven-round distinguisher, not a full network compromise."
         },
         {
           "id": "later-research",
           "title": "Full MISTY1 theoretical context",
-          "section": "Full MISTY1 also fell, but only in theory",
+          "section": "Theoretical results on full-round MISTY1",
           "kind": "explanation",
           "execution": "conceptual",
-          "action": "Read later attack scope and work-factor context.",
-          "outcome": "Separates theoretical full-round results from the live seven-round experiment.",
+          "action": "Read the scope and cost of two later attacks on all eight rounds.",
+          "outcome": "Separates two theoretical full-round results, from 2015 and 2016, from the live seven-round experiment.",
           "concepts": [
             "MISTY1 cryptanalysis",
             "attack complexity",
             "research scope"
           ],
           "evidence": [
-            "src/ui/attackPane.ts:132",
-            "src/ui/attackPane.ts:116"
+            "src/ui/attackPane.ts:133",
+            "src/ui/attackPane.ts:117"
           ],
           "limits": "No full MISTY1 attack is executed."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 2fc818eac3d4..c3eb23f84dc2. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-mls-group": {
       "commit": "fbb4b35a457e5d005e6fda21e829913301a6ac22",
@@ -32090,14 +32086,14 @@
       ]
     },
     "crypto-lab-pq-tls-handshake": {
-      "commit": "959f7d460d3410f6268df2988616e9665e18a482",
-      "reviewed": "2026-10-22",
+      "commit": "83c2cf1551222e4f940a877634b343ee8a91c785",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
           "id": "full-handshake-live",
-          "title": "Full Handshake, Live",
-          "section": "Exhibit 1: Full Handshake, Live",
+          "title": "Hybrid Key Exchange, Live",
+          "section": "Exhibit 1: Hybrid Key Exchange, Live",
           "kind": "interactive",
           "execution": "real-crypto",
           "action": "Step or auto-play through the client and server exchange; Reset generates fresh values.",
@@ -32113,9 +32109,9 @@
             "shared secret agreement"
           ],
           "evidence": [
-            "src/main.ts:449",
-            "src/main.ts:525",
-            "src/handshake.ts:310",
+            "src/main.ts:489",
+            "src/main.ts:563",
+            "src/handshake.ts:360",
             "src/primitives.ts:1"
           ],
           "limits": "Both TLS peers run inside the browser; this is an educational simulation of hello exchange and key schedule, not a production TLS stack or a network TLS connection."
@@ -32136,9 +32132,9 @@
             "threat model"
           ],
           "evidence": [
-            "src/main.ts:454",
-            "src/main.ts:459",
-            "src/main.ts:466"
+            "src/main.ts:494",
+            "src/main.ts:499",
+            "src/main.ts:506"
           ],
           "limits": "Static threat scenarios are simplified conditional claims, not a tested security proof or a demonstration of Shor's algorithm."
         },
@@ -32158,11 +32154,11 @@
             "X25519MLKEM768"
           ],
           "evidence": [
-            "src/main.ts:293",
-            "src/main.ts:328",
-            "src/main.ts:472",
-            "src/handshake.ts:281",
-            "src/main.ts:565"
+            "src/main.ts:291",
+            "src/main.ts:327",
+            "src/main.ts:512",
+            "src/handshake.ts:330",
+            "src/main.ts:603"
           ],
           "limits": "The previews come from real local computations; no finished TLS record protection or remote peer is shown."
         },
@@ -32173,7 +32169,7 @@
           "kind": "comparison",
           "execution": "real-crypto",
           "action": "Compare the current hybrid and classical hello sizes and locally timed key exchange operations; Reset refreshes the measurement.",
-          "outcome": "Shows measured byte counts, best-of-samples CPU timings and an approximate 1500-byte MTU visual.",
+          "outcome": "Shows measured byte counts, best-of-samples CPU timings and a chart against an example 1460-byte TCP payload budget.",
           "concepts": [
             "TLS ClientHello size",
             "X25519MLKEM768 wire overhead",
@@ -32181,13 +32177,13 @@
             "browser benchmark"
           ],
           "evidence": [
-            "src/main.ts:477",
-            "src/main.ts:484",
-            "src/main.ts:354",
-            "src/handshake.ts:321",
-            "src/handshake.ts:372"
+            "src/main.ts:517",
+            "src/main.ts:524",
+            "src/main.ts:351",
+            "src/handshake.ts:368",
+            "src/handshake.ts:419"
           ],
-          "limits": "CPU measurements are local microbenchmarks, not network latency or portable performance rankings. The MTU graphic uses a typical boundary; it does not simulate packets or middleboxes."
+          "limits": "CPU measurements are local microbenchmarks, not network latency or portable performance rankings. The chart uses one example budget; it does not simulate packets or middleboxes."
         },
         {
           "id": "wire-format-inspector",
@@ -32205,11 +32201,11 @@
             "ML-KEM-768 public key"
           ],
           "evidence": [
-            "src/main.ts:145",
-            "src/main.ts:179",
-            "src/main.ts:190",
-            "src/main.ts:489",
-            "src/handshake.ts:139"
+            "src/main.ts:143",
+            "src/main.ts:177",
+            "src/main.ts:188",
+            "src/main.ts:529",
+            "src/handshake.ts:161"
           ],
           "limits": "Inspector shows a locally serialized teaching ClientHello, not packets captured from a live TLS connection."
         },
@@ -32229,12 +32225,13 @@
             "browser adoption"
           ],
           "evidence": [
-            "src/main.ts:495",
-            "src/main.ts:504"
+            "src/main.ts:535",
+            "src/main.ts:544"
           ],
-          "limits": "Adoption figure is explicitly dated mid-September 2025; this panel measures no live deployment."
+          "limits": "Adoption figure is explicitly dated December 2026; this panel measures no live deployment."
         }
-      ]
+      ],
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-pqxdh-wire": {
       "commit": "257b47d7416610ca4ff01921d022330c1d87f50a",
@@ -40907,8 +40904,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — ec95f555c756..03e39c6950ad. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (2 anchors re-pointed, 0 by unique text match and 2 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-subliminal-channels": {
-      "commit": "86f4e46fa2fd4d8991130f97ec0c05df6e7ce147",
-      "reviewed": "2026-10-22",
+      "commit": "425051456b03ce823fec7a7716900a0a2e4471e9",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -40927,11 +40924,11 @@
             "signature verification"
           ],
           "evidence": [
-            "src/main.ts:4",
-            "src/main.ts:13",
-            "src/main.ts:15",
-            "src/ecdsa/channel.ts:16",
-            "src/ecdsa/channel.ts:18"
+            "src/main.ts:7",
+            "src/main.ts:19",
+            "src/main.ts:22",
+            "src/ecdsa/channel.ts:17",
+            "src/ecdsa/channel.ts:19"
           ],
           "limits": "The bit is not encrypted; selection has a 64-attempt cap and can be inconclusive. All keys are local fiction."
         },
@@ -40950,9 +40947,9 @@
             "low-s"
           ],
           "evidence": [
-            "src/main.ts:4",
-            "src/main.ts:14",
-            "src/ecdsa/channel.ts:14"
+            "src/main.ts:7",
+            "src/main.ts:21",
+            "src/ecdsa/channel.ts:15"
           ],
           "limits": "Determinism for a fixed key and message does not exclude channels in message choice, timing, key choice or metadata."
         },
@@ -40971,9 +40968,9 @@
             "signature field"
           ],
           "evidence": [
-            "src/main.ts:4",
-            "src/main.ts:12",
-            "src/main.ts:15",
+            "src/main.ts:7",
+            "src/main.ts:17",
+            "src/main.ts:22",
             "src/ecdsa/channel.ts:10"
           ],
           "limits": "The verifier authenticates signed bytes, not the absence of intentionally encoded extra signal."
@@ -40993,12 +40990,13 @@
             "nonce selection"
           ],
           "evidence": [
-            "src/main.ts:4",
+            "src/main.ts:7",
             "src/ecdsa/channel.ts:1"
           ],
           "limits": "No production signing, stealth delivery or hidden recipient system is built."
         }
-      ]
+      ],
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-syndrome-drain": {
       "commit": "f13a1f843e7b4ac5ac92257c3cb3a564b3cdd2f2",

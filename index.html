@@ -2851,9 +2851,12 @@
 
           <a class="project-card" data-category="ATTACKS | ENCRYPTION" href="https://systemslibrarian.github.io/crypto-lab-compression-leak/" data-added="2026-10" data-added-on="2026-10-17" data-updated="2026-12"
             data-implements="AES@src/crypto/oracle.ts:20 | AES-GCM@src/crypto/oracle.ts:20"
-            data-attacks="Side-channel (unspecified)@README.md:51"
+            data-unscanned="Python:9"
+            data-attacks="Side-channel (unspecified)@src/crypto/oracle.ts:59"
             data-standards="NIST"
-            data-implementation="WebCrypto"
+            data-implementation="WebCrypto AES-256-GCM over CompressionStream gzip"
+            data-review-commit="1654264c1b1abee3c18f24e51be2fa3b8054735f"
+            data-review-note="src/crypto/oracle.ts compresses an invented response with the browser's own gzip, encrypts it with WebCrypto AES-256-GCM under a fresh 96-bit IV, decrypts it again and reports the length. The side-channel credit is for this live measurement and points at the code that compares four guesses. The Challenge recovers a token from lengths alone; its 43,680 tokens and 58 measurements were recomputed, the worked method was unambiguous on 1,500 random tokens with zlib-ng 1.3.1, and the count of 160 tokens with a repeated three-character piece was confirmed. The two-byte difference that the README reports for those tokens is specific to zlib 1.3 and was not reproduced. The kit's 18 tests pass. The page says that this is not a break of AES-GCM, not a live BREACH exploit and not a general length-hiding result."
             data-level="intermediate"
             data-overlaps="crypto-lab-protocol-compose: Protocol Compose surveys CRIME and composition failures; Compression Leak demonstrates a genuine gzip-to-AES-GCM length oracle with measurements and scoped mitigations."
             target="_blank" rel="noopener" style="--accent: #ff6b7f;">
@@ -2864,10 +2867,13 @@
           </a>
 
           <a class="project-card" data-category="SIGNATURES | STEGANOGRAPHY" href="https://systemslibrarian.github.io/crypto-lab-subliminal-channels/" data-added="2026-10" data-added-on="2026-10-17" data-updated="2026-12"
-            data-implements="ECDSA@src/ecdsa/channel.ts:14 | P-256@src/ecdsa/channel.ts:3 | SHA-256@src/ecdsa/channel.ts:14"
-            data-references="Schnorr"
+            data-implements="ECDSA@src/ecdsa/channel.ts:20 | P-256@src/ecdsa/channel.ts:3 | SHA-256@src/ecdsa/channel.ts:15"
+            data-unscanned="Python:8"
+            data-references="DSA"
             data-standards="NIST"
-            data-implementation="WebCrypto"
+            data-implementation="@noble/curves ECDSA P-256 with SHA-256, checked independently with WebCrypto / plain Python P-256 in the kit"
+            data-review-commit="425051456b03ce823fec7a7716900a0a2e4471e9"
+            data-review-note="Every signature is a real ECDSA P-256/SHA-256 signature made by @noble/curves and checked again by WebCrypto. src/ecdsa/channel.ts signs with fresh extra entropy until the low bit of r equals the chosen bit, with a cap of 64 attempts, and never sets a nonce by hand. The RFC 6979 comparison signs twice and requires identical bytes. The Challenge asks which of two signers made at most two signatures; the worked answer compares them, and its error chance of about 2^-255 was recomputed. The Python kit has its own P-256 code (python/labkit/p256.py), read in full; its 23 tests, which include the RFC 6979 vectors, pass. The page says that the bit is not secret, that deterministic signing removes only this channel, and that equal signatures do not prove RFC 6979. No attack is credited. The Schnorr reference is excluded: it was a link to a related lab."
             data-level="advanced"
             data-overlaps="crypto-lab-ecdsa-forge: ECDSA Forge demonstrates ECDSA arithmetic and nonce-reuse failures; Subliminal Channels encodes a covert signaling bit by selecting among genuinely valid randomized signatures."
             target="_blank" rel="noopener" style="--accent: #9f88ff;">
@@ -3444,10 +3450,11 @@
 
           <a class="project-card" data-category="ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-misty-lens/" data-added="2026-09" data-added-on="2026-09-21" data-updated="2026-12"
             data-implements="KASUMI@src/kasumi/fi.ts:3 | MISTY1@src/misty1/fi.ts:3"
-            data-references="Shamir secret sharing"
-            data-attacks="Boomerang attack@src/ui/attackPane.ts:30 | Chosen-plaintext attack@src/ui/attackPane.ts:133 | Differential cryptanalysis@README.md:11 | Key recovery@src/ui/attackPane.ts:128 | Linear cryptanalysis@README.md:62"
+            data-attacks="Boomerang attack@src/attack/relatedKey.ts:80 | Differential cryptanalysis@src/attack/relatedKey.ts:97"
             data-standards="ETSI | ISO"
-            data-implementation="hand-rolled"
+            data-implementation="hand-rolled TypeScript: MISTY1 and KASUMI with a seven-round related-key quartet"
+            data-review-commit="7e61643b7a32595f808ab91dd592a7df7327efdf"
+            data-review-note="Hand-written MISTY1 and KASUMI, each with its own S-boxes, FI, FO, FL and key schedule, checked on the page against 2 RFC 2994 vectors and 4 TS 35.203 vectors. src/attack/relatedKey.ts runs the seven-round related-key quartet from the CRYPTO 2010 paper on plaintexts that were found in advance; it does not run the full key recovery, and the page says so. In a separate run for this review with the lab's code and its fixed key, 21 of 524,288 random plaintexts matched for KASUMI (about 2^-14.6, near the paper's 2^-14) and none for MISTY1. Two things were corrected in the lab first: the page now says that one MISTY1 miss on plaintexts picked for KASUMI is not evidence of resistance, and it names the later attack on full MISTY1 by Bar-On and Keller (CRYPTO 2016, about 2^69.5 encryptions with the full codebook) next to Todo's; both abstracts were read in search results. Key recovery and chosen-plaintext credits are excluded: they matched text about attacks that the page only reports. The Shamir reference matched an author name."
             data-level="advanced"
            
            
@@ -12163,10 +12170,11 @@
           <a class="project-card" data-category="POST-QUANTUM | KEY EXCHANGE | PROTOCOLS" href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/" data-added="2026-04" data-added-on="2026-04-19" data-updated="2026-12"
             data-implements="HKDF@src/primitives.ts:116 | HMAC@src/primitives.ts:71 | ML-KEM@src/primitives.ts:92 | SHA-256@src/primitives.ts:66 | TLS 1.3@src/handshake.ts:28 | X25519@src/primitives.ts:77"
             data-comment-only="ECDH@src/handshake.ts:75"
-            data-references="AES | Diffie-Hellman | ECDH | Ed25519 | Kyber | RSA | Shor's algorithm | Simon"
-            data-attacks="Discrete log@src/main.ts:417"
+            data-references="Diffie-Hellman | ECDH | Kyber | RSA | Shor's algorithm"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="@noble/curves X25519 and @noble/post-quantum ML-KEM-768 / WebCrypto HMAC and SHA-256 / hand-written HKDF and TLS 1.3 key schedule"
+            data-review-commit="83c2cf1551222e4f940a877634b343ee8a91c785"
+            data-review-note="X25519 and ML-KEM-768 come from the @noble libraries; HMAC and SHA-256 are WebCrypto; HKDF, HKDF-Expand-Label, the TLS 1.3 early and handshake secrets and the hello serialisation are the lab's own code. src/hybrid.ts puts the ML-KEM part first, as RFC 10024 orders it. TLS 1.3 is credited for the key-exchange part only: there is no certificate, Finished message or application traffic, the ClientHello is incomplete, and the page says all of this. Before this pin the deployment notes were corrected: Chrome 124 to 130 used a Kyber draft group, X25519MLKEM768 is the default from Chromium 131 and desktop Firefox 132, and Cloudflare's share for December 2026 is nearly 73 percent of human connections; the Cloudflare post was opened, and Google's and Microsoft's pages were read as search excerpts. No attack is run, so the four attack credits are excluded: they matched the glossary entry for Shor's algorithm and notes in the reading list. The Simon, Ed25519, SIKE and isogeny references are excluded: an author's first name, an import path and a paper title."
             data-level="advanced"
            
            

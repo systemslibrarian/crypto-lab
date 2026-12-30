@@ -2887,11 +2887,12 @@
 
 
           <a class="project-card" data-category="HASHING & KDFS" href="https://systemslibrarian.github.io/crypto-lab-phantom-vault/" data-added="2026-04" data-added-on="2026-04-04" data-updated="2026-12"
-            data-implements="HMAC@src/crypto/hmac-drbg.ts:36 | HMAC-DRBG@src/crypto/hmac-drbg.ts:53 | PBKDF2@src/crypto/pbkdf2.ts:32 | SHA-256@src/crypto/hmac-drbg.ts:42"
-            data-references="Argon2 | CTR-DRBG | HKDF | SHA-1 | bcrypt | scrypt"
-            data-attacks="Brute force@src/main.ts:144 | Dictionary attack@README.md:32"
+            data-implements="HMAC@src/crypto/hmac-drbg.ts:36 | HMAC-DRBG@src/crypto/hmac-drbg.ts:53 | PBKDF2@src/crypto/pbkdf2.ts:20 | SHA-256@src/challenge/passphrase-guessing.ts:106"
+            data-attacks="Dictionary attack@src/attack/cracker.ts:131"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript on WebCrypto: PBKDF2-SHA-256 seeds, HMAC_DRBG from SP 800-90A, rejection-sampled character mapping, and a wordlist master-passphrase cracker; standard-library Python kit"
+            data-review-commit="fb167c1f073c0e455e93b9e00d4dfe5bcfe4f3ef"
+            data-review-note="src/crypto/pbkdf2.ts derives a 256-bit seed with WebCrypto PBKDF2-SHA-256 (600,000 iterations) over a public salt hashed from service, username and version; src/crypto/hmac-drbg.ts implements HMAC_DRBG Update, Instantiate and Generate from SP 800-90A Rev. 1 section 10.1.2; src/crypto/charset.ts maps DRBG bytes to characters by rejection sampling; src/attack/cracker.ts tests wordlist passphrases by full derivation against a stolen password. With the Python kit, both worked programs won 10 of 10 games in their exercises and both starters none; the kit's tests pass; the node tests and 19 Vitest tests pass. No fault was found. Removed as false credits: Brute force (a paper title) and the bcrypt (a related-lab link) and SHA-1 (a paper title) references. PBKDF2 is re-anchored from the challenge to the seed derivation, and Dictionary attack from the README to the cracker. The comparison exhibit now carries its current title, Compare It, and describes changed-input outputs as observations. Not checked: the cited papers beyond the sections named."
             data-level="advanced"
            
            
@@ -8976,12 +8977,13 @@
           </a>
 
           <a class="project-card" data-category="SIGNATURES" href="https://systemslibrarian.github.io/crypto-lab-pairing-gate/" data-added="2026-04" data-added-on="2026-04-09" data-updated="2026-12"
-            data-implements="BLS signatures@src/main.ts:23 | BLS12-381@src/main.ts:23 | Pairing@src/main.ts:127"
-            data-comment-only="EC point arithmetic@src/main.ts:1143"
-            data-references="Boneh-Franklin IBE | Diffie-Hellman | EC point arithmetic | ECDSA | Ed25519 | EdDSA | FROST | Groth16 | Grover's algorithm | Hash-to-curve | P-256 | SHA-256 | Schnorr | Shor's algorithm"
-            data-attacks="Discrete log@src/main.ts:267"
+            data-implements="BLS signatures@src/main.ts:751 | BLS12-381@src/main.ts:44 | Hash-to-curve@src/protocol.ts:12 | Pairing@src/main.ts:131"
+            data-comment-only="EC point arithmetic@src/main.ts:1177"
+            data-references="Boneh-Franklin IBE | Diffie-Hellman | EC point arithmetic | ECDH | ECDSA | Ed25519 | EdDSA | FROST | Groth16 | Grover's algorithm | Index calculus | ML-KEM | Merkle tree | P-256 | P-384 | RSA | SHA-256 | Schnorr | Shor's algorithm | X25519 | secp256k1"
             data-standards="IETF"
-            data-implementation="@noble"
+            data-implementation="TypeScript with @noble/curves: BLS signatures over BLS12-381 with live pairings, aggregation, a rogue-key forgery and proof-of-possession defence; standard-library Python kit with its own BLS12-381"
+            data-review-commit="69c86aaff34d3c0b766fa34f9190b114e6c2a6eb"
+            data-review-note="src/main.ts runs the minimal-signature-size proof-of-possession BLS ciphersuite over BLS12-381 with @noble/curves (48-byte G1 signatures, 96-byte G2 keys): live pairings showing e(aP, bQ) = e(P, Q)^ab, signing and verification, same-message aggregation of 2 to 100 signers, a naive-aggregation rogue-key forgery, and a proof of possession under the separate BLS_POP domain that rejects it; src/protocol.ts fixes the two domain-separation tags. The December 2026 status notes were spot-checked: the Ethereum Foundation's 6 December BN254 advisory says what the page quotes. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 14 node tests and 18 Vitest tests pass. No fault was found. Removed as a false credit: Discrete log (a quantum note). BLS signatures and BLS12-381 are re-anchored from the challenge's loader to the page's signing and curve setup, Pairing from the challenge mount to a pairing evaluation, and Hash-to-curve is credited to the message hashing. The rogue-key attack has no vocabulary entry. Not checked: the other December advisories beyond the page's summaries."
             data-level="advanced"
            
            
@@ -9600,11 +9602,13 @@
           </a>
 
           <a class="project-card" data-category="SIGNATURES | PROTOCOLS" href="https://systemslibrarian.github.io/crypto-lab-pki-chain/" data-added="2026-04" data-added-on="2026-04-12" data-updated="2026-12"
-            data-implements="ECDSA@src/ct.ts:339 | Merkle tree@src/ct.ts:171 | P-256@src/ct.ts:374 | SHA-256@src/ct.ts:110"
-            data-comment-only="ML-DSA@src/main.ts:181"
-            data-references="Dilithium | Kerberos | ML-DSA | P-384 | RSA | Shor's algorithm | TLS 1.3"
+            data-implements="ECDSA@src/pki.ts:155 | Merkle tree@src/ct.ts:182 | P-256@src/pki.ts:155 | SHA-256@src/ct.ts:110"
+            data-comment-only="ML-DSA@src/main.ts:220"
+            data-references="BLS signatures | BLS12-381 | Dilithium | ECDH | EdDSA | ML-DSA | ML-KEM | P-384 | Pairing | RSA | Schnorr | TLS 1.3 | X25519 | secp256k1"
             data-standards="NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript on WebCrypto: an ECDSA P-256 certificate chain with validation, CRL and OCSP revocation, a Certificate Transparency Merkle log, and CA-compromise scenarios; standard-library Python kit"
+            data-review-commit="7e552cc6c53fe09d1c80f7f3bf4a2ad94ed81257"
+            data-review-note="src/pki.ts issues a Root, Intermediate and Leaf chain with WebCrypto ECDSA P-256 signatures over SHA-256, validates each link, expiry and name constraints, and checks revocation by CRL and signed OCSP responses; src/ct.ts builds an RFC 6962-style log with Merkle inclusion proofs and signed tree heads; src/siblings.ts shows the certificates an attacker could issue after a CA compromise. The December 2026 status notes were spot-checked: Chrome's 3 December announcement (clarified 11 December) to distrust ECDSA P-256 CA keys in chains to its root store from 15 March 2027 says what the page quotes. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 48 Vitest tests pass. No fault was found. Removed as a false reference: Kerberos (a related-lab link). ECDSA and P-256 are re-anchored from the challenge to certificate issuance. Not checked: the other December advisories beyond the page's summaries."
             data-level="advanced"
            
            
@@ -12073,12 +12077,14 @@
           </a>
 
           <a class="project-card" data-category="HOMOMORPHIC | MPC & THRESHOLD" href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/" data-added="2026-04" data-added-on="2026-04-19" data-updated="2026-12"
-            data-implements="HMAC@src/ballots.ts:67 | Paillier@src/aggregation.ts:1 | SHA-256@src/ballots.ts:67"
+            data-implements="HMAC@src/ballots.ts:67 | Paillier@src/paillier.ts:127 | SHA-256@src/ballots.ts:67"
             data-comment-only="BIKE@src/ballots.ts:60 | SHA-1@src/ballots.ts:61"
-            data-references="BFV | BGV | EC point arithmetic | ECDSA | ElGamal | Shamir secret sharing"
-            data-attacks="Ciphertext malleability@src/main.ts:1428 | Discrete log@src/main.ts:154 | Factoring@src/factor.worker.ts:50 | Side-channel (unspecified)@README.md:36"
+            data-references="EC point arithmetic | ECDSA"
+            data-attacks="Ciphertext malleability@src/ballots.ts:161 | Factoring@src/factor.ts:41 | Key recovery@src/factor.ts:142"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript with BigInt: Paillier with homomorphic operations and re-randomization, Pollard-rho factoring and key recovery, and a ballot-boost malleability attack with an HMAC defence; standard-library Python kit"
+            data-review-commit="27dcfa036a51c2c3eb684de650b1fa574b57e5c9"
+            data-review-note="src/paillier.ts implements Paillier with BigInt (key generation in a worker, encryption with g = N + 1, decryption by L(c^lambda mod N^2) mu, homomorphic addition, plaintext addition, scalar multiplication and re-randomization); src/factor.ts splits N with Brent's Pollard rho under a fixed step budget and rebuilds the private key; src/aggregation.ts runs plain and weighted encrypted sums; src/ballots.ts seals 0/1 ballots, forges a boost with the public key, and checks a domain-separated HMAC-SHA-256 tag that stops it. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 97 Vitest tests pass. No fault was found. Removed as false credits: Discrete log (a sentence about the factorisation) and Side-channel (unspecified) (a README limitation), and the ElGamal reference (a related-lab link). Paillier is re-anchored from the challenge mount to encryption, Factoring from a worker error message to Pollard rho, and Ciphertext malleability to the ballot forgery; Key recovery is credited to rebuilding the private key from the factor. Not checked: the GG18 note beyond the section cited."
             data-level="advanced"
            
            
@@ -12165,11 +12171,13 @@
           </a>
 
           <a class="project-card" data-category="POST-QUANTUM | PRIVACY" href="https://systemslibrarian.github.io/crypto-lab-pq-rotation/" data-added="2026-04" data-added-on="2026-04-19" data-updated="2026-12"
-            data-implements="ML-DSA@src/hybrid-cert.ts:2 | P-256@src/hybrid-cert.ts:1 | SHA-256@src/hybrid-cert.ts:70"
-            data-comment-only="DSA@src/timeline-engine.ts:123 | ECDSA@src/timeline-engine.ts:125 | RSA@src/timeline-engine.ts:411 | SLH-DSA@src/timeline-engine.ts:123"
-            data-references="AES | DSA | Diffie-Hellman | Dilithium | ECDH | ECDSA | Ed25519 | Kyber | ML-KEM | RSA | RSA-OAEP | TLS 1.3 | X25519"
+            data-implements="ECDSA@src/hybrid-cert.ts:121 | ML-DSA@src/hybrid-cert.ts:122 | P-256@src/hybrid-cert.ts:121 | SHA-256@src/hybrid-cert.ts:70"
+            data-comment-only="DSA@src/timeline-engine.ts:123 | RSA@src/timeline-engine.ts:428 | SLH-DSA@src/timeline-engine.ts:123"
+            data-references="AES | Diffie-Hellman | Dilithium | ECDH | Ed25519 | Kyber | ML-KEM | RSA | RSA-OAEP | Shor's algorithm | TLS 1.3 | X25519"
             data-standards="NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript: a composite-style ECDSA P-256 plus ML-DSA-65 certificate model with AND verification, a Mosca-inequality planner over sample inventories, policy timelines, and a fleet rotation simulator"
+            data-review-commit="f0cd606a3a86c81b5fb066e40ac17ce8a9deb035"
+            data-review-note="src/hybrid-cert.ts issues and verifies a composite-style certificate teaching model: a JSON body hashed with SHA-256 and signed with @noble ECDSA P-256 and ML-DSA-65, verified with AND, with a modeled X.509 envelope and tamper checks; src/timeline-engine.ts computes Mosca-inequality planning scores from inventory entries and aligns phases with dated policy milestones; src/rotation-sim.ts simulates canary rollout, monitoring windows and rollback. Checked: ML-DSA-65's 1,952-byte key and 3,309-byte signature take a 1.2 KB leaf to about 6.5 KB, 5.4 times larger. 66 Vitest tests pass. No fault was found. Removed as false credits: Discrete log and Factoring (Shor's title), and the DSA reference (matched inside ML-DSA). ECDSA is credited to the classical signature and ML-DSA and P-256 are re-anchored from imports to signing. Not checked: the jurisdictions' policy dates beyond the sources the page cites."
             data-level="intermediate"
            
            
@@ -21085,11 +21093,14 @@
           </a>
 
           <a class="project-card" data-category="KEY EXCHANGE | POST-QUANTUM" href="https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/" data-added="2026-09" data-added-on="2026-09-11" data-updated="2026-12"
-            data-implements="AES@src/crypto/aead.ts:20 | AES-GCM@src/crypto/aead.ts:20 | Diffie-Hellman@src/model/ratchet-step.ts:74 | Ed25519@src/pqxdh/bundle.ts:1 | HKDF@src/model/ratchet-step.ts:11 | ML-KEM@src/pqxdh/alice.ts:2 | PQXDH@src/pqxdh/kdf.ts:6 | SHA-512@src/model/ratchet-step.ts:3 | X25519@src/model/quantum.ts:1 | X3DH@src/main.ts:18"
+            data-implements="AES@src/crypto/aead.ts:20 | AES-GCM@src/crypto/aead.ts:20 | Diffie-Hellman@src/model/ratchet-step.ts:74 | Ed25519@src/pqxdh/bundle.ts:1 | HKDF@src/pqxdh/kdf.ts:30 | ML-KEM@src/pqxdh/alice.ts:51 | PQXDH@src/pqxdh/alice.ts:24 | SHA-512@src/pqxdh/kdf.ts:30 | X25519@src/pqxdh/alice.ts:53 | X3DH@src/pqxdh/alice.ts:53"
             data-comment-only="Shor's algorithm@src/model/ratchet-step.ts:28"
-            data-references="Double Ratchet | EdDSA | Kyber | Shor's algorithm"
+            data-references="Double Ratchet | EdDSA | HMAC | Kyber | SHA-256 | Shor's algorithm"
+            data-attacks="Key recovery@src/model/quantum.ts:49"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript with @noble: Signal PQXDH Revision 3 with X25519, Ed25519 prekey signatures, ML-KEM-1024, HKDF-SHA-512 and AES-256-GCM, an adversary model that recomputes keys from granted secrets, and a reduced ratchet; standard-library Python kit with its own Curve25519"
+            data-review-commit="b836549bbfa152b1262daa268bb3916589887aa0"
+            data-review-note="src/pqxdh/ runs Signal PQXDH Revision 3 with @noble: Bob's bundle with Ed25519 prekey signatures, Alice's four X25519 agreements and ML-KEM-1024 encapsulation, the session key from HKDF-SHA-512 over 0xFF x 32 then DH1 to DH4 then the KEM secret, and AES-256-GCM on the initial message; src/model/quantum.ts recomputes the key as an adversary from whatever secrets the model grants, and ratchet-step.ts is a reduced three-step X25519 root-key model. Checked: the KDF input is 192 bytes with DH4 and 160 without (X3DH: 160 and 128), and the ML-KEM-1024 ciphertext is 1,568 bytes. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 36 Vitest tests pass. No fault was found. PQXDH is re-anchored from the challenge mount to Alice's run, X3DH from a diff import and X25519 from the challenge to Alice's DH computations, ML-KEM to encapsulation, and HKDF and SHA-512 to the session-key derivation; Key recovery is credited to the adversary's recomputation. Not checked: the Signal specification beyond the sections cited."
             data-level="advanced"
            
            
@@ -21608,11 +21619,13 @@
             </div>
           </a>
           <a class="project-card" data-category="RANDOMNESS | SIGNATURES" href="https://systemslibrarian.github.io/crypto-lab-pulse-chain/" data-added="2026-10" data-added-on="2026-10-01" data-updated="2026-12"
-            data-implements="BLS signatures@src/drand/verify.ts:25 | BLS12-381@src/drand/verify.ts:25 | Hash-to-curve@src/drand/verify.ts:85 | Pairing@src/drand/verify.ts:86 | RSA@src/core/der.ts:114 | SHA-256@src/drand/verify.ts:48 | SHA-512@src/nist/verify.ts:62"
+            data-implements="BLS signatures@src/drand/verify.ts:68 | BLS12-381@src/drand/verify.ts:25 | Hash-to-curve@src/drand/verify.ts:85 | Pairing@src/drand/verify.ts:86 | RSA@src/nist/verify.ts:100 | SHA-256@src/drand/verify.ts:48 | SHA-512@src/nist/verify.ts:37 | Shamir secret sharing@src/threshold/toy.ts:58"
             data-comment-only="Pedersen commitment@src/drand/verify.ts:11"
-            data-references="Pedersen commitment | Schnorr"
+            data-references="Schnorr"
             data-standards="IETF | NIST"
-            data-implementation="WebCrypto"
+            data-implementation="TypeScript with @noble: NIST Beacon 2.0 pulse serialization, SHA-512 chain and skiplist checks and RSA signature verification, drand BLS12-381 round verification, and a toy threshold-BLS beacon"
+            data-review-commit="f5bfe0f5107ed75b290b1b1e50dca8ba76dc59c5"
+            data-review-note="src/nist/ serializes NIST Beacon 2.0 pulses as beacon.nist.gov computes them (4-byte length prefixes, raw 512-byte signature, SHA-512 of the certificate's DER as certificateId), recomputes outputValue with SHA-512, checks the previous link, precommitment and skiplist, and verifies the RSA PKCS #1 v1.5 signature through WebCrypto with a hand-rolled s^e mod n recovery; src/drand/verify.ts verifies pinned drand default and quicknet rounds with BLS12-381 pairings and the RFC 9380 hash-to-curve; src/threshold/toy.ts deals Shamir shares of a BLS key, signs partially and combines with Lagrange coefficients. 52 Vitest tests pass, including the regressions that pin each serialization difference against 56 real pulses. No fault was found. Removed as a false reference: Pedersen commitment (matched on the chain name pedersen-bls-chained). BLS signatures is re-anchored from an import to round verification, RSA from a DER reader to the signature check, and SHA-512 from a constant to the output-value check; Shamir secret sharing is credited to the toy dealing. The finding exhibit carries its current title. Not checked: NIST's and drand's operational claims beyond the pinned data."
             data-level="advanced"
             target="_blank" rel="noopener" style="--accent: #ff6b7f;">
             <div class="card-kicker">Randomness Beacons</div>
@@ -22415,11 +22428,14 @@
             <div class="project-meta"><div class="stack"><span class="chip">SIMON</span><span class="chip">SPECK</span><span class="chip">GIFT</span><span class="chip">SKINNY</span><span class="chip">PRINCE</span><span class="chip">Rotational Pairs</span></div><span class="arrow">&rarr;</span></div>
           </a>
           <a class="project-card" data-category="PROTOCOLS | ATTACKS" href="https://systemslibrarian.github.io/crypto-lab-passport-key/" data-added="2026-11" data-added-on="2026-11-17" data-updated="2026-12"
-            data-implements="3DES@src/bac/des.ts:264 | DES@src/bac/des.ts:222 | KMAC@src/bac/search.ts:271 | SHA-1@src/bac/sha1.ts:41"
+            data-implements="3DES@src/bac/des.ts:264 | DES@src/bac/des.ts:222 | SHA-1@src/bac/sha1.ts:41"
             data-comment-only="AES@src/bac/vectors.ts:20"
-            data-references="AES | CPace | Diffie-Hellman | Dragonfly | ECDH | J-PAKE | OPAQUE | SRP | bcrypt"
+            data-references="AES | CPace | Diffie-Hellman | Dragonfly | ECDH | J-PAKE | OPAQUE | SRP"
+            data-attacks="Brute force@src/bac/search.ts:327"
             data-standards="NIST"
-            data-implementation="hand-rolled"
+            data-implementation="TypeScript: hand-written SHA-1, DES, two-key 3DES-CBC and the ISO 9797-1 retail MAC, the ICAO Doc 9303 BAC key derivation and mutual authentication, and an offline date search over a recorded session; standard-library Python kit with its own DES"
+            data-review-commit="3fca2df81e6f2f5dd7e35dce48e1f6e5a8565003"
+            data-review-note="src/bac/ hand-writes SHA-1, DES and two-key Triple-DES in CBC mode with a zero IV, the ISO/IEC 9797-1 MAC algorithm 3 retail MAC with padding method 2, the MRZ check digits (weights 7, 3, 1), the ICAO Doc 9303 Part 11 key derivation (K_seed from SHA-1 of the MRZ information, K_enc and K_mac with parity adjustment), the three-pass mutual authentication and session keys, all checked against the Doc 9303 worked example; search.ts tests candidate dates against one recorded handshake offline in a worker. With the Python kit, the worked program won 10 of 10 games and the starter none; the kit's tests pass; 180 Vitest tests pass. No fault was found. Removed as false credits: KMAC (a variable named kMac for the BAC MAC key) and the bcrypt reference (a related-lab link). Brute force is credited to the offline date search. Not checked: the cited entropy estimates for real document numbers."
             data-level="intermediate"
             target="_blank" rel="noopener" style="--accent: #d1a05a;">
             <div class="card-kicker">E-Passport Access Control</div>
@@ -22475,10 +22491,11 @@
           </a>
           <a class="project-card" data-category="RANDOMNESS | ATTACKS | STEGANOGRAPHY" href="https://systemslibrarian.github.io/crypto-lab-pseudorandom-code/" data-added="2026-11" data-added-on="2026-11-17" data-updated="2026-12"
             data-implements="UNKNOWN"
-            data-comment-only="Information-set decoding@src/prc/seams.ts:71 | One-time pad@src/prc/keygen.ts:46"
-            data-references="BIKE | Classic McEliece | Information-set decoding"
-            data-attacks="Key recovery@src/ui/choosePanel.ts:138"
-            data-implementation="UNKNOWN"
+            data-comment-only="Information-set decoding@src/challenge/prc-game.ts:12 | One-time pad@src/prc/keygen.ts:46"
+            data-references="BIKE | Classic McEliece | Information-set decoding | SHA-256"
+            data-implementation="TypeScript: the Christ-Gunn zero-bit LDPC pseudorandom code with keygen, encoding, detection and robustness trials, and the repeated-row weak-key distinguisher; standard-library Python kit"
+            data-review-commit="ec456704ca7678ed7280d14b4f94ac2779d19edc"
+            data-review-note="src/prc/ implements the zero-bit public-key LDPC pseudorandom code of Christ and Gunn: key generation with a sparse parity-check matrix P (r = floor(0.99 n) rows of weight t) and a generator G, encoding with Bernoulli noise, detection by counting satisfied checks, the robustness channel, and the 2025 weak-key distinguisher that finds repeated rows of G; trials.ts measures detection and false-alarm rates in a worker. With the Python kit, the worked program won 7 of 10 weak-key games against a predicted 0.7025 and the kit's tests pass; 176 Vitest tests pass. No fault was found. Removed as false credits: Chosen-ciphertext attack (a paper title) and Key recovery (an attack the page lists as not built). Pseudorandom codes and the weak-key distinguisher have no vocabulary entries. Not checked: the cited papers' asymptotic claims."
             data-level="advanced"
             target="_blank" rel="noopener" style="--accent: #9ccc65;">
             <div class="card-kicker">Pseudorandom Codes</div>

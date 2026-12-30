@@ -432,7 +432,7 @@ Compare pinned entropy assessments and the limits of their source models, then c
 - Categories: RANDOMNESS, SIGNATURES
 - Topic: Randomness Beacons
 - Tags: NIST Beacon 2.0, drand, BLS12-381, SHA-512
-- Implements: BLS signatures, BLS12-381, Hash-to-curve, Pairing, RSA, SHA-256, SHA-512
+- Implements: BLS signatures, BLS12-381, Hash-to-curve, Pairing, RSA, SHA-256, SHA-512, Shamir secret sharing
 - Standards bodies: IETF, NIST
 - Added: 2026-10-01
 
@@ -922,7 +922,7 @@ Stateful hash-based signatures (LMS/HSS, NIST SP 800-208): watch one-time keys g
 - Categories: SIGNATURES
 - Topic: Pairing Cryptography
 - Tags: BLS12-381, BLS Signatures, Signature Aggregation, Rogue Key Attack
-- Implements: BLS signatures, BLS12-381, Pairing
+- Implements: BLS signatures, BLS12-381, Hash-to-curve, Pairing
 - Standards bodies: IETF
 - Added: 2026-04-09
 
@@ -1722,7 +1722,7 @@ Walk Boneh-Shoup's authenticated key exchange: remove one protection at a time a
 - Categories: PROTOCOLS, ATTACKS
 - Topic: E-Passport Access Control
 - Tags: SHA-1, DES, Triple-DES CBC, Retail MAC, ICAO Doc 9303, Offline Search
-- Implements: 3DES, DES, KMAC, SHA-1
+- Implements: 3DES, DES, SHA-1
 - Standards bodies: NIST
 - Added: 2026-11-17
 
@@ -2677,7 +2677,7 @@ The original 1996 NTRU lattice cryptosystem, with its polynomial arithmetic buil
 - Categories: POST-QUANTUM, PRIVACY
 - Topic: Migration Operations
 - Tags: Hybrid X.509, CNSA 2.0, Key Rotation, Migration Planner
-- Implements: ML-DSA, P-256, SHA-256
+- Implements: ECDSA, ML-DSA, P-256, SHA-256
 - Standards bodies: NIST
 - Added: 2026-04-19
 

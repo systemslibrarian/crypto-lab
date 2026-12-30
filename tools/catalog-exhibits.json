@@ -197,8 +197,8 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 1d81a8d0f356..38efd62bc8d3. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-accumulator": {
-      "commit": "8816733764c077df164d17296c6a4a391f4e3cc9",
-      "reviewed": "2026-10-22",
+      "commit": "55bc51580743efb74cfa11b0d9187e436a7dcbbd",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -218,7 +218,7 @@
           "evidence": [
             "src/ui/nav.ts:22",
             "src/ui/tour.ts:181",
-            "src/main.ts:26"
+            "src/main.ts:28"
           ],
           "limits": "The 512-bit modulus and known factorization are teaching parameters."
         },
@@ -285,7 +285,7 @@
             "src/ui/membership.ts:37",
             "src/ui/membership.ts:47",
             "src/ui/membership.ts:68",
-            "src/ui/membership.ts:109"
+            "src/ui/membership.ts:110"
           ],
           "limits": "Membership is not zero knowledge; a witness can expose set relationships."
         },
@@ -306,8 +306,8 @@
           "evidence": [
             "src/ui/nonmembership.ts:40",
             "src/ui/nonmembership.ts:58",
-            "src/ui/nonmembership.ts:95",
-            "src/ui/nonmembership.ts:131"
+            "src/ui/nonmembership.ts:96",
+            "src/ui/nonmembership.ts:132"
           ],
           "limits": "Proofs are built over small teaching parameters with a known factorization."
         },
@@ -326,11 +326,11 @@
             "trapdoor deletion"
           ],
           "evidence": [
-            "src/ui/dynamics.ts:42",
-            "src/ui/dynamics.ts:93",
-            "src/ui/dynamics.ts:101",
-            "src/ui/dynamics.ts:139",
-            "src/ui/dynamics.ts:332"
+            "src/ui/dynamics.ts:41",
+            "src/ui/dynamics.ts:92",
+            "src/ui/dynamics.ts:102",
+            "src/ui/dynamics.ts:140",
+            "src/ui/dynamics.ts:343"
           ],
           "limits": "The shortcut deletion uses the factorization intentionally known to this page; real setups must protect or avoid that trapdoor."
         },
@@ -354,7 +354,7 @@
             "src/ui/compare.ts:70",
             "src/ui/compare.ts:83",
             "src/ui/compare.ts:344",
-            "src/ui/compare.ts:488"
+            "src/ui/compare.ts:491"
           ],
           "limits": "Scaling for very large sets uses checked formulas, while the displayed current set runs both structures; projections are not benchmarks."
         },
@@ -398,15 +398,16 @@
             "trapdoor"
           ],
           "evidence": [
-            "src/ui/setup.ts:17",
-            "src/ui/setup.ts:25",
-            "src/ui/setup.ts:34",
-            "src/ui/setup.ts:114",
-            "src/ui/setup.ts:153"
+            "src/ui/setup.ts:18",
+            "src/ui/setup.ts:26",
+            "src/ui/setup.ts:35",
+            "src/ui/setup.ts:115",
+            "src/ui/setup.ts:154"
           ],
           "limits": "256–512-bit choices are insecure toy sizes; the page intentionally knows p and q."
         }
-      ]
+      ],
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-adaptor-gate": {
       "commit": "f799fcfca8fefc370a6cf184699f3b71d146835f",
@@ -1098,8 +1099,8 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 4b9e0db4a400..95c4507eb184. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (41 anchors re-pointed, 0 by unique text match and 41 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-aes-modes": {
-      "commit": "ca6ef490ac16b98c77c1fee964c32eb3e186c053",
-      "reviewed": "2026-10-22",
+      "commit": "575c312a6b6a36881e895b56aee7b7692da8fe18",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "panel-ecb",
@@ -1114,11 +1115,11 @@
             "unauthenticated encryption"
           ],
           "evidence": [
-            "index.html:235",
-            "index.html:259",
-            "index.html:272",
-            "index.html:281",
-            "src/ecb.ts:143",
+            "index.html:204",
+            "index.html:229",
+            "index.html:242",
+            "index.html:251",
+            "src/ecb.ts:144",
             "src/ecb.ts:165"
           ],
           "limits": "Educational mode implementation; ECB has no integrity check and is inappropriate for multi-block secret data.",
@@ -1138,16 +1139,16 @@
             "CBC malleability"
           ],
           "evidence": [
+            "index.html:321",
+            "index.html:326",
+            "index.html:348",
+            "index.html:349",
+            "index.html:350",
             "index.html:351",
-            "index.html:356",
-            "index.html:378",
-            "index.html:379",
-            "index.html:380",
-            "index.html:381",
-            "index.html:413",
-            "src/cbc.ts:99"
+            "index.html:383",
+            "src/cbc.ts:102"
           ],
-          "limits": "CBC alone provides confidentiality, not authenticity; the padding-oracle attack is covered in a separate lab.",
+          "limits": "CBC alone provides confidentiality, not authenticity; the padding-oracle attack runs in its own exhibit on this page, against a deliberately exposed padding-validity signal.",
           "section": "CBC: The Classic Workhorse",
           "execution": "real-crypto"
         },
@@ -1165,13 +1166,13 @@
             "fresh-nonce control"
           ],
           "evidence": [
-            "index.html:762",
-            "index.html:766",
-            "index.html:783",
-            "index.html:799",
-            "src/forbidden.ts:257",
-            "src/forbidden.ts:265",
-            "src/forbidden.ts:283"
+            "index.html:734",
+            "index.html:738",
+            "index.html:755",
+            "index.html:771",
+            "src/forbidden.ts:281",
+            "src/forbidden.ts:289",
+            "src/forbidden.ts:321"
           ],
           "limits": "The worked algebra uses two equal-length single-block ciphertexts with empty AAD; it does not recover the AES encryption key, and the fresh-nonce control should reject.",
           "section": "Live: the forbidden attack (nonce-reuse forgery)",
@@ -1193,12 +1194,12 @@
             "tamper detection"
           ],
           "evidence": [
-            "index.html:641",
-            "index.html:657",
-            "index.html:676",
-            "index.html:708",
-            "index.html:715",
-            "src/gcm.ts:68"
+            "index.html:612",
+            "index.html:629",
+            "index.html:648",
+            "index.html:680",
+            "index.html:687",
+            "src/gcm.ts:76"
           ],
           "limits": "Correct use requires unique nonces per key; a shorter tag reduces forgery resistance and may require specific message-length and usage limits."
         },
@@ -1217,11 +1218,11 @@
             "decryption oracle"
           ],
           "evidence": [
-            "index.html:955",
-            "index.html:965",
-            "index.html:975",
-            "index.html:985",
-            "index.html:989",
+            "index.html:927",
+            "index.html:937",
+            "index.html:947",
+            "index.html:957",
+            "index.html:961",
             "src/oracle.ts:219"
           ],
           "limits": "The laboratory intentionally exposes a padding-validity signal; it is not inherent to every CBC deployment."
@@ -1245,12 +1246,12 @@
             "CFB"
           ],
           "evidence": [
-            "index.html:929",
-            "index.html:934",
-            "index.html:941",
-            "index.html:944",
-            "src/compare.ts:153",
-            "src/compare.ts:154"
+            "index.html:901",
+            "index.html:906",
+            "index.html:913",
+            "index.html:916",
+            "src/compare.ts:161",
+            "src/compare.ts:162"
           ],
           "limits": "A side-by-side block grid illustrates one property; it is not a comprehensive security proof. CBC, CTR, OFB and CFB remain confidentiality-only; GCM and CCM include authentication."
         },
@@ -1268,13 +1269,13 @@
             "two-time pad"
           ],
           "evidence": [
-            "index.html:477",
-            "index.html:484",
-            "index.html:498",
-            "index.html:516",
-            "index.html:525",
-            "src/ctr.ts:31",
-            "src/ctr.ts:159"
+            "index.html:447",
+            "index.html:454",
+            "index.html:469",
+            "index.html:487",
+            "index.html:496",
+            "src/ctr.ts:32",
+            "src/ctr.ts:160"
           ],
           "section": "CTR: Stream Mode",
           "execution": "real-crypto",
@@ -1294,13 +1295,13 @@
             "malleability"
           ],
           "evidence": [
-            "index.html:586",
-            "index.html:590",
-            "index.html:592",
-            "index.html:606",
-            "index.html:609",
-            "index.html:612",
-            "index.html:618",
+            "index.html:557",
+            "index.html:561",
+            "index.html:563",
+            "index.html:577",
+            "index.html:580",
+            "index.html:583",
+            "index.html:589",
             "src/ofb.ts:13",
             "src/ofb.ts:43"
           ],
@@ -1323,13 +1324,13 @@
             "malleability"
           ],
           "evidence": [
-            "index.html:623",
-            "index.html:627",
-            "index.html:630",
-            "index.html:632",
-            "index.html:633",
-            "index.html:635",
-            "index.html:636",
+            "index.html:594",
+            "index.html:598",
+            "index.html:601",
+            "index.html:603",
+            "index.html:604",
+            "index.html:606",
+            "index.html:607",
             "src/cfb.ts:10",
             "src/cfbPanel.ts:1"
           ],
@@ -1350,7 +1351,7 @@
             "weak-key probability"
           ],
           "evidence": [
-            "index.html:634",
+            "index.html:605",
             "src/cfbPanel.ts:1",
             "src/cfbBroken.ts:1"
           ],
@@ -1372,12 +1373,12 @@
             "tamper detection"
           ],
           "evidence": [
-            "index.html:808",
-            "index.html:853",
-            "index.html:868",
-            "src/ccm.ts:174",
-            "src/ccm.ts:192",
-            "src/ccm.ts:220"
+            "index.html:780",
+            "index.html:825",
+            "index.html:840",
+            "src/ccm.ts:148",
+            "src/ccm.ts:166",
+            "src/ccm.ts:194"
           ],
           "section": "CCM: Constrained Environments",
           "execution": "real-crypto"
@@ -1396,18 +1397,19 @@
             "ECB"
           ],
           "evidence": [
-            "index.html:169",
-            "index.html:171",
-            "index.html:178",
-            "index.html:184",
-            "index.html:190",
-            "index.html:199"
+            "index.html:1042",
+            "index.html:1044",
+            "index.html:1051",
+            "index.html:1057",
+            "index.html:1063",
+            "index.html:165"
           ],
           "section": "Which mode should I use?",
           "execution": "conceptual"
         }
       ],
-      "reviewScope": "complete"
+      "reviewScope": "complete",
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-agreeing-in-public": {
       "commit": "e911e1e7e52ab8f6615d6077c9133ba607f0e038",
@@ -3716,8 +3718,8 @@
       "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 3fd76ff4288c..78579d18f894. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-bitcoin-wallet": {
-      "commit": "b488f7a55bcf5b35e2c7bea24ae3c32919206ac5",
-      "reviewed": "2026-10-22",
+      "commit": "8b294136560baf19c333c1908600b75e6ba48182",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -3736,11 +3738,11 @@
             "P2WPKH"
           ],
           "evidence": [
-            "src/ui.ts:264",
-            "src/ui.ts:281",
-            "src/ui.ts:344",
-            "src/ui.ts:381",
-            "src/engine.ts:158",
+            "src/ui.ts:270",
+            "src/ui.ts:293",
+            "src/ui.ts:356",
+            "src/ui.ts:393",
+            "src/engine.ts:162",
             "src/qr.ts:431"
           ],
           "limits": "Locally generated teaching keys and QR codes must not receive real funds.",
@@ -3761,11 +3763,11 @@
             "HD wallet"
           ],
           "evidence": [
-            "src/ui.ts:656",
-            "src/ui.ts:706",
-            "src/ui.ts:734",
-            "src/engine.ts:182",
-            "src/engine.ts:194"
+            "src/ui.ts:668",
+            "src/ui.ts:718",
+            "src/ui.ts:746",
+            "src/engine.ts:186",
+            "src/engine.ts:209"
           ],
           "limits": "The interface exposes secret material; never enter a real wallet phrase.",
           "section": "Seed phrase → HD wallet"
@@ -3784,12 +3786,12 @@
             "error detection"
           ],
           "evidence": [
-            "src/ui.ts:729",
-            "src/ui.ts:739",
-            "src/ui.ts:750",
-            "src/ui.ts:769",
-            "src/ui.ts:804",
-            "src/engine.ts:212"
+            "src/ui.ts:741",
+            "src/ui.ts:751",
+            "src/ui.ts:762",
+            "src/ui.ts:781",
+            "src/ui.ts:816",
+            "src/engine.ts:233"
           ],
           "limits": "Checksum validity is not proof of ownership, authenticity, or correct wallet destination.",
           "section": "Bits → words: the BIP-39 encoder"
@@ -3809,12 +3811,12 @@
             "P2WPKH"
           ],
           "evidence": [
-            "src/ui.ts:549",
-            "src/ui.ts:588",
-            "src/ui.ts:606",
-            "src/ui.ts:687",
-            "src/ui.ts:844",
-            "src/engine.ts:430"
+            "src/ui.ts:561",
+            "src/ui.ts:600",
+            "src/ui.ts:618",
+            "src/ui.ts:699",
+            "src/ui.ts:856",
+            "src/engine.ts:452"
           ],
           "limits": "The displayed bc1 encoding from a BIP-44 legacy subtree is valid but not the standard native SegWit purpose path.",
           "section": "BIP-44 path breakdown"
@@ -3833,11 +3835,11 @@
             "recovery"
           ],
           "evidence": [
-            "src/ui.ts:429",
-            "src/ui.ts:434",
-            "src/ui.ts:447",
-            "src/ui.ts:478",
-            "src/ui.ts:512"
+            "src/ui.ts:441",
+            "src/ui.ts:446",
+            "src/ui.ts:459",
+            "src/ui.ts:490",
+            "src/ui.ts:524"
           ],
           "limits": "Local rehearsal; a phrase held only in memory is not a backup."
         },
@@ -3856,12 +3858,12 @@
             "P2WPKH"
           ],
           "evidence": [
-            "src/ui.ts:549",
-            "src/ui.ts:575",
-            "src/ui.ts:583",
-            "src/ui.ts:589",
-            "src/ui.ts:610",
-            "src/ui.ts:624"
+            "src/ui.ts:561",
+            "src/ui.ts:587",
+            "src/ui.ts:595",
+            "src/ui.ts:601",
+            "src/ui.ts:622",
+            "src/ui.ts:636"
           ],
           "limits": "Both address columns are intentionally from a legacy BIP-44 subtree; a standard SegWit wallet scans another purpose subtree."
         },
@@ -3880,11 +3882,11 @@
             "address derivation"
           ],
           "evidence": [
-            "src/ui.ts:1054",
-            "src/ui.ts:1081",
-            "src/ui.ts:1099",
-            "src/ui.ts:1114",
-            "src/ui.ts:1136"
+            "src/ui.ts:1075",
+            "src/ui.ts:1102",
+            "src/ui.ts:1120",
+            "src/ui.ts:1135",
+            "src/ui.ts:1157"
           ],
           "limits": "Passing vectors tests only the listed cases; not an audit."
         },
@@ -3904,12 +3906,12 @@
             "Bech32"
           ],
           "evidence": [
-            "src/ui.ts:1159",
-            "src/ui.ts:1183",
-            "src/ui.ts:1192",
+            "src/ui.ts:1180",
+            "src/ui.ts:1204",
+            "src/ui.ts:1213",
             "src/data.ts:93",
             "src/data.ts:109",
-            "src/data.ts:113"
+            "src/data.ts:117"
           ],
           "limits": "Concept cards only; path derivation is shown separately."
         },
@@ -3927,14 +3929,15 @@
             "checksum limits"
           ],
           "evidence": [
-            "src/ui.ts:1242",
-            "src/ui.ts:1255",
-            "src/data.ts:125",
-            "src/data.ts:135"
+            "src/ui.ts:1263",
+            "src/ui.ts:1276",
+            "src/data.ts:129",
+            "src/data.ts:139"
           ],
           "limits": "Educational browser lab; generated keys should not receive funds."
         }
-      ]
+      ],
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-blind-hello": {
       "commit": "b97dfe7ce55f58f726870e894c8211ddee4fc4a4",
@@ -8065,8 +8068,8 @@
       "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 389e0eaa6c6f..a80738f89ef7. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-curve-lens": {
-      "commit": "1ea00aa0c00f2d8e918413e8918faf6f97f7c65e",
-      "reviewed": "2026-10-22",
+      "commit": "880c0a0dfb477e9967b53c1272af53ba0fa7dbc0",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "panel1",
@@ -8081,11 +8084,11 @@
             "geometric intuition"
           ],
           "evidence": [
-            "src/ui.ts:974",
-            "src/ui.ts:983",
-            "src/ui.ts:993",
-            "src/ui.ts:1004",
-            "src/ui.ts:1264"
+            "src/ui.ts:1006",
+            "src/ui.ts:1015",
+            "src/ui.ts:1025",
+            "src/ui.ts:1036",
+            "src/ui.ts:1318"
           ],
           "limits": "Tiny teaching field and real-number picture are analogies; production curves have large finite fields.",
           "section": "Panel 1 — Curve Explorer",
@@ -8103,9 +8106,9 @@
             "brute-force search"
           ],
           "evidence": [
-            "src/ui.ts:639",
-            "src/ui.ts:664",
-            "src/ui.ts:1306"
+            "src/ui.ts:668",
+            "src/ui.ts:693",
+            "src/ui.ts:1344"
           ],
           "limits": "Toy small-field brute force does not estimate practical attacks on production curves.",
           "section": "Panel 3 — Break the Discrete Log",
@@ -8127,12 +8130,12 @@
             "low-order public key"
           ],
           "evidence": [
-            "src/ui.ts:875",
-            "src/ui.ts:893",
-            "src/ui.ts:895",
-            "src/ui.ts:927",
-            "src/ui.ts:1071",
-            "src/ui.ts:1419"
+            "src/ui.ts:904",
+            "src/ui.ts:922",
+            "src/ui.ts:924",
+            "src/ui.ts:956",
+            "src/ui.ts:1105",
+            "src/ui.ts:1457"
           ],
           "limits": "Private scalars are intentionally displayed for teaching; Z is not yet an application key and must go through a KDF. The panel generates valid peer keys and does not test attacker-supplied low-order inputs.",
           "section": "Panel 5 — ECDH Live Demo",
@@ -8154,11 +8157,11 @@
             "X25519"
           ],
           "evidence": [
-            "src/ui.ts:705",
-            "src/ui.ts:727",
-            "src/ui.ts:741",
-            "src/ui.ts:764",
-            "src/ui.ts:1031"
+            "src/ui.ts:734",
+            "src/ui.ts:756",
+            "src/ui.ts:770",
+            "src/ui.ts:793",
+            "src/ui.ts:1063"
           ],
           "limits": "The trace is for the toy field only; X25519 uses a Montgomery ladder and real short-Weierstrass implementations use different optimized algorithms. JavaScript timing is not a side-channel guarantee."
         },
@@ -8180,14 +8183,15 @@
             "brainpoolP256r1"
           ],
           "evidence": [
-            "src/ui.ts:1056",
-            "src/ui.ts:1063",
+            "src/ui.ts:1088",
+            "src/ui.ts:1095",
             "src/realcurve.ts:176"
           ],
           "limits": "Mini-plots are small-field analogies, not production-field points; no quantum attack is executed."
         }
       ],
-      "reviewScope": "complete"
+      "reviewScope": "complete",
+      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-curve448": {
       "commit": "b637806fe3bcee2958930899cba47c6fde21868b",

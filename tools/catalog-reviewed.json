@@ -3863,5 +3863,112 @@
     ],
     "implementation": "TypeScript: hand-written AES-128 key expansion and S-box, hand-written SHA-256, slice search and full-schedule certificate in a Web Worker; standard-library Python kit",
     "note": "src/cold/aes-schedule.ts builds the AES S-box from the GF(2^8) inverse and the affine map and expands AES-128 keys per FIPS 197; src/cold/decay.ts applies the one-ground-state decay model (d0 for ones, d1 for zeros) with crypto.getRandomValues, and builds the two fixed images. Those fixed images were reproduced independently in Python from the README rule: 96 and 217 cleared bits, the image key bytes, both image SHA-256 values, 14 and 25 lost key bits and 77 and 88 zero key bits all match, as do w43 = b6630ca6 and the 720-one schedule. src/cold/slice.ts enumerates one slice's four key bytes and chains them through all ten round keys with the hard or budgeted wrong-way test; src/cold/stitch.ts joins slices on nine d-chain bytes per neighbour and certifies the full 176-byte expansion; src/cold/reconstruct.ts climbs the wrong-way ladder within a time budget. Counts recomputed: C(77,14) = 2^49.6, C(88,25) = 2^72.4, C(140,12) = 2^56.02, 0.9^128 = 1 in about 719,000, about half of images with at least one wrong-way flip at d1 = 0.001 and about 0.6% with four or more. The python/ kit passed its 20 tests; the worked solution won 20 of 20 games and the starter 0 of 5. Fixed in the lab before this pin (6882121, comments only): the slice comment claimed the measured 512-then-16 medians follow from a 2^-9 per-round rate, which they do not; and the naive-search comment called the paper's example image 128-zero where it has 140 zero bits. Removed as false credits: Timing side-channel and Side-channel (unspecified) (a related-lab link), and the DES, Feldman VSS, RSA and Repetition code references (author names, and future-work notes about other schedules). AES is re-anchored from an import line to the key expansion, and Key recovery from the Challenge id to the reconstruction. Not checked: the 2008 paper's measurements and countermeasure text beyond what the page quotes, and the README's timing tables."
+  },
+  "crypto-lab-aes-modes": {
+    "commit": "575c312a6b6a36881e895b56aee7b7692da8fe18",
+    "range": "575c312a6b6a36881e895b56aee7b7692da8fe18..575c312a6b6a36881e895b56aee7b7692da8fe18",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "575c312a6b6a36881e895b56aee7b7692da8fe18",
+    "reason": "First catalog pin, at the deployed main commit 575c312a6b6a36881e895b56aee7b7692da8fe18. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, extension-handoff-cfb.md, extension-handoff.md, index.html, package.json, python/README.md, python/labkit/game.py, python/oracle.py, python/solutions/repeated_blocks.py, python/starters/adversary.py, src/attack-challenge/game.ts, src/attack-challenge/hints.ts, src/attack-challenge/panel.ts, src/cbc.ts, src/ccm-format.ts, src/ccm.ts, src/cfb.ts, src/cfbBroken.ts, src/cfbPanel.ts, src/compare.ts, src/ctr.ts, src/ecb.ts, src/forbidden.ts, src/gcm.ts, src/helpers.ts, src/main.ts, src/ofb.ts, src/ofbBroken.ts, src/oracle.ts, src/reading.json, src/reading.ts, src/related.json, src/ui.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "AES@src/ecb.ts:37",
+      "AES-ECB@src/ecb.ts:42",
+      "AES-CBC@src/cbc.ts:46",
+      "AES-CTR@src/ctr.ts:37",
+      "AES-GCM@src/gcm.ts:32",
+      "AES-OFB@src/ofb.ts:13",
+      "AES-CFB@src/cfb.ts:10"
+    ],
+    "addAttacks": [
+      "Chosen-plaintext attack@src/attack-challenge/game.ts:68",
+      "Ciphertext malleability@src/cfbBroken.ts:21",
+      "Known-plaintext attack@src/cfbBroken.ts:5",
+      "Nonce reuse@src/forbidden.ts:119",
+      "Padding oracle@src/oracle.ts:22"
+    ],
+    "remove": [
+      "Side-channel (unspecified)"
+    ],
+    "removeReferences": [
+      "Ascon",
+      "Serpent",
+      "ChaCha20",
+      "Poly1305",
+      "RSA"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: WebCrypto AES-CBC, AES-CTR and AES-GCM; ECB from one-block AES-CBC; hand-written CCM over @noble/ciphers AES; hand-written OFB and CFB; hand-written GF(2^128) GHASH; Python kit with the cryptography package",
+    "note": "ECB, CBC, CTR and GCM run on WebCrypto, with ECB built from one-block AES-CBC under a zero IV and decrypted with @noble/ciphers; src/ccm.ts hand-writes RFC 3610 CCM over @noble/ciphers single-block AES (B0 flags, the three AAD length encodings, CBC-MAC, counter blocks from 1 and S0 for the tag), and src/ofb.ts and src/cfb.ts hand-write OFB and CFB-8/CFB-128 over one-block WebCrypto AES. src/forbidden.ts implements GF(2^128) in the GCM bit order and recovers H from two reused-nonce single-block tags as the square root of (T1 xor T2)/(C1 xor C2), which is right for equal lengths and empty AAD, then forges a tag that WebCrypto accepts. src/oracle.ts runs a real padding-oracle attack, sending each modified previous block as the IV, with the last-byte disambiguation and the WebKit zero-padding guard. The CFB IV-reuse leak (up to the end of the first differing block) and the zero-IV CFB-8 search (E(0) first byte zero, about 1 key in 256) follow from the definitions. The Challenge's one-query success 1 - 2^-129 was rederived. With the Python kit, the worked program won 40 of 40 games and the starter 18 of 40, as a guess should; the kit's tests pass. Fixed in the lab before this pin (575c312, README only): the Correctness section called CCM and the ECB loop the two hand-rolled pieces, though OFB and CFB are hand-written too and CCM runs over @noble/ciphers. Removed as false credits: Side-channel (unspecified) (a paper title), and the Ascon, Serpent, ChaCha20, Poly1305 and RSA references (related-lab links, a compound name, and a quantum-context aside). AES-ECB, AES-OFB and AES-CFB were credited only as references and are now credited as implemented; AES, AES-CBC, AES-CTR and AES-GCM are re-anchored from UI wiring to the mode code, and Chosen-plaintext attack, Ciphertext malleability, Known-plaintext attack, Nonce reuse and Padding oracle from a README line, a brief, quiz text and button lookups to the code that runs them. The exhibit map's CBC limit no longer says the padding oracle is in a separate lab; it is an exhibit here. Not checked: the cited papers, NIST drafts and the EFAIL and Zerologon reports beyond what the page quotes."
+  },
+  "crypto-lab-accumulator": {
+    "commit": "55bc51580743efb74cfa11b0d9187e436a7dcbbd",
+    "range": "55bc51580743efb74cfa11b0d9187e436a7dcbbd..55bc51580743efb74cfa11b0d9187e436a7dcbbd",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "55bc51580743efb74cfa11b0d9187e436a7dcbbd",
+    "reason": "First catalog pin, at the deployed main commit 55bc51580743efb74cfa11b0d9187e436a7dcbbd. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/labkit/scenario.py, python/oracle.py, python/solutions/which_proofs_pass.py, python/starters/which_proofs_pass.py, src/accumulator/accumulator.ts, src/accumulator/params.ts, src/accumulator/types.ts, src/challenge/panel.ts, src/challenge/scenario-game.ts, src/challenge/which-proofs-pass.ts, src/core/bigint.ts, src/core/hashToPrime.ts, src/core/primes.ts, src/main.ts, src/merkle/merkle.ts, src/reading.json, src/related.json, src/student-challenge.ts, src/ui/compare.ts, src/ui/dom.ts, src/ui/dynamics.ts, src/ui/forge.ts, src/ui/intro.ts, src/ui/mechanism.ts, src/ui/membership.ts, src/ui/nav.ts, src/ui/nonmembership.ts, src/ui/revocation.ts, src/ui/scope.ts, src/ui/setup.ts, src/ui/state.ts, src/ui/tour.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "Miller–Rabin@src/core/primes.ts:50"
+    ],
+    "remove": [
+      "Factoring"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript BigInt: hand-written RSA accumulator with membership and Li-Li-Xue non-membership witnesses, hash-to-prime over @noble/hashes SHA-256, Miller-Rabin and safe-prime search, RFC 6962 Merkle tree; standard-library Python kit",
+    "note": "src/accumulator/accumulator.ts implements the RSA accumulator over BigInt: A = g to the product of the primes, membership witness w with w^e = A, the Li-Li-Xue non-membership witness (a, d = g^b) from a Bezout identity with a reduced into [0, x), the trapdoor deletion over the order p'q' of QR_N, and the public witness updates; the add, delete and non-membership-update identities were rederived by hand and hold. src/core/hashToPrime.ts maps labels to 64-bit primes with domain-separated SHA-256 (@noble/hashes) and Miller-Rabin with base 2 and random bases; src/core/primes.ts searches safe primes after trial division, and its expected-candidate formula, ln(p')ln(p) over 4 C2, gives the 11,785 the comment states for 256 bits. src/merkle/merkle.ts follows RFC 6962. The Challenge's 182 equally likely answer lists, C(8,3)+C(8,4)+C(8,5), and the 3-to-5 accepted proofs per game match the code, and the README's 36x and about 200x slowdowns at 3072 bits follow from (3072/512)^2 and its sixfold exponent. With the Python kit, the worked program won 20 of 20 games and the starter none of 10; the kit's tests pass. Fixed in the lab before this pin (55bc515, comment only): trial division below 1000 removes about 84% of odd candidates, not 92%. Removed as a false credit: Factoring (a forgery explanation that says x shares a factor with u; the trapdoor panel uses the known factorization rather than factoring N). Miller-Rabin was credited only as a reference and is now credited as implemented. Not checked: the cited papers, the CRLite and Idemix descriptions, and the 24 November 2026 preprint beyond what the page quotes."
+  },
+  "crypto-lab-bitcoin-wallet": {
+    "commit": "8b294136560baf19c333c1908600b75e6ba48182",
+    "range": "8b294136560baf19c333c1908600b75e6ba48182..8b294136560baf19c333c1908600b75e6ba48182",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "8b294136560baf19c333c1908600b75e6ba48182",
+    "reason": "First catalog pin, at the deployed main commit 8b294136560baf19c333c1908600b75e6ba48182. Read on 2026-12-30 (AI-assisted) at that exact commit: README.md, index.html, package.json, python/README.md, python/bip39_english.txt, python/oracle.py, python/solutions/checksum_alternate.py, python/starters/build_input.py, src/challenge/checksum-challenge.ts, src/data.ts, src/engine.ts, src/flow.ts, src/main.ts, src/qr.ts, src/reading.json, src/reading.ts, src/related.json, src/strip.ts, src/student-challenge.ts, src/ui.ts, src/wordlist.ts, vite.config.ts, vitest.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "add": [
+      "secp256k1@src/engine.ts:163"
+    ],
+    "remove": [
+      "Key recovery",
+      "Side-channel (unspecified)"
+    ],
+    "removeReferences": [
+      "BIKE",
+      "FROST",
+      "Pollard kangaroo",
+      "Merkle tree"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: @noble/secp256k1 keys, @noble/hashes SHA-256, RIPEMD-160, HMAC-SHA512 and PBKDF2; hand-written Base58Check, Bech32, BIP-39 and BIP-32; standard-library Python kit",
+    "note": "src/engine.ts builds the wallet pipeline on @noble/secp256k1 3.2.0 and @noble/hashes 2.4.0: compressed public key, HASH160 = RIPEMD-160(SHA-256), a hand-written Base58Check encoder with the double-SHA-256 checksum, a hand-written Bech32 encoder that refuses witness versions other than 0 (Bech32m) and program lengths other than 20 or 32, mainnet WIF with the 0x80 prefix and 0x01 compression flag, BIP-39 entropy-to-mnemonic and checksum validation over the official English list (pinned by its SHA-256), PBKDF2-HMAC-SHA512 with 2048 iterations and salt mnemonic plus passphrase, and BIP-32 master and child derivation with the invalid-key branches. The figures were checked: with eleven words fixed exactly 128 last words pass, so a random different last word wins 127 in 2,047 (6.2%); the measured 61,141 of 982,560 substitutions (40 phrases times 12 positions times 2,047) is 6.22%; an invalid master key has probability about 2^-127. With the Python kit, the worked program won 20 of 20 games and the starter none of 10; the kit's tests pass. No fault was found. Removed as false credits: Key recovery and Side-channel (unspecified) (a paper title and the reading-list summary), and the BIKE, FROST and Pollard kangaroo references (words in the BIP-39 list) and Merkle tree (a related-lab link). secp256k1 is re-anchored from an import line to the public-key derivation. Not checked: the cited papers and the library audit statements beyond what the page quotes."
+  },
+  "crypto-lab-curve-lens": {
+    "commit": "880c0a0dfb477e9967b53c1272af53ba0fa7dbc0",
+    "range": "880c0a0dfb477e9967b53c1272af53ba0fa7dbc0..880c0a0dfb477e9967b53c1272af53ba0fa7dbc0",
+    "reviewed": "2026-12-30",
+    "reviewedCommit": "880c0a0dfb477e9967b53c1272af53ba0fa7dbc0",
+    "reason": "First catalog pin, at the deployed main commit 880c0a0dfb477e9967b53c1272af53ba0fa7dbc0. Read on 2026-12-30 (AI-assisted) at that exact commit: .prettierignore, .prettierrc.json, README.md, eslint.config.js, index.html, package.json, python/README.md, python/oracle.py, python/solutions/baby_giant.py, python/solutions/walk.py, python/starters/recover.py, src/brainpool.ts, src/curve-status-notice.ts, src/curve.ts, src/dlog-challenge.ts, src/main.ts, src/reading.json, src/realcurve.ts, src/realplane.ts, src/related.json, src/sleeve.ts, src/strip.ts, src/student-challenge.ts, src/ui.ts, src/visualizer.ts, vite.config.ts. Not read: stylesheets, tests, workflows, scripts, docs/, briefs and the library files that the Python kits share; outside sources that the pages cite were opened only where the note says so.",
+    "addAttacks": [
+      "Brute force@src/curve.ts:363",
+      "Discrete log@src/curve.ts:363"
+    ],
+    "remove": [
+      "Timing side-channel",
+      "Side-channel (unspecified)"
+    ],
+    "removeReferences": [
+      "Merkle tree",
+      "Pollard kangaroo",
+      "BLS signatures",
+      "SHA-256"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "TypeScript: hand-written small-field curve arithmetic; @noble/curves ECDH on P-256, secp256k1, X25519 and an RFC-validated brainpoolP256r1; standard-library Python kit",
+    "note": "src/curve.ts does exact small-field point addition, doubling, scalar multiplication with a step trace and a brute-force discrete log on the 17-element teaching curve; src/realcurve.ts runs ECDH on P-256, secp256k1 and X25519 through @noble/curves (the Curve25519 subgroup order 2^252 + 27742317777372353535851937790883648493 is right), and src/brainpool.ts builds brainpoolP256r1 from the RFC 5639 section 3.4 integers and withholds it unless both directions of the RFC 7027 A.1 exchange reproduce the published shared point. The Challenge's curves were checked: G has order 599 and 64,621 on the two curves; the walk finds k up to 601 (0.93%) in the medium game; the worked baby-step giant-step uses m = 255 and at most 254 + 14 + 253 = 521 additions, and with 64 additions m = 16 covers k up to 46 times 16 = 736 (1.1%), below 64^2/64,621, about 6%. With the Python kit, the walk won 20 of 20 small games, baby-step giant-step 20 of 20 medium games and none of 20 starved games, and the starter none of 20; the kit's tests pass. No fault was found. Removed as false credits: Timing side-channel and Side-channel (unspecified) (a README warning), and the Merkle tree, Pollard kangaroo, BLS signatures and SHA-256 references (an author named Merkle, Pollard's rho paper, and matches outside the page's own text). Brute force and Discrete log are re-anchored from a mutation script to the toy-curve discrete-log search. Not checked: the December 2026 advisories, reports and preprints the page quotes, and the cited papers."
   }
 }

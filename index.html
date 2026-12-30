@@ -6418,13 +6418,14 @@
           </a>
 
           <a class="project-card" data-category="ENCRYPTION" href="https://systemslibrarian.github.io/crypto-lab-aes-modes/" data-added="2026-04" data-added-on="2026-04-07" data-updated="2026-12"
-            data-implements="AES@src/attack-challenge/game.ts:36 | AES-CBC@src/cbc.ts:33 | AES-CCM@src/ccm.ts:148 | AES-CTR@src/compare.ts:124 | AES-GCM@src/compare.ts:134 | GHASH@src/forbidden.ts:99"
-            data-unscanned="Python:7"
-            data-references="3DES | AES-CFB | AES-ECB | AES-OFB | Ascon | ChaCha20 | ChaCha20-Poly1305 | HMAC | Poly1305 | RC4 | Serpent | TLS 1.3"
-            data-attacks="Chosen-plaintext attack@src/reading.ts:70 | Ciphertext malleability@brief-extension.md:74 | IV reuse@src/cbc.ts:100 | Known-plaintext attack@index.html:579 | Nonce reuse@src/ctr.ts:114 | Padding oracle@src/cbc.ts:315 | Side-channel (unspecified)@src/reading.ts:50"
+            data-implements="AES@src/ecb.ts:37 | AES-CBC@src/cbc.ts:46 | AES-CCM@src/ccm.ts:148 | AES-CFB@src/cfb.ts:10 | AES-CTR@src/ctr.ts:37 | AES-ECB@src/ecb.ts:42 | AES-GCM@src/gcm.ts:32 | AES-OFB@src/ofb.ts:13 | GHASH@src/forbidden.ts:99"
+            data-references="3DES | ChaCha20-Poly1305 | Grover's algorithm | HMAC | RC4 | TLS 1.3"
+            data-attacks="Chosen-plaintext attack@src/attack-challenge/game.ts:68 | Ciphertext malleability@src/cfbBroken.ts:21 | IV reuse@src/cbc.ts:100 | Known-plaintext attack@src/cfbBroken.ts:5 | Nonce reuse@src/forbidden.ts:119 | Padding oracle@src/oracle.ts:22"
             data-standards="NIST"
+            data-implementation="TypeScript: WebCrypto AES-CBC, AES-CTR and AES-GCM; ECB from one-block AES-CBC; hand-written CCM over @noble/ciphers AES; hand-written OFB and CFB; hand-written GF(2^128) GHASH; Python kit with the cryptography package"
+            data-review-commit="575c312a6b6a36881e895b56aee7b7692da8fe18"
+            data-review-note="ECB, CBC, CTR and GCM run on WebCrypto, with ECB built from one-block AES-CBC under a zero IV and decrypted with @noble/ciphers; src/ccm.ts hand-writes RFC 3610 CCM over @noble/ciphers single-block AES (B0 flags, the three AAD length encodings, CBC-MAC, counter blocks from 1 and S0 for the tag), and src/ofb.ts and src/cfb.ts hand-write OFB and CFB-8/CFB-128 over one-block WebCrypto AES. src/forbidden.ts implements GF(2^128) in the GCM bit order and recovers H from two reused-nonce single-block tags as the square root of (T1 xor T2)/(C1 xor C2), which is right for equal lengths and empty AAD, then forges a tag that WebCrypto accepts. src/oracle.ts runs a real padding-oracle attack, sending each modified previous block as the IV, with the last-byte disambiguation and the WebKit zero-padding guard. The CFB IV-reuse leak (up to the end of the first differing block) and the zero-IV CFB-8 search (E(0) first byte zero, about 1 key in 256) follow from the definitions. The Challenge's one-query success 1 - 2^-129 was rederived. With the Python kit, the worked program won 40 of 40 games and the starter 18 of 40, as a guess should; the kit's tests pass. Fixed in the lab before this pin (575c312, README only): the Correctness section called CCM and the ECB loop the two hand-rolled pieces, though OFB and CFB are hand-written too and CCM runs over @noble/ciphers. Removed as false credits: Side-channel (unspecified) (a paper title), and the Ascon, Serpent, ChaCha20, Poly1305 and RSA references (related-lab links, a compound name, and a quantum-context aside). AES-ECB, AES-OFB and AES-CFB were credited only as references and are now credited as implemented; AES, AES-CBC, AES-CTR and AES-GCM are re-anchored from UI wiring to the mode code, and Chosen-plaintext attack, Ciphertext malleability, Known-plaintext attack, Nonce reuse and Padding oracle from a README line, a brief, quiz text and button lookups to the code that runs them. The exhibit map's CBC limit no longer says the padding oracle is in a separate lab; it is an exhibit here. Not checked: the cited papers, NIST drafts and the EFAIL and Zerologon reports beyond what the page quotes."
             data-standards-note="[SP 800-38A Revision 1 initial public draft](https://csrc.nist.gov/News/2026/nist-releases-sp-800-38ar1-ipd-for-comments), 9 December 2026: proposed restrictions on ECB use. The 2001 publication remains the published standard."
-            data-implementation="WebCrypto"
             data-level="intermediate"
            
            
@@ -6711,11 +6712,13 @@
 
           <a class="project-card" data-category="KEY EXCHANGE" href="https://systemslibrarian.github.io/crypto-lab-curve-lens/" data-added="2026-04" data-added-on="2026-04-07" data-updated="2026-12"
             data-implements="EC point arithmetic@src/curve.ts:105 | ECDH@src/realcurve.ts:313 | P-256@src/realcurve.ts:1 | secp256k1@src/realcurve.ts:90 | X25519@src/realcurve.ts:257"
-            data-comment-only="ECDSA@src/sleeve.ts:151 | HKDF@src/realcurve.ts:67 | SHA-1@src/sleeve.ts:140"
-            data-references="AES | ChaCha20 | Diffie-Hellman | Double Ratchet | ECDSA | Ed25519 | Ed448 | HKDF | Kuznyechik | ML-KEM | MLS | Montgomery ladder | PQXDH | RSA | Schnorr | Shor's algorithm | TLS 1.3 | WebAuthn | X3DH | X448"
-            data-attacks="Brute force@src/ui.ts:607 | Discrete log@src/curve.ts:349 | Side-channel (unspecified)@README.md:35 | Timing side-channel@README.md:35"
+            data-comment-only="Baby-step giant-step@src/dlog-challenge.ts:10 | ECDSA@src/sleeve.ts:151 | HKDF@src/realcurve.ts:67 | SHA-1@src/sleeve.ts:140"
+            data-references="AES | BLS12-381 | Baby-step giant-step | ChaCha20 | Diffie-Hellman | Double Ratchet | ECDSA | Ed25519 | EdDSA | HKDF | Kuznyechik | ML-KEM | MLS | Montgomery ladder | P-384 | PQXDH | Pairing | RSA | Schnorr | Shor's algorithm | TLS 1.3 | WebAuthn | X3DH"
+            data-attacks="Brute force@src/curve.ts:363 | Discrete log@src/curve.ts:363"
             data-standards="IETF | NIST | SECG"
-            data-implementation="@noble"
+            data-implementation="TypeScript: hand-written small-field curve arithmetic; @noble/curves ECDH on P-256, secp256k1, X25519 and an RFC-validated brainpoolP256r1; standard-library Python kit"
+            data-review-commit="880c0a0dfb477e9967b53c1272af53ba0fa7dbc0"
+            data-review-note="src/curve.ts does exact small-field point addition, doubling, scalar multiplication with a step trace and a brute-force discrete log on the 17-element teaching curve; src/realcurve.ts runs ECDH on P-256, secp256k1 and X25519 through @noble/curves (the Curve25519 subgroup order 2^252 + 27742317777372353535851937790883648493 is right), and src/brainpool.ts builds brainpoolP256r1 from the RFC 5639 section 3.4 integers and withholds it unless both directions of the RFC 7027 A.1 exchange reproduce the published shared point. The Challenge's curves were checked: G has order 599 and 64,621 on the two curves; the walk finds k up to 601 (0.93%) in the medium game; the worked baby-step giant-step uses m = 255 and at most 254 + 14 + 253 = 521 additions, and with 64 additions m = 16 covers k up to 46 times 16 = 736 (1.1%), below 64^2/64,621, about 6%. With the Python kit, the walk won 20 of 20 small games, baby-step giant-step 20 of 20 medium games and none of 20 starved games, and the starter none of 20; the kit's tests pass. No fault was found. Removed as false credits: Timing side-channel and Side-channel (unspecified) (a README warning), and the Merkle tree, Pollard kangaroo, BLS signatures and SHA-256 references (an author named Merkle, Pollard's rho paper, and matches outside the page's own text). Brute force and Discrete log are re-anchored from a mutation script to the toy-curve discrete-log search. Not checked: the December 2026 advisories, reports and preprints the page quotes, and the cited papers."
             data-level="intermediate"
            
            
@@ -13841,12 +13844,13 @@
           </a>
 
           <a class="project-card" data-category="HASHING & KDFS" href="https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/" data-added="2026-06" data-added-on="2026-06-09" data-updated="2026-12"
-            data-implements="HMAC@src/engine.ts:251 | PBKDF2@src/engine.ts:187 | secp256k1@src/engine.ts:10 | SHA-256@src/engine.ts:41 | SHA-512@src/engine.ts:192"
+            data-implements="HMAC@src/engine.ts:272 | PBKDF2@src/engine.ts:190 | secp256k1@src/engine.ts:163 | SHA-256@src/engine.ts:44 | SHA-512@src/engine.ts:195"
             data-comment-only="BCH@src/qr.ts:326 | Reed-Solomon@src/qr.ts:41"
-            data-references="BIKE | BLAKE3 | ECDH | ECDSA | FROST | Merkle tree | P-256 | Pollard kangaroo | SHA-3 | X25519"
-            data-attacks="Nonce reuse@src/ui.ts:1288"
+            data-references="ECDSA | P-256 | Schnorr"
             data-standards="IETF | NIST | SECG"
-            data-implementation="@noble"
+            data-implementation="TypeScript: @noble/secp256k1 keys, @noble/hashes SHA-256, RIPEMD-160, HMAC-SHA512 and PBKDF2; hand-written Base58Check, Bech32, BIP-39 and BIP-32; standard-library Python kit"
+            data-review-commit="8b294136560baf19c333c1908600b75e6ba48182"
+            data-review-note="src/engine.ts builds the wallet pipeline on @noble/secp256k1 3.2.0 and @noble/hashes 2.4.0: compressed public key, HASH160 = RIPEMD-160(SHA-256), a hand-written Base58Check encoder with the double-SHA-256 checksum, a hand-written Bech32 encoder that refuses witness versions other than 0 (Bech32m) and program lengths other than 20 or 32, mainnet WIF with the 0x80 prefix and 0x01 compression flag, BIP-39 entropy-to-mnemonic and checksum validation over the official English list (pinned by its SHA-256), PBKDF2-HMAC-SHA512 with 2048 iterations and salt mnemonic plus passphrase, and BIP-32 master and child derivation with the invalid-key branches. The figures were checked: with eleven words fixed exactly 128 last words pass, so a random different last word wins 127 in 2,047 (6.2%); the measured 61,141 of 982,560 substitutions (40 phrases times 12 positions times 2,047) is 6.22%; an invalid master key has probability about 2^-127. With the Python kit, the worked program won 20 of 20 games and the starter none of 10; the kit's tests pass. No fault was found. Removed as false credits: Key recovery and Side-channel (unspecified) (a paper title and the reading-list summary), and the BIKE, FROST and Pollard kangaroo references (words in the BIP-39 list) and Merkle tree (a related-lab link). secp256k1 is re-anchored from an import line to the public-key derivation. Not checked: the cited papers and the library audit statements beyond what the page quotes."
             data-level="intermediate"
            
            
@@ -18237,12 +18241,13 @@
           </a>
 
           <a class="project-card" data-category="PROTOCOLS | PRIVACY" href="https://systemslibrarian.github.io/crypto-lab-accumulator/" data-added="2026-08" data-added-on="2026-08-01" data-updated="2026-12"
-            data-implements="Merkle tree@src/merkle/merkle.ts:51 | SHA-256@src/core/hashToPrime.ts:58"
-            data-comment-only="Miller–Rabin@src/core/primes.ts:6 | RSA@src/accumulator/accumulator.ts:2"
-            data-references="BBS+ | Miller–Rabin | Pairing | RSA | Shor's algorithm"
-            data-attacks="Factoring@src/ui/forge.ts:160"
+            data-implements="Merkle tree@src/merkle/merkle.ts:51 | Miller–Rabin@src/core/primes.ts:50 | SHA-256@src/core/hashToPrime.ts:58"
+            data-comment-only="RSA@src/accumulator/accumulator.ts:2"
+            data-references="Pairing | RSA | Shor's algorithm"
             data-standards="NIST"
-            data-implementation="@noble"
+            data-implementation="TypeScript BigInt: hand-written RSA accumulator with membership and Li-Li-Xue non-membership witnesses, hash-to-prime over @noble/hashes SHA-256, Miller-Rabin and safe-prime search, RFC 6962 Merkle tree; standard-library Python kit"
+            data-review-commit="55bc51580743efb74cfa11b0d9187e436a7dcbbd"
+            data-review-note="src/accumulator/accumulator.ts implements the RSA accumulator over BigInt: A = g to the product of the primes, membership witness w with w^e = A, the Li-Li-Xue non-membership witness (a, d = g^b) from a Bezout identity with a reduced into [0, x), the trapdoor deletion over the order p'q' of QR_N, and the public witness updates; the add, delete and non-membership-update identities were rederived by hand and hold. src/core/hashToPrime.ts maps labels to 64-bit primes with domain-separated SHA-256 (@noble/hashes) and Miller-Rabin with base 2 and random bases; src/core/primes.ts searches safe primes after trial division, and its expected-candidate formula, ln(p')ln(p) over 4 C2, gives the 11,785 the comment states for 256 bits. src/merkle/merkle.ts follows RFC 6962. The Challenge's 182 equally likely answer lists, C(8,3)+C(8,4)+C(8,5), and the 3-to-5 accepted proofs per game match the code, and the README's 36x and about 200x slowdowns at 3072 bits follow from (3072/512)^2 and its sixfold exponent. With the Python kit, the worked program won 20 of 20 games and the starter none of 10; the kit's tests pass. Fixed in the lab before this pin (55bc515, comment only): trial division below 1000 removes about 84% of odd candidates, not 92%. Removed as a false credit: Factoring (a forgery explanation that says x shares a factor with u; the trapdoor panel uses the known factorization rather than factoring N). Miller-Rabin was credited only as a reference and is now credited as implemented. Not checked: the cited papers, the CRLite and Idemix descriptions, and the 24 November 2026 preprint beyond what the page quotes."
             data-level="advanced"
            
            

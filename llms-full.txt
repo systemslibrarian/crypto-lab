@@ -320,7 +320,7 @@ Model a beam-splitter quantum random-number generator, account for its min-entro
 - Categories: PROTOCOLS, PRIVACY
 - Topic: Cryptographic Accumulators
 - Tags: RSA Accumulator, Non-Membership Proofs, Strong RSA, Certificate Revocation
-- Implements: Merkle tree, SHA-256
+- Implements: Merkle tree, Miller–Rabin, SHA-256
 - Standards bodies: NIST
 - Added: 2026-08-01
 
@@ -614,7 +614,7 @@ Camellia, ARIA, SEED, SM4, Kuznyechik, Kalyna and BelT, national ciphers from si
 - Categories: ENCRYPTION
 - Topic: Block Cipher Modes
 - Tags: AES, AES-GCM, AES-CBC, Authenticated Encryption
-- Implements: AES, AES-CBC, AES-CCM, AES-CTR, AES-GCM, GHASH
+- Implements: AES, AES-CBC, AES-CCM, AES-CFB, AES-CTR, AES-ECB, AES-GCM, AES-OFB, GHASH
 - Standards bodies: NIST
 - Added: 2026-04-07
 

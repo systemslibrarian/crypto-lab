@@ -2511,7 +2511,7 @@ Run a toy McEliece code and decoder, then picture Classic McEliece's 261,120-byt
 - Categories: POST-QUANTUM
 - Topic: Post-Quantum KEM
 - Tags: FrodoKEM, LWE, Lattice, Post-Quantum
-- Implements: FrodoKEM, LWE, ML-KEM, SHA-256
+- Implements: AES, FrodoKEM, Keccak, LWE, ML-KEM, SHA-256, SHAKE, SM3
 - Standards bodies: ISO, NIST
 - Added: 2026-04-12
 

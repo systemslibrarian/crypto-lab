@@ -1546,7 +1546,7 @@ test('book-review scope rejects false credits and losing a real CBC experiment',
     assert.throws(() => checkBookReviewScope(changed), assert.AssertionError);
   }
   const missingCbc = html.replace(/<a class="project-card"[^>]*href="https:\/\/systemslibrarian\.github\.io\/crypto-lab-nonce-collision\/"[^>]*>/,
-    card => card.replace(/Chosen-plaintext attack@src\/main\.ts:391\s*\|\s*/, ''));
+    card => card.replace(/Chosen-plaintext attack@src\/main\.ts:426\s*\|\s*/, ''));
   assert.notEqual(missingCbc, html, 'CBC negative control must remove the executed exhibit');
   assert.throws(() => checkBookReviewScope(missingCbc), assert.AssertionError);
 });
@@ -1880,7 +1880,7 @@ function checkConfirmerAd09Scope(source, manifest = exhibitManifest, reviews = c
 
   const mapped = manifest.labs[slug];
   assert.equal(mapped.commit, review.reviewedCommit || review.commit,
-    'the exhibit map records what a PERSON reviewed, so it tracks the frozen commit, not a machine advance');
+    'the exhibit map records what the last review read, so it tracks that commit, not a machine advance');
   assert.equal(mapped.reviewed, '2026-12-29');
   assert.equal(mapped.reviewScope, 'complete');
   assert.equal(mapped.exhibits.length, 7);
@@ -1968,7 +1968,7 @@ function checkEk09Lr02Scope(source, manifests = exhibitManifest, reviews = catal
   assert.ok(reviews[lll].addAttacks.includes('Lattice reduction@src/bkz.ts:457'));
   assert.match(reviews[lll].note, /overrides the scanner's false playwright\.a11y\.config\.ts anchor/);
   assert.equal(manifests.labs[lll].commit, reviews[lll].reviewedCommit || reviews[lll].commit,
-    'the exhibit map records what a PERSON reviewed, so it tracks the frozen commit');
+    'the exhibit map records what the last review read, so it tracks that commit');
   assert.ok(manifests.labs[lll].exhibits.some(exhibit => exhibit.id === 'merkle-hellman-algorithm-sv'));
 
   const mac = 'crypto-lab-mac-race';
@@ -2428,16 +2428,16 @@ function checkSpdzOffKeyScope(source, manifests = exhibitManifest, reviews = cat
   assert.match(card, /three-party trusted-dealer, nonzero-mu, unbatched algebraic adaptation/);
 
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, 'f7c017f1c86f26ab63e14f0e179bbcc79df6ce57');
+  assert.equal(review.reviewedCommit || review.commit, '3b141c2ac545777ebf9d9c4814d2ccdbed9e85f2');
   assert.deepEqual(review.addAttacks, ['Selective failure@src/ui/panels/offkey.ts:128']);
   assert.match(review.note, /same-context comparison restores the modeled assumption through protocol state/);
   assert.match(review.note, /not a reproduction of distributed preprocessing, persistence, concurrency or an evaluated framework/);
 
   const mapped = manifests.labs[slug];
   assert.equal(mapped.commit, review.reviewedCommit || review.commit,
-    'the exhibit map records what a PERSON reviewed, so it tracks the frozen commit, not a machine advance');
-  assert.ok(mapped.exhibits.find((item) => item.id === 'preprocessing').evidence.includes('index.html:274'));
-  assert.ok(mapped.exhibits.find((item) => item.id === 'hospital-variance').evidence.includes('index.html:280'));
+    'the exhibit map records what the last review read, so it tracks that commit, not a machine advance');
+  assert.ok(mapped.exhibits.find((item) => item.id === 'preprocessing').evidence.includes('index.html:307'));
+  assert.ok(mapped.exhibits.find((item) => item.id === 'hospital-variance').evidence.includes('index.html:313'));
   const offkey = mapped.exhibits.find((item) => item.id === 'off-key-selective-failure');
   assert.ok(offkey.evidence.includes('src/ui/panels/offkey.ts:128'));
   assert.match(offkey.limits, /three-party trusted-dealer algebraic adaptation/);
@@ -2740,7 +2740,7 @@ function checkIpsecIkeScope(source, manifests = exhibitManifest, reviews = catal
 
   const mapped = manifests.labs[slug];
   assert.equal(mapped.commit, review.reviewedCommit || review.commit,
-    'the exhibit map records what a PERSON reviewed, so it tracks the frozen commit, not a machine advance');
+    'the exhibit map records what the last review read, so it tracks that commit, not a machine advance');
   assert.equal(mapped.reviewScope, 'complete');
   assert.deepEqual(mapped.exhibits.map((item) => item.id), [
     'policy-selectors',
@@ -2849,7 +2849,7 @@ function checkResidueGateAd13Scope(source, manifests = exhibitManifest, reviews 
 
   const mapped = manifests.labs[slug];
   assert.equal(mapped.commit, review.reviewedCommit || review.commit,
-    'the exhibit map records what a PERSON reviewed, so it tracks the frozen commit, not a machine advance');
+    'the exhibit map records what the last review read, so it tracks that commit, not a machine advance');
   assert.equal(mapped.reviewScope, 'complete');
   assert.deepEqual(mapped.exhibits.map((item) => item.id), [
     'prime-roots', 'jacobi', 'gm', 'rabin', 'oracle', 'bbs-bg',
@@ -3000,7 +3000,7 @@ function checkAttestationGateAd08S11Scope(source, manifests = exhibitManifest, r
 
   const mapped = manifests.labs[slug];
   assert.equal(mapped.commit, review.reviewedCommit || review.commit,
-    'the exhibit map records what a PERSON reviewed, so it tracks the frozen commit, not a machine advance');
+    'the exhibit map records what the last review read, so it tracks that commit, not a machine advance');
   assert.equal(mapped.reviewScope, 'complete');
   assert.deepEqual(mapped.exhibits.map((item) => item.id), [
     'measured-boot',
@@ -3187,7 +3187,7 @@ function checkIbeGateAd07Scope(source, manifests = exhibitManifest, reviews = ca
 
   const mapped = manifests.labs[slug];
   assert.equal(mapped.commit, review.reviewedCommit || review.commit,
-    'the exhibit map records what a PERSON reviewed, so it tracks the frozen commit, not a machine advance');
+    'the exhibit map records what the last review read, so it tracks that commit, not a machine advance');
   assert.equal(mapped.reviewScope, 'complete');
   assert.deepEqual(mapped.exhibits.map((item) => item.id), [
     'setup-bilinearity',
@@ -3268,7 +3268,7 @@ function checkDistanceBoundingS06Scope(source, manifests = exhibitManifest, revi
   assert.deepEqual(review.remove, ['Nonce reuse', 'Man-in-the-middle']);
   const mapped = manifests.labs[slug];
   assert.equal(mapped.commit, review.reviewedCommit || review.commit,
-    'the exhibit map records what a PERSON reviewed, so it tracks the frozen commit, not a machine advance');
+    'the exhibit map records what the last review read, so it tracks that commit, not a machine advance');
   assert.equal(mapped.reviewScope, 'complete');
   assert.deepEqual(mapped.exhibits.map((item) => item.id), [
     'session-controls',
@@ -3354,7 +3354,7 @@ function checkHostilePathsLr10Scope(source, manifests = exhibitManifest, reviews
 
   const mapped = manifests.labs[slug];
   assert.equal(mapped.commit, review.reviewedCommit || review.commit,
-    'the exhibit map records what a PERSON reviewed, so it tracks the frozen commit, not a machine advance');
+    'the exhibit map records what the last review read, so it tracks that commit, not a machine advance');
   assert.equal(mapped.reviewScope, 'complete');
   assert.deepEqual(mapped.exhibits.map((item) => item.id), [
     'topology-planner',

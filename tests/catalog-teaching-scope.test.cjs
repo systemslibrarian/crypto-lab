@@ -2514,15 +2514,15 @@ test('paper-extension exhibit maps keep their reviewed UI sections, not merely n
   assert.doesNotMatch(abortRetry.action, /five-attempt/);
 
   const stark = exhibitManifest.labs['crypto-lab-stark-tower'];
-  assert.equal(stark.commit, 'f825c5b36ba55b852aa4d780bbf1b8bb5d7e4380');
+  assert.equal(stark.commit, '98d7742a73e5e77077f812cddb5d6769f5761a2f');
   assert.deepEqual(stark.exhibits.find((item) => item.id === 'stark-proof').evidence.filter((at) => at.startsWith('index.html:')),
-    ['index.html:427', 'index.html:429', 'index.html:430', 'index.html:444', 'index.html:445', 'index.html:446']);
+    ['index.html:429', 'index.html:431', 'index.html:432', 'index.html:446', 'index.html:447', 'index.html:448']);
   assert.deepEqual(stark.exhibits.find((item) => item.id === 'zk-masking').evidence.filter((at) => at.startsWith('index.html:')),
-    ['index.html:478', 'index.html:480', 'index.html:482', 'index.html:489', 'index.html:498']);
+    ['index.html:480', 'index.html:482', 'index.html:484', 'index.html:491', 'index.html:500']);
   assert.deepEqual(stark.exhibits.find((item) => item.id === 'stark-deployments').evidence,
-    ['index.html:522', 'index.html:524', 'index.html:527', 'index.html:531', 'index.html:535', 'index.html:539']);
+    ['index.html:524', 'index.html:526', 'index.html:529', 'index.html:533', 'index.html:537', 'index.html:541']);
   assert.deepEqual(stark.exhibits.find((item) => item.id === 'stark-size-tradeoff').evidence.filter((at) => at.startsWith('index.html:')),
-    ['index.html:379', 'index.html:385', 'index.html:396', 'index.html:399', 'index.html:402', 'index.html:406', 'index.html:430']);
+    ['index.html:381', 'index.html:387', 'index.html:398', 'index.html:401', 'index.html:404', 'index.html:408', 'index.html:432']);
 });
 
 test('PR-06 ledger attributes CL084 correctly and retains the implemented retry cap', () => {
@@ -2553,17 +2553,17 @@ function checkSnarkConstraintGapScope(source, manifests = exhibitManifest, revie
   assert.deepEqual(chipsFor(source, slug), ['Groth16', 'R1CS', 'Constraint Gap', 'Trusted Setup', 'vs. PLONK']);
 
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, '34234ffe29fc5c152be54e1fcb16e51fb76bdece');
+  assert.equal(review.reviewedCommit || review.commit, '0afdfcfa6661b5db6f8cd9b434192a10433a0d07');
   assert.deepEqual(review.add, ['Groth16@src/ui/realproof.ts:107']);
   assert.deepEqual(review.remove, ['PLONK', 'Discrete log']);
   assert.match(review.note, /browser input check is not the repair/);
   assert.match(review.note, /does not implement CCC-Check/);
 
   const mapped = manifests.labs[slug];
-  // The December 30 re-read (34234ff) remaps the anchors after the Challenge and
-  // page rewording; the November 6 and 17 reviews' credits and scope are kept.
-  assert.equal(mapped.commit, '34234ffe29fc5c152be54e1fcb16e51fb76bdece');
-  assert.equal(mapped.reviewed, '2026-12-30');
+  // The December 31 re-read (0afdfcf) remaps the anchors after the curve status
+  // notice grew; the earlier reviews' credits and scope are kept.
+  assert.equal(mapped.commit, '0afdfcfa6661b5db6f8cd9b434192a10433a0d07');
+  assert.equal(mapped.reviewed, '2026-12-31');
   assert.equal(mapped.reviewScope, 'complete');
   assert.equal(mapped.exhibits.length, 12);
   const security = mapped.exhibits.find((item) => item.id === 'bn254-security');
@@ -2571,7 +2571,7 @@ function checkSnarkConstraintGapScope(source, manifests = exhibitManifest, revie
   assert.match(security.limits, /older cryptanalysis/);
   assert.match(security.limits, /not a final standard/);
   assert.deepEqual(mapped.exhibits.find((item) => item.id === 'r1cs').evidence.filter((at) => at.startsWith('index.html:')),
-    ['index.html:185', 'index.html:208', 'index.html:210', 'index.html:224']);
+    ['index.html:187', 'index.html:210', 'index.html:212', 'index.html:226']);
   assert.deepEqual(mapped.exhibits.find((item) => item.id === 'groth16-real').evidence.filter((at) => at.startsWith('src/ui/realproof.ts:')),
     ['src/ui/realproof.ts:107', 'src/ui/realproof.ts:156', 'src/ui/realproof.ts:190']);
   const gap = mapped.exhibits.find((item) => item.id === 'constraint-gap');
@@ -3176,7 +3176,7 @@ function checkIbeGateAd07Scope(source, manifests = exhibitManifest, reviews = ca
   assert.doesNotMatch(card, /data-implements="[^"]*BLS signatures@/);
 
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, '7ffc8633f7b30c0b6da85ae665badbe0a242bb47');
+  assert.equal(review.reviewedCommit || review.commit, '8ae47055295679414b071ff0e6f2b0a0e14328fb');
   assert.deepEqual(review.remove, [
     'BLS signatures',
     'Chosen-ciphertext attack',

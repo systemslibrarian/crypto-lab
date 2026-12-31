@@ -2309,7 +2309,7 @@ function verifyAnchors(all, after) {
   if (staleReviews.length) {
     const oldest = staleReviews[0].days;
     console.log(`STALE-REVIEW (${staleReviews.length}) — oldest ${oldest === null ? 'undated' : `${oldest} days`}; `
-      + 'the lab moved since a person reviewed it, so the pin needs a person again. Oldest first.');
+      + 'the lab moved since its last review, so the pin needs a re-read. Oldest first.');
     for (const b of staleReviews) {
       const age = b.days === null ? '  undated' : `${String(b.days).padStart(4)}d`;
       const on = REVIEWS[b.slug] && REVIEWS[b.slug].reviewed;

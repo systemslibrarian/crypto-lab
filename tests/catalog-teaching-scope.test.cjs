@@ -1353,7 +1353,7 @@ function checkDpNoiseScope(source, manifest = exhibitManifest, reviewed = catalo
   assert.ok(chipsFor(source, slug).includes('t-Closeness'));
 
   const review = reviewed[slug];
-  assert.equal(review.reviewedCommit || review.commit, '77f720377165f9235691f2aec0706f31207d2d17');
+  assert.equal(review.reviewedCommit || review.commit, 'adaaf23fec64f36ad757c125767e59de9cd5fbdb');
   assert.ok(review.add.includes('Planar Laplace mechanism@src/dp/geo.ts:134'));
   assert.match(review.note, /ideal planar Laplace density/);
   assert.match(review.note, /not its finite-precision digital mechanism/);
@@ -1363,7 +1363,7 @@ function checkDpNoiseScope(source, manifest = exhibitManifest, reviewed = catalo
   assert.match(review.note, /neither unique identification, raw-salary recovery nor a composition theorem/);
 
   const mapped = manifest.labs[slug];
-  assert.equal(mapped.commit, 'e4443eab8e77eebc16278ff76ee2f5c462f27785');
+  assert.equal(mapped.commit, 'adaaf23fec64f36ad757c125767e59de9cd5fbdb');
   assert.equal(mapped.reviewScope, 'complete');
   assert.equal(mapped.exhibits.length, 11);
   const geo = mapped.exhibits.find(exhibit => exhibit.id === 'geo');

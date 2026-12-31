@@ -54,15 +54,21 @@ const { countsAsSubstantive, rootsFor } = require('./moved-substantively.js');
 
 const SHA = /^[0-9a-f]{40}$/;
 
+/* spawnSync's default maxBuffer is 1 MiB. The pin table passed that on
+   2026-12-30 (1,059,074 bytes at bddb99a), and from then on every read of it
+   failed with ENOBUFS and was reported as "cannot read ... at HEAD". Lab
+   sources read through git() can be as large, so both readers lift the limit. */
+const BUFFER = 64 * 1024 * 1024;
+
 function git(dir, args) {
-  const r = spawnSync('git', ['-C', dir, ...args], { encoding: 'utf8' });
+  const r = spawnSync('git', ['-C', dir, ...args], { encoding: 'utf8', maxBuffer: BUFFER });
   if (r.error || r.status !== 0) return null;
   return r.stdout.trim();
 }
 
 /** The pin table as of a ref, or null when that ref has no such file. */
 function tableAt(ref, root = ROOT) {
-  const r = spawnSync('git', ['-C', root, 'show', `${ref}:${TABLE}`], { encoding: 'utf8' });
+  const r = spawnSync('git', ['-C', root, 'show', `${ref}:${TABLE}`], { encoding: 'utf8', maxBuffer: BUFFER });
   if (r.error || r.status !== 0) return null;
   try { return JSON.parse(r.stdout); } catch { return null; }
 }

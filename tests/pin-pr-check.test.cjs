@@ -257,3 +257,11 @@ test('the real cards parse into anchors, so the reader is not silently finding n
     assert.ok(a.file && a.line > 0, 'each anchor must carry a path and a positive line');
   }
 });
+
+test('the live pin table is readable at HEAD even past the 1 MiB default buffer', () => {
+  const { tableAt } = require('../tools/pin-pr-check.js');
+  const size = require('node:fs').statSync(require('node:path').join(__dirname, '..', 'tools', 'catalog-reviewed.json')).size;
+  const table = tableAt('HEAD');
+  assert.ok(table && typeof table === 'object', `tableAt('HEAD') returned ${table} for a ${size}-byte table`);
+  assert.ok(Object.keys(table).length > 200, 'the whole table must parse, not a truncated prefix');
+});

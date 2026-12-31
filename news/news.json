@@ -2,6 +2,12 @@
   "about": "Hand-written news items for things that are not a new lab: companions, games, teaching material and site changes. New labs are added to What's new automatically from each card's data-added-on date (tools/news-build.js); do not list them here. Newest first is not required; the tool sorts.",
   "items": [
     {
+      "date": "2026-12-31",
+      "title": "U.S. agencies name what to replace first, and NIST sets new dates",
+      "summary": "On 30 December, five U.S. agencies listed DSA, deprecated Diffie-Hellman groups and pairing-based cryptography as methods to mitigate immediately, and asked for a quick move from prime-field curves other than P-384 and P-521, such as P-256 and Ed25519. NIST replaced its transition dates the same day: curves smaller than 384 bits are deprecated now and disallowed after 2027 except for legacy use, and RSA, P-384 and P-521 are deprecated after 2028. The statement publishes no attack. The affected labs carry the new dates, and the labs that use pairings now say so.",
+      "href": "https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md"
+    },
+    {
       "date": "2026-12-28",
       "title": "Challenges in 211 labs",
       "summary": "Write a short Python program in your browser and test it against the lab's own task: recover a secret, forge a message, guess a hidden bit, predict a result or build an input. Each Challenge comes with a starter and a worked solution. The Has a Challenge filter in the catalog lists all 211.",

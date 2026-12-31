@@ -252,7 +252,7 @@ Direct connection
 
 **The same idea in other companions:** [Katz & Lindell, ch. 9: Number Theory and Cryptographic Hardness Assumptions](https://crypto-lab.systemslibrarian.dev/learn/modern-cryptography/#chapter-9) · [Boneh & Shoup, ch. 15: Elliptic curve cryptography and pairings](https://crypto-lab.systemslibrarian.dev/learn/boneh-shoup/#chapter-15) · [The Joy of Cryptography, ch. 13: Key Exchange](https://crypto-lab.systemslibrarian.dev/learn/joy-of-cryptography/#chapter-13)
 
-**Curve status · Dec 2026:** curve arithmetic and nominal work factors do not establish current security. The [dated notice](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) separates NSA inventory rules, Chrome CA-key policy and the EF BN254 advisory from unnamed findings.
+**Curve status · Dec 2026:** curve arithmetic and nominal work factors do not establish current security. The [dated notice](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) separates the 30 December joint statement, NIST’s new transition dates, NSA inventory rules, Chrome CA-key policy and the EF BN254 advisory from unnamed findings.
 
 Chapter 10 · Public-key cryptography
 

@@ -926,7 +926,7 @@ Stateful hash-based signatures (LMS/HSS, NIST SP 800-208): watch one-time keys g
 - Standards bodies: IETF
 - Added: 2026-04-09
 
-Sign and verify BLS signatures on the BLS12-381 pairing curve, aggregate up to 100 signatures into one, and run a rogue-key attack. The same curve underpins Ethereum and Zcash. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning.
+Sign and verify BLS signatures on the BLS12-381 pairing curve, aggregate up to 100 signatures into one, and run a rogue-key attack. The same curve underpins Ethereum and Zcash. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning. On 30 December 2026, U.S. agencies listed pairings among the methods to mitigate immediately.
 
 ### Blind Sign
 
@@ -2249,7 +2249,7 @@ Look up a record privately: compare plain and compressed full-scan BFV with a bo
 - Standards bodies: IETF, NIST
 - Added: 2026-08-21
 
-Commit to polynomials with KZG, IPA and FRI, and see what missing degree checks and a toxic setup allow. Build two false KZG openings that pass a premature batch challenge, then bind the proofs into the transcript. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning.
+Commit to polynomials with KZG, IPA and FRI, and see what missing degree checks and a toxic setup allow. Build two false KZG openings that pass a premature batch challenge, then bind the proofs into the transcript. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning. On 30 December 2026, U.S. agencies listed pairings among the methods to mitigate immediately.
 
 ### Sphinx Mix
 

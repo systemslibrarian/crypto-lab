@@ -5,8 +5,15 @@
   <link href="https://crypto-lab.systemslibrarian.dev/news/feed.xml" rel="self"/>
   <link href="https://crypto-lab.systemslibrarian.dev/news/"/>
   <id>https://crypto-lab.systemslibrarian.dev/news/</id>
-  <updated>2026-12-29T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Paul A. Clark</name><uri>https://crypto-lab.systemslibrarian.dev/about/</uri></author>
+  <entry>
+    <title>U.S. agencies name what to replace first, and NIST sets new dates</title>
+    <link href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-u-s-agencies-name-what-to-replace-first-and-nist-sets-new-dates</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>On 30 December, five U.S. agencies listed DSA, deprecated Diffie-Hellman groups and pairing-based cryptography as methods to mitigate immediately, and asked for a quick move from prime-field curves other than P-384 and P-521, such as P-256 and Ed25519. NIST replaced its transition dates the same day: curves smaller than 384 bits are deprecated now and disallowed after 2027 except for legacy use, and RSA, P-384 and P-521 are deprecated after 2028. The statement publishes no attack. The affected labs carry the new dates, and the labs that use pairings now say so.</summary>
+  </entry>
   <entry>
     <title>New lab: Inside SHA-3</title>
     <link href="https://systemslibrarian.github.io/crypto-lab-inside-sha3/"/>
@@ -789,7 +796,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-polynomial-forge/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-polynomial-forge</id>
     <updated>2026-08-21T00:00:00Z</updated>
-    <summary>Commit to polynomials with KZG, IPA and FRI, and see what missing degree checks and a toxic setup allow. Build two false KZG openings that pass a premature batch challenge, then bind the proofs into the transcript. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning.</summary>
+    <summary>Commit to polynomials with KZG, IPA and FRI, and see what missing degree checks and a toxic setup allow. Build two false KZG openings that pass a premature batch challenge, then bind the proofs into the transcript. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning. On 30 December 2026, U.S. agencies listed pairings among the methods to mitigate immediately.</summary>
   </entry>
   <entry>
     <title>New lab: Rekey Relay</title>
@@ -1790,7 +1797,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-pairing-gate/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-09-pairing-gate</id>
     <updated>2026-04-09T00:00:00Z</updated>
-    <summary>Sign and verify BLS signatures on the BLS12-381 pairing curve, aggregate up to 100 signatures into one, and run a rogue-key attack. The same curve underpins Ethereum and Zcash. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning.</summary>
+    <summary>Sign and verify BLS signatures on the BLS12-381 pairing curve, aggregate up to 100 signatures into one, and run a rogue-key attack. The same curve underpins Ethereum and Zcash. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning. On 30 December 2026, U.S. agencies listed pairings among the methods to mitigate immediately.</summary>
   </entry>
   <entry>
     <title>New lab: ChaCha20 Stream</title>

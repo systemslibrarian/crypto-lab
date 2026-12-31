@@ -12669,7 +12669,7 @@ Add numbers while they stay encrypted with Paillier's cryptosystem, tally withou
 
 [`crypto-lab-pairing-gate`](https://systemslibrarian.github.io/crypto-lab-pairing-gate/) · Pairing Cryptography · SIGNATURES
 
-Sign and verify BLS signatures on the BLS12-381 pairing curve, aggregate up to 100 signatures into one, and run a rogue-key attack. The same curve underpins Ethereum and Zcash. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning.
+Sign and verify BLS signatures on the BLS12-381 pairing curve, aggregate up to 100 signatures into one, and run a rogue-key attack. The same curve underpins Ethereum and Zcash. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning. On 30 December 2026, U.S. agencies listed pairings among the methods to mitigate immediately.
 
 - **Card topics (discovery only):** BLS12-381, BLS Signatures, Signature Aggregation, Rogue Key Attack — labels do not establish what any section runs.
 - **Implements:** BLS signatures `src/main.ts:751`, BLS12-381 `src/main.ts:44`, Hash-to-curve `src/protocol.ts:12`, Pairing `src/main.ts:131`
@@ -13165,7 +13165,7 @@ Compute Poly1305 one-time authentication tags step by step, compare all 16 tag b
 
 [`crypto-lab-polynomial-forge`](https://systemslibrarian.github.io/crypto-lab-polynomial-forge/) · Polynomial Commitments · ZERO-KNOWLEDGE
 
-Commit to polynomials with KZG, IPA and FRI, and see what missing degree checks and a toxic setup allow. Build two false KZG openings that pass a premature batch challenge, then bind the proofs into the transcript. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning.
+Commit to polynomials with KZG, IPA and FRI, and see what missing degree checks and a toxic setup allow. Build two false KZG openings that pass a premature batch challenge, then bind the proofs into the transcript. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning. On 30 December 2026, U.S. agencies listed pairings among the methods to mitigate immediately.
 
 - **Card topics (discovery only):** KZG, IPA, FRI, Degree Bound — labels do not establish what any section runs.
 - **Implements:** BLS12-381 `src/crypto/bls.ts:17`, FRI `src/crypto/fri.ts:88`, Hash-to-curve `src/crypto/bls.ts:173`, KZG commitment `src/crypto/compare.ts:108`, Merkle tree `src/crypto/compare.ts:30`, Pairing `src/crypto/bls.ts:85`, SHA-256 `src/crypto/kzg.ts:115`

@@ -68,3 +68,13 @@ Cryptographic implementations, pinned vectors, field/curve parameters, scenario 
 - The NYT original was inaccessible. Its reporters' credited syndicated article was read at the Inquirer. Keep its unnamed-curve claim labeled **REPORTED**.
 - [Kim–Barbulescu 2016](https://opencryptology.org/2015/1027.pdf) introduces exTNFS but does not give the requested BN254-specific numeric estimate. Do not attribute an approximately 100-bit number to that paper. The later [Barbulescu–Duquesne paper, §6.2](https://link.springer.com/content/pdf/10.1007/s00145-018-9280-5.pdf) gives 99.69 bits for its specific 256-bit BN example; the [CFRG draft, §1.3](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-pairing-friendly-curves-16#section-1.3) separately discusses the historical approximately 100-bit BN254 estimate. These are historical estimates, not a quantified explanation of the December warning.
 - Buterin's own candidate post for the approximately 78-bit estimate could not be read. Omit that estimate until the original post can be verified. Do not infer an undisclosed attack or equate the separate announcements.
+
+## Update of 31 December 2026
+
+The [joint statement of 30 December](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography) and [NIST's new transition dates](https://csrc.nist.gov/projects/crypto-transitions) were added to the shared notice and propagated.
+
+- **Full notice updated (13 labs):** Curve Lens, Chain of Trust, What Is PQC, SNARK Arena, PKI Chain, ZK Arena, Curve448, Hybrid Guide, Harvest Timeline, TLS Handshake, Polynomial Forge, Pairing Gate and STARK Tower. Curve Lens also has a NIST column in its policy table. Pairing Gate, Polynomial Forge, SNARK Arena and STARK Tower say that the group to mitigate immediately includes BLS12-381 pairings.
+- **Superseded dates corrected:** Dilithium Seal, Harvest Timeline, PQ Rotation and RSA Forge gave the IR 8547 dates (2030 and 2035). Harvest Timeline, Harvest Vault and PQ Rotation also described the NIST revision as not yet published.
+- **Short status section added:** IBE Gate, Attribute Gate, Predicate Gate, Beacon Lock, Pulse Chain, Credential Veil, Rekey Relay and Search Vault (pairings on BLS12-381); Verifiable Ballot (its RFC 5114 §2.3 group is IKE group 24); Key Exchange (X25519, whose README no longer recommends X25519 alone for production).
+
+No cryptographic code, parameter or test vector changed. ZK Arena's HTML size budget went from 6 KB to 7 KB for the longer notice. Whole-page text baselines were re-recorded in Harvest Timeline and Hybrid Guide, after undoing only these edits in the rendered page reproduced the previous hashes.

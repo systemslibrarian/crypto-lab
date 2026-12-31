@@ -3526,8 +3526,8 @@ Encode a toy cipher as Boolean clauses, recover consistent keys with a real SAT 
 - Categories: ENCRYPTION, ATTACKS, HISTORICAL
 - Topic: A Cipher Inside a Broken Protocol
 - Tags: RC4, WEP Protected Bodies, CRC-32, PTW
-- Implements: CRC-32, PTW, RC4
-- Standards bodies: IEEE
+- Implements: CRC-32, HMAC, PTW, RC4, SHA-256
+- Standards bodies: IEEE, IETF, NIST
 - Added: 2026-10-06
 
 Run real RC4 inside WEP, watch IVs repeat, forge a message by repairing its CRC-32 checksum, and attempt bounded PTW key recovery using only traffic generated in the browser.

@@ -1510,7 +1510,7 @@
       "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-air-stream": {
-      "commit": "76908146cac100081d23bc9a5398ea41d5ebc028",
+      "commit": "ca4ae99b2b929b61e4882994f783aaf38c9da29a",
       "reviewed": "2026-12-31",
       "exhibits": [
         {
@@ -1607,7 +1607,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-ake-ladder": {
       "commit": "cbb6b5e1378badebd3fecd3a6954ee37cbce99a0",
@@ -1731,8 +1731,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-ascon": {
-      "commit": "a6d6a01bdf71d4b6241773643b7352add77b9e53",
-      "reviewed": "2026-12-30",
+      "commit": "76501575517f56a52d450ee3d6363ee6938da51b",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "sponge",
@@ -2018,7 +2018,7 @@
         }
       ],
       "reviewScope": "selected",
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-attestation-gate": {
       "commit": "c365a03cb5e3b1a57559ee07784a9805e426f3e7",
@@ -2621,8 +2621,8 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. The eleven mapped exhibits are kept and Exhibits 12 to 14 are added; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 43d1c3ca0fa2..5bd99a9a14e5. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-babel-hash": {
-      "commit": "00b4451f76a470f3fec48913dc652a89ead06b34",
-      "reviewed": "2026-12-30",
+      "commit": "c26f951312d2167597bc1d66ec3fdb41b031aad9",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -2740,7 +2740,7 @@
           "limits": "Static cross-demo context; no additional cryptographic operation."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-bb84": {
       "commit": "e9726b2d10da287783cb5382c42239a7ead56789",
@@ -3216,8 +3216,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-biham-lens": {
-      "commit": "a93126c07c58e133f4ab10606ea3a408cc66ed2a",
-      "reviewed": "2026-12-30",
+      "commit": "375d2c9d90500ca3f1bd14626b6009a440bb6778",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "trace",
@@ -3426,7 +3426,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — ad43089a665a..d75e6a7e7113. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-bike-vault": {
       "commit": "65d6a64b7696a441184e2b110ca3b5fde610be31",
@@ -3650,7 +3650,7 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 28e1eadd53d2..14b7d1f0630c. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-bitcoin-script": {
-      "commit": "6ad688ba57f536f9ac65894d2ea61b196bc4cf09",
+      "commit": "2a1ab4f6443f35306f768e6b17cf827fbecf2950",
       "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
@@ -3710,11 +3710,11 @@
           "limits": "Only the implemented subset of Bitcoin Script and the selected legacy spending forms are executed."
         }
       ],
-      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-bitcoin-wallet": {
-      "commit": "8b294136560baf19c333c1908600b75e6ba48182",
-      "reviewed": "2026-12-30",
+      "commit": "e4739b24616fa3e73c2e28a4f57709479780da32",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -3932,7 +3932,7 @@
           "limits": "Educational browser lab; generated keys should not receive funds."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-blind-hello": {
       "commit": "1923980ca5fee048e04c839af16af36a7a865289",
@@ -4113,7 +4113,7 @@
       "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-blind-oracle": {
-      "commit": "62502c25ce8c6faaccf1592281685f9841ca1dee",
+      "commit": "ea49ff777d7321195d25029ba1aea2b706f4b856",
       "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
@@ -4210,7 +4210,7 @@
           "limits": "A tiny unsigned base-256 model with a 48-bit secret; insecure and distinct from TFHE, without bootstrapping."
         }
       ],
-      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-blind-relay": {
       "commit": "44fc3ad2fb40d9e523af907b30a73e2482a772f9",
@@ -4677,8 +4677,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-broken-trust": {
-      "commit": "d1d0a855373704a2800168bb2fdeda2f2fa8098c",
-      "reviewed": "2026-12-30",
+      "commit": "2abb42f58e12b3a5874cbd5c0cf77b13b8f893e3",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -4916,11 +4916,11 @@
           "limits": "The listed paper noise result has a narrower parameter scope and a larger leak requirement than the exact setting."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the source pin, in the scope that pin states. The changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-bulletproofs": {
-      "commit": "39b8a88e71fd43520b318eee6e6451f303c04661",
-      "reviewed": "2026-12-29",
+      "commit": "565eb44ec0fb87049ca0c0d9b12c08ba44650fff",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -5240,7 +5240,7 @@
           "limits": "Illustrative cheating strategy; does not enumerate all possible adversaries."
         }
       ],
-      "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 1b016343dcf9..0e18d1b47c03. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (3 anchors re-pointed, 0 by unique text match and 3 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-card-trick": {
       "commit": "7a68cc3face40ff977e678a36a71314f65f9d0f7",
@@ -5652,8 +5652,8 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 653b7f826c09..c66db5e5715d. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-ciphertext-mirror": {
-      "commit": "93d292798481989f90246a19c51ba3276546a6a5",
-      "reviewed": "2026-12-30",
+      "commit": "68fe602623c2eee1bfba727d017f72b47aa35a27",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "masked-comparison",
@@ -5884,7 +5884,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-reviewed 2026-12-01 by a Claude Code session at the owner's request, over e66812be3d1d..551fbbc54533, every section re-read at this commit. The three replays were relabelled in that range as generic toys (Generic Masking Leakage Toy, Generic Parity-Decoder Toy, Additive-Blinding Toy) and the masking toy no longer resolves a live ML-KEM shared-secret bit, so their titles, actions, outcomes, concepts and limits were rewritten from the current source rather than re-pointed. The FNvR-style regression fixture added beside the blinding replay is mapped as a new exhibit. The two primers and the Tanner graph keep their meaning; their anchors and wording were updated where lines moved or changed."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-reviewed 2026-12-01 by a Claude Code session at the owner's request, over e66812be3d1d..551fbbc54533, every section re-read at this commit. The three replays were relabelled in that range as generic toys (Generic Masking Leakage Toy, Generic Parity-Decoder Toy, Additive-Blinding Toy) and the masking toy no longer resolves a live ML-KEM shared-secret bit, so their titles, actions, outcomes, concepts and limits were rewritten from the current source rather than re-pointed. The FNvR-style regression fixture added beside the blinding replay is mapped as a new exhibit. The two primers and the Tanner graph keep their meaning; their anchors and wording were updated where lines moved or changed."
     },
     "crypto-lab-ckks-lab": {
       "commit": "d4341c87e9069e24ab95dde2ca4aded85bb44117",
@@ -7189,8 +7189,8 @@
       "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-corrupted-oracle": {
-      "commit": "25143273aeb7131ed612d7b4da9f9440300c5a93",
-      "reviewed": "2026-12-30",
+      "commit": "1cdbe4d796061357955ce8e803db5859ac662e11",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -7290,7 +7290,7 @@
           "limits": "KAT results check specific HMAC-DRBG vectors; they do not validate the security of the Dual_EC model or other deployments."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-covert-channel-studio": {
       "commit": "2e27487014c762ad21c93e1e944c8dae32c9a3da",
@@ -8058,7 +8058,7 @@
       "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-curve-lens": {
-      "commit": "9965e46c02da75966b7c9a15db8c72c05f1bdc77",
+      "commit": "a6168a7e46d892e908feb9d948721a78072b080c",
       "reviewed": "2026-12-31",
       "exhibits": [
         {
@@ -8074,11 +8074,11 @@
             "geometric intuition"
           ],
           "evidence": [
-            "src/ui.ts:1006",
             "src/ui.ts:1015",
-            "src/ui.ts:1025",
-            "src/ui.ts:1036",
-            "src/ui.ts:1318"
+            "src/ui.ts:1024",
+            "src/ui.ts:1034",
+            "src/ui.ts:1045",
+            "src/ui.ts:1327"
           ],
           "limits": "Tiny teaching field and real-number picture are analogies; production curves have large finite fields.",
           "section": "Panel 1 — Curve Explorer",
@@ -8096,9 +8096,9 @@
             "brute-force search"
           ],
           "evidence": [
-            "src/ui.ts:668",
-            "src/ui.ts:693",
-            "src/ui.ts:1344"
+            "src/ui.ts:677",
+            "src/ui.ts:702",
+            "src/ui.ts:1353"
           ],
           "limits": "Toy small-field brute force does not estimate practical attacks on production curves.",
           "section": "Panel 3 — Break the Discrete Log",
@@ -8120,12 +8120,12 @@
             "low-order public key"
           ],
           "evidence": [
-            "src/ui.ts:904",
-            "src/ui.ts:922",
-            "src/ui.ts:924",
-            "src/ui.ts:956",
-            "src/ui.ts:1105",
-            "src/ui.ts:1457"
+            "src/ui.ts:913",
+            "src/ui.ts:931",
+            "src/ui.ts:933",
+            "src/ui.ts:965",
+            "src/ui.ts:1114",
+            "src/ui.ts:1466"
           ],
           "limits": "Private scalars are intentionally displayed for teaching; Z is not yet an application key and must go through a KDF. The panel generates valid peer keys and does not test attacker-supplied low-order inputs.",
           "section": "Panel 5 — ECDH Live Demo",
@@ -8147,11 +8147,11 @@
             "X25519"
           ],
           "evidence": [
-            "src/ui.ts:734",
-            "src/ui.ts:756",
-            "src/ui.ts:770",
-            "src/ui.ts:793",
-            "src/ui.ts:1063"
+            "src/ui.ts:743",
+            "src/ui.ts:765",
+            "src/ui.ts:779",
+            "src/ui.ts:802",
+            "src/ui.ts:1072"
           ],
           "limits": "The trace is for the toy field only; X25519 uses a Montgomery ladder and real short-Weierstrass implementations use different optimized algorithms. JavaScript timing is not a side-channel guarantee."
         },
@@ -8173,19 +8173,19 @@
             "brainpoolP256r1"
           ],
           "evidence": [
-            "src/ui.ts:1088",
-            "src/ui.ts:1095",
+            "src/ui.ts:1097",
+            "src/ui.ts:1104",
             "src/realcurve.ts:176"
           ],
           "limits": "Mini-plots are small-field analogies, not production-field points; no quantum attack is executed."
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-curve448": {
-      "commit": "b637806fe3bcee2958930899cba47c6fde21868b",
-      "reviewed": "2026-12-30",
+      "commit": "89453fdef1309f122fd5ca3aac0cc80f984dc0b6",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -8371,7 +8371,7 @@
           "limits": "Guidance is explanatory and can age as deployment profiles change."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-dead-sea-cipher": {
       "commit": "708d40c61064fed2572560357aba3e20b58f772e",
@@ -10461,8 +10461,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-drift-key": {
-      "commit": "ef157917e0a70bbc82124c9e9bb27c03fcd0a6dc",
-      "reviewed": "2026-12-30",
+      "commit": "6e978425479d5bde96e154235acbe23b6340f6de",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -10609,7 +10609,7 @@
           "limits": "HKDF is the lab’s practical derivation step; it is not the information-theoretic universal-hash extractor used in the cited proof. Avoiding digital key storage does not remove physical-source attacks."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Student-accuracy review 2026-11-24: all six mapped exhibits re-read, corrected and re-anchored at the published commit. Independent BCH, HKDF, entropy and exact-probability checks passed; local unit, claims and accessibility gates passed. Deployment/live completion is recorded separately in the fleet tracker."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Student-accuracy review 2026-11-24: all six mapped exhibits re-read, corrected and re-anchored at the published commit. Independent BCH, HKDF, entropy and exact-probability checks passed; local unit, claims and accessibility gates passed. Deployment/live completion is recorded separately in the fleet tracker."
     },
     "crypto-lab-dvd-scramble": {
       "commit": "f689683fa8d2b909ae4630d7d4672db456a641c9",
@@ -11700,8 +11700,8 @@
       "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 9fd4d2dabf74..13a4c94dea98. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-enigma-forge": {
-      "commit": "f09631ce0b5739b5a2381bc144a9ef5dca70195b",
-      "reviewed": "2026-12-30",
+      "commit": "3879538a3fd36366a48a1373b57b2714fb0c8e79",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -11818,11 +11818,11 @@
           "limits": "Historical comparison is explanatory; the live vectors test the implemented machine, not every Enigma variant."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-entropy-collapse": {
-      "commit": "d47d03643adbd0b9ead030dc5b8db99716dc6019",
-      "reviewed": "2026-12-30",
+      "commit": "2ca2d9698954bbb2041285e76ec16de4cc5bde93",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -11937,7 +11937,7 @@
           "section": "Two real collapses, no attacker in either"
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-envelope-kms": {
       "commit": "061bfbbe9e3ed6ac2b7593d048f7c64a6b3b78ea",
@@ -12299,8 +12299,8 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 004f9f3b0c5a..9c2645692ca9. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-export-grade": {
-      "commit": "dbe59729272cf50e6a991774fa362702b4bf1a77",
-      "reviewed": "2026-12-30",
+      "commit": "e76ebaee4e4d8c8d0def2263b4284682d5131898",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "cipher",
@@ -12436,11 +12436,11 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-factor-forge": {
-      "commit": "e4c08803a0a93b45e8553ffca153233332cfaa07",
-      "reviewed": "2026-12-30",
+      "commit": "fcb910b0ed2305419710ea5948d12e21a498fba6",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -12610,7 +12610,7 @@
           "limits": "The corpus is generated locally and seeded for experiments; predictions assume independent draws and do not prove a particular key secure."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 5849f2d4b424..c01023065741. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-falcon-seal": {
       "commit": "37788806281546778ca4ab3b0832b50b429d8474",
@@ -12855,8 +12855,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-feistel-forge": {
-      "commit": "94e7095ee951b5d74a4232ddc67b3a782bf6184b",
-      "reviewed": "2026-12-30",
+      "commit": "0894b88fee30d63aa2d9bcca3990cbc31e344a79",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "one-round",
@@ -13022,7 +13022,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-fhe-arena": {
       "commit": "10feb5b1fa628e7806b700f60cd3ff54b6793ad6",
@@ -14474,8 +14474,8 @@
       "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-function-key": {
-      "commit": "5a1f0f00bcc79c587eb982dbb71f668cc865ff5e",
-      "reviewed": "2026-12-29",
+      "commit": "c9ee3b685b715977562e9acaf094e7ee0c10e67a",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -14596,11 +14596,11 @@
           "limits": "Comparison is conceptual; the lab executes its particular inner-product FE construction, not ABE or FHE."
         }
       ],
-      "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Student-accuracy review completed 2026-11-24. Re-read all five mapped exhibits and re-pointed their source anchors at the published commit. Corrected decryption-stage wording, logical implications of a functional answer, and rational-rank limits. Independent libsodium/RFC/arithmetic checks, all GitHub CI gates, and public lesson interactions passed; detailed evidence is recorded in the review tracker."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-29 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Student-accuracy review completed 2026-11-24. Re-read all five mapped exhibits and re-pointed their source anchors at the published commit. Corrected decryption-stage wording, logical implications of a functional answer, and rational-rank limits. Independent libsodium/RFC/arithmetic checks, all GitHub CI gates, and public lesson interactions passed; detailed evidence is recorded in the review tracker."
     },
     "crypto-lab-garbled-gate": {
-      "commit": "7c9de028fe416e7f3928d898628035388a9b3b02",
-      "reviewed": "2026-12-30",
+      "commit": "704db986d85415cfc69bb2abd1f8cfde7c696a7f",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -14737,7 +14737,7 @@
           "limits": "Application cards are explanatory; they do not implement those systems or prove deployment properties."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-gg20-wallet": {
       "commit": "72079e492bb21dfb94272fcbdb98375c488a7acb",
@@ -15097,8 +15097,8 @@
       "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-ghost-commit": {
-      "commit": "41b8949b7e2e651f246860076a15a8d2caf020f3",
-      "reviewed": "2026-12-30",
+      "commit": "33efc572f03f42ec6757dde15c37a09949ee960a",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "repository",
@@ -15217,11 +15217,11 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-glass-box": {
-      "commit": "f3076b4de4c6cd209ed8ebdec66505b175d9bc61",
-      "reviewed": "2026-12-30",
+      "commit": "13bd6bee895db3f7250bf7fbecbed90be04de168",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "build-white-box",
@@ -15388,11 +15388,11 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-good-randomness": {
-      "commit": "580c616c7c3cbdc2345291ddcad7b015f2931056",
-      "reviewed": "2026-12-30",
+      "commit": "91b7d2d345eef9e98f5adcb430bc6e9af15e267f",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "roll-real",
@@ -15577,7 +15577,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-grover": {
       "commit": "e5214a7c386db56933b9248930b2b6293911eb94",
@@ -16367,8 +16367,8 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 9cca4441e6f1..844a71815a9e. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-hash-zoo": {
-      "commit": "e2c34ff4b2d0f0f5e8350d6cd402be06e9cf056e",
-      "reviewed": "2026-12-30",
+      "commit": "bfe5d6f979fc35eafa21806fa637dc3cb091810e",
+      "reviewed": "2026-12-31",
       "reviewScope": "selected",
       "exhibits": [
         {
@@ -16534,7 +16534,7 @@
           "limits": "No reduced-round collision search or pair verification executes here."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-hawk": {
       "commit": "fb6f1554ab623dc74482211d19af6605fb0e8117",
@@ -17211,8 +17211,8 @@
       "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-hpke-envelope": {
-      "commit": "7061fab77d952127ce9505d43bef2a47dc8235a8",
-      "reviewed": "2026-12-30",
+      "commit": "8638cfd564881ef2e4b82df433417161abd38cc7",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "pipeline",
@@ -17392,11 +17392,11 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-hqc-timing": {
-      "commit": "7ba743723b5101705fdd782ee75fcb2d44181ce9",
-      "reviewed": "2026-12-30",
+      "commit": "51b2cdf1cb126c73c1f96c0b9c278a039fd826f4",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -17468,7 +17468,7 @@
           "limits": "The timeline is reported context; timing numbers inside the live simulator are illustrative, not measurements from HQC."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-hqc-timing-break": {
       "commit": "ea880068dc1edd3c592a84f9dbed02d7954af8aa",
@@ -21279,8 +21279,8 @@
       "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-12-01: 8ab49c7d8107..9c97f92614c5. By a Claude Code session at the owner's request: 16 anchors re-pointed by arithmetic over the diff's own hunks with their exact text unchanged; one anchor, the hybrid-combine security explanation, changed in the range and was re-read and re-pointed to src/ui.ts:1221. That panel no longer states the dual-PRF formal statement; it now explains how the toy combine differs from the TLS X25519MLKEM768 group (fixed mlkem_secret || x25519_secret order, transcript-bound key schedule, RFC 10024 sections 4.3 and 6), and the exhibit's outcome and concepts were updated to match. The range also scopes the Shor panel's Module-LWE quantum-hardness claim to ML-KEM's parameter sets; no exhibit asserts that wording."
     },
     "crypto-lab-key-lifecycle": {
-      "commit": "a7c9f80f1f0a21c58c62ada0312e9a9208c1017b",
-      "reviewed": "2026-12-30",
+      "commit": "5ea77e0806665625ffd6a57f3e102c8bf333c341",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -21399,7 +21399,7 @@
           "execution": "conceptual"
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-key-mirror": {
       "commit": "eedaca1f1b5fa01b6f744f8f5246133aa06da71f",
@@ -24224,8 +24224,8 @@
       "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-matsui-line": {
-      "commit": "9ad7cf606d5aa92cbe63f29fefdc0b493c1abfa6",
-      "reviewed": "2026-12-30",
+      "commit": "33a0a1dbff4b3aae516dd28e6732beaa46ec5cb2",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "attack",
@@ -24569,7 +24569,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the source pin, in the scope that pin states. The changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-mayo-seal": {
       "commit": "c93670e87daed1a0db6744c5a531c99a32d26e9c",
@@ -28787,8 +28787,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-ot-gate": {
-      "commit": "e503c68182efb85ed3af1f42a3038929622986e5",
-      "reviewed": "2026-12-30",
+      "commit": "c58a3d708e7990643d93d77af2c231a44bfa6501",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -28929,7 +28929,7 @@
           "limits": "Context links do not execute the external MPC systems."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-otp-vault": {
       "commit": "77aa230249093107963c8af7382ffa9cf4421f7b",
@@ -29121,8 +29121,8 @@
       "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-padding-oracle": {
-      "commit": "dfa03d02b8d60605ced1df083bc65e9d5a15f1cd",
-      "reviewed": "2026-12-30",
+      "commit": "ce16d52a476a99ff077085a9224c74df57174bed",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -29315,11 +29315,11 @@
           "limits": "Static decision table; not a security proof or deployment checklist."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-paillier-gate": {
-      "commit": "27dcfa036a51c2c3eb684de650b1fa574b57e5c9",
-      "reviewed": "2026-12-30",
+      "commit": "6de01db12e9d37406693dca5fdf5b5354f0ede3e",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -29459,11 +29459,11 @@
           "limits": "This locally keyed MAC checks outsider tampering, not whether an authorized voter submitted a valid 0-or-1 plaintext; it is not a full election protocol."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-pairing-gate": {
-      "commit": "69c86aaff34d3c0b766fa34f9190b114e6c2a6eb",
-      "reviewed": "2026-12-30",
+      "commit": "9528c6c7066bf03d25bcd2275891a3615ddf22c7",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "bilinearity",
@@ -29604,11 +29604,11 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: the two entries whose in-section headings were renamed by 841ed6c were re-read. Every anchored line resolves and no section was added or removed over this range. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: the two entries whose in-section headings were renamed by 841ed6c were re-read. Every anchored line resolves and no section was added or removed over this range. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-pake-gate": {
-      "commit": "bb2bdc89bc20930ee78253a92a6557b67c33d131",
-      "reviewed": "2026-12-30",
+      "commit": "4a82a99a4d63d95d483d836fdd055e670a8e825a",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -29798,11 +29798,11 @@
           "limits": "Conceptual comparison based on a research survey; no post-quantum PAKE engine runs here. The EKE/OEKE composability result is model-conditional and does not establish a practical break of these classical demos."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-patron-shield": {
-      "commit": "ccc73f406e8eac954d088a3529e2e11e2d8738bc",
-      "reviewed": "2026-12-30",
+      "commit": "81f60f89f7955ef994ebc7243e5d4e5f7173dcd4",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -29896,7 +29896,7 @@
           "limits": "The live eight-book protocol still sends an N-bit mask; the square-root scheme is explained and projected, not executed."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-phantom-vault": {
       "commit": "fb167c1f073c0e455e93b9e00d4dfe5bcfe4f3ef",
@@ -30231,8 +30231,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-point-ledger": {
-      "commit": "5e4326e76873c213c87ba481fe0535e30e71850d",
-      "reviewed": "2026-12-30",
+      "commit": "8e8ee4f3ed1f91080eb13813a43b15d2caf3804b",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "resource-ledger",
@@ -30501,11 +30501,11 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — b7bf1099557c..cbbabd863095. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-poly1305-mac": {
-      "commit": "860b06d3d520027ed3319ca0c8b5bb9aaa8a0e1c",
-      "reviewed": "2026-12-30",
+      "commit": "b78fb120dafbd034aec948e3cbf014ea0ad15987",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -30604,7 +30604,7 @@
           "limits": "Narrative notes do not measure timing behavior."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-polynomial-forge": {
       "commit": "e12884a14d8b1e83bf92a4e3e4f64fe300013d95",
@@ -34635,8 +34635,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-rsa-educational": {
-      "commit": "efbb3f133dab7f8a1876f58e553e84f012db0b5b",
-      "reviewed": "2026-12-30",
+      "commit": "8a73183f6f9496571fdd7238fe089e5188f34d6e",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "keygen",
@@ -34790,7 +34790,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-rsa-forge": {
       "commit": "52c51515b28e7b28a527d73e380d2a3f6e8ada61",
@@ -38107,8 +38107,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-sm9-forge": {
-      "commit": "bdac943f241084cd1cc9ae567c1b2221549b6bdf",
-      "reviewed": "2026-11-24",
+      "commit": "5e8e4c169dc9f64f15f5504d26c656280146152d",
+      "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -38128,7 +38128,7 @@
             "known-answer vector"
           ],
           "evidence": [
-            "src/main.ts:218",
+            "src/main.ts:253",
             "src/ui/pane1-parameters.ts:316",
             "src/ui/pane1-parameters.ts:337",
             "src/sm9/hash.ts:1"
@@ -38151,7 +38151,7 @@
             "t1 zero"
           ],
           "evidence": [
-            "src/main.ts:229",
+            "src/main.ts:264",
             "src/ui/pane2-extraction.ts:309",
             "src/ui/pane2-extraction.ts:344",
             "src/ui/pane2-extraction.ts:345",
@@ -38176,7 +38176,7 @@
             "negative test vector"
           ],
           "evidence": [
-            "src/main.ts:237",
+            "src/main.ts:272",
             "src/ui/pane3-protocols.ts:192",
             "src/ui/pane3-protocols.ts:194",
             "src/ui/pane3-protocols.ts:195",
@@ -38225,7 +38225,7 @@
             "identity impersonation"
           ],
           "evidence": [
-            "src/main.ts:245",
+            "src/main.ts:281",
             "src/ui/pane4-escrow.ts:71",
             "src/ui/pane4-escrow.ts:91",
             "src/ui/pane4-escrow.ts:92"
@@ -38246,7 +38246,7 @@
             "signature forgery"
           ],
           "evidence": [
-            "src/main.ts:254",
+            "src/main.ts:290",
             "src/ui/pane5-break.ts:107",
             "src/ui/pane5-break.ts:111",
             "src/ui/pane5-break.ts:112",
@@ -38276,7 +38276,7 @@
           "limits": "The lab demonstrates differing conventions and a computed inconsistency in its pinned Annex B example. It has not compared the Chinese and English editions or established where the discrepancy originated."
         }
       ],
-      "reviewNote": "Student-facing audit completed 2026-11-24, with all seven existing exhibits retained and their changed evidence claims re-read. Repointed 4 source anchors by exact line identity over the reviewed diff. Added anchors for truthful extraction comparisons, exact Annex A completion, cancellation, and provenance limits. All normal CI gates and published behavior verified. Earlier map history: re-pinned 2026-11-15: diff did not touch mapped claims — de47816eed5e..127fe4780c59. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (3 anchors re-pointed, 0 by unique text match and 3 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range. Prior mechanical anchor check: {\"basis\": \"anchored-blobs-identical\", \"checked\": \"2026-11-17\", \"commit\": \"2596bb946089022ff41432c235fc38b6e1a5364b\"}"
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-snark-arena": {
       "commit": "34234ffe29fc5c152be54e1fcb16e51fb76bdece",
@@ -40086,7 +40086,7 @@
       "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-stego-suite": {
-      "commit": "4137300901d7772126feac77d98b6b4bf9129f7c",
+      "commit": "2d2eb1092fa8994ef05ef68b17186bb0cfbd38b8",
       "reviewed": "2026-12-31",
       "exhibits": [
         {
@@ -40265,7 +40265,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: the Exhibit 2 entry was re-read at 1cf77d0, the commit that added its carrier-survival card. Every anchored line resolves and no section was added or removed over this range. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: the Exhibit 2 entry was re-read at 1cf77d0, the commit that added its carrier-survival card. Every anchored line resolves and no section was added or removed over this range. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-stream-ward": {
       "commit": "4ee4b1a95f6134b9cb658e10e71f4d53080f7774",
@@ -42214,8 +42214,8 @@
       "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — bc2e93f8cd15..63d042cf351d. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (3 anchors re-pointed, 0 by unique text match and 3 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-tls-handshake": {
-      "commit": "766f30ca420a0e7626dd177a9fd55b161073269b",
-      "reviewed": "2026-12-30",
+      "commit": "22b9fb638966eea431785f5c61301cd87b9d61c7",
+      "reviewed": "2026-12-31",
       "reviewScope": "selected",
       "exhibits": [
         {
@@ -42534,7 +42534,7 @@
           "limits": "Service names, certificate DNS names and ALPN values are synthetic fixtures. The cryptographic admission gate uses the current simulator’s actual verifier results, but no SNI/ALPN bytes enter its handshake transcript. There is no X.509/SAN parser, wildcard or IDNA validation, network TLS negotiation, application parser, or real ALPACA exploit. Missing ALPN is rejected under the exercise’s explicit application policy; wrong-service admission is not proof of exploitation."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-token-tell": {
       "commit": "5945bb801ecea0323f260c41d22c8631de81f479",

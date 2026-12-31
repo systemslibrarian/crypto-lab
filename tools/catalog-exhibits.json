@@ -14103,13 +14103,8 @@
       "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-fte": {
-      "commit": "5ee8dc172334f3beb5e4367590f26b9ef5f33fb2",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "cb39ecc979ae3a09636a70866dcd8b22600a6133",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "6387cd0308283905942ec89dc66438271936d5ba",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "regex-dfa",
@@ -14124,10 +14119,10 @@
             "capacity"
           ],
           "evidence": [
-            "src/ui/template.ts:194",
-            "src/ui/template.ts:226",
-            "src/ui/template.ts:257",
-            "src/ui/template.ts:511",
+            "src/ui/template.ts:236",
+            "src/ui/template.ts:268",
+            "src/ui/template.ts:299",
+            "src/ui/template.ts:553",
             "src/regex/dfa.ts:1"
           ],
           "section": "Regex & format",
@@ -14147,10 +14142,10 @@
             "regex steganography"
           ],
           "evidence": [
-            "src/ui/template.ts:319",
-            "src/ui/template.ts:338",
             "src/ui/template.ts:361",
-            "src/ui/template.ts:389",
+            "src/ui/template.ts:380",
+            "src/ui/template.ts:403",
+            "src/ui/template.ts:431",
             "src/fte.ts:1"
           ],
           "section": "Encode a message into the format",
@@ -14169,9 +14164,9 @@
             "traffic classification"
           ],
           "evidence": [
-            "src/ui/template.ts:421",
-            "src/ui/template.ts:442",
-            "src/ui/template.ts:452",
+            "src/ui/template.ts:463",
+            "src/ui/template.ts:484",
+            "src/ui/template.ts:494",
             "src/classifier.ts:1"
           ],
           "section": "Run the classifier",
@@ -14190,9 +14185,9 @@
             "DFA ranking"
           ],
           "evidence": [
-            "src/ui/template.ts:470",
-            "src/ui/template.ts:482",
-            "src/ui/template.ts:497",
+            "src/ui/template.ts:512",
+            "src/ui/template.ts:524",
+            "src/ui/template.ts:539",
             "src/fte.ts:1"
           ],
           "section": "Decode it back",
@@ -14211,11 +14206,11 @@
             "traffic analysis"
           ],
           "evidence": [
-            "src/ui/template.ts:542",
-            "src/ui/template.ts:549",
-            "src/ui/template.ts:575",
-            "src/ui/template.ts:586",
-            "src/ui/template.ts:599"
+            "src/ui/template.ts:584",
+            "src/ui/template.ts:591",
+            "src/ui/template.ts:619",
+            "src/ui/template.ts:630",
+            "src/ui/template.ts:643"
           ],
           "section": "What this does not do",
           "execution": "real-values"
@@ -14232,9 +14227,9 @@
             "decoding oracle"
           ],
           "evidence": [
-            "src/ui/template.ts:628",
-            "src/ui/template.ts:647",
-            "src/ui/template.ts:658",
+            "src/ui/template.ts:672",
+            "src/ui/template.ts:691",
+            "src/ui/template.ts:702",
             "src/substitute.ts:1"
           ],
           "section": "Substitute the string",
@@ -14253,11 +14248,11 @@
             "replay control"
           ],
           "evidence": [
-            "src/ui/template.ts:705",
-            "src/ui/template.ts:715",
-            "src/ui/template.ts:747",
-            "src/ui/template.ts:778",
-            "src/ui/template.ts:780",
+            "src/ui/template.ts:749",
+            "src/ui/template.ts:759",
+            "src/ui/template.ts:791",
+            "src/ui/template.ts:822",
+            "src/ui/template.ts:824",
             "src/aead.ts:1"
           ],
           "section": "What production would actually require",
@@ -14278,14 +14273,14 @@
             "MITM"
           ],
           "evidence": [
-            "src/ui/template.ts:820",
-            "src/ui/template.ts:826",
-            "src/ui/template.ts:834",
-            "src/ui/template.ts:835",
-            "src/ui/template.ts:853",
-            "src/ui/template.ts:857",
-            "src/ui/controller.ts:1710",
-            "src/ui/controller.ts:2034"
+            "src/ui/template.ts:864",
+            "src/ui/template.ts:870",
+            "src/ui/template.ts:878",
+            "src/ui/template.ts:879",
+            "src/ui/template.ts:897",
+            "src/ui/template.ts:901",
+            "src/ui/controller.ts:1739",
+            "src/ui/controller.ts:2083"
           ],
           "section": "A real key agreement",
           "execution": "real-crypto",
@@ -14304,14 +14299,14 @@
             "sequence counter"
           ],
           "evidence": [
-            "src/ui/template.ts:865",
-            "src/ui/template.ts:867",
-            "src/ui/template.ts:871",
-            "src/ui/template.ts:879",
-            "src/ui/template.ts:880",
-            "src/ui/template.ts:889",
-            "src/ui/controller.ts:1788",
-            "src/ui/controller.ts:2036"
+            "src/ui/template.ts:909",
+            "src/ui/template.ts:911",
+            "src/ui/template.ts:915",
+            "src/ui/template.ts:923",
+            "src/ui/template.ts:924",
+            "src/ui/template.ts:84",
+            "src/ui/controller.ts:1829",
+            "src/ui/controller.ts:2085"
           ],
           "section": "Fragments, so a phone number can carry a tag after all",
           "execution": "real-crypto",
@@ -14330,15 +14325,15 @@
             "authenticated ciphertext"
           ],
           "evidence": [
-            "src/ui/template.ts:893",
-            "src/ui/template.ts:895",
-            "src/ui/template.ts:897",
-            "src/ui/template.ts:901",
-            "src/ui/template.ts:902",
-            "src/ui/template.ts:903",
-            "src/ui/controller.ts:1830",
-            "src/ui/controller.ts:1833",
-            "src/ui/controller.ts:2054"
+            "src/ui/template.ts:934",
+            "src/ui/template.ts:936",
+            "src/ui/template.ts:938",
+            "src/ui/template.ts:942",
+            "src/ui/template.ts:943",
+            "src/ui/template.ts:944",
+            "src/ui/controller.ts:1877",
+            "src/ui/controller.ts:1880",
+            "src/ui/controller.ts:2103"
           ],
           "section": "Freshness",
           "execution": "real-crypto",
@@ -14359,12 +14354,12 @@
             "automaton path"
           ],
           "evidence": [
-            "src/ui/template.ts:257",
-            "src/ui/template.ts:260",
-            "src/ui/template.ts:265",
-            "src/ui/template.ts:280",
-            "src/ui/template.ts:287",
-            "src/ui/template.ts:297",
+            "src/ui/template.ts:299",
+            "src/ui/template.ts:302",
+            "src/ui/template.ts:307",
+            "src/ui/template.ts:322",
+            "src/ui/template.ts:329",
+            "src/ui/template.ts:339",
             "src/regex/dfa.ts:406"
           ],
           "section": "The minimized DFA",
@@ -14385,12 +14380,12 @@
             "length selection"
           ],
           "evidence": [
-            "src/ui/template.ts:511",
-            "src/ui/template.ts:514",
-            "src/ui/template.ts:518",
-            "src/ui/template.ts:527",
-            "src/ui/template.ts:535",
-            "src/ui/controller.ts:228",
+            "src/ui/template.ts:553",
+            "src/ui/template.ts:556",
+            "src/ui/template.ts:560",
+            "src/ui/template.ts:569",
+            "src/ui/template.ts:577",
+            "src/ui/controller.ts:231",
             "src/rank.ts:82"
           ],
           "section": "The count table",
@@ -14410,15 +14405,15 @@
             "payload budget"
           ],
           "evidence": [
-            "src/ui/template.ts:722",
-            "src/ui/template.ts:724",
-            "src/ui/template.ts:726",
-            "src/ui/template.ts:729",
-            "src/ui/template.ts:731",
-            "src/ui/template.ts:736",
-            "src/ui/template.ts:737",
-            "src/ui/template.ts:738",
-            "src/ui/template.ts:739"
+            "src/ui/template.ts:766",
+            "src/ui/template.ts:768",
+            "src/ui/template.ts:770",
+            "src/ui/template.ts:773",
+            "src/ui/template.ts:775",
+            "src/ui/template.ts:780",
+            "src/ui/template.ts:781",
+            "src/ui/template.ts:782",
+            "src/ui/template.ts:783"
           ],
           "section": "What it costs",
           "execution": "real-values",
@@ -14437,13 +14432,13 @@
             "variable-time BigInt"
           ],
           "evidence": [
-            "src/ui/template.ts:719",
-            "src/ui/template.ts:803",
-            "src/ui/template.ts:805",
-            "src/ui/template.ts:807",
-            "src/ui/template.ts:809",
-            "src/ui/template.ts:811",
-            "src/ui/template.ts:812"
+            "src/ui/template.ts:763",
+            "src/ui/template.ts:847",
+            "src/ui/template.ts:849",
+            "src/ui/template.ts:851",
+            "src/ui/template.ts:853",
+            "src/ui/template.ts:855",
+            "src/ui/template.ts:856"
           ],
           "section": "The honest caveat on item 6",
           "execution": "conceptual",
@@ -14463,16 +14458,16 @@
             "browser validation"
           ],
           "evidence": [
-            "src/ui/template.ts:941",
-            "src/ui/template.ts:942",
-            "src/ui/template.ts:945",
-            "src/ui/template.ts:948",
-            "src/ui/template.ts:951",
-            "src/ui/template.ts:956",
-            "src/ui/template.ts:961",
-            "src/ui/controller.ts:1046",
-            "src/ui/controller.ts:1054",
-            "src/ui/controller.ts:1058",
+            "src/ui/template.ts:982",
+            "src/ui/template.ts:983",
+            "src/ui/template.ts:986",
+            "src/ui/template.ts:989",
+            "src/ui/template.ts:992",
+            "src/ui/template.ts:997",
+            "src/ui/template.ts:1002",
+            "src/ui/controller.ts:1075",
+            "src/ui/controller.ts:1083",
+            "src/ui/controller.ts:1087",
             "src/vectors.ts:128"
           ],
           "section": "Known-answer tests — run the nine NIST vectors in this browser",
@@ -14480,7 +14475,8 @@
           "limits": "How many of the nine run is a property of the browser, not of the implementation: the Web Cryptography API allows 192-bit AES keys and Gecko and WebKit accept them, while Chromium refuses that length deliberately, so the three AES-192 cases run in some engines and not others. The page probes support at run time rather than stating a count; the Node suite runs all nine, which is why a green CI run says nothing about a visitor's browser."
         }
       ],
-      "reviewScope": "complete"
+      "reviewScope": "complete",
+      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-function-key": {
       "commit": "5a1f0f00bcc79c587eb982dbb71f668cc865ff5e",
@@ -14963,13 +14959,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-ggh-trapdoor": {
-      "commit": "06bccf09cb53cc2396af6d74b5ce90e1fe1bff10",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "54c13cc64eddf5d7acc48a43820d63ce663587bf",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "669c9ae74c84e1822e5a467c4666ee6e05c61d38",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -14988,11 +14979,11 @@
             "orthogonality defect"
           ],
           "evidence": [
-            "index.html:229",
             "index.html:244",
-            "index.html:252",
             "index.html:261",
-            "index.html:270",
+            "index.html:268",
+            "index.html:278",
+            "index.html:287",
             "src/lattice/hnf.ts:1"
           ],
           "limits": "The plot is a projection; HNF equality is a mathematical property and does not conceal all side channels by itself."
@@ -15013,10 +15004,10 @@
             "error distribution"
           ],
           "evidence": [
-            "index.html:295",
-            "index.html:313",
-            "index.html:337",
-            "index.html:341",
+            "index.html:315",
+            "index.html:342",
+            "index.html:367",
+            "index.html:372",
             "src/lattice/keygen.ts:1"
           ],
           "limits": "Small integer lattices and chosen error distributions are educational, not secure public-key parameters."
@@ -15036,8 +15027,8 @@
             "baseline attack"
           ],
           "evidence": [
-            "index.html:355",
-            "index.html:362",
+            "index.html:389",
+            "index.html:396",
             "src/attack/baseline.ts:1"
           ],
           "limits": "The result is parameter dependent and does not generalize to real lattice security levels."
@@ -15057,9 +15048,9 @@
             "public basis"
           ],
           "evidence": [
-            "index.html:370",
-            "index.html:379",
-            "index.html:384",
+            "index.html:404",
+            "index.html:414",
+            "index.html:419",
             "src/attack/break1.ts:1"
           ],
           "limits": "This attack relies on the special ±3 distribution; other choices can remove this particular congruence."
@@ -15080,9 +15071,9 @@
             "basis recovery"
           ],
           "evidence": [
-            "index.html:392",
-            "index.html:399",
-            "index.html:423",
+            "index.html:427",
+            "index.html:436",
+            "index.html:469",
             "src/attack/break2.ts:1"
           ],
           "limits": "A different signature scheme from Act 2; a forgery check and secret-basis recovery check are distinct."
@@ -15102,13 +15093,13 @@
             "modern lattice cryptography"
           ],
           "evidence": [
-            "index.html:435",
+            "index.html:481",
             "src/main.ts:1"
           ],
           "limits": "The panel is context, not an implementation or proof of modern schemes."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — cb2ece6e0ab3..06bccf09cb53. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-ghost-commit": {
       "commit": "41b8949b7e2e651f246860076a15a8d2caf020f3",
@@ -16813,8 +16804,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-hidden-bit": {
-      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
-      "reviewed": "2026-12-10",
+      "commit": "a3762b129ab225d22d574a137830244ad31c3b10",
+      "reviewed": "2026-12-30",
       "exhibits": [
         {
           "id": "ind-cpa",
@@ -16830,7 +16821,7 @@
             "randomized encryption"
           ],
           "evidence": [
-            "index.html:146",
+            "index.html:160",
             "src/ui/cpa.ts:46",
             "src/ui/cpa.ts:68",
             "src/ui/cpa.ts:333",
@@ -16853,7 +16844,7 @@
             "ElGamal malleability"
           ],
           "evidence": [
-            "index.html:149",
+            "index.html:163",
             "src/ui/cca.ts:10",
             "src/ui/cca.ts:19",
             "src/ui/cca.ts:20",
@@ -16876,7 +16867,7 @@
             "low-S policy"
           ],
           "evidence": [
-            "index.html:152",
+            "index.html:166",
             "src/ui/forgery.ts:9",
             "src/ui/forgery.ts:19",
             "src/ui/forgery.ts:40",
@@ -16901,7 +16892,7 @@
             "length-doubling generator"
           ],
           "evidence": [
-            "index.html:155",
+            "index.html:169",
             "src/ui/switching.ts:16",
             "src/ui/switching.ts:38",
             "src/ui/switching.ts:161",
@@ -16932,11 +16923,11 @@
             "ElGamal"
           ],
           "evidence": [
-            "index.html:158",
-            "src/ui/reduction.ts:10",
-            "src/ui/reduction.ts:34",
-            "src/ui/reduction.ts:106",
-            "src/ui/reduction.ts:118"
+            "index.html:172",
+            "src/ui/reduction.ts:25",
+            "src/ui/reduction.ts:49",
+            "src/ui/reduction.ts:176",
+            "src/ui/reduction.ts:188"
           ],
           "section": "Put the adversary inside another algorithm"
         },
@@ -16955,16 +16946,16 @@
             "KEM notions"
           ],
           "evidence": [
-            "index.html:190",
-            "index.html:193",
-            "index.html:199",
-            "index.html:203",
-            "index.html:207",
+            "index.html:202",
+            "index.html:205",
             "index.html:211",
             "index.html:215",
-            "index.html:220",
-            "index.html:221",
-            "index.html:222"
+            "index.html:219",
+            "index.html:223",
+            "index.html:227",
+            "index.html:232",
+            "index.html:233",
+            "index.html:234"
           ],
           "section": "What this lab is, and is not"
         },
@@ -16984,7 +16975,7 @@
             "independent leak opportunities"
           ],
           "evidence": [
-            "index.html:161",
+            "index.html:175",
             "src/ui/multiKey.ts:8",
             "src/ui/multiKey.ts:13",
             "src/ui/multiKey.ts:22",
@@ -17012,7 +17003,7 @@
             "preimage verification"
           ],
           "evidence": [
-            "index.html:164",
+            "index.html:178",
             "src/ui/hybridProof.ts:43",
             "src/ui/hybridProof.ts:52",
             "src/ui/hybridProof.ts:90",
@@ -17045,7 +17036,7 @@
             "hash-then-sign"
           ],
           "evidence": [
-            "index.html:167",
+            "index.html:181",
             "src/ui/tcr.ts:61",
             "src/ui/tcr.ts:138",
             "src/ui/tcr.ts:175",
@@ -17080,24 +17071,25 @@
           ],
           "evidence": [
             "index.html:124",
-            "index.html:170",
-            "index.html:185",
+            "index.html:184",
+            "index.html:199",
             "src/ui/student.ts:92",
             "src/ui/student.ts:96",
             "src/ui/student.ts:101",
             "src/ui/student.ts:110",
             "src/ui/student.ts:126",
             "src/ui/student.ts:127",
-            "src/experiments/workspace.ts:137",
-            "src/experiments/workspace.ts:147",
-            "src/experiments/workspace.ts:149",
-            "src/experiments/workspace.ts:150",
-            "src/experiments/workspace.ts:647"
+            "src/experiments/workspace.ts:146",
+            "src/experiments/workspace.ts:156",
+            "src/experiments/workspace.ts:158",
+            "src/experiments/workspace.ts:159",
+            "src/experiments/workspace.ts:705"
           ],
           "limits": "The eighteen exercises include full-size primitives, ideal oracles and explicitly small teaching toys. The isolated Python interface is a classroom runner with public solutions, not a private exam boundary or a security proof. The original three IND$ exercises do not define the contracts of every lecture game; H15 states a lower bound rather than an exact AES success rate."
         }
       ],
-      "reviewScope": "complete"
+      "reviewScope": "complete",
+      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-hostile-paths": {
       "commit": "352e0abd1ce321bb5dd3b341d645f1d62a9e96c6",
@@ -21057,8 +21049,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-key-exchange": {
-      "commit": "9c97f92614c5123d928d67f21eea61562a15b32a",
-      "reviewed": "2026-12-01",
+      "commit": "eab008f23117173dbfeec6bd8d3948c1ec3719bd",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -21099,8 +21091,8 @@
             "toy finite group"
           ],
           "evidence": [
-            "src/ui.ts:255",
-            "src/ui.ts:281",
+            "src/ui.ts:282",
+            "src/ui.ts:308",
             "src/engine.ts:55",
             "src/engine.ts:77"
           ],
@@ -21121,9 +21113,9 @@
             "AES-GCM"
           ],
           "evidence": [
-            "src/ui.ts:490",
-            "src/ui.ts:540",
-            "src/ui.ts:541",
+            "src/ui.ts:542",
+            "src/ui.ts:592",
+            "src/ui.ts:593",
             "src/engine.ts:204",
             "src/engine.ts:281"
           ],
@@ -21144,9 +21136,9 @@
             "Curve25519 context"
           ],
           "evidence": [
-            "src/ui.ts:807",
-            "src/ui.ts:808",
-            "src/ui.ts:833",
+            "src/ui.ts:870",
+            "src/ui.ts:871",
+            "src/ui.ts:896",
             "src/engine.ts:386",
             "src/engine.ts:422"
           ],
@@ -21168,9 +21160,9 @@
             "Module-LWE"
           ],
           "evidence": [
-            "src/ui.ts:1090",
-            "src/ui.ts:1091",
-            "src/ui.ts:1098",
+            "src/ui.ts:1193",
+            "src/ui.ts:1194",
+            "src/ui.ts:1201",
             "src/engine.ts:476"
           ],
           "limits": "The page executes library ML-KEM; a differing secret after tampering is not a visible explicit reject bit."
@@ -21190,17 +21182,17 @@
             "TLS transcript-bound key schedule"
           ],
           "evidence": [
-            "src/ui.ts:1186",
-            "src/ui.ts:1187",
-            "src/ui.ts:1221",
-            "src/engine.ts:536"
+            "src/ui.ts:1314",
+            "src/ui.ts:1315",
+            "src/ui.ts:1349",
+            "src/engine.ts:535"
           ],
           "limits": "The DH half is a toy integer, not X25519; this panel is not a production authenticated TLS handshake."
         },
         {
           "id": "shor-classical",
           "title": "Shor’s algorithm — the threat",
-          "section": "Shor’s algorithm — the threat",
+          "section": "Shor's algorithm — the threat",
           "kind": "interactive",
           "execution": "simulation",
           "action": "Select a tiny composite and coprime base, observe classical period finding and gcd post-processing.",
@@ -21212,10 +21204,10 @@
             "quantum threat to discrete logarithm"
           ],
           "evidence": [
-            "src/ui.ts:1600",
-            "src/ui.ts:1601",
-            "src/ui.ts:1704",
-            "src/ui.ts:1820"
+            "src/ui.ts:1754",
+            "src/ui.ts:1755",
+            "src/ui.ts:1858",
+            "src/ui.ts:1779"
           ],
           "limits": "The period is found by classical brute force; no quantum Fourier transform or quantum hardware is run."
         },
@@ -21234,10 +21226,10 @@
             "Gaussian elimination"
           ],
           "evidence": [
-            "src/ui.ts:1841",
-            "src/ui.ts:1842",
-            "src/ui.ts:1847",
-            "src/ui.ts:2076"
+            "src/ui.ts:1984",
+            "src/ui.ts:1985",
+            "src/ui.ts:1990",
+            "src/ui.ts:2215"
           ],
           "limits": "q=11 and 3×3 matrices are illustrations; wrong naive elimination does not establish hardness of ML-KEM parameters."
         },
@@ -21256,17 +21248,17 @@
             "authentication limits"
           ],
           "evidence": [
-            "src/ui.ts:1366",
-            "src/ui.ts:1427",
-            "src/ui.ts:1463",
-            "src/ui.ts:1496"
+            "src/ui.ts:1519",
+            "src/ui.ts:1580",
+            "src/ui.ts:1616",
+            "src/ui.ts:1650"
           ],
           "limits": "Static context and estimates are not live protocol interoperability tests."
         },
         {
           "id": "numeric-comparison",
           "title": "Short-code pairing and commitment",
-          "section": "What DH does NOT give you — Pairing check",
+          "section": "What DH does NOT give you — What if the devices show the same short code?",
           "kind": "interactive",
           "execution": "simulation",
           "action": "Run honest, active-relay-without-commitment, and active-relay-with-commitment scenarios; compare the displayed codes and commitment check.",
@@ -21279,9 +21271,9 @@
             "Bluetooth Secure Connections context"
           ],
           "evidence": [
-            "src/ui.ts:545",
-            "src/ui.ts:677",
-            "src/ui.ts:695",
+            "src/ui.ts:598",
+            "src/ui.ts:739",
+            "src/ui.ts:759",
             "src/pairing.ts:45",
             "src/pairing.ts:57",
             "src/pairing.ts:93"
@@ -21289,7 +21281,7 @@
           "limits": "A three-digit toy code and SHA-256 demonstration, not Bluetooth f4/f5/f6/g2 or its six-digit security probability. The original DH/Ed25519 panel remains separate."
         }
       ],
-      "reviewNote": "re-pinned 2026-12-01: 8ab49c7d8107..9c97f92614c5. By a Claude Code session at the owner's request: 16 anchors re-pointed by arithmetic over the diff's own hunks with their exact text unchanged; one anchor, the hybrid-combine security explanation, changed in the range and was re-read and re-pointed to src/ui.ts:1221. That panel no longer states the dual-PRF formal statement; it now explains how the toy combine differs from the TLS X25519MLKEM768 group (fixed mlkem_secret || x25519_secret order, transcript-bound key schedule, RFC 10024 sections 4.3 and 6), and the exhibit's outcome and concepts were updated to match. The range also scopes the Shor panel's Module-LWE quantum-hardness claim to ML-KEM's parameter sets; no exhibit asserts that wording."
+      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-12-01: 8ab49c7d8107..9c97f92614c5. By a Claude Code session at the owner's request: 16 anchors re-pointed by arithmetic over the diff's own hunks with their exact text unchanged; one anchor, the hybrid-combine security explanation, changed in the range and was re-read and re-pointed to src/ui.ts:1221. That panel no longer states the dual-PRF formal statement; it now explains how the toy combine differs from the TLS X25519MLKEM768 group (fixed mlkem_secret || x25519_secret order, transcript-bound key schedule, RFC 10024 sections 4.3 and 6), and the exhibit's outcome and concepts were updated to match. The range also scopes the Shor panel's Module-LWE quantum-hardness claim to ML-KEM's parameter sets; no exhibit asserts that wording."
     },
     "crypto-lab-key-lifecycle": {
       "commit": "a7c9f80f1f0a21c58c62ada0312e9a9208c1017b",
@@ -22419,13 +22411,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-lattice-fault": {
-      "commit": "f295822abc5a24c634960e038f734a10e9eac327",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "043e3a2332eb552ad072a9505c3b5db76a604066",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "4b880ffbaba8d3604df89acf6b0eb44bbbf39c5b",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -22445,11 +22432,11 @@
             "HIT research scope"
           ],
           "evidence": [
-            "src/main.ts:156",
-            "src/main.ts:203",
-            "src/main.ts:218",
+            "src/main.ts:168",
+            "src/main.ts:215",
+            "src/main.ts:230",
             "src/ntt.ts:1",
-            "src/main.ts:167"
+            "src/main.ts:179"
           ],
           "limits": "Power traces are generated by a leakage model, not measured on a device. The HIT preprint note concerns physical forward-NTT attacks during key generation/signing after profiling; this decapsulation model does not implement HIT."
         },
@@ -22468,10 +22455,10 @@
             "key recovery"
           ],
           "evidence": [
-            "src/main.ts:283",
-            "src/main.ts:319",
-            "src/main.ts:326",
-            "src/main.ts:339",
+            "src/main.ts:302",
+            "src/main.ts:334",
+            "src/main.ts:341",
+            "src/main.ts:354",
             "src/rejection.ts:1"
           ],
           "limits": "Faulted signatures and collection are simulated; the experiment does not show physical fault injection."
@@ -22491,9 +22478,9 @@
             "ML-KEM implementation"
           ],
           "evidence": [
-            "src/main.ts:367",
-            "src/main.ts:402",
-            "src/main.ts:403",
+            "src/main.ts:390",
+            "src/main.ts:429",
+            "src/main.ts:430",
             "src/timing.ts:1"
           ],
           "limits": "A timing model, not a benchmark of a deployed ML-KEM implementation."
@@ -22515,10 +22502,10 @@
             "LLL"
           ],
           "evidence": [
-            "src/main.ts:436",
-            "src/main.ts:505",
-            "src/main.ts:514",
-            "src/main.ts:550",
+            "src/main.ts:477",
+            "src/main.ts:544",
+            "src/main.ts:553",
+            "src/main.ts:593",
             "src/loopabort.ts:1"
           ],
           "limits": "Fault injection is simulated; signing is reduced to one polynomial and omits the second validity check. Beyond the browser cap, recovery is modeled rather than executed."
@@ -22526,7 +22513,7 @@
         {
           "id": "bigger-picture",
           "title": "ATTACK 5: THE BIGGER PICTURE",
-          "section": "ATTACK 5: THE BIGGER PICTURE",
+          "section": "Countermeasure summary",
           "kind": "explanation",
           "execution": "conceptual",
           "action": "Compare the implementation attack mechanisms and read the countermeasures, references and separate ML-DSA secret-key-unpacking research note.",
@@ -22539,19 +22526,19 @@
             "fault detection"
           ],
           "evidence": [
-            "src/main.ts:599",
-            "src/main.ts:619",
-            "src/main.ts:636",
             "src/main.ts:638",
-            "src/main.ts:639",
-            "src/main.ts:647",
-            "src/main.ts:667",
+            "src/main.ts:658",
+            "src/main.ts:675",
+            "src/main.ts:677",
+            "src/main.ts:678",
+            "src/main.ts:686",
+            "src/main.ts:706",
             "e2e/unpacking-research.spec.ts:3"
           ],
           "limits": "A synthesis panel; it does not independently test all countermeasures on real devices. The browser does not reproduce the physical ML-DSA-65 unpacking attack, its modified 6 MHz measurement setup, or its estimated 2^70-operation enumeration budget."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 7c2ad6b113bd..f295822abc5a. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (22 anchors re-pointed, 0 by unique text match and 22 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-lattice-gentle": {
       "commit": "1b017cbf4be68b020e44fbc77476216f3fc10d55",
@@ -36536,13 +36523,8 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 403cebb8c387..79f2742ef7d9. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-shamir-gate": {
-      "commit": "b05e05d981b009bc114e3bb615f3083ec0cb7cf1",
-      "reviewed": "2026-10-27",
-      "anchorsUnchangedAt": {
-        "commit": "2e438dedc8cbf8b9d8fe998e70d2fa5cee8e032b",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -36560,10 +36542,10 @@
             "key custody"
           ],
           "evidence": [
-            "demos/shamir-gate/src/main.ts:813",
-            "demos/shamir-gate/src/main.ts:821",
-            "demos/shamir-gate/src/main.ts:905",
-            "demos/shamir-gate/src/main.ts:922"
+            "demos/shamir-gate/src/main.ts:891",
+            "demos/shamir-gate/src/main.ts:899",
+            "demos/shamir-gate/src/main.ts:983",
+            "demos/shamir-gate/src/main.ts:1000"
           ],
           "limits": "Teaching questions are conceptual; numerical proof is in the other tabs."
         },
@@ -36582,10 +36564,10 @@
             "Lagrange interpolation"
           ],
           "evidence": [
-            "demos/shamir-gate/src/main.ts:111",
-            "demos/shamir-gate/src/main.ts:133",
-            "demos/shamir-gate/src/main.ts:191",
-            "demos/shamir-gate/src/main.ts:210",
+            "demos/shamir-gate/src/main.ts:162",
+            "demos/shamir-gate/src/main.ts:198",
+            "demos/shamir-gate/src/main.ts:267",
+            "demos/shamir-gate/src/main.ts:292",
             "demos/shamir-gate/src/math.ts:158",
             "demos/shamir-gate/src/math.ts:203",
             "demos/shamir-gate/src/shares.ts:63"
@@ -36607,11 +36589,11 @@
             "threshold"
           ],
           "evidence": [
-            "demos/shamir-gate/src/main.ts:265",
-            "demos/shamir-gate/src/main.ts:309",
-            "demos/shamir-gate/src/main.ts:425",
-            "demos/shamir-gate/src/main.ts:442",
-            "demos/shamir-gate/src/main.ts:459",
+            "demos/shamir-gate/src/main.ts:343",
+            "demos/shamir-gate/src/main.ts:387",
+            "demos/shamir-gate/src/main.ts:503",
+            "demos/shamir-gate/src/main.ts:520",
+            "demos/shamir-gate/src/main.ts:537",
             "demos/shamir-gate/src/polynomial-canvas.ts:39"
           ],
           "limits": "Small display field is illustrative; animation is not a custody protocol."
@@ -36631,12 +36613,12 @@
             "polynomial family"
           ],
           "evidence": [
-            "demos/shamir-gate/src/main.ts:475",
-            "demos/shamir-gate/src/main.ts:478",
-            "demos/shamir-gate/src/main.ts:486",
-            "demos/shamir-gate/src/main.ts:604",
-            "demos/shamir-gate/src/main.ts:612",
-            "demos/shamir-gate/src/main.ts:615"
+            "demos/shamir-gate/src/main.ts:553",
+            "demos/shamir-gate/src/main.ts:556",
+            "demos/shamir-gate/src/main.ts:564",
+            "demos/shamir-gate/src/main.ts:682",
+            "demos/shamir-gate/src/main.ts:690",
+            "demos/shamir-gate/src/main.ts:693"
           ],
           "limits": "The theorem assumes independent uniform coefficients and proper field and share handling."
         },
@@ -36687,15 +36669,15 @@
             "authenticated encryption"
           ],
           "evidence": [
-            "demos/shamir-gate/src/main.ts:654",
-            "demos/shamir-gate/src/main.ts:672",
-            "demos/shamir-gate/src/main.ts:679",
-            "demos/shamir-gate/src/main.ts:685",
-            "demos/shamir-gate/src/main.ts:721",
-            "demos/shamir-gate/src/main.ts:737",
-            "demos/shamir-gate/src/main.ts:739",
-            "demos/shamir-gate/src/crypto.ts:65",
-            "demos/shamir-gate/src/crypto.ts:88"
+            "demos/shamir-gate/src/main.ts:732",
+            "demos/shamir-gate/src/main.ts:750",
+            "demos/shamir-gate/src/main.ts:757",
+            "demos/shamir-gate/src/main.ts:763",
+            "demos/shamir-gate/src/main.ts:799",
+            "demos/shamir-gate/src/main.ts:815",
+            "demos/shamir-gate/src/main.ts:817",
+            "demos/shamir-gate/src/crypto.ts:66",
+            "demos/shamir-gate/src/crypto.ts:89"
           ],
           "limits": "The browser holds all shares and key; there are no custodians, authenticated share formats or operational ceremonies."
         },
@@ -36714,14 +36696,14 @@
             "operational failure"
           ],
           "evidence": [
-            "demos/shamir-gate/src/main.ts:950",
-            "demos/shamir-gate/src/main.ts:956",
-            "demos/shamir-gate/src/main.ts:990",
-            "demos/shamir-gate/src/main.ts:1005",
-            "demos/shamir-gate/src/main.ts:1017",
-            "demos/shamir-gate/src/main.ts:1035",
-            "demos/shamir-gate/src/main.ts:1058",
-            "demos/shamir-gate/src/main.ts:1063"
+            "demos/shamir-gate/src/main.ts:1028",
+            "demos/shamir-gate/src/main.ts:1034",
+            "demos/shamir-gate/src/main.ts:1068",
+            "demos/shamir-gate/src/main.ts:1083",
+            "demos/shamir-gate/src/main.ts:1095",
+            "demos/shamir-gate/src/main.ts:1113",
+            "demos/shamir-gate/src/main.ts:1136",
+            "demos/shamir-gate/src/main.ts:1141"
           ],
           "limits": "Plain x:y:p shares have no integrity mechanism; AES-GCM catches wrong keys only when used to decrypt."
         },
@@ -36741,17 +36723,18 @@
             "Adi Shamir"
           ],
           "evidence": [
-            "demos/shamir-gate/src/main.ts:1403",
-            "demos/shamir-gate/src/main.ts:1406",
-            "demos/shamir-gate/src/main.ts:1409",
-            "demos/shamir-gate/src/main.ts:1412",
-            "demos/shamir-gate/src/main.ts:1421",
-            "demos/shamir-gate/src/main.ts:1438",
-            "demos/shamir-gate/src/main.ts:1465"
+            "demos/shamir-gate/src/main.ts:1486",
+            "demos/shamir-gate/src/main.ts:1489",
+            "demos/shamir-gate/src/main.ts:1492",
+            "demos/shamir-gate/src/main.ts:1495",
+            "demos/shamir-gate/src/main.ts:1504",
+            "demos/shamir-gate/src/main.ts:1521",
+            "demos/shamir-gate/src/main.ts:1549"
           ],
           "limits": "Application examples are narrative, not integrations with deployed HSMs or threshold signers."
         }
-      ]
+      ],
+      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-shamir-vs-frost": {
       "commit": "b9959d7d81cf2ef469fe9a4ed74589ccd6dd4c90",

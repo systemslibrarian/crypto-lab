@@ -1688,7 +1688,7 @@ function checkHiddenBitS09Scope(source, manifest = exhibitManifest) {
   const mapped = manifest.labs[slug];
   // Re-read the complete ten-exhibit source at the accepted Challenge release;
   // the original order-of-play outcomes and all their source owners remain.
-  assert.equal(mapped.commit, 'b70969fc88ded0ca8c983a9d1874f720072fbbd8');
+  assert.equal(mapped.commit, 'a3762b129ab225d22d574a137830244ad31c3b10');
   assert.equal(mapped.reviewScope, 'complete');
   assert.equal(mapped.exhibits.length, 10);
   const tcr = mapped.exhibits.find(exhibit => exhibit.id === 'target-collision-order');
@@ -1699,7 +1699,7 @@ function checkHiddenBitS09Scope(source, manifest = exhibitManifest) {
   assert.match(tcr.outcome, /2-of-256 target-first and 256-of-256 key-first/);
   assert.match(tcr.outcome, /signed \(key, digest\) application boundary/);
   for (const anchor of [
-    'index.html:167',
+    'index.html:181',
     'src/ui/tcr.ts:61',
     'src/ui/tcr.ts:175',
     'src/game/tcr.ts:128',
@@ -3443,38 +3443,23 @@ function checkShamirGateS07Scope(source, manifests = exhibitManifest, reviews = 
   assert.doesNotMatch(card, /data-attacks=/);
 
   const review = reviews[slug];
-  assert.equal(review.reviewedCommit || review.commit, 'b63ee088b83d5c075c85bb65a5baf263399a71fa');
+  assert.equal(review.reviewedCommit || review.commit, 'c7c820c17c0c1a2ccc7dba1462dcda53ded7bf8b');
   assert.deepEqual(review.remove, ['Differential cryptanalysis']);
 
   const mapped = manifests.labs[slug];
-  /* The two reviews are deliberately at DIFFERENT commits for this lab, and
-     #440 wrongly collapsed them. It moved this map's `commit` and `reviewed` to
-     b63ee088b83d / 2026-11-11 on the strength of the seven anchored files being
-     byte-identical across b05e05d981b0..b63ee088b83d -- which is true, and is
-     not a reading. `reviewed` is the date a person checked this map's claims
-     against the lab, and nobody re-read the exhibit descriptions. That advance
-     is reverted here; the byte-identity it really established is recorded in
-     `anchorsUnchangedAt`, which says only what was actually checked.
-     Asserting the map's own pin keeps the two records separate -- tying it to
-     the catalog review would let one review's date speak for the other. */
-  assert.equal(mapped.commit, 'b05e05d981b009bc114e3bb615f3083ec0cb7cf1');
-  assert.equal(mapped.reviewed, '2026-10-27');
-  /* `commit` and `reviewed` above are pinned to literals BECAUSE they are
-     frozen: they record what a person read and when, and a machine may not
-     move them. `anchorsUnchangedAt` is the opposite -- it is refreshed every
-     week by pin-advance.yml against whatever the clone's head is now -- so
-     pinning its SHA here couples a test to a machine-advanced value and fails
-     the moment the mechanism works. It did: run 43337252367 advanced it and
-     this assertion failed, blocking the pull request the advance exists to
-     open. Same class as the pin SHAs #429 settled, reintroduced by #444 for
-     the new field.
-     So assert the SHAPE and the frozen pair, and that the field does not
-     silently become the review commit it is supposed to be distinct from. */
-  assert.match(mapped.anchorsUnchangedAt.commit, /^[0-9a-f]{40}$/);
-  assert.notEqual(mapped.anchorsUnchangedAt.commit, mapped.commit,
-    'a recorded byte-identity check that names the reviewed commit records nothing');
-  assert.equal(mapped.anchorsUnchangedAt.basis, 'anchored-blobs-identical');
-  assert.match(mapped.anchorsUnchangedAt.checked, /^\d{4}-\d\d-\d\d$/);
+  /* The map and the catalog review were re-read together on 2026-12-30, so
+     both now record the same commit and date. An anchored-blob record, when a
+     later automatic advance adds one, must still name a commit other than the
+     one the map was read at. */
+  assert.equal(mapped.commit, review.reviewedCommit || review.commit);
+  assert.equal(mapped.reviewed, review.reviewed);
+  if (mapped.anchorsUnchangedAt) {
+    assert.match(mapped.anchorsUnchangedAt.commit, /^[0-9a-f]{40}$/);
+    assert.notEqual(mapped.anchorsUnchangedAt.commit, mapped.commit,
+      'a recorded byte-identity check that names the reviewed commit records nothing');
+    assert.equal(mapped.anchorsUnchangedAt.basis, 'anchored-blobs-identical');
+    assert.match(mapped.anchorsUnchangedAt.checked, /^\d{4}-\d\d-\d\d$/);
+  }
   assert.equal(mapped.reviewScope, 'complete');
   assert.deepEqual(mapped.exhibits.map((item) => item.id), [
     'lesson',
@@ -3512,6 +3497,10 @@ test('Shamir Gate S07 controls reject a false attack, stale pins, missing eviden
     assert.notEqual(changed, html, 'Negative control must change the Shamir Gate card');
     assert.throws(() => checkShamirGateS07Scope(changed), assert.AssertionError);
   }
+
+  const staleMap = structuredClone(exhibitManifest);
+  staleMap.labs['crypto-lab-shamir-gate'].commit = 'b05e05d981b009bc114e3bb615f3083ec0cb7cf1';
+  assert.throws(() => checkShamirGateS07Scope(html, staleMap, catalogReviewed), assert.AssertionError);
 
   const missingExhibit = structuredClone(exhibitManifest);
   missingExhibit.labs['crypto-lab-shamir-gate'].exhibits =

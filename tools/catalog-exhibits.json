@@ -4113,7 +4113,7 @@
       "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-blind-oracle": {
-      "commit": "cc7176fba7ff52591d96e4e9e55ccc4552aa7d49",
+      "commit": "62502c25ce8c6faaccf1592281685f9841ca1dee",
       "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
@@ -4203,14 +4203,14 @@
             "index.html:687",
             "index.html:738",
             "index.html:756",
-            "src/main.ts:706",
-            "src/main.ts:723",
+            "src/main.ts:707",
+            "src/main.ts:724",
             "src/toyFhe.ts:1"
           ],
           "limits": "A tiny unsigned base-256 model with a 48-bit secret; insecure and distinct from TFHE, without bootstrapping."
         }
       ],
-      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-blind-relay": {
       "commit": "44fc3ad2fb40d9e523af907b30a73e2482a772f9",
@@ -8058,7 +8058,7 @@
       "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-curve-lens": {
-      "commit": "380a98b7f2229fa0227c8e1dd4996b046dbe4082",
+      "commit": "9965e46c02da75966b7c9a15db8c72c05f1bdc77",
       "reviewed": "2026-12-31",
       "exhibits": [
         {
@@ -8181,7 +8181,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-curve448": {
       "commit": "b637806fe3bcee2958930899cba47c6fde21868b",
@@ -18033,7 +18033,7 @@
       "reviewNote": "Re-read 2026-12-29 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: re-pinned 2026-11-15: diff did not touch mapped claims — 97ad66f4132d..fae5b2bf312f. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-hybrid-guide": {
-      "commit": "e5a609cfb3e214d60cf2d035edb075856ad9f6a8",
+      "commit": "83277f3099e6d868edb3b749c963a5679ff84490",
       "reviewed": "2026-12-31",
       "reviewScope": "complete",
       "exhibits": [
@@ -18200,7 +18200,7 @@
           "limits": "Custom raw-DH/HKDF illustration; executes no ML-KEM, X-Wing or HPKE and proves no universal hybrid or multi-user security theorem."
         }
       ],
-      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Re-read 2026-12-31 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-hybrid-pqc": {
       "commit": "d4299df7afc14576cb23c275e73c1266d34ed698",

@@ -140,11 +140,18 @@ test('verify re-derives the field and fails when the anchored blobs actually dif
 
 test('writing the field moves nothing else, and commit and reviewed stay frozen', () => {
   const file = path.join(__dirname, '..', 'tools', 'catalog-exhibits.json');
-  const text = fs.readFileSync(file, 'utf8');
-  const before = JSON.parse(text);
+  let text = fs.readFileSync(file, 'utf8');
   /* One lab that has no field yet (the write INSERTS) and one that has (the
      write REPLACES). Both paths edit the same hand-maintained file and both
-     have to leave every other lab alone. */
+     have to leave every other lab alone. A full re-review can leave no lab
+     carrying the field; then one is written first, by the writer itself, so the
+     REPLACE path is still exercised on real file text. */
+  if (!Object.values(JSON.parse(text).labs).some((lab) => lab.anchorsUnchangedAt)) {
+    const seed = Object.keys(JSON.parse(text).labs)[0];
+    text = writeAnchorsUnchangedAt(text, seed,
+      { commit: 'd'.repeat(40), checked: '2026-12-31', basis: 'anchored-blobs-identical' });
+  }
+  const before = JSON.parse(text);
   const slug = Object.keys(before.labs).find((k) => !before.labs[k].anchorsUnchangedAt);
   const already = Object.keys(before.labs).find((k) => before.labs[k].anchorsUnchangedAt);
   assert.ok(slug && already, 'the manifest holds both shapes, so both paths are exercised');

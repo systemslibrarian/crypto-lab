@@ -10612,13 +10612,8 @@
       "reviewNote": "Re-read 2026-12-30 with the first source pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand. Earlier: Student-accuracy review 2026-11-24: all six mapped exhibits re-read, corrected and re-anchored at the published commit. Independent BCH, HKDF, entropy and exact-probability checks passed; local unit, claims and accessibility gates passed. Deployment/live completion is recorded separately in the fleet tracker."
     },
     "crypto-lab-dvd-scramble": {
-      "commit": "93fbc899b84b349ca39653c948f0ff6fc9dd71da",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "d02d4381e8c7ad24f360f0c8964981c883da7621",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "f689683fa8d2b909ae4630d7d4672db456a641c9",
+      "reviewed": "2026-12-30",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -10635,8 +10630,8 @@
             "keystream"
           ],
           "evidence": [
-            "src/main.ts:13",
-            "src/main.ts:35",
+            "src/main.ts:16",
+            "src/main.ts:54",
             "src/css/css.ts:1"
           ],
           "limits": "Implements Boneh–Shoup’s teaching variant, not deployed DVD sector scrambling.",
@@ -10656,9 +10651,9 @@
             "LFSR"
           ],
           "evidence": [
-            "src/main.ts:14",
-            "src/main.ts:79",
-            "src/main.ts:95",
+            "src/main.ts:17",
+            "src/main.ts:98",
+            "src/main.ts:114",
             "src/attack/divide.ts:1",
             "src/verify/verify.ts:1"
           ],
@@ -10679,17 +10674,17 @@
             "search-space ambiguity"
           ],
           "evidence": [
-            "src/main.ts:15",
-            "src/main.ts:16",
-            "src/main.ts:64",
-            "src/main.ts:102",
+            "src/main.ts:18",
+            "src/main.ts:19",
+            "src/main.ts:83",
+            "src/main.ts:121",
             "src/attack/rate.ts:1"
           ],
           "limits": "2^40 time is extrapolated; the page runs only the 2^16 guess search.",
           "section": "3 · Why the subtraction works"
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 2a02c59f611b..93fbc899b84b. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-e91": {
       "commit": "4082fdac4f0671c67c252edc73806092dca62076",

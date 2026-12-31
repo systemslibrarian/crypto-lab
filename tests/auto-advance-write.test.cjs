@@ -55,14 +55,14 @@ test('every machine-advanced pin carries the shape the writer promises', () => {
   /* This asserted that NO pin had been advanced, because the mechanism landed
      unused while the owner decided what the hardcoded pin SHAs in
      tests/catalog-teaching-scope.test.cjs were FOR. That decision is made --
-     they assert what a PERSON reviewed, so they now read reviewedCommit -- and
-     the advances have landed. The guard inverts rather than disappearing: what
-     must stay true is the SHAPE of an advance, and the fields it must not
-     touch. */
+     they assert what the last review read, so they read reviewedCommit. The
+     guard inverts rather than disappearing: what must stay true is the SHAPE of
+     an advance, and the fields it must not touch. A full re-review replaces
+     every advance's reason, so the live table may hold none; the writer's own
+     tests above cover its behaviour either way. */
   const advanced = Object.entries(PINS).filter(([, e]) => /auto-advance --write/.test(e.reason || ''));
-  assert.ok(advanced.length > 0, 'the advances have landed, so this must not be empty');
   for (const [slug, e] of advanced) {
-    assert.match(String(e.reviewedCommit), /^[0-9a-f]{40}$/, `${slug}: an advanced pin must record the commit a person read`);
+    assert.match(String(e.reviewedCommit), /^[0-9a-f]{40}$/, `${slug}: an advanced pin must record the commit the last review read`);
     assert.notEqual(e.reviewedCommit, e.commit, `${slug}: reviewedCommit must stay behind the advanced commit`);
     assert.match(String(e.range), new RegExp(`^[0-9a-f]{40}\\.\\.${e.commit}$`), `${slug}: the range must end at the pin`);
     assert.match(String(e.reviewed), /^\d{4}-\d{2}-\d{2}$/, `${slug}: the human review date must survive`);

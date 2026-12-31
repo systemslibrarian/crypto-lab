@@ -56,10 +56,9 @@ test('a re-pin by a review, human or AI-assisted, may move both review fields', 
 
 test('the rule holds over the real pin table', () => {
   const live = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'catalog-reviewed.json'), 'utf8'));
-  const advanced = Object.values(live).filter((e) => /auto-advance --write/.test(String(e.reason || '')));
-  /* A review re-pin replaces an advance's reason, so this count falls as labs are
-     re-read; the control needs only some advances to judge. */
-  assert.ok(advanced.length > 0, 'this control needs at least one automatic advance to judge');
+  /* A review re-pin replaces an advance's reason, so after a full re-review the
+     live table can hold no automatic advances at all. The rule is still applied to
+     whatever advances exist; the synthetic tests above prove it fails when broken. */
   assert.deepEqual(pinFindings(live).map((f) => f.slug), []);
 });
 

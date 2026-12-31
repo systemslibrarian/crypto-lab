@@ -35104,8 +35104,8 @@
       "reviewNote": "Re-read 2026-12-30 with the re-pin, from the whole source at that commit. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-salamander": {
-      "commit": "70d83a114fc9b8ad70c7495edd8a802d0ab5235c",
-      "reviewed": "2026-10-22",
+      "commit": "3bee6a2a3c5c4f4ee10d4c55512be9aeeb75f811",
+      "reviewed": "2026-12-31",
       "exhibits": [
         {
           "id": "two-key",
@@ -35120,11 +35120,11 @@
             "authentication tag"
           ],
           "evidence": [
-            "src/ui/attack.ts:22",
             "src/ui/attack.ts:38",
-            "src/ui/attack.ts:39",
-            "src/ui/attack.ts:40",
-            "src/crypto/salamander.ts:1"
+            "src/ui/attack.ts:80",
+            "src/ui/attack.ts:92",
+            "src/ui/attack.ts:155",
+            "src/crypto/salamander.ts:148"
           ],
           "section": "The two-key ciphertext",
           "execution": "real-crypto",
@@ -35142,9 +35142,11 @@
             "AES-GCM"
           ],
           "evidence": [
-            "src/ui/images.ts:19",
             "src/ui/images.ts:20",
-            "src/ui/images.ts:25"
+            "src/ui/images.ts:43",
+            "src/ui/images.ts:99",
+            "src/ui/images.ts:100",
+            "src/crypto/salamander.ts:131"
           ],
           "section": "Two pictures, one ciphertext",
           "execution": "real-crypto"
@@ -35161,10 +35163,11 @@
             "AES-GCM equivocation"
           ],
           "evidence": [
-            "src/ui/constraint.ts:20",
             "src/ui/constraint.ts:22",
-            "src/ui/constraint.ts:27",
-            "src/ui/constraint.ts:98"
+            "src/ui/constraint.ts:52",
+            "src/ui/constraint.ts:53",
+            "src/ui/constraint.ts:92",
+            "src/crypto/salamander.ts:286"
           ],
           "section": "The catch: why not two arbitrary messages?",
           "execution": "real-values"
@@ -35182,11 +35185,12 @@
             "tag construction"
           ],
           "evidence": [
-            "src/ui/mathstep.ts:17",
             "src/ui/mathstep.ts:18",
             "src/ui/mathstep.ts:19",
-            "src/ui/mathstep.ts:26",
-            "src/crypto/gf128.ts:1"
+            "src/ui/mathstep.ts:94",
+            "src/ui/mathstep.ts:107",
+            "src/ui/mathstep.ts:126",
+            "src/crypto/gf128.ts:73"
           ],
           "section": "The math, one step at a time",
           "execution": "real-values"
@@ -35203,33 +35207,36 @@
             "key identity"
           ],
           "evidence": [
-            "src/ui/abuse.ts:19",
-            "src/ui/abuse.ts:22",
-            "src/ui/abuse.ts:27",
-            "src/ui/abuse.ts:98"
+            "src/ui/abuse.ts:23",
+            "src/ui/abuse.ts:65",
+            "src/ui/abuse.ts:90",
+            "src/ui/abuse.ts:99"
           ],
           "section": "Why it matters: the blind moderator",
           "execution": "real-crypto"
         },
         {
           "id": "fix",
-          "title": "Committing Construction Controls",
+          "title": "A Failed Fix and Two Ordinary Controls",
           "kind": "interactive",
-          "action": "Run the two-key counterexample and ordinary controls under a key-binding fix.",
-          "outcome": "The fixed construction binds key identity so the ambiguity is detected while regular single-key operations remain valid.",
+          "action": "Run one two-key counterexample against the AAD-hash idea, and wrong-key controls for padding and an HMAC tag.",
+          "outcome": "The AAD-hash version still opens under both keys. The padding and HMAC versions reject a random wrong key, which ordinary GCM also does.",
           "concepts": [
             "key-committing AEAD",
             "key binding",
-            "domain separation"
+            "counterexample versus control"
           ],
           "evidence": [
-            "src/ui/fix.ts:9",
             "src/ui/fix.ts:10",
-            "src/ui/fix.ts:15",
-            "src/crypto/commit.ts:1"
+            "src/ui/fix.ts:46",
+            "src/ui/fix.ts:64",
+            "src/crypto/commit.ts:43",
+            "src/crypto/commit.ts:85",
+            "src/crypto/commit.ts:144"
           ],
           "section": "The fix: commit to the key",
-          "execution": "real-crypto"
+          "execution": "real-crypto",
+          "limits": "The two controls do not establish key commitment; the panel claims no commitment proof."
         },
         {
           "id": "affected",
@@ -35243,16 +35250,65 @@
             "cryptographic scope"
           ],
           "evidence": [
+            "src/ui/affected.ts:19",
             "src/ui/affected.ts:61",
             "src/ui/affected.ts:74",
-            "src/ui/affected.ts:109",
-            "src/ui/affected.ts:111"
+            "src/ui/affected.ts:114"
           ],
           "section": "Which AEADs are affected",
           "execution": "conceptual"
+        },
+        {
+          "id": "property-scope",
+          "title": "Commitment, Leakage and Fault Claims Compared",
+          "kind": "comparison",
+          "action": "Read which security claim belongs to which fault and leakage model.",
+          "outcome": "The table keeps authenticity, context commitment, passive leakage and active faults apart, each with the limits of its cited theorem.",
+          "concepts": [
+            "context commitment",
+            "leakage resilience",
+            "fault model"
+          ],
+          "evidence": [
+            "src/ui/property-scope.ts:4",
+            "src/ui/property-scope.ts:9",
+            "src/ui/property-scope.ts:10",
+            "src/ui/property-scope.ts:11"
+          ],
+          "section": "Which property, under which fault model?",
+          "execution": "conceptual",
+          "limits": "A paper-derived comparison; no fault or leakage attack is run."
+        },
+        {
+          "id": "challenge",
+          "title": "Write the Two-Context Forgery",
+          "kind": "interactive",
+          "action": "Write a Python or JavaScript program that builds one ciphertext for two contexts, against AES-GCM, CAU-C1, CAU-C1 with a 24-bit tag, and CAU-C4.",
+          "outcome": "The worked programs win against AES-GCM, against CAU-C1 when only the associated data changes, and in about 86 percent of games against the 24-bit tag; the same programs lose against full-tag CAU-C1 and CAU-C4.",
+          "concepts": [
+            "key commitment",
+            "context commitment",
+            "birthday search",
+            "GHASH collision"
+          ],
+          "evidence": [
+            "src/student-challenge.ts:68",
+            "src/student-challenge.ts:81",
+            "src/student-challenge.ts:94",
+            "src/student-challenge.ts:110",
+            "src/student-challenge.ts:124",
+            "src/crypto/cmt-challenge.ts:137",
+            "src/crypto/cmt-challenge.ts:182",
+            "src/crypto/cau.ts:53",
+            "src/crypto/cau.ts:86"
+          ],
+          "section": "Challenge",
+          "execution": "real-crypto",
+          "limits": "CAU-C1 and CAU-C4 are the lab’s own tested code, with no published vectors to check against. Zero wins in a batch is not a security proof."
         }
       ],
-      "reviewScope": "complete"
+      "reviewScope": "complete",
+      "reviewNote": "Every panel was read in full at this commit (AI-assisted). Evidence lines were placed by hand. The fix entry is corrected to match the panel, which claims no commitment proof; the property-scope panel and the Challenge are added."
     },
     "crypto-lab-sat-break": {
       "commit": "691cff14bce6538e63e43406b2812a558f3b7098",

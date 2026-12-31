@@ -71,7 +71,7 @@ text a learner can read, with no interactive implementation implied.
 A `related` term is context only, never proof that a concept is taught or implemented.
 The implementation index farther down answers a different question.
 
-The exhibit map currently records **1869 sections in 252 of 279 labs**
+The exhibit map currently records **1871 sections in 252 of 279 labs**
 (244 complete lab inventories, 8 selected-section reviews).
 **COMPLETE SOURCE REVIEW** means all substantive visible sections were inventoried
 at the pinned revision; it is not a security audit or a claim about future edits.
@@ -91,12 +91,12 @@ A lab in *italics* references the algorithm without implementing it.
 #### AEGIS-256
 
 - **Implemented by:** [AEGIS Gate](https://systemslibrarian.github.io/crypto-lab-aegis-gate/) `src/aegis.ts:239`
-- **Also referenced by:** *Model Breach*, *HPKE Envelope*, *Vector Gate*, *AES Anatomy*
+- **Also referenced by:** *Model Breach*, *HPKE Envelope*, *Salamander*, *Vector Gate*, *AES Anatomy*
 
 #### AES-CCM
 
 - **Implemented by:** [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) `src/ccm.ts:148`
-- **Also referenced by:** *Quantum Vault KpqC*, *World Ciphers*, *Padding Oracle*
+- **Also referenced by:** *Quantum Vault KpqC*, *World Ciphers*, *Padding Oracle*, *Salamander*
 
 #### AES-GCM
 
@@ -14980,56 +14980,71 @@ Forge one AES-GCM ciphertext valid under two keys, then write Python Build input
 
 - **Card topics (discovery only):** AES-GCM, GHASH, GF(2¹²⁸), Message Franking — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/aes.ts:25`, AES-CTR `src/crypto/aes.ts:28`, AES-GCM `src/crypto/aes.ts:83`, GHASH `src/crypto/cau.ts:31`, HMAC `src/crypto/aes.ts:104`, SHA-256 `src/crypto/aes.ts:104`
-- **Source review:** [44d00717d103](https://github.com/systemslibrarian/crypto-lab-salamander/commit/44d00717d10362f377720eb43cdb819e3975a92a) — First source review of this lab’s displayed citations, at this commit. The property-scope panel compares AEAD context, leakage and fault evidence against three ToSC articles, and all three page ranges were verified against the journal PDFs on 2026-11-06, read a page at a time with pdftotext. Page numbers in this lab are WITHIN-ARTICLE and 1-based, not journal pagination: the running head of v2022.i4.291-324 prints 292 on PDF p. 2 and 324 on PDF p. 34, so PDF p. N is printed page 290 + N. Check a citation’s convention before reading it. masked-core cites the same publisher by JOURNAL page instead, so the two labs sit 201 pages apart on the same notation. v2024.i2.348-370 at pp. 2-3, 6-9, 14-20: p. 6 defines CMT-4 as a commitment to the complete context (K, N, A, M); p. 8 says Encrypt-then-MAC is not context-committing in general but is CMT-4-secure when KeyGen is right collision-resistant, which precludes independent keys Ke and Km, and MAC is collision-resistant; pp. 9 and 14-20 carry Theorems 1 to 8 and the per-construction condition table. v2025.i4.199-230 at pp. 2, 14-16, 22-25, 31-32: p. 16 carries the claim and its limit in one sentence, that the attack requires a stronger fault model than the differential faults and does not falsify the claimed security of MEM; pp. 31-32 are Appendix A’s stronger CCAmL2f2 notion, left as a scope for further research, which is the LEAF restriction the panel displays. v2022.i4.291-324 at pp. 9-15, 20, 26-34: p. 11 section 6.1 restricts fault type to differential faults only, count to a single fault with nf = 1, and location by faultable variables and fault-free components; p. 15 is Conjecture 1, the real-hash conjectural boundary; p. 20 is Theorem 3, the MEM theorem the displayed sentence names, added to the citation in lab PR #35 under owner ruling 1 because the four restrictions were cited and the theorem itself was not; and p. 33 Appendix D.4 supplies the timing restriction in the paper’s own words, that it does not claim security against decryption faults and that a decryption fault injected during the challenge is the fatal case. Re-reviewed the complete e8c5de2c4b66 to 44d00717d103 range on 2026-12-11. The new five-game Challenge retains real WebCrypto GCM and adds separately tested CAU-C1 and CAU-C4 constructions, with a browser AES oracle cross-checked against independent Python fixtures. The literature pass corrected the 2048-key birthday value and its binomial gate, narrowed Poly1305 and partitioning-oracle wording, and scopes WebCrypto to standard GCM. AES, AES-CTR, AES-GCM, GHASH, HMAC and SHA-256 remain actual implementations at the derived anchors. The latent empty-ciphertext GHASH helper discrepancy remains blocked and is not used by the displayed games.
-- **Partially unread:** Python:10 — source or compiled binary not fully available for review here.
-- **References:** AES-ECB, AES-SIV, Ascon, ChaCha20, ChaCha20-Poly1305, Davies-Meyer, OPAQUE, Pedersen commitment, Poly1305
-- **Attacks shown:** Birthday bound `src/student-challenge.ts:11`, Collision attack `src/student-challenge.ts:7`, Fault injection `src/ui/property-scope.ts:10`, Nonce reuse `src/ui/affected.ts:117`
+- **Source review:** [3bee6a2a3c5c](https://github.com/systemslibrarian/crypto-lab-salamander/commit/3bee6a2a3c5c4f4ee10d4c55512be9aeeb75f811) — Re-reviewed at 3bee6a2a3c5c on 2026-12-31 (AI-assisted; scope in reason). gcmTag is fixed for empty ciphertext with associated data (lab commit 971b487), with a GMAC known-answer test. The page and the Python kit now share their wording and 76 decision cases, and Further reading, Related demos and an exhibit strip follow the shared layout. Two attack credits are removed: the page says it is not a nonce-reuse lab, and the fault panel is a paper-derived comparison that reproduces no attack. First source review of this lab’s displayed citations, at this commit. The property-scope panel compares AEAD context, leakage and fault evidence against three ToSC articles, and all three page ranges were verified against the journal PDFs on 2026-11-06, read a page at a time with pdftotext. Page numbers in this lab are WITHIN-ARTICLE and 1-based, not journal pagination: the running head of v2022.i4.291-324 prints 292 on PDF p. 2 and 324 on PDF p. 34, so PDF p. N is printed page 290 + N. Check a citation’s convention before reading it. masked-core cites the same publisher by JOURNAL page instead, so the two labs sit 201 pages apart on the same notation. v2024.i2.348-370 at pp. 2-3, 6-9, 14-20: p. 6 defines CMT-4 as a commitment to the complete context (K, N, A, M); p. 8 says Encrypt-then-MAC is not context-committing in general but is CMT-4-secure when KeyGen is right collision-resistant, which precludes independent keys Ke and Km, and MAC is collision-resistant; pp. 9 and 14-20 carry Theorems 1 to 8 and the per-construction condition table. v2025.i4.199-230 at pp. 2, 14-16, 22-25, 31-32: p. 16 carries the claim and its limit in one sentence, that the attack requires a stronger fault model than the differential faults and does not falsify the claimed security of MEM; pp. 31-32 are Appendix A’s stronger CCAmL2f2 notion, left as a scope for further research, which is the LEAF restriction the panel displays. v2022.i4.291-324 at pp. 9-15, 20, 26-34: p. 11 section 6.1 restricts fault type to differential faults only, count to a single fault with nf = 1, and location by faultable variables and fault-free components; p. 15 is Conjecture 1, the real-hash conjectural boundary; p. 20 is Theorem 3, the MEM theorem the displayed sentence names, added to the citation in lab PR #35 under owner ruling 1 because the four restrictions were cited and the theorem itself was not; and p. 33 Appendix D.4 supplies the timing restriction in the paper’s own words, that it does not claim security against decryption faults and that a decryption fault injected during the challenge is the fatal case. Re-reviewed the complete e8c5de2c4b66 to 44d00717d103 range on 2026-12-11. The new five-game Challenge retains real WebCrypto GCM and adds separately tested CAU-C1 and CAU-C4 constructions, with a browser AES oracle cross-checked against independent Python fixtures. The literature pass corrected the 2048-key birthday value and its binomial gate, narrowed Poly1305 and partitioning-oracle wording, and scopes WebCrypto to standard GCM. AES, AES-CTR, AES-GCM, GHASH, HMAC and SHA-256 remain actual implementations at the derived anchors. The empty-ciphertext GHASH helper error noted at that review was fixed later, in 971b487; no displayed game used it.
+- **Partially unread:** Python:12 — source or compiled binary not fully available for review here.
+- **References:** AEGIS-256, AES-CCM, AES-ECB, AES-SIV, Ascon, ChaCha20, ChaCha20-Poly1305, Davies-Meyer, OPAQUE, Pedersen commitment, Poly1305
+- **Attacks shown:** Birthday bound `src/student-challenge.ts:11`, Collision attack `src/student-challenge.ts:7`
 - **Standards body:** IETF, NIST
 - **Implementation:** @noble
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [70d83a114fc9](https://github.com/systemslibrarian/crypto-lab-salamander/commit/70d83a114fc9b8ad70c7495edd8a802d0ab5235c) reviewed 2026-10-22; 7 mapped sections.
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [3bee6a2a3c5c](https://github.com/systemslibrarian/crypto-lab-salamander/commit/3bee6a2a3c5c4f4ee10d4c55512be9aeeb75f811) reviewed 2026-12-31; 9 mapped sections.
   - **AEAD Scope and Limits** (`affected`; comparison; conceptual)
     - **Visible section:** Which AEADs are affected
     - **Learner action:** Read the comparison of affected AEAD designs and the explicit non-goals.
     - **Observed result:** The panel separates ciphertext integrity from key commitment and names which constructions carry the issue.
     - **Concepts taught:** AEAD key commitment; AES-GCM; cryptographic scope
-    - **Evidence at pinned commit:** `src/ui/affected.ts:61`, `src/ui/affected.ts:74`, `src/ui/affected.ts:109`, `src/ui/affected.ts:111`
+    - **Evidence at pinned commit:** `src/ui/affected.ts:19`, `src/ui/affected.ts:61`, `src/ui/affected.ts:74`, `src/ui/affected.ts:114`
+  - **Write the Two-Context Forgery** (`challenge`; interactive; real-crypto)
+    - **Visible section:** Challenge
+    - **Learner action:** Write a Python or JavaScript program that builds one ciphertext for two contexts, against AES-GCM, CAU-C1, CAU-C1 with a 24-bit tag, and CAU-C4.
+    - **Observed result:** The worked programs win against AES-GCM, against CAU-C1 when only the associated data changes, and in about 86 percent of games against the 24-bit tag; the same programs lose against full-tag CAU-C1 and CAU-C4.
+    - **Concepts taught:** key commitment; context commitment; birthday search; GHASH collision
+    - **Limits:** CAU-C1 and CAU-C4 are the lab’s own tested code, with no published vectors to check against. Zero wins in a batch is not a security proof.
+    - **Evidence at pinned commit:** `src/student-challenge.ts:68`, `src/student-challenge.ts:81`, `src/student-challenge.ts:94`, `src/student-challenge.ts:110`, `src/student-challenge.ts:124`, `src/crypto/cmt-challenge.ts:137`, `src/crypto/cmt-challenge.ts:182`, `src/crypto/cau.ts:53`, `src/crypto/cau.ts:86`
   - **Why Two Arbitrary Messages Do Not Fit** (`constraint`; interactive; real-values)
     - **Visible section:** The catch: why not two arbitrary messages?
     - **Learner action:** Try to force two chosen messages at the same offset.
     - **Observed result:** The derived keystream constraint exposes one degree of freedom per offset; separate offsets permit the actual construction.
     - **Concepts taught:** ciphertext offset; keystream constraint; AES-GCM equivocation
-    - **Evidence at pinned commit:** `src/ui/constraint.ts:20`, `src/ui/constraint.ts:22`, `src/ui/constraint.ts:27`, `src/ui/constraint.ts:98`
-  - **Committing Construction Controls** (`fix`; interactive; real-crypto)
+    - **Evidence at pinned commit:** `src/ui/constraint.ts:22`, `src/ui/constraint.ts:52`, `src/ui/constraint.ts:53`, `src/ui/constraint.ts:92`, `src/crypto/salamander.ts:286`
+  - **A Failed Fix and Two Ordinary Controls** (`fix`; interactive; real-crypto)
     - **Visible section:** The fix: commit to the key
-    - **Learner action:** Run the two-key counterexample and ordinary controls under a key-binding fix.
-    - **Observed result:** The fixed construction binds key identity so the ambiguity is detected while regular single-key operations remain valid.
-    - **Concepts taught:** key-committing AEAD; key binding; domain separation
-    - **Evidence at pinned commit:** `src/ui/fix.ts:9`, `src/ui/fix.ts:10`, `src/ui/fix.ts:15`, `src/crypto/commit.ts:1`
+    - **Learner action:** Run one two-key counterexample against the AAD-hash idea, and wrong-key controls for padding and an HMAC tag.
+    - **Observed result:** The AAD-hash version still opens under both keys. The padding and HMAC versions reject a random wrong key, which ordinary GCM also does.
+    - **Concepts taught:** key-committing AEAD; key binding; counterexample versus control
+    - **Limits:** The two controls do not establish key commitment; the panel claims no commitment proof.
+    - **Evidence at pinned commit:** `src/ui/fix.ts:10`, `src/ui/fix.ts:46`, `src/ui/fix.ts:64`, `src/crypto/commit.ts:43`, `src/crypto/commit.ts:85`, `src/crypto/commit.ts:144`
   - **Two Images from One Ciphertext** (`images`; interactive; real-crypto)
     - **Visible section:** Two pictures, one ciphertext
     - **Learner action:** Forge and render two image payloads from a shared ciphertext.
     - **Observed result:** Different valid keys authenticate and open distinct pictures from the same envelope.
     - **Concepts taught:** key non-commitment; visual equivocation; AES-GCM
-    - **Evidence at pinned commit:** `src/ui/images.ts:19`, `src/ui/images.ts:20`, `src/ui/images.ts:25`
+    - **Evidence at pinned commit:** `src/ui/images.ts:20`, `src/ui/images.ts:43`, `src/ui/images.ts:99`, `src/ui/images.ts:100`, `src/crypto/salamander.ts:131`
   - **GF(2^128) Forgery Derivation** (`math`; interactive; real-values)
     - **Visible section:** The math, one step at a time
     - **Learner action:** Set up and solve the linear system step by step.
     - **Observed result:** The finite-field computation constructs the tag agreement that makes the two interpretations verify.
     - **Concepts taught:** GHASH algebra; GF(2^128); linear equation; tag construction
-    - **Evidence at pinned commit:** `src/ui/mathstep.ts:17`, `src/ui/mathstep.ts:18`, `src/ui/mathstep.ts:19`, `src/ui/mathstep.ts:26`, `src/crypto/gf128.ts:1`
+    - **Evidence at pinned commit:** `src/ui/mathstep.ts:18`, `src/ui/mathstep.ts:19`, `src/ui/mathstep.ts:94`, `src/ui/mathstep.ts:107`, `src/ui/mathstep.ts:126`, `src/crypto/gf128.ts:73`
   - **Blind Moderator Scenario** (`moderator`; interactive; real-crypto)
     - **Visible section:** Why it matters: the blind moderator
     - **Learner action:** Send the constructed report to moderation.
     - **Observed result:** The different key holder and reviewer views show how valid tags can support incompatible interpretations.
     - **Concepts taught:** moderation equivocation; authenticated encryption misuse; key identity
-    - **Evidence at pinned commit:** `src/ui/abuse.ts:19`, `src/ui/abuse.ts:22`, `src/ui/abuse.ts:27`, `src/ui/abuse.ts:98`
+    - **Evidence at pinned commit:** `src/ui/abuse.ts:23`, `src/ui/abuse.ts:65`, `src/ui/abuse.ts:90`, `src/ui/abuse.ts:99`
+  - **Commitment, Leakage and Fault Claims Compared** (`property-scope`; comparison; conceptual)
+    - **Visible section:** Which property, under which fault model?
+    - **Learner action:** Read which security claim belongs to which fault and leakage model.
+    - **Observed result:** The table keeps authenticity, context commitment, passive leakage and active faults apart, each with the limits of its cited theorem.
+    - **Concepts taught:** context commitment; leakage resilience; fault model
+    - **Limits:** A paper-derived comparison; no fault or leakage attack is run.
+    - **Evidence at pinned commit:** `src/ui/property-scope.ts:4`, `src/ui/property-scope.ts:9`, `src/ui/property-scope.ts:10`, `src/ui/property-scope.ts:11`
   - **One Ciphertext, Two Verified Messages** (`two-key`; interactive; real-crypto)
     - **Visible section:** The two-key ciphertext
     - **Learner action:** Forge for two keys, regenerate keys, or flip a ciphertext byte.
     - **Observed result:** WebCrypto AES-GCM accepts one crafted ciphertext and tag under different keys with different plaintext; tampering still fails integrity.
     - **Concepts taught:** AES-GCM key ambiguity; key commitment; GHASH; authentication tag
     - **Limits:** This is a controlled two-key construction, not a claim that AES-GCM fails ordinary per-key ciphertext integrity.
-    - **Evidence at pinned commit:** `src/ui/attack.ts:22`, `src/ui/attack.ts:38`, `src/ui/attack.ts:39`, `src/ui/attack.ts:40`, `src/crypto/salamander.ts:1`
+    - **Evidence at pinned commit:** `src/ui/attack.ts:38`, `src/ui/attack.ts:80`, `src/ui/attack.ts:92`, `src/ui/attack.ts:155`, `src/crypto/salamander.ts:148`
 
 ### SAML Binding
 

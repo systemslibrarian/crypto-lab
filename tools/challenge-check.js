@@ -26,9 +26,15 @@ const { classify: classifyTier } = require('./challenge-tier-policy.js');
      2026-12-28  quantum-link, structured-vs-unstructured-lattices, random-planes,
                  structure-lens, end-to-end-explained, password-strength,
                  authenticator-app.
-     2026-12-29  inside-sha3. */
+     2026-12-29  inside-sha3.
+     2027-01-01  wiretap-channel, oidc-login, tuf-update, timestamp-chain,
+                 secure-aggregation, code-design-atlas, storage-audit,
+                 vault-recovery, byzantine-broadcast, advantage-lens, kdm-gate,
+                 key-evolve, mds-forge, privacy-lens, gmw-gate, poseidon-forge,
+                 fair-exchange, proxy-sign, kpd-grid, key-hierarchy, logic-lock,
+                 rfid-tag-break, 5g-aka. */
 const BASELINE_DENOMINATOR = 269;
-const ADDITIONS = Object.freeze(['predicate-gate', 'circuit-gate', 'quantum-link', 'structured-vs-unstructured-lattices', 'random-planes', 'structure-lens', 'end-to-end-explained', 'password-strength', 'authenticator-app', 'inside-sha3']);
+const ADDITIONS = Object.freeze(['predicate-gate', 'circuit-gate', 'quantum-link', 'structured-vs-unstructured-lattices', 'random-planes', 'structure-lens', 'end-to-end-explained', 'password-strength', 'authenticator-app', 'inside-sha3', 'wiretap-channel', 'oidc-login', 'tuf-update', 'timestamp-chain', 'secure-aggregation', 'code-design-atlas', 'storage-audit', 'vault-recovery', 'byzantine-broadcast', 'advantage-lens', 'kdm-gate', 'key-evolve', 'mds-forge', 'privacy-lens', 'gmw-gate', 'poseidon-forge', 'fair-exchange', 'proxy-sign', 'kpd-grid', 'key-hierarchy', 'logic-lock', 'rfid-tag-break', '5g-aka']);
 const DENOMINATOR = BASELINE_DENOMINATOR + ADDITIONS.length;
 const INITIAL_IMPLEMENTATIONS = 19;
 const INITIAL_INVENTORY_SHA256 = 'f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41';

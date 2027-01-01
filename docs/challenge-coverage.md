@@ -4,7 +4,7 @@ What kind of Challenge tab, if any, each Crypto Lab lab could carry. Planning do
 
 **Source.** Every row comes from the catalog's own data at hub commit `0cc6fb4dfcdf`: the cards in `index.html` (read with `tools/card-reader.js`) and each lab's exhibit map in `CATALOG.md` (visible sections and learner actions). Labs were not cloned or run. 19 labs have no learner actions in their catalog entry yet, so their rows rest on the card description alone; they are marked † below.
 
-**Scope.** 279 standalone labs, one row each: the 269 reconciled at the rollout baseline below, plus ten carded after that baseline (Predicate Gate and Circuit Gate on 2026-12-17; Quantum Link, Structured vs Unstructured Lattices, Random Planes, Structure Lens, Who Can Read This, How Strong Is a Password and Your Authenticator App on 2026-12-28; Inside SHA-3 on 2026-12-29) and appended as the last ten rows so that no baseline row's order moves. The checker admits them only through its own `ADDITIONS` list; the baseline inventory stays immutable at 269. The hub-hosted interactive studies under `learn/` are outside the standalone-lab count and are not mapped.
+**Scope.** 302 standalone labs, one row each: the 269 reconciled at the rollout baseline below, plus 33 carded after that baseline (Predicate Gate and Circuit Gate on 2026-12-17; Quantum Link, Structured vs Unstructured Lattices, Random Planes, Structure Lens, Who Can Read This, How Strong Is a Password and Your Authenticator App on 2026-12-28; Inside SHA-3 on 2026-12-29; Wiretap Channel, OIDC Login, Secure Software Updates, Timestamp Chain, Secure Aggregation, Code & Design Atlas, Storage Audit, Vault Recovery, Byzantine Broadcast, Advantage Lens, KDM Gate, Key Evolve, MDS Matrix Forge, Privacy Lens, GMW Gate, Poseidon Forge, Fair Exchange, Proxy Sign, Key Predistribution Grid, Key Hierarchy, Logic Lock, RFID Tag Break and 5G AKA on 2027-01-01) and appended as the last 33 rows so that no baseline row's order moves. The checker admits them only through its own `ADDITIONS` list; the baseline inventory stays immutable at 269. The hub-hosted interactive studies under `learn/` are outside the standalone-lab count and are not mapped.
 
 **Status is explicit per row.** Planned and legacy rows remain candidates until their source review, game contract, implementation, deployment and live gates pass. Completed rows have that lab-by-lab evidence recorded in the recovery checkpoint; blocked rows retain the exact unresolved decision instead of being treated as complete.
 
@@ -22,11 +22,11 @@ The tier changes repeated mutation depth only. Source review, the five-primary-s
 
 | Tier | Rows | Treatment |
 |---|---:|---|
-| A | 154 | The Challenge wins only when a cryptographic attack succeeds: distinguishing, forgery/integrity bypass, key or secret recovery, or collision/preimage. Run per-condition oracle mutations. |
-| B | 60 | Every other Challenge: unit, Python-kit and browser tests, one accessibility configuration, and one mutation of the oracle win/lose check. |
+| A | 175 | The Challenge wins only when a cryptographic attack succeeds: distinguishing, forgery/integrity bypass, key or secret recovery, or collision/preimage. Run per-condition oracle mutations. |
+| B | 62 | Every other Challenge: unit, Python-kit and browser tests, one accessibility configuration, and one mutation of the oracle win/lose check. |
 | C | 65 | Exactly the no-Challenge rows: Further reading and Accuracy pass only. |
 
-Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, and five benign construction rows. Tier C is exactly the 65 `NONE` rows.
+Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, and seven construction rows whose win is not a cryptographic attack. Tier C is exactly the 65 `NONE` rows.
 
 ### Tier A IDs and win-condition reasons
 
@@ -184,6 +184,27 @@ Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, 
 - `vector-gate` — Forgery/integrity win: The flawed verifier accepts; the restored range check rejects.
 - `predicate-gate` — Recovery win: Returned value equals the encrypted value and is consistent with every answer given.
 - `quantum-link` — Recovery win: At least 800 of 1,000 returned guesses equal the hidden bits; the error rate the attack causes is reported separately.
+- `wiretap-channel` — Recovery win: Every returned bit equals the hidden secret; success rate with Wilson interval, against the computed best-possible Eve for each code.
+- `oidc-login` — Forgery/integrity win: id.example issues tokens for Alice to the attacker; success rate with Wilson interval.
+- `tuf-update` — Forgery/integrity win: The client ends the hour on a release older than 1.4.2; rate over the freeze window with Wilson interval.
+- `timestamp-chain` — Collision/preimage win: A different document is accepted with the token issued for the first.
+- `secure-aggregation` — Recovery win: The returned value is user 0's input.
+- `code-design-atlas` — Forgery/integrity win: The combiner decodes and the decoded polynomial's value at 0 is s + D mod p.
+- `storage-audit` — Forgery/integrity win: σ = α·μ + Σ ν_i·f_k(i) mod p for the current challenge.
+- `vault-recovery` — Recovery win: The returned 32 bytes are the vault key.
+- `advantage-lens` — Distinguishing win: Guess equals the hidden bit; success rate with Wilson interval against the Helstrom ceiling.
+- `kdm-gate` — Recovery win: The returned 32 bytes equal the key.
+- `key-evolve` — Forgery/integrity win: The exercise's verifier accepts the signature and its period is below the break-in.
+- `privacy-lens` — Recovery win: The returned point is within 0.6 of the friend's position.
+- `gmw-gate` — Forgery/integrity win: Alice does not abort and her output s has no b′ from 0 to 15 with a + b′ = s.
+- `poseidon-forge` — Recovery win: The returned value is the key.
+- `fair-exchange` — Recovery win: Bob holds Alice's verified item and Alice ends without Bob's.
+- `proxy-sign` — Forgery/integrity win: The verifier accepts the proxy signature on the new order.
+- `kpd-grid` — Recovery win: The returned value is the link key.
+- `key-hierarchy` — Recovery win: The returned value is the target class key.
+- `logic-lock` — Recovery win: The key makes the netlist compute the secret circuit on all 32 inputs.
+- `rfid-tag-break` — Forgery/integrity win: The forged message is not the overheard one, the tag accepts it, and the reader's next session is rejected.
+- `5g-aka` — Distinguishing win: Guess equals the hidden bit; success rate with Wilson interval.
 ## Kinds
 
 | Kind | Meaning | Scored by |
@@ -198,15 +219,15 @@ Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, 
 
 | Kind | Beginner | Intermediate | Advanced | Total |
 |---|---|---|---|---|
-| GAME-DISTINGUISH | 1 | 12 | 14 | 27 |
-| GAME-SEARCH | 5 | 48 | 66 | 119 |
-| CONSTRUCT | 1 | 6 | 16 | 23 |
+| GAME-DISTINGUISH | 1 | 12 | 16 | 29 |
+| GAME-SEARCH | 5 | 61 | 72 | 138 |
+| CONSTRUCT | 1 | 6 | 18 | 25 |
 | SCENARIO | 0 | 18 | 27 | 45 |
 | NONE | 8 | 17 | 40 | 65 |
-| **All** | 15 | 101 | 163 | 279 |
+| **All** | 15 | 114 | 173 | 302 |
 
-- Labs with some challenge: 214 of 279. Game-shaped (the shared runner fits): 146.
-- Effort among non-NONE rows: S 113, M 95, L 6.
+- Labs with some challenge: 237 of 302. Game-shaped (the shared runner fits): 167.
+- Effort among non-NONE rows: S 136, M 95, L 6.
 - Rows flagged as overlapping another lab's challenge: 67 (23 of them marked NONE for that reason). Build the challenge once, in the lab named first, and link to it from the others.
 - Rows with a browser-feasibility condition: 12. Two timing labs need a modelled timing oracle: real `performance.now()` inside a sandboxed worker is too coarse and noisy to grade.
 
@@ -529,6 +550,29 @@ Columns: **Kind**; **Task** (concrete, or why NONE); **Success check** (exact, e
 | [How Strong Is a Password](https://systemslibrarian.github.io/crypto-lab-password-strength/) | Beginner | NONE | Beginner introduction; the page runs its two searches itself and writing Python is not a beginner step. | — | n/a | OK | — |  | password-strength | none | — | C | no Challenge | not-applicable | in-progress | in-progress |
 | [Your Authenticator App](https://systemslibrarian.github.io/crypto-lab-authenticator-app/) | Beginner | NONE | Beginner introduction; its attack is one button press and writing Python is not a beginner step. | — | n/a | OK | — |  | authenticator-app | none | — | C | no Challenge | not-applicable | in-progress | in-progress |
 | [Inside SHA-3](https://systemslibrarian.github.io/crypto-lab-inside-sha3/) | Intermediate | NONE | The page asks for its own prediction and has no secret to recover or forgery to win. | — | n/a | OK | — |  | inside-sha3 | none | — | C | no Challenge | not-applicable | in-progress | in-progress |
+| [Wiretap Channel](https://systemslibrarian.github.io/crypto-lab-wiretap-channel/) | Intermediate | GAME-SEARCH | Play Eve on an erasure wiretap channel: call oracle.observe() once and return the k secret bits coded by the public coset code. | Every returned bit equals the hidden secret; success rate with Wilson interval, against the computed best-possible Eve for each code. | toy | OK | S |  | wiretap-channel | own; contract review pending | Recover | A | key / secret recovery | in-progress | in-progress | in-progress |
+| [OIDC Login](https://systemslibrarian.github.io/crypto-lab-oidc-login/) | Intermediate | GAME-SEARCH | Play the malicious app: redeem Alice's stolen authorization code against clients with and without PKCE. | id.example issues tokens for Alice to the attacker; success rate with Wilson interval. | misuse | OK | S |  | oidc-login | own; contract review pending | Forge | A | forgery / integrity attack | in-progress | in-progress | in-progress |
+| [Secure Software Updates](https://systemslibrarian.github.io/crypto-lab-tuf-update/) | Intermediate | GAME-SEARCH | Play a malicious mirror holding no keys: keep a client on the vulnerable release instead of the fix. | The client ends the hour on a release older than 1.4.2; rate over the freeze window with Wilson interval. | misuse | OK | S |  | tuf-update | own; contract review pending | Forge | A | forgery / integrity attack | in-progress | in-progress | in-progress |
+| [Timestamp Chain](https://systemslibrarian.github.io/crypto-lab-timestamp-chain/) | Intermediate | GAME-SEARCH | Get one document time-stamped and present a different one the verifier accepts, under 16- and 24-bit hashes and after renewal. | A different document is accepted with the token issued for the first. | toy | OK | S |  | timestamp-chain | own; contract review pending | Forge | A | collision / preimage attack | in-progress | in-progress | in-progress |
+| [Secure Aggregation](https://systemslibrarian.github.io/crypto-lab-secure-aggregation/) | Intermediate | GAME-SEARCH | Play the aggregation server: learn user 0's input from rounds of secure aggregation by faking dropouts or comparing rounds. | The returned value is user 0's input. | misuse | OK | S |  | secure-aggregation | own; contract review pending | Forge | A | key / secret recovery | in-progress | in-progress | in-progress |
+| [Code & Design Atlas](https://systemslibrarian.github.io/crypto-lab-code-design-atlas/) | Intermediate | GAME-SEARCH | Play cheating shareholders: change shares so the Reed–Solomon combiner decodes to the secret plus a given shift. | The combiner decodes and the decoded polynomial's value at 0 is s + D mod p. | toy | OK | S |  | code-design-atlas | own; contract review pending | Forge | A | forgery / integrity attack | in-progress | in-progress | in-progress |
+| [Storage Audit](https://systemslibrarian.github.io/crypto-lab-storage-audit/) | Intermediate | GAME-SEARCH | Play a server that lost a block: answer the client's audit without the data. | σ = α·μ + Σ ν_i·f_k(i) mod p for the current challenge. | misuse | OK | S |  | storage-audit | own; contract review pending | Forge | A | forgery / integrity attack | in-progress | in-progress | in-progress |
+| [Vault Recovery](https://systemslibrarian.github.io/crypto-lab-vault-recovery/) | Intermediate | GAME-SEARCH | Recover a user's vault key from the stolen provider database within a work budget. | The returned 32 bytes are the vault key. | misuse | OK | S |  | vault-recovery | own; contract review pending | Recover | A | key / secret recovery | in-progress | in-progress | in-progress |
+| [Byzantine Broadcast](https://systemslibrarian.github.io/crypto-lab-byzantine-broadcast/) | Advanced | CONSTRUCT | Plan every message the traitors send so that loyal generals disagree, under oral and signed messages. | The loyal generals break IC1 or IC2 in the simulated run. | real construction | OK | S |  | byzantine-broadcast | own; contract review pending | Build | B | other Challenge | in-progress | in-progress | in-progress |
+| [Advantage Lens](https://systemslibrarian.github.io/crypto-lab-advantage-lens/) | Advanced | GAME-DISTINGUISH | Pick a measurement and a guess rule that tell two quantum states apart. | Guess equals the hidden bit; success rate with Wilson interval against the Helstrom ceiling. | real construction | OK | S |  | advantage-lens | own; contract review pending | Distinguish | A | distinguishing attack | in-progress | in-progress | in-progress |
+| [KDM Gate](https://systemslibrarian.github.io/crypto-lab-kdm-gate/) | Advanced | GAME-SEARCH | Ask the scheme to encrypt functions of its own key and recover the key. | The returned 32 bytes equal the key. | toy | OK | S |  | kdm-gate | own; contract review pending | Recover | A | key / secret recovery | in-progress | in-progress | in-progress |
+| [Key Evolve](https://systemslibrarian.github.io/crypto-lab-key-evolve/) | Intermediate | GAME-SEARCH | Break into a forward-secure signer and backdate a signature to a period before the break-in. | The exercise's verifier accepts the signature and its period is below the break-in. | misuse | OK | S |  | key-evolve | own; contract review pending | Forge | A | forgery / integrity attack | in-progress | in-progress | in-progress |
+| [MDS Matrix Forge](https://systemslibrarian.github.io/crypto-lab-mds-forge/) | Advanced | CONSTRUCT | Find an input with fewer active bytes than an MDS matrix allows. | x and M·x together have at most 4 nonzero bytes over GF(2^8). | real construction | OK | S |  | mds-forge | own; contract review pending | Build | B | other Challenge | in-progress | in-progress | in-progress |
+| [Privacy Lens](https://systemslibrarian.github.io/crypto-lab-privacy-lens/) | Intermediate | GAME-SEARCH | Locate a friend from near/far answers of the private proximity test. | The returned point is within 0.6 of the friend's position. | toy | OK | S |  | privacy-lens | own; contract review pending | Recover | A | key / secret recovery | in-progress | in-progress | in-progress |
+| [GMW Gate](https://systemslibrarian.github.io/crypto-lab-gmw-gate/) | Advanced | GAME-SEARCH | Play a malicious Bob: make Alice output a sum no input of yours explains. | Alice does not abort and her output s has no b′ from 0 to 15 with a + b′ = s. | misuse | OK | S |  | gmw-gate | own; contract review pending | Forge | A | forgery / integrity attack | in-progress | in-progress | in-progress |
+| [Poseidon Forge](https://systemslibrarian.github.io/crypto-lab-poseidon-forge/) | Advanced | GAME-SEARCH | Recover a reduced-round MiMC key from at most three known plaintext–ciphertext pairs by solving polynomial equations. | The returned value is the key. | toy | OK | S |  | poseidon-forge | own; contract review pending | Recover | A | key / secret recovery | in-progress | in-progress | in-progress |
+| [Fair Exchange](https://systemslibrarian.github.io/crypto-lab-fair-exchange/) | Advanced | GAME-SEARCH | Play Bob: end the exchange holding Alice's signature or key while she holds nothing of yours. | Bob holds Alice's verified item and Alice ends without Bob's. | misuse | OK | S |  | fair-exchange | own; contract review pending | Recover | A | key / secret recovery | in-progress | in-progress | in-progress |
+| [Proxy Sign](https://systemslibrarian.github.io/crypto-lab-proxy-sign/) | Advanced | GAME-SEARCH | Play the original signer: make a proxy signature that verifies as Bob's on an order Bob never signed. | The verifier accepts the proxy signature on the new order. | real construction | OK | S |  | proxy-sign | own; contract review pending | Forge | A | forgery / integrity attack | in-progress | in-progress | in-progress |
+| [Key Predistribution Grid](https://systemslibrarian.github.io/crypto-lab-kpd-grid/) | Intermediate | GAME-SEARCH | Capture sensor nodes and recover the key of a link between two uncaptured nodes. | The returned value is the link key. | toy | OK | S |  | kpd-grid | own; contract review pending | Recover | A | key / secret recovery | in-progress | in-progress | in-progress |
+| [Key Hierarchy](https://systemslibrarian.github.io/crypto-lab-key-hierarchy/) | Intermediate | GAME-SEARCH | Pool two classes' keys and derive the key of a class neither may read. | The returned value is the target class key. | toy | OK | S |  | key-hierarchy | own; contract review pending | Recover | A | key / secret recovery | in-progress | in-progress | in-progress |
+| [Logic Lock](https://systemslibrarian.github.io/crypto-lab-logic-lock/) | Advanced | GAME-SEARCH | Play the foundry: recover a working key for a locked circuit from its netlist and limited chip queries. | The key makes the netlist compute the secret circuit on all 32 inputs. | toy | OK | S |  | logic-lock | own; contract review pending | Recover | A | key / secret recovery | in-progress | in-progress | in-progress |
+| [RFID Tag Break](https://systemslibrarian.github.io/crypto-lab-rfid-tag-break/) | Intermediate | GAME-SEARCH | Get a genuine SASI tag to accept a forged message and lock its reader out, without learning a key. | The forged message is not the overheard one, the tag accepts it, and the reader's next session is rejected. | real construction | OK | S |  | rfid-tag-break | own; contract review pending | Forge | A | forgery / integrity attack | in-progress | in-progress | in-progress |
+| [5G AKA](https://systemslibrarian.github.io/crypto-lab-5g-aka/) | Advanced | GAME-DISTINGUISH | Replay a captured 5G challenge and tell whether the phone in your cell is the tracked subscriber. | Guess equals the hidden bit; success rate with Wilson interval. | real construction | OK | S |  | 5g-aka | own; contract review pending | Distinguish | A | distinguishing attack | in-progress | in-progress | in-progress |
 
 † Classified from the card description only; the catalog entry has no learner actions yet.
 

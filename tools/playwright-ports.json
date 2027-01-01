@@ -1108,6 +1108,98 @@
   "lab": "crypto-lab-authenticator-app"
  },
  {
+  "port": 4762,
+  "lab": "crypto-lab-wiretap-channel"
+ },
+ {
+  "port": 4763,
+  "lab": "crypto-lab-oidc-login"
+ },
+ {
+  "port": 4764,
+  "lab": "crypto-lab-tuf-update"
+ },
+ {
+  "port": 4765,
+  "lab": "crypto-lab-timestamp-chain"
+ },
+ {
+  "port": 4766,
+  "lab": "crypto-lab-secure-aggregation"
+ },
+ {
+  "port": 4767,
+  "lab": "crypto-lab-code-design-atlas"
+ },
+ {
+  "port": 4768,
+  "lab": "crypto-lab-storage-audit"
+ },
+ {
+  "port": 4769,
+  "lab": "crypto-lab-vault-recovery"
+ },
+ {
+  "port": 4770,
+  "lab": "crypto-lab-byzantine-broadcast"
+ },
+ {
+  "port": 4771,
+  "lab": "crypto-lab-advantage-lens"
+ },
+ {
+  "port": 4772,
+  "lab": "crypto-lab-kdm-gate"
+ },
+ {
+  "port": 4773,
+  "lab": "crypto-lab-key-evolve"
+ },
+ {
+  "port": 4774,
+  "lab": "crypto-lab-mds-forge"
+ },
+ {
+  "port": 4775,
+  "lab": "crypto-lab-privacy-lens"
+ },
+ {
+  "port": 4776,
+  "lab": "crypto-lab-gmw-gate"
+ },
+ {
+  "port": 4777,
+  "lab": "crypto-lab-poseidon-forge"
+ },
+ {
+  "port": 4778,
+  "lab": "crypto-lab-fair-exchange"
+ },
+ {
+  "port": 4779,
+  "lab": "crypto-lab-proxy-sign"
+ },
+ {
+  "port": 4780,
+  "lab": "crypto-lab-kpd-grid"
+ },
+ {
+  "port": 4781,
+  "lab": "crypto-lab-key-hierarchy"
+ },
+ {
+  "port": 4782,
+  "lab": "crypto-lab-logic-lock"
+ },
+ {
+  "port": 4783,
+  "lab": "crypto-lab-rfid-tag-break"
+ },
+ {
+  "port": 4784,
+  "lab": "crypto-lab-5g-aka"
+ },
+ {
   "port": 4800,
   "lab": "crypto-lab-quantum-link"
  }

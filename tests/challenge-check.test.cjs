@@ -126,24 +126,24 @@ function valid(input) { const result = c.validate(input); assert.deepEqual(resul
 
 test('the complete initial denominator passes as PARTIAL without certifying the 19 legacy panels', () => {
   const input = fixture(); const result = valid(input); const summary = c.summarise(input.manifest, result);
-  assert.equal(summary.scope, 279); assert.equal(summary.status, 'PARTIAL');
-  assert.deepEqual(summary.tiers, { A: 154, B: 60, C: 65 });
+  assert.equal(summary.scope, 302); assert.equal(summary.status, 'PARTIAL');
+  assert.deepEqual(summary.tiers, { A: 175, B: 62, C: 65 });
   assert.equal(summary.tracks.challenge.states['legacy-awaiting-migration'], 19);
-  assert.equal(summary.tracks.challenge.outstanding.length, 214);
-  assert.equal(summary.tracks.reading.outstanding.length, 279); assert.equal(summary.tracks.accuracy.outstanding.length, 279);
+  assert.equal(summary.tracks.challenge.outstanding.length, 237);
+  assert.equal(summary.tracks.reading.outstanding.length, 302); assert.equal(summary.tracks.accuracy.outstanding.length, 302);
 });
 
 test('the tightened tier proposal accounts for every row and Tier C is exactly NONE', () => {
   const input = fixture();
-  assert.equal(input.manifest.labs.length, 279);
-  assert.equal(input.manifest.labs.filter((lab) => lab.tier === 'A').length, 154);
-  assert.equal(input.manifest.labs.filter((lab) => lab.tier === 'B').length, 60);
+  assert.equal(input.manifest.labs.length, 302);
+  assert.equal(input.manifest.labs.filter((lab) => lab.tier === 'A').length, 175);
+  assert.equal(input.manifest.labs.filter((lab) => lab.tier === 'B').length, 62);
   assert(input.manifest.labs.filter((lab) => lab.mapKind === 'SCENARIO').every((lab) => lab.tier === 'B'));
   assert.deepEqual(input.manifest.labs.filter((lab) => lab.tier === 'B' && lab.mapKind === 'GAME-SEARCH').map((lab) => lab.id), [
     'bitcoin-wallet', 'corrupted-oracle', 'dkg-gate', 'downgrade-wire', 'drbg-arena', 'lfsr-forge', 'next-number', 'puf-gate', 'traitor-trace', 'vrf-gate',
   ]);
   assert.deepEqual(input.manifest.labs.filter((lab) => lab.tier === 'B' && lab.mapKind === 'CONSTRUCT').map((lab) => lab.id), [
-    'chain-of-trust', 'shamir-gate', 'signed-bytes', 'vss-gate', 'circuit-gate',
+    'chain-of-trust', 'shamir-gate', 'signed-bytes', 'vss-gate', 'circuit-gate', 'byzantine-broadcast', 'mds-forge',
   ]);
   assert.deepEqual(input.manifest.labs.filter((lab) => lab.tier === 'C').map((lab) => lab.id), input.manifest.labs.filter((lab) => lab.mapKind === 'NONE').map((lab) => lab.id));
 });
@@ -175,7 +175,7 @@ for (const source of ['manifest', 'map', 'inventory', 'catalog']) test(`a missin
 });
 test('the denominator is the immutable 269-row baseline plus only the additions the checker itself names', () => {
   assert.equal(c.BASELINE_DENOMINATOR, 269);
-  assert.deepEqual([...c.ADDITIONS], ['predicate-gate', 'circuit-gate', 'quantum-link', 'structured-vs-unstructured-lattices', 'random-planes', 'structure-lens', 'end-to-end-explained', 'password-strength', 'authenticator-app', 'inside-sha3']);
+  assert.deepEqual([...c.ADDITIONS], ['predicate-gate', 'circuit-gate', 'quantum-link', 'structured-vs-unstructured-lattices', 'random-planes', 'structure-lens', 'end-to-end-explained', 'password-strength', 'authenticator-app', 'inside-sha3', 'wiretap-channel', 'oidc-login', 'tuf-update', 'timestamp-chain', 'secure-aggregation', 'code-design-atlas', 'storage-audit', 'vault-recovery', 'byzantine-broadcast', 'advantage-lens', 'kdm-gate', 'key-evolve', 'mds-forge', 'privacy-lens', 'gmw-gate', 'poseidon-forge', 'fair-exchange', 'proxy-sign', 'kpd-grid', 'key-hierarchy', 'logic-lock', 'rfid-tag-break', '5g-aka']);
   assert.equal(c.DENOMINATOR, c.BASELINE_DENOMINATOR + c.ADDITIONS.length);
   const input = fixture(); assert.equal(input.inventory.repositories.length, c.BASELINE_DENOMINATOR);
   for (const id of c.ADDITIONS) assert.ok(input.manifest.labs.some((lab) => lab.id === id), id);

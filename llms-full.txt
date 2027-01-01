@@ -1,4 +1,4 @@
-# Crypto Lab — every lab (278)
+# Crypto Lab — every lab (301)
 
 > Generated from https://crypto-lab.systemslibrarian.dev/ by tools/findability.js. One entry per interactive lab: where it lives, its level and section, what it teaches, the algorithms its own source implements (each anchored to a source line in the catalog's evidence), and the standards it cites. Labs are teaching demos, not production cryptography.
 
@@ -548,6 +548,60 @@ Watch the page guess a PIN and a clever-looking password by really trying them i
 
 Open SHA3-256 as a 3D block of bits. Flip one bit, follow it through a round, then switch a step off and predict whether the result is really mixed before you turn the block.
 
+### Wiretap Channel
+
+- URL: https://systemslibrarian.github.io/crypto-lab-wiretap-channel/
+- Level: Intermediate
+- Section: Foundations
+- Categories: ENCRYPTION, KEY EXCHANGE
+- Topic: Information-Theoretic Secrecy
+- Tags: One-Time Pad, Wiretap Coset Code, Cascade, Privacy Amplification
+- Implements: BB84, One-time pad, Reed-Muller, Toeplitz extractor
+- Added: 2026-12-31
+
+Three routes to secrecy with no computational assumption: Shannon's one-time pad, Wyner's wiretap code and Maurer's key from shared noise. Follow exact posteriors, then give Eve a better antenna and watch every check still pass.
+
+### Code & Design Atlas
+
+- URL: https://systemslibrarian.github.io/crypto-lab-code-design-atlas/
+- Level: Intermediate
+- Section: Foundations
+- Categories: MPC & THRESHOLD
+- Topic: Coding Theory
+- Tags: Hamming Code, Reed-Solomon, Singleton Bound, Shamir as a Code
+- Implements: Hamming code, Reed-Solomon, Shamir secret sharing
+- Added: 2026-12-31
+
+Build Hamming and Reed–Solomon codes from generator and parity-check matrices, measure minimum distance by enumeration, meet the Singleton bound with MDS codes, and see Shamir secret sharing revealed as Reed–Solomon encoding.
+
+### KDM Gate
+
+- URL: https://systemslibrarian.github.io/crypto-lab-kdm-gate/
+- Level: Advanced
+- Section: Foundations
+- Categories: ENCRYPTION, ATTACKS
+- Topic: Security Games
+- Tags: KDM Security, IND-CPA, AES-256-GCM, AES-CTR
+- Implements: AES, AES-CTR, AES-GCM
+- Standards bodies: NIST
+- Added: 2026-12-31
+
+One envelope over AES-256-GCM passes the chosen-plaintext game and fails the key-dependent-message game: read the key straight out of a 61-byte ciphertext, then watch AES-CTR accept a bit flip that AES-GCM refuses.
+
+### Poseidon Forge
+
+- URL: https://systemslibrarian.github.io/crypto-lab-poseidon-forge/
+- Level: Advanced
+- Section: Foundations
+- Categories: HASHING & KDFS, ZERO-KNOWLEDGE, ATTACKS
+- Topic: ZK-Friendly Hashing
+- Tags: Poseidon, MiMC, R1CS, Interpolation Attack
+- Implements: Poseidon, SHA-256
+- Standards bodies: NIST
+- Added: 2026-12-31
+
+MiMC and Poseidon against SHA-256: check the reference Poseidon test vectors, count R1CS constraints from real circuits, and recover a reduced-round key by solving equations while every differential and linear check stays green.
+
 ## Symmetric Encryption
 
 ### Air Stream
@@ -799,6 +853,20 @@ Five lightweight block ciphers (SIMON, SPECK, GIFT, SKINNY and PRINCE) checked a
 - Added: 2026-11-23
 
 Compare the AES S-box with small Boolean functions. Read a Walsh spectrum, inspect a difference table, and see which properties of a single S-box a cipher designer can measure.
+
+### MDS Matrix Forge
+
+- URL: https://systemslibrarian.github.io/crypto-lab-mds-forge/
+- Level: Advanced
+- Section: Symmetric Encryption
+- Categories: ENCRYPTION
+- Topic: Diffusion Layers
+- Tags: AES MixColumns, GF(2⁸), Branch Number, Active S-Boxes
+- Implements: AES
+- Standards bodies: NIST
+- Added: 2026-12-31
+
+AES MixColumns beside non-MDS matrices with branch numbers 2, 3 and 4, and one you build: every square submatrix checked for invertibility over GF(2⁸), branch numbers measured, and the active S-boxes each layer guarantees.
 
 ## Public-Key & Signatures
 
@@ -1277,6 +1345,34 @@ A key answers one yes-or-no question about an encrypted record without revealing
 - Added: 2026-12-17
 
 A decryption key carries a whole circuit as its policy: BGG+14 key-policy ABE from LWE at toy parameters, where a ciphertext is re-keyed gate by gate and the lab measures how circuit depth turns into noise until decryption fails.
+
+### Key Evolve
+
+- URL: https://systemslibrarian.github.io/crypto-lab-key-evolve/
+- Level: Intermediate
+- Section: Public-Key & Signatures
+- Categories: SIGNATURES, ENCRYPTION
+- Topic: Forward Security
+- Tags: Ed25519, X25519, Bellare–Miner Tree, Forward Security
+- Implements: AES, AES-GCM, Ed25519, HKDF, HMAC, SHA-256, X25519
+- Standards bodies: IETF, NIST
+- Added: 2026-12-31
+
+Break into a signer at a period you choose: a static Ed25519 key, Bellare–Miner's certification tree and per-period X25519 keys side by side, with real forgeries and decryptions either side of the break-in, and the backup that hands the past back.
+
+### Proxy Sign
+
+- URL: https://systemslibrarian.github.io/crypto-lab-proxy-sign/
+- Level: Advanced
+- Section: Public-Key & Signatures
+- Categories: SIGNATURES
+- Topic: Delegated Signing
+- Tags: Schnorr, Proxy Signatures, Warrants, Sanitizable Signatures
+- Implements: Schnorr, SHA-256
+- Standards bodies: NIST
+- Added: 2026-12-31
+
+Delegate signing three ways: Mambo–Usuda–Okamoto partial delegation, Lee–Kim–Kim warrants and certificates, with real Schnorr in a 2048-bit group, sanitizable signatures and revocation, and a revoked proxy backdating until a time-stamp stops it.
 
 ## Key Exchange & Protocols
 
@@ -1783,6 +1879,145 @@ Send one message with no lock, then locked for the message company, then locked 
 - Added: 2026-12-28
 
 Work out the same six digits on a phone and a website, watch them expire, and see three cheats fail. Then type a good code into a fake page and see who gets signed in.
+
+### OIDC Login
+
+- URL: https://systemslibrarian.github.io/crypto-lab-oidc-login/
+- Level: Intermediate
+- Section: Key Exchange & Protocols
+- Categories: PROTOCOLS, ATTACKS
+- Topic: Federated Sign-In
+- Tags: OAuth 2.0, OpenID Connect, PKCE (S256), ES256
+- Implements: ECDSA, P-256, SHA-256
+- Standards bodies: NIST
+- Added: 2026-12-31
+
+Sign in with OAuth 2.0 and OpenID Connect, then switch off PKCE, state, nonce, ID-token and redirect checks one at a time and watch each attack land, ending with a mix-up attack that passes every check the client makes.
+
+### Secure Software Updates
+
+- URL: https://systemslibrarian.github.io/crypto-lab-tuf-update/
+- Level: Intermediate
+- Section: Key Exchange & Protocols
+- Categories: SIGNATURES, PROTOCOLS
+- Topic: Software Supply Chain
+- Tags: TUF, ECDSA P-256, Threshold Roles, Freeze Attack
+- Implements: ECDSA, P-256, SHA-256
+- Standards bodies: NIST
+- Added: 2026-12-31
+
+A signed package list and The Update Framework against a malicious mirror: ECDSA P-256 roles, thresholds and expiry, a stolen key rotated through root, and a freeze window where every check passes on the release the fix replaced.
+
+### Timestamp Chain
+
+- URL: https://systemslibrarian.github.io/crypto-lab-timestamp-chain/
+- Level: Intermediate
+- Section: Key Exchange & Protocols
+- Categories: PROTOCOLS, HASHING & KDFS
+- Topic: Trusted Time-Stamping
+- Tags: Linked Log, RFC 3161, ECDSA P-256, RFC 4998 Renewal
+- Implements: ECDSA, Merkle tree, P-256, SHA-256
+- Standards bodies: NIST
+- Added: 2026-12-31
+
+Stamp documents with a Haber–Stornetta linked log, RFC 3161 tokens and published Merkle round roots. Then break a 16-bit hash in the page to see why RFC 4998 evidence must be renewed before the break.
+
+### Storage Audit
+
+- URL: https://systemslibrarian.github.io/crypto-lab-storage-audit/
+- Level: Intermediate
+- Section: Key Exchange & Protocols
+- Categories: PROTOCOLS
+- Topic: Proofs of Retrievability
+- Tags: Shacham–Waters, Homomorphic Tags, Spot Checking, Proof of Retrievability
+- Implements: HMAC, Reed-Solomon, SHA-256
+- Standards bodies: IETF, NIST
+- Added: 2026-12-31
+
+Split a file into blocks, tag them with the Shacham–Waters private-key proof of retrievability, and let the server silently drop data. Naive spot checks can miss it; one short audit response catches it.
+
+### Vault Recovery
+
+- URL: https://systemslibrarian.github.io/crypto-lab-vault-recovery/
+- Level: Intermediate
+- Section: Key Exchange & Protocols
+- Categories: PROTOCOLS, HASHING & KDFS
+- Topic: Account Recovery
+- Tags: PBKDF2, Argon2id, Shamir SSS, AES-256-GCM
+- Implements: AES, AES-GCM, Argon2, ECDH, HKDF, HMAC, P-256, PBKDF2, SHA-256, Shamir secret sharing
+- Standards bodies: IETF, NIST
+- Added: 2026-12-31
+
+Five ways back into an end-to-end-encrypted vault: device key, password, recovery code, trustee shares and server escrow. A verified lost-device ceremony, a real offline dictionary attack on the stolen database, and the one wrap that hands a breach the key.
+
+### Byzantine Broadcast
+
+- URL: https://systemslibrarian.github.io/crypto-lab-byzantine-broadcast/
+- Level: Advanced
+- Section: Key Exchange & Protocols
+- Categories: PROTOCOLS, MPC & THRESHOLD
+- Topic: Byzantine Agreement
+- Tags: Oral Messages OM(m), Signed Messages SM(m), Bracha Broadcast, Ed25519
+- Implements: Ed25519
+- Standards bodies: IETF
+- Added: 2026-12-31
+
+Oral-message agreement fails with three generals and one traitor; signed messages succeed with any number of traitors; Bracha's broadcast needs no clock. Real Ed25519 signatures, and every message in every round shown.
+
+### Fair Exchange
+
+- URL: https://systemslibrarian.github.io/crypto-lab-fair-exchange/
+- Level: Advanced
+- Section: Key Exchange & Protocols
+- Categories: PROTOCOLS, SIGNATURES
+- Topic: Contract Signing
+- Tags: Ed25519, BLS12-381, Verifiably Encrypted Signatures, Optimistic TTP
+- Implements: BLS signatures, BLS12-381, Ed25519, Hash-to-curve, Pairing, SHA-256, SHA-512
+- Standards bodies: IETF, NIST
+- Added: 2026-12-31
+
+Swap signatures without either side ending ahead: a naive swap, gradual key release and an optimistic trusted third party with BGLS verifiably encrypted BLS12-381 signatures. Race aborts against resolves, then watch a failing TTP pass every check.
+
+### Key Predistribution Grid
+
+- URL: https://systemslibrarian.github.io/crypto-lab-kpd-grid/
+- Level: Intermediate
+- Section: Key Exchange & Protocols
+- Categories: KEY EXCHANGE
+- Topic: Sensor Network Keys
+- Tags: Eschenauer–Gligor, Blom's Scheme, Node Capture, Random Key Rings
+- Implements: Miller–Rabin
+- Added: 2026-12-31
+
+Deploy a sensor network live with Eschenauer–Gligor random key rings or Blom's λ-secure scheme, compare connectivity with the formula, then capture nodes and watch links fall, gradually for key rings and all at once past Blom's threshold.
+
+### Key Hierarchy
+
+- URL: https://systemslibrarian.github.io/crypto-lab-key-hierarchy/
+- Level: Intermediate
+- Section: Key Exchange & Protocols
+- Categories: KEY EXCHANGE, ATTACKS
+- Topic: Hierarchical Key Assignment
+- Tags: Akl–Taylor, RSA Modulus, HMAC-SHA-256, Collusion Attack
+- Implements: AES, AES-GCM, HMAC, Miller–Rabin, RSA, SHA-256
+- Standards bodies: IETF, NIST
+- Added: 2026-12-31
+
+Assign keys down a hierarchy with Akl–Taylor exponents, MacKinnon's canonical assignment, Yeh's time-bound scheme and Atallah's edge tokens over a real RSA modulus. Reproduce two published collusion breaks and derive a key no member holds.
+
+### 5G AKA
+
+- URL: https://systemslibrarian.github.io/crypto-lab-5g-aka/
+- Level: Advanced
+- Section: Key Exchange & Protocols
+- Categories: PROTOCOLS, PRIVACY
+- Topic: Mobile Authentication
+- Tags: MILENAGE, AES-128, HMAC-SHA-256 KDF, AUTS Resync
+- Implements: AES, HMAC, SHA-256
+- Standards bodies: IETF, NIST
+- Added: 2026-12-31
+
+Authenticate a phone with 5G AKA: MILENAGE f1–f5* checked against 3GPP test sets, the K_AUSF → K_SEAF → K_AMF key chain, USIM sequence numbers and AUTS resynchronisation, and a replayed challenge that still links the phone.
 
 ## Privacy & Advanced
 
@@ -2376,6 +2611,48 @@ Exposure notification as deployed in 2020: the Apple/Google key schedule beside 
 
 Cast or audit an encrypted ballot, find its tracker on the public board, and verify the tally. Compare what each check tells a voter with what an independent observer can verify.
 
+### Secure Aggregation
+
+- URL: https://systemslibrarian.github.io/crypto-lab-secure-aggregation/
+- Level: Intermediate
+- Section: Privacy & Advanced
+- Categories: PRIVACY, MPC & THRESHOLD
+- Topic: Private Sums
+- Tags: Pairwise Masks, Shamir SSS, ECDH P-256, Double Masking
+- Implements: ECDH, ECDSA, P-256, SHA-256, Shamir secret sharing
+- Standards bodies: NIST
+- Added: 2026-12-31
+
+Sum everyone's inputs without seeing any one: pairwise masks, Shamir dropout recovery and double masking over ECDH P-256. Then play a server that calls a slow user dropped or splits the survivors, and unmask one input.
+
+### Privacy Lens
+
+- URL: https://systemslibrarian.github.io/crypto-lab-privacy-lens/
+- Level: Intermediate
+- Section: Privacy & Advanced
+- Categories: PRIVACY, PROTOCOLS
+- Topic: Private Proximity Testing
+- Tags: ElGamal, Private Equality Test, Location Grid, Leakage
+- Implements: ElGamal, P-256
+- Standards bodies: NIST
+- Added: 2026-12-31
+
+Two friends learn only whether they are near each other: locations mapped to grid cells and an ElGamal private equality test run per cell, with the leakage of simply sending a coarse location measured beside it.
+
+### GMW Gate
+
+- URL: https://systemslibrarian.github.io/crypto-lab-gmw-gate/
+- Level: Advanced
+- Section: Privacy & Advanced
+- Categories: PROTOCOLS, MPC & THRESHOLD
+- Topic: Secure MPC
+- Tags: GMW, Oblivious Transfer, Beaver Triples, ristretto255
+- Implements: Oblivious transfer, ristretto255, SHA-256
+- Standards bodies: IETF, NIST
+- Added: 2026-12-31
+
+Compute on XOR-shared wires, with AND gates by Chou–Orlandi oblivious transfer on ristretto255 or by Beaver triples. Count rounds and OTs per AND depth, then play a malicious Bob who changes Alice's answer while her checks stay green.
+
 ## Post-Quantum
 
 ### Quantum Vault KpqC
@@ -2956,6 +3233,19 @@ Turn two 3D lattices by 120° and see which one lands back on itself. That extra
 - Added: 2026-12-18
 
 Build LWE, Ring-LWE, Module-LWE and NTRU matrices from one seed and count what repeats. Then run a subfield attack that recovers a toy NTRU key, and see where it stops working.
+
+### Advantage Lens
+
+- URL: https://systemslibrarian.github.io/crypto-lab-advantage-lens/
+- Level: Advanced
+- Section: Post-Quantum
+- Categories: POST-QUANTUM, ATTACKS
+- Topic: Quantum State Discrimination
+- Tags: Helstrom Bound, Trace Distance, Born Rule, Wilson Interval
+- Implements: N/A
+- Added: 2026-12-31
+
+How well can any measurement tell two quantum states apart? Compute the Holevo–Helstrom ceiling from real 2×2 density matrices two ways, pick your own measurement axis, and see 25 copies beat the one-copy bound.
 
 ## Cryptanalysis
 
@@ -3762,6 +4052,33 @@ Measure reliability and uniqueness in a simulated arbiter PUF, then compare them
 - Added: 2026-11-23
 
 Compare page-fault traces from two programs that compute the same result inside a modelled enclave. See which access patterns vary with the secret and which stay fixed.
+
+### Logic Lock
+
+- URL: https://systemslibrarian.github.io/crypto-lab-logic-lock/
+- Level: Advanced
+- Section: Cryptanalysis
+- Categories: ATTACKS
+- Topic: Hardware Obfuscation
+- Tags: XOR/XNOR Key Gates, SAT Attack, CDCL Solver, SARLock / Anti-SAT
+- Implements: N/A
+- Added: 2026-12-31
+
+Lock the ISCAS-85 c17 circuit with XOR/XNOR key gates, then run the oracle-guided SAT attack with a CDCL solver until a recovered key unlocks the chip without being the one the designer inserted. SARLock and Anti-SAT too.
+
+### RFID Tag Break
+
+- URL: https://systemslibrarian.github.io/crypto-lab-rfid-tag-break/
+- Level: Intermediate
+- Section: Cryptanalysis
+- Categories: ATTACKS, PROTOCOLS
+- Topic: Ultralightweight Authentication
+- Tags: SASI, Desynchronization, Old/Next State, 96-bit Messages
+- Implements: HMAC, SHA-256
+- Standards bodies: IETF, NIST
+- Added: 2026-12-31
+
+Run Chien's SASI ultralightweight RFID protocol honestly, then mount the two Sun–Ting–Wang desynchronization attacks with every 96-bit message shown, and lock a genuine tag out without recovering a single key.
 
 ## Historical & Steganography
 

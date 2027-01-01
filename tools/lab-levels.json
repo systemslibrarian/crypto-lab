@@ -1694,6 +1694,144 @@
       "level": "intermediate",
       "why": "Follows one changed bit through the five steps of a hash round by eye. Expects to know what a bit and a hash are; formulas stay in an optional section.",
       "reviewed": "2026-12-29: README, the three exhibits and src/keccak.ts"
+    },
+    "crypto-lab-wiretap-channel": {
+      "title": "Wiretap Channel",
+      "level": "intermediate",
+      "why": "Expects bits, probability and a key; the coset code and posteriors are computed and explained on the page. Secrecy capacity and privacy amplification are introduced, not assumed.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-oidc-login": {
+      "title": "OIDC Login",
+      "level": "intermediate",
+      "why": "Expects the everyday web vocabulary of redirects, tokens and hashes; each check is switched off and its attack shown, with no maths beyond comparing values.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-tuf-update": {
+      "title": "Secure Software Updates",
+      "level": "intermediate",
+      "why": "Expects signatures, hashes and expiry dates; the roles, thresholds and freeze window are shown on a logical clock with no maths beyond counting signatures.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-timestamp-chain": {
+      "title": "Timestamp Chain",
+      "level": "intermediate",
+      "why": "Expects hashes and signatures; linked logs, RFC 3161 tokens and Merkle round roots are built on the page, and the hash break needs no maths beyond counting bits.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-secure-aggregation": {
+      "title": "Secure Aggregation",
+      "level": "intermediate",
+      "why": "Expects key agreement and secret sharing at the level of what they do; the masks cancel by addition modulo a number, which the page works through.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-code-design-atlas": {
+      "title": "Code & Design Atlas",
+      "level": "intermediate",
+      "why": "Expects matrices and arithmetic modulo a prime; minimum distance is measured by enumeration rather than proved, and Reed\u2013Solomon is shown as polynomial evaluation.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-storage-audit": {
+      "title": "Storage Audit",
+      "level": "intermediate",
+      "why": "Expects blocks, MACs and modular arithmetic; the homomorphic tags and the audit are computed on the page with no proof to follow.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-vault-recovery": {
+      "title": "Vault Recovery",
+      "level": "intermediate",
+      "why": "Expects passwords, key derivation and encryption keys; the recovery routes and the offline guessing attack are run on the page with no maths beyond counting guesses.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-byzantine-broadcast": {
+      "title": "Byzantine Broadcast",
+      "level": "advanced",
+      "why": "Reasons about recursive message rounds, traitor counts and the n > 3t bound, and about why signatures change that bound; expects comfort with distributed-protocol arguments.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-advantage-lens": {
+      "title": "Advantage Lens",
+      "level": "advanced",
+      "why": "Works with 2\u00d72 density matrices, trace norms and eigenvalues, the Born rule and Wilson intervals; expects linear algebra and basic quantum notation.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-kdm-gate": {
+      "title": "KDM Gate",
+      "level": "advanced",
+      "why": "Reasons in security games (IND-CPA against key-dependent-message security) and about what a reduction can and cannot promise; expects the game-based definitions.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-key-evolve": {
+      "title": "Key Evolve",
+      "level": "intermediate",
+      "why": "Expects signatures, key exchange and key erasure at the level of what they do; the certification tree and the break-in are shown period by period.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-mds-forge": {
+      "title": "MDS Matrix Forge",
+      "level": "advanced",
+      "why": "Works with matrices over GF(2^8), invertibility of every square submatrix and branch numbers; expects finite-field arithmetic.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-privacy-lens": {
+      "title": "Privacy Lens",
+      "level": "intermediate",
+      "why": "Expects public-key encryption at the level of what it does; the grid cells, the equality test and the leakage are shown on a map with no maths beyond comparing cells.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-gmw-gate": {
+      "title": "GMW Gate",
+      "level": "advanced",
+      "why": "Expects secret sharing, oblivious transfer and Beaver triples, and reasons about semi-honest against malicious parties; assumes MPC background.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-poseidon-forge": {
+      "title": "Poseidon Forge",
+      "level": "advanced",
+      "why": "Works with polynomial equations over prime fields, round counts and R1CS constraint counting, and solves for a reduced-round key; expects algebra over finite fields.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-fair-exchange": {
+      "title": "Fair Exchange",
+      "level": "advanced",
+      "why": "Reasons about abort and resolve races, trusted third parties and verifiably encrypted BLS signatures over pairings; expects signature and protocol background.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-proxy-sign": {
+      "title": "Proxy Sign",
+      "level": "advanced",
+      "why": "Works with Schnorr signatures in a 2048-bit group, delegation warrants and revocation, and compares three delegation schemes; expects discrete-log signature background.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-kpd-grid": {
+      "title": "Key Predistribution Grid",
+      "level": "intermediate",
+      "why": "Expects keys and shared secrets; random key rings and Blom's matrix scheme are deployed and captured on the page, with connectivity compared against a stated formula.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-key-hierarchy": {
+      "title": "Key Hierarchy",
+      "level": "intermediate",
+      "why": "Expects modular exponentiation and the idea of an RSA modulus; the key assignments and collusions are computed on the page class by class.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-logic-lock": {
+      "title": "Logic Lock",
+      "level": "advanced",
+      "why": "Follows a SAT solver over the miter of two locked circuits, key-space pruning and point-function countermeasures; expects Boolean logic and the idea of a SAT solver.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-rfid-tag-break": {
+      "title": "RFID Tag Break",
+      "level": "intermediate",
+      "why": "Expects XOR, rotation and modular addition on bit strings; every message is shown, and the desynchronization needs no maths beyond following the updates.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
+    },
+    "crypto-lab-5g-aka": {
+      "title": "5G AKA",
+      "level": "advanced",
+      "why": "Works through MILENAGE f1\u2013f5*, the 3GPP key hierarchy, sequence-number windows and resynchronisation, and a linking attack; expects protocol and key-derivation background.",
+      "reviewed": "2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted)"
     }
   }
 }

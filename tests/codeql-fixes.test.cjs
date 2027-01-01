@@ -351,9 +351,11 @@ test('excluding the open bracket does not change what is parsed', () => {
      Later that day: 358 -> 359, Structure Lens §10.
      And 359 -> 362: Who Can Read This §46, How Strong Is a Password §2,
      Your Authenticator App §26.
-     2026-12-29: 362 -> 363, Inside SHA-3 §3. */
+     2026-12-29: 362 -> 363, Inside SHA-3 §3.
+     2027-01-01: 363 -> 386, twenty-three new cards, one citation each (see
+     concept-coverage.md Version 85). */
   assert.equal(before.length, 48, 'the input should still hold 48 concepts');
-  assert.equal(before.reduce((n, c) => n + c.cites.length, 0), 363);
+  assert.equal(before.reduce((n, c) => n + c.cites.length, 0), 386);
   assert.equal(JSON.stringify(after), JSON.stringify(before), 'output must be byte-identical');
 });
 

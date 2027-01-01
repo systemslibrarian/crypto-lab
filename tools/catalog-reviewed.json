@@ -6216,5 +6216,364 @@
     ],
     "implementation": "JavaScript with BigInt and WebCrypto: graph-colouring ZKP with extractors, Schnorr identification, Fiat-Shamir, Okamoto and GQ proofs with rewind extractors, and sum-check and GKR; standard-library Python kit for two Challenges",
     "note": "js/ runs the exhibits in plain JavaScript: graph 3-colouring with WebCrypto SHA-256 commitments and two extractor attacks (a bounded brute-force preimage search and a transcript-consistency count), Schnorr identification over a toy group with nonce-leak key recovery, hash commit-reveal, a Fiat-Shamir proof, Okamoto and Guillou-Quisquater proofs in the RFC 3526 2048-bit group and an RSA modulus with rewind extractors, and sum-check and GKR over a prime field with Miller-Rabin; the zk-SNARK exhibit is conceptual and says so. Schnorr identification and Sigma protocol are added; Schnorr is re-anchored to the verifier, Fiat-Shamir to the hashed challenge, and Miller-Rabin to the prime test. Key recovery and Nonce reuse are re-anchored from a build brief to recoverSchnorrSecret, which the nonce-leak exhibit and the Challenge use. Removed as false credits: RSA-PSS (WebCrypto RSA-PSS is used only to generate a modulus), Discrete log (a README caution), and the Fujisaki-Okamoto transform (matched on Okamoto) and Shamir secret sharing (matched on Fiat-Shamir) references. Not checked: the SNARK systems the conceptual exhibit names."
+  },
+  "crypto-lab-wiretap-channel": {
+    "commit": "071d31a4de82f20c57c598c96f3553de165cb371",
+    "range": "071d31a4de82f20c57c598c96f3553de165cb371..071d31a4de82f20c57c598c96f3553de165cb371",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "071d31a4de82f20c57c598c96f3553de165cb371",
+    "reason": "First catalog pin, at the main commit 071d31a4de82f20c57c598c96f3553de165cb371. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "add": [
+      "Reed-Muller@src/wiretap/codes.ts:37"
+    ],
+    "remove": [
+      "Brute force"
+    ],
+    "removeReferences": [
+      "Shor's algorithm"
+    ],
+    "removeCommentOnly": [
+      "Shor's algorithm"
+    ],
+    "implementation": "hand-rolled TypeScript: exact BigInt rational posteriors, GF(2) coset coding, Maurer repetition-code distillation, Cascade and Toeplitz hashing; BB84 photon statistics simulated classically",
+    "note": "src/shannon/otp.ts computes exact one-time-pad posteriors; src/wiretap/codes.ts builds the coset codes, including RM(1,3), the [8,4,4] Reed–Muller code (RM13, line 37), and src/maurer/ runs repetition-code advantage distillation, Cascade reconciliation and Toeplitz privacy amplification. src/quantum/bb84.ts simulates BB84 intercept-resend statistics classically and says so; it is credited as the quantum labs are, not as a QKD implementation. Brute force is removed: README.md:67 is a brute-force enumeration used to check Maurer's odds, not an attack. Shor's algorithm is removed as a reference: the only match is the Shor–Preskill BB84 threshold."
+  },
+  "crypto-lab-oidc-login": {
+    "commit": "b5c4f848b141b81477505c60b71db1d824f377ed",
+    "range": "b5c4f848b141b81477505c60b71db1d824f377ed..b5c4f848b141b81477505c60b71db1d824f377ed",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "b5c4f848b141b81477505c60b71db1d824f377ed",
+    "reason": "First catalog pin, at the main commit b5c4f848b141b81477505c60b71db1d824f377ed. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "implementation": "WebCrypto ECDSA P-256 (ES256 JWS) and SHA-256 (PKCE S256)",
+    "note": "src/oidc/jws.ts signs and verifies ES256 compact JWS with WebCrypto ECDSA P-256 and SHA-256; src/oidc/pkce.ts computes the S256 code challenge; src/oidc/rp.ts and idp.ts implement the authorization-code flow with state, nonce, issuer, audience and redirect checks that the page switches off one at a time. Every party is simulated in the page; there is no network flow. No attack vocabulary term names the code interception, CSRF, token substitution and mix-up attacks it runs, so none is credited."
+  },
+  "crypto-lab-tuf-update": {
+    "commit": "8f83beba60448dddd36f8292136cc65b08d7d0eb",
+    "range": "8f83beba60448dddd36f8292136cc65b08d7d0eb..8f83beba60448dddd36f8292136cc65b08d7d0eb",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "8f83beba60448dddd36f8292136cc65b08d7d0eb",
+    "reason": "First catalog pin, at the main commit 8f83beba60448dddd36f8292136cc65b08d7d0eb. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "addAttacks": [
+      "Replay attack@src/tuf/scenarios.ts:115"
+    ],
+    "remove": [
+      "Man-in-the-middle"
+    ],
+    "implementation": "WebCrypto ECDSA P-256 over canonical JSON; SHA-256 hashes",
+    "note": "src/tuf/crypto.ts signs and verifies role metadata with WebCrypto ECDSA P-256 and hashes with SHA-256; src/tuf/client.ts follows the TUF client workflow (root, timestamp, snapshot, targets) with switchable threshold, rollback, expiry and consistency checks. The malicious mirror in src/tuf/scenarios.ts replays old signed metadata (freeze, line 115, and rollback), which is the replay-attack credit. Man-in-the-middle and the earlier replay anchor are removed: both were in src/reading.ts, describing what the cited papers found."
+  },
+  "crypto-lab-timestamp-chain": {
+    "commit": "38762ca7df22d34eb6859d738dafa3d9d2f3cac5",
+    "range": "38762ca7df22d34eb6859d738dafa3d9d2f3cac5..38762ca7df22d34eb6859d738dafa3d9d2f3cac5",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "38762ca7df22d34eb6859d738dafa3d9d2f3cac5",
+    "reason": "First catalog pin, at the main commit 38762ca7df22d34eb6859d738dafa3d9d2f3cac5. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "addAttacks": [
+      "Collision attack@src/stamp/hash.ts:75"
+    ],
+    "implementation": "WebCrypto ECDSA P-256 and SHA-256; truncated 16- and 24-bit hashes for the in-page collision search",
+    "note": "src/stamp/crypto.ts signs RFC 3161-style tokens with WebCrypto ECDSA P-256; src/stamp/linking.ts builds the Haber–Stornetta linked log and src/stamp/merkle.ts the published round roots; src/stamp/evidence.ts models RFC 4998 renewal. src/stamp/hash.ts:75 runs a real birthday search for colliding documents under a 16- or 24-bit truncated hash, which is the collision-attack credit; SHA-256 itself is never attacked."
+  },
+  "crypto-lab-secure-aggregation": {
+    "commit": "7e3cd3dd441fee390c79b198d41c79876c4f091e",
+    "range": "7e3cd3dd441fee390c79b198d41c79876c4f091e..7e3cd3dd441fee390c79b198d41c79876c4f091e",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "7e3cd3dd441fee390c79b198d41c79876c4f091e",
+    "reason": "First catalog pin, at the main commit 7e3cd3dd441fee390c79b198d41c79876c4f091e. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "implementation": "WebCrypto ECDH and ECDSA on P-256; hand-rolled Shamir sharing and pairwise-mask PRG",
+    "note": "src/agg/protocol.ts runs the Bonawitz et al. rounds: pairwise masks from WebCrypto ECDH P-256 agreements (src/agg/crypto.ts), a PRG per pair (src/agg/prg.ts), Shamir shares of each seed (src/agg/shamir.ts) for dropout recovery and double masking, and ECDSA P-256 signatures on the round messages. The malicious-server scenarios are simulated in the page. No attack vocabulary term names the dropout and input-isolation attacks, so none is credited."
+  },
+  "crypto-lab-code-design-atlas": {
+    "commit": "5a8a8e4cd7e58893b800041d251d931ae9f5032b",
+    "range": "5a8a8e4cd7e58893b800041d251d931ae9f5032b..5a8a8e4cd7e58893b800041d251d931ae9f5032b",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "5a8a8e4cd7e58893b800041d251d931ae9f5032b",
+    "reason": "First catalog pin, at the main commit 5a8a8e4cd7e58893b800041d251d931ae9f5032b. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "add": [
+      "Reed-Solomon@src/code/rs.ts:21",
+      "Hamming code@src/code/hamming.ts:26"
+    ],
+    "remove": [
+      "Classic McEliece"
+    ],
+    "removeCommentOnly": [
+      "AES"
+    ],
+    "implementation": "hand-rolled TypeScript: linear codes over GF(q) and GF(2^8), Reed–Solomon with Berlekamp–Welch decoding, Hamming [7,4], a toy McEliece",
+    "note": "src/code/rs.ts builds Reed–Solomon codes and decodes them, src/code/hamming.ts decodes Hamming [7,4], src/code/linear.ts measures minimum distance by enumeration, and src/code/scenarios.ts deals Shamir shares as Reed–Solomon codewords. Classic McEliece is removed: src/code/mceliece.ts is a toy McEliece over Hamming [7,4] (G′ = S·G·P, as the README says), not the NIST Classic McEliece scheme; its bruteForce is the brute-force credit, trying all 16 messages against the toy."
+  },
+  "crypto-lab-storage-audit": {
+    "commit": "e415e96076159a3d25da872fdb06b46ba66367fc",
+    "range": "e415e96076159a3d25da872fdb06b46ba66367fc..e415e96076159a3d25da872fdb06b46ba66367fc",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "e415e96076159a3d25da872fdb06b46ba66367fc",
+    "reason": "First catalog pin, at the main commit e415e96076159a3d25da872fdb06b46ba66367fc. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "add": [
+      "Reed-Solomon@src/por/rs.ts:35"
+    ],
+    "remove": [
+      "Brute force"
+    ],
+    "removeCommentOnly": [
+      "BLS signatures",
+      "Pairing"
+    ],
+    "implementation": "WebCrypto HMAC-SHA-256 as the PRF; hand-rolled Z_p arithmetic, Reed–Solomon erasure code and Shacham–Waters private tags",
+    "note": "src/por/tag.ts computes Shacham–Waters private-key homomorphic tags over Z_p with an HMAC-SHA-256 PRF (src/por/prf.ts); src/por/rs.ts is the systematic Reed–Solomon erasure code (rsEncode, line 35); src/por/audit.ts samples challenges and checks the aggregated response; src/server/sim.ts is the server that drops blocks. Brute force is removed: claims.md:15 is a probability statement, not an attack."
+  },
+  "crypto-lab-vault-recovery": {
+    "commit": "32ff0963e8530f405c2d407b9939581d7a82f02d",
+    "range": "32ff0963e8530f405c2d407b9939581d7a82f02d..32ff0963e8530f405c2d407b9939581d7a82f02d",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "32ff0963e8530f405c2d407b9939581d7a82f02d",
+    "reason": "First catalog pin, at the main commit 32ff0963e8530f405c2d407b9939581d7a82f02d. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "addAttacks": [
+      "Dictionary attack@src/vault/breach.ts:24"
+    ],
+    "implementation": "WebCrypto PBKDF2-HMAC-SHA-256, HKDF, AES-256-GCM and ECDH P-256; Argon2id from @noble/hashes; hand-rolled Shamir sharing",
+    "note": "src/vault/kdf.ts derives wrapping keys with PBKDF2 and Argon2id and HKDF; src/vault/aead.ts wraps the vault key with AES-256-GCM; src/vault/ceremony.ts runs the lost-device ceremony over ECDH P-256; src/vault/shamir.ts splits the recovery secret among trustees. src/vault/breach.ts:24 runs a real offline dictionary attack against the stolen database, which is the credit; the earlier anchor was a reading note in src/reading.ts."
+  },
+  "crypto-lab-byzantine-broadcast": {
+    "commit": "aeab95df04510cb13744125de9d13cf4650cec4b",
+    "range": "aeab95df04510cb13744125de9d13cf4650cec4b..aeab95df04510cb13744125de9d13cf4650cec4b",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "aeab95df04510cb13744125de9d13cf4650cec4b",
+    "reason": "First catalog pin, at the main commit aeab95df04510cb13744125de9d13cf4650cec4b. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "removeReferences": [
+      "Lamport",
+      "Simon"
+    ],
+    "removeCommentOnly": [
+      "Lamport"
+    ],
+    "implementation": "@noble/curves Ed25519; the rounds, traitors and network are simulated in the page",
+    "note": "src/proto/oral.ts runs Lamport–Shostak–Pease OM(m), src/proto/sm.ts the signed-message algorithm SM(m) with Ed25519 signatures from src/sig/ed25519.ts, and src/proto/bracha.ts Bracha's reliable broadcast, over the simulated network in src/net/sim.ts. Lamport and Simon are removed as references: they match the authors Leslie Lamport and Simon Josefsson, not Lamport signatures or the Simon cipher."
+  },
+  "crypto-lab-advantage-lens": {
+    "commit": "34e68e5d98bd43f08cdfcb99fa93e490b92cf4d5",
+    "range": "34e68e5d98bd43f08cdfcb99fa93e490b92cf4d5..34e68e5d98bd43f08cdfcb99fa93e490b92cf4d5",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "34e68e5d98bd43f08cdfcb99fa93e490b92cf4d5",
+    "reason": "First catalog pin, at the main commit 34e68e5d98bd43f08cdfcb99fa93e490b92cf4d5. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, the source files the note names, python/oracle.py and python/labkit/game.py. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the rest of the Python kit and docs/ beyond the brief.",
+    "state": "N/A",
+    "covered": [
+      "Python"
+    ],
+    "remove": [
+      "Chosen-plaintext attack"
+    ],
+    "removeReferences": [
+      "Jacobi symbol"
+    ],
+    "implementation": "hand-rolled TypeScript: 2×2 complex density matrices, trace norms by eigenvalues and by the Bloch vector, Born-rule sampling",
+    "note": "src/quantum/helstrom.ts computes the Holevo–Helstrom bound from 2×2 density matrices two ways, src/quantum/games.ts samples Born-rule rounds and src/quantum/sweep.ts sweeps measurement axes. No named algorithm in this index is implemented, so the state is N/A. Chosen-plaintext attack is removed: src/ui/mattersPanel.ts:96 explains the security game by analogy. Jacobi symbol is removed as a reference: the README's Jacobi is the eigenvalue method used by the tests. Python kit read: python/oracle.py and python/labkit/game.py hold the Challenge game only and implement no named algorithm, so Python is covered."
+  },
+  "crypto-lab-kdm-gate": {
+    "commit": "e2fd13c9d2309aaa609fd26f2b0142281304813d",
+    "range": "e2fd13c9d2309aaa609fd26f2b0142281304813d..e2fd13c9d2309aaa609fd26f2b0142281304813d",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "e2fd13c9d2309aaa609fd26f2b0142281304813d",
+    "reason": "First catalog pin, at the main commit e2fd13c9d2309aaa609fd26f2b0142281304813d. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "addAttacks": [
+      "Key recovery@src/games/kdm.ts:66",
+      "Ciphertext malleability@src/games/maul.ts:22"
+    ],
+    "remove": [
+      "Chosen-ciphertext attack",
+      "Chosen-plaintext attack",
+      "Nonce reuse"
+    ],
+    "implementation": "WebCrypto AES-256-GCM and AES-CTR",
+    "note": "src/schemes/aesgcm.ts encrypts with WebCrypto AES-GCM and AES-CTR, and src/schemes/separating.ts builds the envelope that is IND-CPA secure but puts the key in the ciphertext when asked to encrypt it. src/games/kdm.ts:66 reads the key back out of that ciphertext (the key-recovery credit) and src/games/maul.ts:22 flips ciphertext bits that AES-CTR accepts and AES-GCM refuses (the malleability credit). Chosen-plaintext and chosen-ciphertext attack are removed: the lab plays the IND-CPA game, which the scheme passes, and names CCA only in a reading note. Nonce reuse is removed: its only match is in a review document."
+  },
+  "crypto-lab-key-evolve": {
+    "commit": "e1797c5b89a765e20228bd2fd9d91edc57fb22fa",
+    "range": "e1797c5b89a765e20228bd2fd9d91edc57fb22fa..e1797c5b89a765e20228bd2fd9d91edc57fb22fa",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "e1797c5b89a765e20228bd2fd9d91edc57fb22fa",
+    "reason": "First catalog pin, at the main commit e1797c5b89a765e20228bd2fd9d91edc57fb22fa. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "remove": [
+      "Chosen-ciphertext attack"
+    ],
+    "removeCommentOnly": [
+      "RC4",
+      "RSA",
+      "XMSS"
+    ],
+    "implementation": "@noble/curves Ed25519 and X25519; @noble/hashes SHA-256, HMAC and HKDF; WebCrypto AES-256-GCM",
+    "note": "src/fs/tree.ts builds Bellare–Miner's certification tree of Ed25519 keys, src/fs/fsprg.ts the HMAC-SHA-256 forward-secure generator, and src/fs/encrypt.ts per-period X25519 keys with HKDF and AES-256-GCM. src/fs/thief.ts is the break-in that forges and decrypts on one side of the period. Chosen-ciphertext attack is removed: README.md:101 lists a CCA proof as out of scope."
+  },
+  "crypto-lab-mds-forge": {
+    "commit": "76dedd209f9657a19e9daf181313d5a697322292",
+    "range": "76dedd209f9657a19e9daf181313d5a697322292..76dedd209f9657a19e9daf181313d5a697322292",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "76dedd209f9657a19e9daf181313d5a697322292",
+    "reason": "First catalog pin, at the main commit 76dedd209f9657a19e9daf181313d5a697322292. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "remove": [
+      "Brute force",
+      "Known-plaintext attack",
+      "Linear cryptanalysis"
+    ],
+    "implementation": "hand-rolled TypeScript: GF(2^8) arithmetic, determinants of every square submatrix, branch numbers, and AES-128 for the trail exhibit",
+    "note": "src/mds/submatrices.ts and src/linalg/det.ts check every square submatrix for invertibility over GF(2^8), src/mds/branch.ts measures branch numbers and src/mds/widetrail.ts counts active S-boxes; src/cipher/aes.ts implements AES-128 for the trail exhibit. The chosen-plaintext credit is src/ui/trailPanel.ts:31, which encrypts 129 chosen plaintexts through a fully linear toy cipher and decrypts by linear algebra. Brute force is removed (src/mds/brute.ts checks the MDS property exhaustively; it attacks nothing), and so are known-plaintext and linear cryptanalysis, whose lines are explanation and a not-shown list."
+  },
+  "crypto-lab-privacy-lens": {
+    "commit": "397728c3f8c918a9ad85e04c042bffb13f135705",
+    "range": "397728c3f8c918a9ad85e04c042bffb13f135705..397728c3f8c918a9ad85e04c042bffb13f135705",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "397728c3f8c918a9ad85e04c042bffb13f135705",
+    "reason": "First catalog pin, at the main commit 397728c3f8c918a9ad85e04c042bffb13f135705. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "remove": [
+      "Brute force",
+      "Discrete log"
+    ],
+    "implementation": "@noble/curves P-256; hand-rolled exponential ElGamal private equality test",
+    "note": "src/elgamal/exp.ts is exponential ElGamal on P-256 from @noble/curves (src/group/ec.ts), and src/pet/protocol.ts runs the private equality test per grid cell from src/grid/hex.ts; src/attack/trilaterate.ts locates a friend from near/far answers, which no attack vocabulary term names. Brute force and discrete log are removed: their lines are the README's test summary and a citation."
+  },
+  "crypto-lab-gmw-gate": {
+    "commit": "33ac7b65580d707c2f2c55f315fd8ff0e73e5901",
+    "range": "33ac7b65580d707c2f2c55f315fd8ff0e73e5901..33ac7b65580d707c2f2c55f315fd8ff0e73e5901",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "33ac7b65580d707c2f2c55f315fd8ff0e73e5901",
+    "reason": "First catalog pin, at the main commit 33ac7b65580d707c2f2c55f315fd8ff0e73e5901. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "removeCommentOnly": [
+      "Garbled circuits",
+      "X25519"
+    ],
+    "implementation": "@noble/curves ristretto255 Chou–Orlandi OT; @noble/hashes SHA-256; XOR shares and Beaver triples hand-rolled",
+    "note": "src/ot/chouOrlandi.ts implements the Chou–Orlandi simplest OT on ristretto255 (src/ot/group.ts), and src/gmw/protocol.ts evaluates circuits on XOR-shared wires, with AND gates by 1-out-of-4 OT or by Beaver triples, and the malicious-Bob scenario. No attack vocabulary term names the selective answer change, so none is credited."
+  },
+  "crypto-lab-poseidon-forge": {
+    "commit": "5250f63d2ef15baea2fd9e6dd0313abb3ba90346",
+    "range": "5250f63d2ef15baea2fd9e6dd0313abb3ba90346..5250f63d2ef15baea2fd9e6dd0313abb3ba90346",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "5250f63d2ef15baea2fd9e6dd0313abb3ba90346",
+    "reason": "First catalog pin, at the main commit 5250f63d2ef15baea2fd9e6dd0313abb3ba90346. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "add": [
+      "Poseidon@src/poseidon/poseidon.ts:35"
+    ],
+    "remove": [
+      "Diffie-Hellman",
+      "Brute force"
+    ],
+    "implementation": "hand-rolled TypeScript over prime fields: Poseidon (HADES) permutation and sponge, MiMC, R1CS circuits and univariate root finding; SHA-256 as the comparison hash",
+    "note": "src/poseidon/poseidon.ts implements the Poseidon permutation and sponge (permute, line 35) against the reference test vectors, src/mimc/mimc.ts MiMC, and src/r1cs/ builds and counts the circuits. src/attack/algebraic.ts recovers a reduced-round key by solving the polynomial equations, which is the key-recovery credit. Diffie-Hellman is removed: src/poly/poly.ts:121 is a polynomial degree variable named dh. Brute force is removed: its line is a control in the Challenge starter, limited to keys 0 to 999."
+  },
+  "crypto-lab-fair-exchange": {
+    "commit": "5a75c09e8ecf8f2502ff628f575e6ec05a0cb9aa",
+    "range": "5a75c09e8ecf8f2502ff628f575e6ec05a0cb9aa..5a75c09e8ecf8f2502ff628f575e6ec05a0cb9aa",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "5a75c09e8ecf8f2502ff628f575e6ec05a0cb9aa",
+    "reason": "First catalog pin, at the main commit 5a75c09e8ecf8f2502ff628f575e6ec05a0cb9aa. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "removeCommentOnly": [
+      "Oblivious transfer"
+    ],
+    "implementation": "@noble/curves BLS12-381 (BLS signatures, hash-to-curve, pairing) and Ed25519; @noble/hashes SHA-256 and SHA-512",
+    "note": "src/fx/bls.ts implements BLS signatures and BGLS verifiably encrypted signatures on BLS12-381 with hash-to-curve and pairings from @noble/curves; src/fx/naive.ts, src/fx/gradual.ts and src/fx/optimistic.ts run the three exchange protocols, gradual release with a SHA-512 key stream and the optimistic protocol with a trusted third party and abort/resolve races."
+  },
+  "crypto-lab-proxy-sign": {
+    "commit": "469e81dc706b1eca5b7b7bbe629bc1dd9f05a075",
+    "range": "469e81dc706b1eca5b7b7bbe629bc1dd9f05a075..469e81dc706b1eca5b7b7bbe629bc1dd9f05a075",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "469e81dc706b1eca5b7b7bbe629bc1dd9f05a075",
+    "reason": "First catalog pin, at the main commit 469e81dc706b1eca5b7b7bbe629bc1dd9f05a075. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "remove": [
+      "Discrete log",
+      "Nonce reuse"
+    ],
+    "removeCommentOnly": [
+      "Ed25519",
+      "EdDSA",
+      "IKEv2"
+    ],
+    "implementation": "hand-rolled TypeScript: Schnorr signatures in the RFC 5114 2048-bit group, SHA-256, chameleon-hash sanitizable signatures",
+    "note": "src/group/schnorr.ts signs and verifies Schnorr signatures in a 2048-bit group (src/group/group.ts), src/proxy/muo.ts, lkk.ts and cert.ts implement the three delegation schemes, src/sanitize/ the chameleon-hash sanitizable signatures and src/proxy/revocation.ts signed revocation. Discrete log and nonce reuse are removed: their lines are a reading note and a pointer to another lab."
+  },
+  "crypto-lab-kpd-grid": {
+    "commit": "7e9c21c829b67bfaf27fc5aee78a2c3e2044572e",
+    "range": "7e9c21c829b67bfaf27fc5aee78a2c3e2044572e..7e9c21c829b67bfaf27fc5aee78a2c3e2044572e",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "7e9c21c829b67bfaf27fc5aee78a2c3e2044572e",
+    "reason": "First catalog pin, at the main commit 7e9c21c829b67bfaf27fc5aee78a2c3e2044572e. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "add": [
+      "Miller–Rabin@src/field.ts:35"
+    ],
+    "addAttacks": [
+      "Key recovery@src/blom/attack.ts:71"
+    ],
+    "remove": [
+      "Side-channel (unspecified)"
+    ],
+    "implementation": "hand-rolled TypeScript: Eschenauer–Gligor key pools and rings, Blom's scheme over Z_p with p = 2^31 − 1",
+    "note": "src/eg/pool.ts and src/eg/network.ts deploy Eschenauer–Gligor key rings and find shared keys; src/blom/blom.ts implements Blom's λ-secure scheme and src/blom/attack.ts:71 recovers uncaptured pairs' keys once λ + 1 columns are captured, which is the key-recovery credit. src/field.ts:35 is a deterministic Miller–Rabin test that src/blom/blom.ts uses to refuse a non-prime modulus; it is credited at the function, whose name does not spell the algorithm. The earlier key-recovery anchor was in docs/decisions.md; side-channel is removed because its line lists what the lab does not show."
+  },
+  "crypto-lab-key-hierarchy": {
+    "commit": "4ac3730fca89821b33d9b94ddab574c9283c95fa",
+    "range": "4ac3730fca89821b33d9b94ddab574c9283c95fa..4ac3730fca89821b33d9b94ddab574c9283c95fa",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "4ac3730fca89821b33d9b94ddab574c9283c95fa",
+    "reason": "First catalog pin, at the main commit 4ac3730fca89821b33d9b94ddab574c9283c95fa. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "add": [
+      "Miller–Rabin@src/hier/bigmath.ts:110"
+    ],
+    "addAttacks": [
+      "Key recovery@src/hier/collusion.ts:40"
+    ],
+    "remove": [
+      "Factoring"
+    ],
+    "implementation": "hand-rolled BigInt: Miller–Rabin, RSA modulus generation, Akl–Taylor and MacKinnon assignments; WebCrypto HMAC-SHA-256 and AES-256-GCM for the Atallah et al. edge tokens",
+    "note": "src/hier/bigmath.ts generates a real RSA modulus with Miller–Rabin (isProbablePrime, line 110) for the Akl–Taylor and MacKinnon et al. assignments in src/hier/akl.ts; src/hier/yeh.ts is the time-bound scheme and src/hier/abff.ts the Atallah et al. edge tokens with HMAC-SHA-256 and AES-256-GCM. src/hier/collusion.ts:40 derives a key no coalition member holds, which is the key-recovery credit. RSA is credited for the modulus, not for RSA encryption or signatures, which the lab does not perform. Factoring is removed: its line is a reading note; the earlier key-recovery anchor was in docs/decisions.md."
+  },
+  "crypto-lab-logic-lock": {
+    "commit": "14133947da13f67367e16894ff3b5fd1d228aa26",
+    "range": "14133947da13f67367e16894ff3b5fd1d228aa26..14133947da13f67367e16894ff3b5fd1d228aa26",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "14133947da13f67367e16894ff3b5fd1d228aa26",
+    "reason": "First catalog pin, at the main commit 14133947da13f67367e16894ff3b5fd1d228aa26. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, the source files the note names, python/oracle.py and python/labkit/game.py. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the rest of the Python kit and docs/ beyond the brief.",
+    "state": "N/A",
+    "covered": [
+      "Python"
+    ],
+    "addAttacks": [
+      "Key recovery@src/attack/satattack.ts:252"
+    ],
+    "remove": [
+      "Brute force"
+    ],
+    "removeReferences": [
+      "Isogeny walk",
+      "Pairing"
+    ],
+    "implementation": "hand-rolled TypeScript: gate-level netlists, Tseitin encoding and a CDCL SAT solver written for the lab",
+    "note": "src/circuit/ holds the c17 netlist and the key-gate locking, src/sat/ the Tseitin encoding and CDCL solver, and src/attack/satattack.ts:252 the oracle-guided SAT attack that recovers a functionally correct key, which is the key-recovery credit. No named algorithm in this index is implemented, so the state is N/A. Brute force is removed: README.md:110 describes the tests. Isogeny walk and Pairing are removed as references: they match an accent note in docs/decisions.md and the word pairing used for key gates and inverters. Python kit read: python/oracle.py and python/labkit/game.py hold the Challenge game only and implement no named algorithm, so Python is covered."
+  },
+  "crypto-lab-rfid-tag-break": {
+    "commit": "82c9404e14e62bac27bbf8897965cf321a1198af",
+    "range": "82c9404e14e62bac27bbf8897965cf321a1198af..82c9404e14e62bac27bbf8897965cf321a1198af",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "82c9404e14e62bac27bbf8897965cf321a1198af",
+    "reason": "First catalog pin, at the main commit 82c9404e14e62bac27bbf8897965cf321a1198af. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "remove": [
+      "Key recovery",
+      "Timing side-channel"
+    ],
+    "implementation": "hand-rolled TypeScript: 96-bit word arithmetic for SASI, HMAC-SHA-256 for the comparison protocol",
+    "note": "src/proto/sasi.ts runs Chien's SASI protocol on 96-bit words (src/proto/word.ts), and src/attacks/stw1.ts and stw2.ts mount the two Sun–Ting–Wang desynchronization attacks; src/proto/dunces.ts is the HMAC-SHA-256 comparison protocol. Desynchronization has no attack vocabulary term, so none is credited. Key recovery and timing side-channel are removed: both lines are in not-shown lists."
+  },
+  "crypto-lab-5g-aka": {
+    "commit": "60bc45f32a362612193f3a477e6471a821859fc0",
+    "range": "60bc45f32a362612193f3a477e6471a821859fc0..60bc45f32a362612193f3a477e6471a821859fc0",
+    "reviewed": "2027-01-01",
+    "reviewedCommit": "60bc45f32a362612193f3a477e6471a821859fc0",
+    "reason": "First catalog pin, at the main commit 60bc45f32a362612193f3a477e6471a821859fc0. Read at that exact commit (AI-assisted, 2027-01-01): README.md, docs/brief.md, the line behind every anchor the scanner derived, and the source files the note names. Not read in full: the rest of src/, stylesheets, tests, workflows, scripts, the Python kit and docs/ beyond the brief.",
+    "addAttacks": [
+      "Replay attack@src/aka/scenarios.ts:122"
+    ],
+    "remove": [
+      "Side-channel (unspecified)"
+    ],
+    "implementation": "hand-rolled TypeScript: AES-128 and MILENAGE f1–f5*, SHA-256 and HMAC-SHA-256 for the 3GPP key derivation",
+    "note": "src/aka/aes.ts implements AES-128 and src/aka/milenage.ts MILENAGE f1–f5* on it, checked against the 3GPP test sets in src/aka/vectors.ts; src/aka/kdf.ts derives K_AUSF, K_SEAF and K_AMF with HMAC-SHA-256; src/aka/sqn.ts and resync.ts implement the sequence-number window and AUTS resynchronisation. src/aka/scenarios.ts:122 replays an accepted challenge to link the phone, which is the replay-attack credit. Side-channel is removed: README.md:87 lists it as out of scope."
   }
 }

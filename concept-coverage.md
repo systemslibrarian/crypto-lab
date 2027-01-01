@@ -689,6 +689,8 @@ status change; §27 was already `DEEP` and §11 already `COVERED`. Catalogued to
 
 *Version 84 — cards Inside SHA-3 under §3, live on GitHub Pages since 2026-12-29 (the 1,600-bit SHA-3 state as a 3D block, one flipped bit followed through theta, rho, pi, chi and iota, and each step switched off in turn, pinned at `156f68a35f25`). §3 stays `COVERED`. Catalogued total moves to 279.*
 
+*Version 85 — cards twenty-three labs live on GitHub Pages as of 2027-01-01, each pinned at its main commit: Wiretap Channel under §1 (Shannon, Wyner and Maurer secrecy with exact posteriors), Poseidon Forge under §3 (MiMC and Poseidon against SHA-256, with reduced-round algebraic key recovery), MDS Matrix Forge under §4 (branch numbers and every square submatrix over GF(2^8)), Storage Audit under §5 (Shacham–Waters private proofs of retrievability), Code & Design Atlas under §11 (Hamming and Reed–Solomon codes, Shamir as a code), Key Evolve and Key Predistribution Grid under §16 (forward-secure keys; Eschenauer–Gligor and Blom predistribution), Byzantine Broadcast under §19 (oral and signed messages, Bracha broadcast), Secure Aggregation and GMW Gate under §20 (masked sums with dropout recovery; GMW with OT and Beaver triples), Privacy Lens under §23 (private proximity testing), Secure Software Updates and Timestamp Chain under §25 (TUF against a malicious mirror; linked logs, RFC 3161 and RFC 4998 renewal), OIDC Login, RFID Tag Break and 5G AKA under §26 (OAuth 2.0 and OpenID Connect checks; SASI desynchronization; 5G AKA linking), Logic Lock under §30 (the oracle-guided SAT attack on locked circuits), KDM Gate under §31 (key-dependent-message security beside IND-CPA), Advantage Lens under §34 (the Holevo–Helstrom bound), Vault Recovery and Key Hierarchy under §39 (recovery routes for an encrypted vault; hierarchical key assignment and collusion) and Fair Exchange and Proxy Sign under §40 (fair exchange of signatures; proxy and sanitizable signatures). No concept changes status. Catalogued total moves to 302.*
+
 **Purpose.** Crypto Lab is not trying to enumerate every cryptographic artifact — the
 artifact space is effectively unbounded (hundreds of standardized primitives, plus every
 named attack and variant). It is trying to cover the *concept* space: the finite set of
@@ -750,7 +752,7 @@ this taxonomy, not a mathematical property of cryptography.
 ## I. Foundations
 
 **1. Perfect secrecy and its limits — `COVERED`**
-OTP Vault. Information-theoretic security plus the two-time-pad break that shows what the
+OTP Vault · Wiretap Channel. Information-theoretic security plus the two-time-pad break that shows what the
 guarantee actually costs.
 
 **2. Randomness, entropy, and generator failure — `DEEP`**
@@ -784,7 +786,7 @@ generator shows no sheets at that scale and still gives up its state, so a clean
 to prove nothing. It opens the arc Next Number takes further by algebra.
 
 **3. One-way functions and hashing — `COVERED`**
-Babel Hash · Hash Zoo · World Hashes · Collision Vault · Hash Hunt · LtHash · Inside SHA-3. Construction, comparison,
+Babel Hash · Hash Zoo · World Hashes · Collision Vault · Hash Hunt · LtHash · Inside SHA-3 · Poseidon Forge. Construction, comparison,
 sovereignty context, and real published collisions.
 
 Inside SHA-3 opens one hash instead of comparing several. It draws SHA3-256's 1,600-bit state as a
@@ -796,7 +798,7 @@ as numbers on the way to keyed use.
 
 **4. Confusion, diffusion, and cipher structure — `DEEP`**
 Iron Serpent · World Ciphers · AES Anatomy · AES Modes · ChaCha20 Stream · Ascon · Format Ward ·
-Feistel Forge · Sector Vault · Sleeve Check · Export Grade · Air Stream · WEP Crack · LFSR Forge · DVD Scramble · Lightweight Bench · Boolean Function Bench.
+Feistel Forge · Sector Vault · Sleeve Check · Export Grade · Air Stream · WEP Crack · LFSR Forge · DVD Scramble · Lightweight Bench · Boolean Function Bench · MDS Matrix Forge.
 SPN, ARX, sponge, stream, lightweight, and Feistel.
 
 Export Grade adds key loading as cipher structure. Real TEA1 passes its known-answer tests
@@ -842,7 +844,7 @@ out to be structured. Perrin reports no attack from that structure. Provenance i
 cases; the verdict is not the same, and that is the point.
 
 **5. Message authentication — `COVERED`**
-MAC Race · Poly1305 MAC · AEGIS Gate · Nonce Guard · Stream Ward · WEP Crack · KMAC Gate · MGM Mode · TESLA Broadcast. Polynomial MACs, AEAD, and
+MAC Race · Poly1305 MAC · AEGIS Gate · Nonce Guard · Stream Ward · WEP Crack · KMAC Gate · MGM Mode · TESLA Broadcast · Storage Audit. Polynomial MACs, AEAD, and
 misuse-resistant AEAD. Stream Ward extends the arc past the single message: chained streaming
 AEAD, where each segment's tag covers a rolling chain state plus its sequence number, so
 reordering or truncating intact valid frames is caught. One-shot AEAD authenticates *content*;
@@ -1095,7 +1097,7 @@ completeness does not depend on it.
 
 **11. Codes / syndrome decoding — `COVERED`**
 McEliece Gate · BIKE Vault · HQC Vault · Syndrome Drain · Syndrome Hints · TC26 Pair ·
-Rank Metric · Pseudorandom Code.
+Rank Metric · Pseudorandom Code · Code & Design Atlas.
 
 Pseudorandom Code is the one lab here that does not use a code to protect a message. Every
 other lab in this concept treats the code as error correction in service of a KEM — a
@@ -1191,7 +1193,7 @@ what they do with them.
 **16. Key exchange and forward secrecy — `DEEP`**
 Key Exchange · Curve Lens · DH MITM · X3DH Wire · Ratchet Wire · Noise Pipe · IPsec / IKE · MLS Group ·
 SSH Handshake · TLS Handshake · Hybrid Wire · PQ TLS Handshake · Downgrade Wire · HPKE
-Envelope · PQXDH Wire · Agreeing in Public · Twist Trap · AKE Ladder · Tropical Exchange. The classical → KEM → hybrid arc is complete.
+Envelope · PQXDH Wire · Agreeing in Public · Twist Trap · AKE Ladder · Tropical Exchange · Key Evolve · Key Predistribution Grid. The classical → KEM → hybrid arc is complete.
 
 Agreeing in Public is the entry point to that arc. It opens on a paint-mixing picture, then runs
 one real X25519 exchange and compares the two independently computed secrets byte for byte, with
@@ -1230,7 +1232,7 @@ problem") and FRI on STARK Tower, so those are depth here, not the lead.
 **19. Secret sharing and distributed trust — `DEEP`**
 Shamir Gate · VSS Gate · DKG Gate · Reshare Circle · FROST Threshold · GG20 Wallet ·
 Threshold Decrypt · Threshold ML-DSA · Shamir vs FROST · Icy DVRF · MuSig Gate · Split Point ·
-Hostile Paths.
+Hostile Paths · Byzantine Broadcast.
 Generation, verification, refresh, and use are all taught, and Split Point changes the object
 being split.
 
@@ -1268,7 +1270,7 @@ t-of-n / n-of-n contrast is now explicit on both sides — MuSig Gate's own copy
 FROST for quorums, and Shamir vs FROST covers the other direction.
 
 **20. Oblivious transfer and secure computation — `COVERED`**
-OT Gate · Garbled Gate · Silent Tally · SPDZ Forge · Card Trick · Proof Tally. The first four are all
+OT Gate · Garbled Gate · Silent Tally · SPDZ Forge · Card Trick · Proof Tally · Secure Aggregation · GMW Gate. The first four are all
 *computational*. Card Trick supplies the one thing they cannot: den Boer's five-card trick
 computes AND with information-theoretic security resting on shuffle indistinguishability —
 the only non-computational security argument in the suite. The state space is ten rows and
@@ -1340,7 +1342,7 @@ additive.
 
 **23. Obliviousness — access-pattern and metadata privacy — `COVERED`**
 ORAM Vault · Oblivious Shelf · Patron Shield · PSI Gate · Blind Relay · Blind Hello ·
-DP Noise · Proof Tally · Search Vault · Shelf Oracle · Order Leak · Split Point · Dedup Vault · Enclave Breach.
+DP Noise · Proof Tally · Search Vault · Shelf Oracle · Order Leak · Split Point · Dedup Vault · Enclave Breach · Privacy Lens.
 
 ORAM Vault's multi-client extension asks what breaks when one trusted client becomes three
 mutually distrustful ones. A fixed rights matrix is enforced through per-client data-key wraps
@@ -1575,7 +1577,7 @@ traffic-analysis systems or anonymous e-cash would still add an axis rather than
 
 **25. Trust distribution and transparency — `COVERED`**
 PKI Chain · Chain of Trust · Web of Trust · Key Mirror · Merkle Vault · Merkle Proofs ·
-Accumulator · DNSSEC Chain · HTTPS Padlock.
+Accumulator · DNSSEC Chain · HTTPS Padlock · Secure Software Updates · Timestamp Chain.
 
 HTTPS Padlock enters this concept at the question a newcomer actually arrives with — what does
 the padlock mean — and answers it as four checks and four non-promises. Its contribution is the
@@ -1599,7 +1601,7 @@ whose failure it lets you perform.
 
 **26. Identity and authentication — `COVERED`**
 WebAuthn · Kerberos v5 · JWT Forge · Time Trust · Attestation Gate · Distance Bounding ·
-SAML Binding · Noisy Parity · Passport Key · PUF Gate · Your Authenticator App.
+SAML Binding · Noisy Parity · Passport Key · PUF Gate · Your Authenticator App · OIDC Login · RFID Tag Break · 5G AKA.
 
 Your Authenticator App is where a newcomer starts here. A phone and a website compute the same
 RFC 6238 code with nothing sent, three ways of cheating fail, and then a fake page passes a good code
@@ -1647,7 +1649,7 @@ not a live identity provider, metadata/X.509 trust, schema-complete parser, inte
 stack or proof that every wrapping permutation is defeated.
 
 **40. Digital signatures — `COVERED`**
-Ed25519 Forge · ECDSA Forge · Schnorr Forge · SM2 Forge · Falcon Seal · Dilithium Seal · Blind Sign · Ring Sign.
+Ed25519 Forge · ECDSA Forge · Schnorr Forge · SM2 Forge · Falcon Seal · Dilithium Seal · Blind Sign · Ring Sign · Fair Exchange · Proxy Sign.
 
 A signature binds a message to a private key so that anyone holding the public half can
 check it and nobody else can produce it. The scheme family is the axis here, not the
@@ -1840,7 +1842,7 @@ surface.
 
 **30. Classical cryptanalytic technique — `COVERED`**
 Biham Lens (differential) · Matsui Line (linear) · Vigenère Break · Collision Vault ·
-Model Breach · LLL Break · Misty Lens · Return Path · SAT Break · LFSR Forge.
+Model Breach · LLL Break · Misty Lens · Return Path · SAT Break · LFSR Forge · Logic Lock.
 
 Matsui Line completes the canonical pair. It is genuinely different mathematics —
 approximation *bias* and the piling-up lemma rather than difference propagation — and it
@@ -1886,7 +1888,7 @@ public-input queries under one fixed secret; it executes no Trivium state or
 round and does not claim a reduced-round or full-Trivium break.
 
 **31. Formal security analysis: symbolic and computational — `COVERED`**
-Protocol Checker (Dolev-Yao, rediscovers Lowe's attack by search) · Hidden Bit · Noisy Parity.
+Protocol Checker (Dolev-Yao, rediscovers Lowe's attack by search) · Hidden Bit · Noisy Parity · KDM Gate.
 
 *Title widened 2026-09-21, and the alternative declined on the record.* The old title,
 "Formal and symbolic analysis", named only half of what the concept holds — it read as though
@@ -1977,7 +1979,7 @@ is stated in-page rather than buried, which is the honest posture Shor and Grove
 ship with.
 
 **34. Quantum protocols and physical randomness — `COVERED`**
-BB84 · E91 · Quantum Entropy · Quantum Link.
+BB84 · E91 · Quantum Entropy · Quantum Link · Advantage Lens.
 
 Quantum Link carries BB84 past the error-rate check to the end of the job: Cascade corrects the
 errors in public, a finite-key bound decides how much of the string survives, and what is left
@@ -2076,7 +2078,7 @@ lock into is MuSig Gate's subject, and Adaptor Gate models the lock deliberately
 adaptor arithmetic stays in view.
 
 **39. Operational key management — `COVERED`**
-Envelope KMS · PQ Rotation · Ghost Commit · Key Lifecycle.
+Envelope KMS · PQ Rotation · Ghost Commit · Key Lifecycle · Vault Recovery · Key Hierarchy.
 
 Envelope KMS teaches a DEK/KEK hierarchy, rotation and rewrap without plaintext exposure;
 PQ Rotation teaches migration. Envelope KMS's advanced key-handle work first executes a
@@ -2163,7 +2165,7 @@ specific construction, composition and teaching depth beyond this coarse taxonom
 map retains the concept boundaries; the roadmap tracks the implementation work and does
 not count a first exercise as completion of its broader proposal.
 
-**Catalogued total: 279.**
+**Catalogued total: 302.**
 
 ---
 

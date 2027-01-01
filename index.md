@@ -1,4 +1,4 @@
-# Crypto Lab — learn cryptography with 278 interactive browser labs
+# Crypto Lab — learn cryptography with 301 interactive browser labs
 
 > Hands-on labs that run in your browser and show how cryptography works — and how it breaks — from first principles to post-quantum. Every lab states what is real versus simulated and what it does not prove; each is a teaching demo, not production cryptography.
 
@@ -144,7 +144,7 @@ How two parties agree on a secret — classical ECDH to hybrid post-quantum hand
 
 ## Labs by section
 
-### Foundations (39)
+### Foundations (43)
 
 Hashes, MACs, key derivation, randomness, elliptic-curve basics, commitments, secret sharing and password hashing.
 
@@ -187,8 +187,12 @@ Hashes, MACs, key derivation, randomness, elliptic-curve basics, commitments, se
 - [Random Planes](https://systemslibrarian.github.io/crypto-lab-random-planes/) — Intermediate. Turn a cloud of RANDU's points until its hidden rule appears as 15 flat sheets, then predict the next number. Compare Java's generator and the browser's from the same angle.
 - [How Strong Is a Password](https://systemslibrarian.github.io/crypto-lab-password-strength/) — Beginner. Watch the page guess a PIN and a clever-looking password by really trying them in order. Then let dice pick your words, and see why it won’t search that one. There is nowhere to type your own.
 - [Inside SHA-3](https://systemslibrarian.github.io/crypto-lab-inside-sha3/) — Intermediate. Open SHA3-256 as a 3D block of bits. Flip one bit, follow it through a round, then switch a step off and predict whether the result is really mixed before you turn the block.
+- [Wiretap Channel](https://systemslibrarian.github.io/crypto-lab-wiretap-channel/) — Intermediate. Three routes to secrecy with no computational assumption: Shannon's one-time pad, Wyner's wiretap code and Maurer's key from shared noise. Follow exact posteriors, then give Eve a better antenna and watch every check still pass.
+- [Code & Design Atlas](https://systemslibrarian.github.io/crypto-lab-code-design-atlas/) — Intermediate. Build Hamming and Reed–Solomon codes from generator and parity-check matrices, measure minimum distance by enumeration, meet the Singleton bound with MDS codes, and see Shamir secret sharing revealed as Reed–Solomon encoding.
+- [KDM Gate](https://systemslibrarian.github.io/crypto-lab-kdm-gate/) — Advanced. One envelope over AES-256-GCM passes the chosen-plaintext game and fails the key-dependent-message game: read the key straight out of a 61-byte ciphertext, then watch AES-CTR accept a bit flip that AES-GCM refuses.
+- [Poseidon Forge](https://systemslibrarian.github.io/crypto-lab-poseidon-forge/) — Advanced. MiMC and Poseidon against SHA-256: check the reference Poseidon test vectors, count R1CS constraints from real circuits, and recover a reduced-round key by solving equations while every differential and linear check stays green.
 
-### Symmetric Encryption (18)
+### Symmetric Encryption (19)
 
 Block and stream ciphers, AES and its modes, authenticated encryption and lightweight ciphers.
 
@@ -210,8 +214,9 @@ Block and stream ciphers, AES and its modes, authenticated encryption and lightw
 - [Honey Encryption](https://systemslibrarian.github.io/crypto-lab-honey-encryption/) — Intermediate. Encrypt a card number under a weak password, then decrypt it under every wrong password you like and watch each one hand back a card that passes its own check digit — then break it three ways.
 - [Lightweight Bench](https://systemslibrarian.github.io/crypto-lab-lightweight-bench/) — Intermediate. Five lightweight block ciphers (SIMON, SPECK, GIFT, SKINNY and PRINCE) checked against their designers' own test vectors, PRINCE decrypting through its encryption circuit, and a finite SPECK sample on rotational survival with and without the real key schedule.
 - [Boolean Function Bench](https://systemslibrarian.github.io/crypto-lab-boolean-bench/) — Advanced. Compare the AES S-box with small Boolean functions. Read a Walsh spectrum, inspect a difference table, and see which properties of a single S-box a cipher designer can measure.
+- [MDS Matrix Forge](https://systemslibrarian.github.io/crypto-lab-mds-forge/) — Advanced. AES MixColumns beside non-MDS matrices with branch numbers 2, 3 and 4, and one you build: every square submatrix checked for invertibility over GF(2⁸), branch numbers measured, and the active S-boxes each layer guarantees.
 
-### Public-Key & Signatures (34)
+### Public-Key & Signatures (36)
 
 RSA, ECDSA, Ed25519, BLS, identity-based encryption, hash-based, blind and ring signatures.
 
@@ -249,8 +254,10 @@ RSA, ECDSA, Ed25519, BLS, identity-based encryption, hash-based, blind and ring 
 - [Anamorphic Channel](https://systemslibrarian.github.io/crypto-lab-anamorphic/) — Advanced. Hide a second message in ElGamal: one Ristretto ciphertext opens under the ordinary key you surrender and under a separate PRF double key. See counter reuse, wrong-key and wrong-counter failures, and exactly what the construction does not prove.
 - [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) — Advanced. A key answers one yes-or-no question about an encrypted record without revealing its attributes: Wee's inner-product predicate encryption over BLS12-381, with equality, comparison and range tests, and a measured account of what a key holder still learns.
 - [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) — Advanced. A decryption key carries a whole circuit as its policy: BGG+14 key-policy ABE from LWE at toy parameters, where a ciphertext is re-keyed gate by gate and the lab measures how circuit depth turns into noise until decryption fails.
+- [Key Evolve](https://systemslibrarian.github.io/crypto-lab-key-evolve/) — Intermediate. Break into a signer at a period you choose: a static Ed25519 key, Bellare–Miner's certification tree and per-period X25519 keys side by side, with real forgeries and decryptions either side of the break-in, and the backup that hands the past back.
+- [Proxy Sign](https://systemslibrarian.github.io/crypto-lab-proxy-sign/) — Advanced. Delegate signing three ways: Mambo–Usuda–Okamoto partial delegation, Lee–Kim–Kim warrants and certificates, with real Schnorr in a 2048-bit group, sanitizable signatures and revocation, and a revoked proxy backdating until a time-stamp stops it.
 
-### Key Exchange & Protocols (36)
+### Key Exchange & Protocols (46)
 
 Diffie–Hellman, X3DH, Noise, MLS, TLS, Kerberos, PKI, OPAQUE, WebAuthn and key management.
 
@@ -290,8 +297,18 @@ Diffie–Hellman, X3DH, Noise, MLS, TLS, Kerberos, PKI, OPAQUE, WebAuthn and key
 - [Consensus Arena](https://systemslibrarian.github.io/crypto-lab-consensus-arena/) — Intermediate. Mine a low-difficulty block, compare simulated double-spend races with their predicted probabilities, and count how many honest nodes two Byzantine quorums must share.
 - [Who Can Read This](https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/) — Beginner. Send one message with no lock, then locked for the message company, then locked for your friend. Try to open it as each person along the way. The lock is the same kind; only the key holder changes.
 - [Your Authenticator App](https://systemslibrarian.github.io/crypto-lab-authenticator-app/) — Beginner. Work out the same six digits on a phone and a website, watch them expire, and see three cheats fail. Then type a good code into a fake page and see who gets signed in.
+- [OIDC Login](https://systemslibrarian.github.io/crypto-lab-oidc-login/) — Intermediate. Sign in with OAuth 2.0 and OpenID Connect, then switch off PKCE, state, nonce, ID-token and redirect checks one at a time and watch each attack land, ending with a mix-up attack that passes every check the client makes.
+- [Secure Software Updates](https://systemslibrarian.github.io/crypto-lab-tuf-update/) — Intermediate. A signed package list and The Update Framework against a malicious mirror: ECDSA P-256 roles, thresholds and expiry, a stolen key rotated through root, and a freeze window where every check passes on the release the fix replaced.
+- [Timestamp Chain](https://systemslibrarian.github.io/crypto-lab-timestamp-chain/) — Intermediate. Stamp documents with a Haber–Stornetta linked log, RFC 3161 tokens and published Merkle round roots. Then break a 16-bit hash in the page to see why RFC 4998 evidence must be renewed before the break.
+- [Storage Audit](https://systemslibrarian.github.io/crypto-lab-storage-audit/) — Intermediate. Split a file into blocks, tag them with the Shacham–Waters private-key proof of retrievability, and let the server silently drop data. Naive spot checks can miss it; one short audit response catches it.
+- [Vault Recovery](https://systemslibrarian.github.io/crypto-lab-vault-recovery/) — Intermediate. Five ways back into an end-to-end-encrypted vault: device key, password, recovery code, trustee shares and server escrow. A verified lost-device ceremony, a real offline dictionary attack on the stolen database, and the one wrap that hands a breach the key.
+- [Byzantine Broadcast](https://systemslibrarian.github.io/crypto-lab-byzantine-broadcast/) — Advanced. Oral-message agreement fails with three generals and one traitor; signed messages succeed with any number of traitors; Bracha's broadcast needs no clock. Real Ed25519 signatures, and every message in every round shown.
+- [Fair Exchange](https://systemslibrarian.github.io/crypto-lab-fair-exchange/) — Advanced. Swap signatures without either side ending ahead: a naive swap, gradual key release and an optimistic trusted third party with BGLS verifiably encrypted BLS12-381 signatures. Race aborts against resolves, then watch a failing TTP pass every check.
+- [Key Predistribution Grid](https://systemslibrarian.github.io/crypto-lab-kpd-grid/) — Intermediate. Deploy a sensor network live with Eschenauer–Gligor random key rings or Blom's λ-secure scheme, compare connectivity with the formula, then capture nodes and watch links fall, gradually for key rings and all at once past Blom's threshold.
+- [Key Hierarchy](https://systemslibrarian.github.io/crypto-lab-key-hierarchy/) — Intermediate. Assign keys down a hierarchy with Akl–Taylor exponents, MacKinnon's canonical assignment, Yeh's time-bound scheme and Atallah's edge tokens over a real RSA modulus. Reproduce two published collusion breaks and derive a key no member holds.
+- [5G AKA](https://systemslibrarian.github.io/crypto-lab-5g-aka/) — Advanced. Authenticate a phone with 5G AKA: MILENAGE f1–f5* checked against 3GPP test sets, the K_AUSF → K_SEAF → K_AMF key chain, USIM sequence numbers and AUTS resynchronisation, and a replayed challenge that still links the phone.
 
-### Privacy & Advanced (43)
+### Privacy & Advanced (46)
 
 Zero-knowledge proofs, homomorphic encryption, multiparty computation, PIR, ORAM and threshold schemes.
 
@@ -338,8 +355,11 @@ Zero-knowledge proofs, homomorphic encryption, multiparty computation, PIR, ORAM
 - [Hostile Paths](https://systemslibrarian.github.io/crypto-lab-hostile-paths/) — Advanced. Send one symbol over independently modeled hostile paths: compare naive Shamir interpolation with Welch–Berlekamp error correction, vary observation, modification and loss, and compute exact one-round and interactive limits.
 - [Exposure Notification](https://systemslibrarian.github.io/crypto-lab-exposure-notification/) — Intermediate. Exposure notification as deployed in 2020: the Apple/Google key schedule beside the DP-3T designs on real HKDF, HMAC-SHA-256 and AES, matching on the phone, and what the cryptography cannot stop: a relayed identifier and a linkable day.
 - [Verifiable Ballot](https://systemslibrarian.github.io/crypto-lab-verifiable-ballot/) — Advanced. Cast or audit an encrypted ballot, find its tracker on the public board, and verify the tally. Compare what each check tells a voter with what an independent observer can verify.
+- [Secure Aggregation](https://systemslibrarian.github.io/crypto-lab-secure-aggregation/) — Intermediate. Sum everyone's inputs without seeing any one: pairwise masks, Shamir dropout recovery and double masking over ECDH P-256. Then play a server that calls a slow user dropped or splits the survivors, and unmask one input.
+- [Privacy Lens](https://systemslibrarian.github.io/crypto-lab-privacy-lens/) — Intermediate. Two friends learn only whether they are near each other: locations mapped to grid cells and an ElGamal private equality test run per cell, with the leakage of simply sending a coarse location measured beside it.
+- [GMW Gate](https://systemslibrarian.github.io/crypto-lab-gmw-gate/) — Advanced. Compute on XOR-shared wires, with AND gates by Chou–Orlandi oblivious transfer on ristretto255 or by Beaver triples. Count rounds and OTs per AND depth, then play a malicious Bob who changes Alice's answer while her checks stay green.
 
-### Post-Quantum (42)
+### Post-Quantum (43)
 
 Post-quantum KEMs and signatures, hybrids, migration planning, and the quantum algorithms behind the threat.
 
@@ -385,8 +405,9 @@ Post-quantum KEMs and signatures, hybrids, migration planning, and the quantum a
 - [Quantum Link](https://systemslibrarian.github.io/crypto-lab-quantum-link/) — Intermediate. Follow simulated BB84 photons from measurement to a delivered message. Compare an eavesdropper with ordinary noise, correct the errors, and see how short the key must become before it is safe to use.
 - [Structured vs Unstructured Lattices](https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/) — Intermediate. Turn two 3D lattices by 120° and see which one lands back on itself. That extra symmetry separates ML-KEM's structured lattices from FrodoKEM's unstructured ones.
 - [Structure Lens](https://systemslibrarian.github.io/crypto-lab-structure-lens/) — Advanced. Build LWE, Ring-LWE, Module-LWE and NTRU matrices from one seed and count what repeats. Then run a subfield attack that recovers a toy NTRU key, and see where it stops working.
+- [Advantage Lens](https://systemslibrarian.github.io/crypto-lab-advantage-lens/) — Advanced. How well can any measurement tell two quantum states apart? Compute the Holevo–Helstrom ceiling from real 2×2 density matrices two ways, pick your own measurement axis, and see 25 copies beat the one-copy bound.
 
-### Cryptanalysis (59)
+### Cryptanalysis (61)
 
 Attacks: side channels, padding and timing oracles, fault injection and protocol composition flaws.
 
@@ -449,6 +470,8 @@ Attacks: side channels, padding and timing oracles, fault injection and protocol
 - [Pseudorandom Code](https://systemslibrarian.github.io/crypto-lab-pseudorandom-code/) — Advanced. A pseudorandom error-correcting code: Christ and Gunn's zero-bit LDPC construction beside its 2025 weak-key distinguisher, where the randomness tests pass and the public key alone still gives the codewords away.
 - [PUF Gate](https://systemslibrarian.github.io/crypto-lab-puf-gate/) — Intermediate. Measure reliability and uniqueness in a simulated arbiter PUF, then compare them with a model’s accuracy on fresh challenges. Explore how noise and XOR composition change those measurements.
 - [Enclave Breach](https://systemslibrarian.github.io/crypto-lab-enclave-breach/) — Intermediate. Compare page-fault traces from two programs that compute the same result inside a modelled enclave. See which access patterns vary with the secret and which stay fixed.
+- [Logic Lock](https://systemslibrarian.github.io/crypto-lab-logic-lock/) — Advanced. Lock the ISCAS-85 c17 circuit with XOR/XNOR key gates, then run the oracle-guided SAT attack with a CDCL solver until a recovered key unlocks the chip without being the one the designer inserted. SARLock and Anti-SAT too.
+- [RFID Tag Break](https://systemslibrarian.github.io/crypto-lab-rfid-tag-break/) — Intermediate. Run Chien's SASI ultralightweight RFID protocol honestly, then mount the two Sun–Ting–Wang desynchronization attacks with every 96-bit message shown, and lock a genuine tag out without recovering a single key.
 
 ### Historical & Steganography (7)
 

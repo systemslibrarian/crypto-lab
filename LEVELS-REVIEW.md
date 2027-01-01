@@ -10,7 +10,7 @@ Three levels, as the hub filters on them:
 | `intermediate` | expects the basics (hashes, keys, certificates, everyday computing terms) and at most algebra or basic modular arithmetic | hashing, symmetric and asymmetric basics, simple attacks |
 | `advanced` | expects the underlying maths (groups, fields, lattices) | lattices, ZK, FHE, MPC, PQC internals, side channels, formal security games |
 
-**Counts:** Beginner — 15 · Intermediate — 101 · Advanced — 163. Total 279.
+**Counts:** Beginner — 15 · Intermediate — 114 · Advanced — 173. Total 302.
 
 Each level was read from that lab's own README and card copy, never from its name. Where a keyword rule and a reading disagreed, the reading won and the row says `hand`.
 
@@ -55,7 +55,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Who Can Read This](https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/) | 2026-12-28: built to the beginner gate (e2e/beginner.spec.ts) and used live at 1280 and 390 px | No background needed: each of the four steps is a button press, every special word is explained before it is used, and the algorithm names stay behind a closed disclosure. |
 | [Your Authenticator App](https://systemslibrarian.github.io/crypto-lab-authenticator-app/) | 2026-12-28: built to the beginner gate (e2e/beginner.spec.ts) and used live at 1280 and 390 px | No background needed: a phone and a website show the same six digits, every step is a button press, and the standard names stay behind a closed disclosure. |
 
-## Intermediate — `intermediate` (101)
+## Intermediate — `intermediate` (114)
 
 | Lab | Source | Reason |
 |---|---|---|
@@ -71,6 +71,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/) | hand | stream cipher as XOR with a keystream, quarter-round stepper and nonce reuse; "constant-time" is a passing note |
 | [Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/) | 2026-12-28: live page, opening and first activity | the first activity is a cross-signed issuing CA with name constraints; HTTPS Padlock is the first look at certificates, this is the second |
 | [Clock Arithmetic](https://systemslibrarian.github.io/crypto-lab-clock-arithmetic/) | 2026-10-21: source, README and six-act learner flow | Works through signed congruences, Bezout coefficients, Euler phi, orders, subgroups and CRT with guided examples; algebra and basic modular arithmetic are useful prerequisites. |
+| [Code & Design Atlas](https://systemslibrarian.github.io/crypto-lab-code-design-atlas/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects matrices and arithmetic modulo a prime; minimum distance is measured by enumeration rather than proved, and Reed–Solomon is shown as polynomial evaluation. |
 | [Cold Boot](https://systemslibrarian.github.io/crypto-lab-cold-boot/) | brief | school-level primitives: AES key expansion run forwards and backwards over a decayed image, with one recovery idea on top |
 | [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) | 2026-12-28: live page, opening and first activity | the first activity is a hex dump of two colliding files, beside identical-prefix and chosen-prefix collisions; expects the reader to know what a digest is |
 | [Compression Leak](https://systemslibrarian.github.io/crypto-lab-compression-leak/) | hand | Understands encryption/authentication and interprets measured gzip length differences across constrained hypotheses. |
@@ -108,8 +109,11 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) | 2026-12-28: live page, opening and first activity | compares compute-hard with memory-hard functions and prices GPU guessing; expects the reader to know what a password hash is for |
 | [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) | 2026-12-28: live page, opening and first activity | the guided path begins with extract-and-expand, input key material, salt and an info string |
 | [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/) | rule | school-level primitives: HMAC, AES, Kerberos |
+| [Key Evolve](https://systemslibrarian.github.io/crypto-lab-key-evolve/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects signatures, key exchange and key erasure at the level of what they do; the certification tree and the break-in are shown period by period. |
+| [Key Hierarchy](https://systemslibrarian.github.io/crypto-lab-key-hierarchy/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects modular exponentiation and the idea of an RSA modulus; the key assignments and collusions are computed on the page class by class. |
 | [Key Lifecycle](https://systemslibrarian.github.io/crypto-lab-key-lifecycle/) | hand | Understands authenticated encryption and asks learners to reason about key epochs, captured copies, compromise and re-encryption. |
 | [Key Mirror](https://systemslibrarian.github.io/crypto-lab-key-mirror/) | rule | school-level primitives: SHA-256, Merkle, HKDF |
+| [Key Predistribution Grid](https://systemslibrarian.github.io/crypto-lab-kpd-grid/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects keys and shared secrets; random key rings and Blom's matrix scheme are deployed and captured on the page, with connectivity compared against a stated formula. |
 | [LFSR Forge](https://systemslibrarian.github.io/crypto-lab-lfsr-forge/) | hand | binary polynomial recurrences, finite-prefix synthesis and conditional state recovery; forecast verification is separate from original-state confirmation |
 | [Lightweight Bench](https://systemslibrarian.github.io/crypto-lab-lightweight-bench/) | brief | needs specialist background: lightweight block cipher design goals, rotational cryptanalysis |
 | [LMS Ledger](https://systemslibrarian.github.io/crypto-lab-lms-ledger/) | rule | school-level primitives: SHA-256, Merkle, public key |
@@ -123,6 +127,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/) | rule | school-level primitives: SHA-256, HKDF, AES |
 | [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) | rule | school-level primitives: AES, ChaCha20, nonce |
 | [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) | rule | school-level primitives: AES, symmetric, nonce |
+| [OIDC Login](https://systemslibrarian.github.io/crypto-lab-oidc-login/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects the everyday web vocabulary of redirects, tokens and hashes; each check is switched off and its attack shown, with no maths beyond comparing values. |
 | [Order Leak](https://systemslibrarian.github.io/crypto-lab-order-leak/) | rule | school-level primitives: SHA-256, HMAC, AES |
 | [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/) | 2026-12-28: live page, opening and first activity | the first activity is written as C = P XOR K over hexadecimal bytes and XOR is not explained first; Dead Sea Cipher introduces the one-time pad for newcomers **(flagged)** |
 | [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/) | rule | school-level primitives: AES, symmetric, padding |
@@ -130,6 +135,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Point Arithmetic](https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/) | hand | the chord-and-tangent group law is introduced visually over the reals before the finite field, the same on-ramp shape that keeps RSA Forge at this level |
 | [PQ Rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/) | hand | key-rotation policy planning; names PQC schemes without deriving any **(flagged)** |
 | [Prime Witness](https://systemslibrarian.github.io/crypto-lab-prime-witness/) | 2026-10-20: source and learner flow | Modular powers, probabilistic guarantees and generation error bounds require more than arithmetic. |
+| [Privacy Lens](https://systemslibrarian.github.io/crypto-lab-privacy-lens/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects public-key encryption at the level of what it does; the grid cells, the equality test and the leakage are shown on a map with no maths beyond comparing cells. |
 | [Protocol Compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/) | rule | school-level primitives: SHA-256, HMAC, AES |
 | [PUF Gate](https://systemslibrarian.github.io/crypto-lab-puf-gate/) | 2026-11-24: README and exhibit scope | Compares measured response rates and a fitted model against a baseline. |
 | [Quantum Link](https://systemslibrarian.github.io/crypto-lab-quantum-link/) | 2026-12-28: README, exhibit scope, src/engine.ts and src/eve.ts | Needs probability and binary-string reasoning to follow basis matching, error rates and why the usable key is shorter than the raw one; the finite-key formula is computed for the reader. |
@@ -137,36 +143,45 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Random Planes](https://systemslibrarian.github.io/crypto-lab-random-planes/) | 2026-12-28: README, exhibit scope and src/generators | Uses modular recurrences and a 65,536-way state search, explained step by step beside the picture. |
 | [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) | rule | school-level primitives: HKDF, AES, symmetric |
 | [Residue Gate](https://systemslibrarian.github.io/crypto-lab-residue-gate/) | 2026-10-20: source and learner flow | The reader interprets modular roots, residue classes and a chosen-ciphertext reduction. |
+| [RFID Tag Break](https://systemslibrarian.github.io/crypto-lab-rfid-tag-break/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects XOR, rotation and modular addition on bit strings; every message is shown, and the desynchronization needs no maths beyond following the updates. |
 | [Ring Sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/) | rule | school-level primitives: ECDSA, Ed25519, signature |
 | [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) | hand | its own README opens with "a plain-language, no-math on-ramp — a padlock analogy"; RSA, OAEP/PSS and padding-oracle attacks **(flagged)** |
 | [Schnorr Forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/) | rule | school-level primitives: ECDSA, signature, nonce |
 | [Search Vault](https://systemslibrarian.github.io/crypto-lab-search-vault/) | hand | plain-language SSE, two-term OXT and PEKS roles lead the lesson; optional group algebra is explicitly scoped **(flagged)** |
+| [Secure Aggregation](https://systemslibrarian.github.io/crypto-lab-secure-aggregation/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects key agreement and secret sharing at the level of what they do; the masks cancel by addition modulo a number, which the page works through. |
+| [Secure Software Updates](https://systemslibrarian.github.io/crypto-lab-tuf-update/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects signatures, hashes and expiry dates; the roles, thresholds and freeze window are shown on a logical clock with no maths beyond counting signatures. |
 | [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/) | hand | Argon2id + ChaCha20-Poly1305 in a deniable container — school-level primitives, one security-model idea on top **(flagged)** |
 | [Signed Bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/) | 2026-12-28: live page, opening and first activity | needs JSON, Unicode encodings and what a signature is before the point lands |
 | [Sleeve Check](https://systemslibrarian.github.io/crypto-lab-sleeve-check/) | rule | school-level primitives: hash function, AES, block cipher |
 | [SM2 Forge](https://systemslibrarian.github.io/crypto-lab-sm2-forge/) | hand | sign/encrypt under a national standard plus a reused-nonce key recovery: asymmetric basics and a simple attack **(flagged)** |
 | [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) | rule | school-level primitives: SHA-256, public key, ECDSA |
+| [Storage Audit](https://systemslibrarian.github.io/crypto-lab-storage-audit/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects blocks, MACs and modular arithmetic; the homomorphic tags and the audit are computed on the page with no proof to follow. |
 | [Stream Ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/) | 2026-12-28: live page, opening and first activity | opens on authentication tags, buffering and segment release; needs authenticated encryption first |
 | [Structured vs Unstructured Lattices](https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/) | 2026-12-28: README, index.html and src/math.js | Works with basis vectors and with polynomials reduced modulo x^4 + 1, at toy size and without asking for a proof. |
 | [Subverted Cipher](https://systemslibrarian.github.io/crypto-lab-subverted-cipher/) | 2026-11-15: README, source layout and card copy | Requires AES-CTR counter mechanics, XOR and the idea of ciphertext indistinguishability, but no group, field or lattice theory. |
 | [TESLA Broadcast](https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/) | 2026-10-21: README exhibits and src | MACs, a one-way hash chain and a signed anchor; the only arithmetic is a clock bound |
 | [Time Trust](https://systemslibrarian.github.io/crypto-lab-time-trust/) | 2026-12-28: live page, opening and first activity | the clock slider is simple, but what it moves is certificates, JWTs, TOTP windows and signed URLs, which the page assumes **(flagged)** |
+| [Timestamp Chain](https://systemslibrarian.github.io/crypto-lab-timestamp-chain/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects hashes and signatures; linked logs, RFC 3161 tokens and Merkle round roots are built on the page, and the hash break needs no maths beyond counting bits. |
 | [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) | rule | school-level primitives: HMAC, HKDF, AES |
 | [Token Tell](https://systemslibrarian.github.io/crypto-lab-token-tell/) | rule | school-level primitives: ECDSA, signature |
+| [Vault Recovery](https://systemslibrarian.github.io/crypto-lab-vault-recovery/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects passwords, key derivation and encryption keys; the recovery routes and the offline guessing attack are run on the page with no maths beyond counting guesses. |
 | [Vector Gate](https://systemslibrarian.github.io/crypto-lab-vector-gate/) | hand | Positive and hostile Ed25519 cases, one modular scalar-range predicate, and a guided comparison of what each test establishes. **(flagged)** |
 | [Web of Trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/) | rule | school-level primitives: ECDSA, Ed25519 |
 | [WebAuthn](https://systemslibrarian.github.io/crypto-lab-webauthn/) | 2026-12-28: live page, opening and first activity | one picture carries the idea, but it is labelled with origins, relying-party IDs, client data and assertions |
 | [WEP Crack](https://systemslibrarian.github.io/crypto-lab-wep-crack/) | hand | byte XOR, checksum correction and statistical votes; actual protocol construction is inspectable and attack budgets are explicit |
+| [Wiretap Channel](https://systemslibrarian.github.io/crypto-lab-wiretap-channel/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects bits, probability and a key; the coset code and posteriors are computed and explained on the page. Secrecy capacity and privacy amplification are introduced, not assumed. |
 | [World Ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/) | 2026-12-28: live page, opening and first activity | defines its vocabulary first, then asks the reader to compare S-boxes, round structures and modes across seven ciphers |
 | [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/) | 2026-12-28: live page, opening and first activity | opens by saying what a hash is, but the lab itself compares national standards by construction, block size and compliance regime; Hash Zoo is the first look at hashing **(flagged)** |
 | [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) | rule | school-level primitives: SHA-256, HKDF, Diffie-Hellman |
 
-## Advanced — `advanced` (163)
+## Advanced — `advanced` (173)
 
 | Lab | Source | Reason |
 |---|---|---|
+| [5G AKA](https://systemslibrarian.github.io/crypto-lab-5g-aka/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Works through MILENAGE f1–f5*, the 3GPP key hierarchy, sequence-number windows and resynchronisation, and a linking attack; expects protocol and key-derivation background. |
 | [Accumulator](https://systemslibrarian.github.io/crypto-lab-accumulator/) | rule | needs specialist background: accumulator |
 | [Adaptor Gate](https://systemslibrarian.github.io/crypto-lab-adaptor-gate/) | rule | needs specialist background: adaptor signature |
+| [Advantage Lens](https://systemslibrarian.github.io/crypto-lab-advantage-lens/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Works with 2×2 density matrices, trace norms and eigenvalues, the Born rule and Wilson intervals; expects linear algebra and basic quantum notation. |
 | [AEGIS Gate](https://systemslibrarian.github.io/crypto-lab-aegis-gate/) | rule | needs specialist background: sponge **(flagged)** |
 | [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/) | 2026-10-21: README exhibits and src | the AKE1-AKE5 family, CCA encryption and channel binding over ristretto255 |
 | [Anamorphic Channel](https://systemslibrarian.github.io/crypto-lab-anamorphic/) | 2026-10-27: complete README, source map, implementation, tests and learner flow | Requires prime-order group ElGamal, PRF reductions, coercive key-disclosure models, synchronized state and careful separation of syntactic ciphertext shape from computational indistinguishability. |
@@ -183,6 +198,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Boolean Function Bench](https://systemslibrarian.github.io/crypto-lab-boolean-bench/) | 2026-11-24: README and exhibit scope | Interprets Boolean functions, output masks and finite-field power maps. |
 | [Broken Trust](https://systemslibrarian.github.io/crypto-lab-broken-trust/) | rule | needs specialist background: lattice, ML-DSA, lattice reduction |
 | [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) | rule | needs specialist background: zero-knowledge, Groth16, Fiat-Shamir |
+| [Byzantine Broadcast](https://systemslibrarian.github.io/crypto-lab-byzantine-broadcast/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Reasons about recursive message rounds, traitor counts and the n > 3t bound, and about why signatures change that bound; expects comfort with distributed-protocol arguments. |
 | [Card Trick](https://systemslibrarian.github.io/crypto-lab-card-trick/) | rule | needs specialist background: multi-party computation, MPC |
 | [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/) | rule | needs specialist background: ML-KEM, side-channel, quantum |
 | [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) | 2026-12-17: README, exhibit scope and src/abe/bgg.ts | Expects LWE, gadget matrices and trapdoor sampling, and reasons about noise growth through arithmetic circuits against a q/4 decryption margin. |
@@ -201,6 +217,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Drift Key](https://systemslibrarian.github.io/crypto-lab-drift-key/) | rule | needs specialist background: BCH, fuzzy extractor |
 | [E91](https://systemslibrarian.github.io/crypto-lab-e91/) | rule | needs specialist background: quantum, QKD, BB84 |
 | [Encrochat](https://systemslibrarian.github.io/crypto-lab-encrochat/) | rule | needs specialist background: OPAQUE |
+| [Fair Exchange](https://systemslibrarian.github.io/crypto-lab-fair-exchange/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Reasons about abort and resolve races, trusted third parties and verifiably encrypted BLS signatures over pairings; expects signature and protocol background. |
 | [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) | rule | needs specialist background: lattice, NTRU, ML-DSA |
 | [FHE Arena](https://systemslibrarian.github.io/crypto-lab-fhe-arena/) | rule | needs specialist background: homomorphic, FHE, BFV |
 | [Fold Gate](https://systemslibrarian.github.io/crypto-lab-fold-gate/) | rule | needs specialist background: R1CS, Fiat-Shamir, folding scheme |
@@ -213,6 +230,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [GG20 Wallet](https://systemslibrarian.github.io/crypto-lab-gg20-wallet/) | rule | needs specialist background: homomorphic, Paillier, MPC |
 | [GGH Trapdoor](https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/) | rule | needs specialist background: lattice, LLL, quantum |
 | [Glass Box](https://systemslibrarian.github.io/crypto-lab-glass-box/) | rule | needs specialist background: white-box |
+| [GMW Gate](https://systemslibrarian.github.io/crypto-lab-gmw-gate/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Expects secret sharing, oblivious transfer and Beaver triples, and reasons about semi-honest against malicious parties; assumes MPC background. |
 | [Grover](https://systemslibrarian.github.io/crypto-lab-grover/) | rule | needs specialist background: Shor, Grover, quantum |
 | [HAWK](https://systemslibrarian.github.io/crypto-lab-hawk/) | rule | needs specialist background: lattice, Falcon, constant-time |
 | [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) | rule | needs specialist background: IND-CPA, EUF-CMA, advantage |
@@ -229,6 +247,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Isogeny Atlas](https://systemslibrarian.github.io/crypto-lab-isogeny-atlas/) | rule | needs specialist background: isogeny, CSIDH, quantum |
 | [Isogeny Gate](https://systemslibrarian.github.io/crypto-lab-isogeny-gate/) | rule | needs specialist background: isogeny, SIDH, CSIDH |
 | [J-UNIWARD](https://systemslibrarian.github.io/crypto-lab-j-uniward/) | rule | needs specialist background: wavelet, adaptive embedding |
+| [KDM Gate](https://systemslibrarian.github.io/crypto-lab-kdm-gate/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Reasons in security games (IND-CPA against key-dependent-message security) and about what a reduction can and cannot promise; expects the game-based definitions. |
 | [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) | rule | needs specialist background: ML-KEM, quantum |
 | [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) | rule | needs specialist background: lattice, LWE, ML-KEM |
 | [KMAC Gate](https://systemslibrarian.github.io/crypto-lab-kmac-gate/) | rule | needs specialist background: sponge **(flagged)** |
@@ -239,12 +258,14 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/) | rule | needs specialist background: lattice, LWE, ML-KEM |
 | [Lattice IBE](https://systemslibrarian.github.io/crypto-lab-lattice-ibe/) | 2026-10-27: complete README, source, tests and learner flow | Requires lattice trapdoors, q-ary kernels, discrete-Gaussian preimage sampling, dual-LWE equations and careful separation of toy parameters from the GPV security result. |
 | [LLL Break](https://systemslibrarian.github.io/crypto-lab-lll-break/) | rule | needs specialist background: lattice, LWE, learning with errors |
+| [Logic Lock](https://systemslibrarian.github.io/crypto-lab-logic-lock/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Follows a SAT solver over the miter of two locked circuits, key-space pruning and point-function countermeasures; expects Boolean logic and the idea of a SAT solver. |
 | [LtHash](https://systemslibrarian.github.io/crypto-lab-lthash/) | 2026-11-15: README, source layout and card copy | Requires module arithmetic over Z/2^d, the ternary SIS assumption and the bit-cancelling collision recursion. |
 | [LWE Hints](https://systemslibrarian.github.io/crypto-lab-lwe-hints/) | rule | needs specialist background: lattice, LWE, learning with errors |
 | [Masked Core](https://systemslibrarian.github.io/crypto-lab-masked-core/) | rule | needs specialist background: power analysis |
 | [Matsui Line](https://systemslibrarian.github.io/crypto-lab-matsui-line/) | rule | needs specialist background: linear cryptanalysis |
 | [MAYO Seal](https://systemslibrarian.github.io/crypto-lab-mayo-seal/) | rule | needs specialist background: MAYO, UOV, finite field |
 | [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) | rule | needs specialist background: ML-KEM, code-based, Goppa |
+| [MDS Matrix Forge](https://systemslibrarian.github.io/crypto-lab-mds-forge/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Works with matrices over GF(2^8), invertibility of every square submatrix and branch numbers; expects finite-field arithmetic. |
 | [MGM Mode](https://systemslibrarian.github.io/crypto-lab-mgm-mode/) | rule | needs specialist background: GF(2 |
 | [Misty Lens](https://systemslibrarian.github.io/crypto-lab-misty-lens/) | rule | needs specialist background: Shamir, differential cryptanalysis, related-key |
 | [MLS Group](https://systemslibrarian.github.io/crypto-lab-mls-group/) | rule | needs specialist background: ratchet tree, TreeKEM |
@@ -268,6 +289,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Point Ledger](https://systemslibrarian.github.io/crypto-lab-point-ledger/) | rule | needs specialist background: Fiat-Shamir, Shamir, Shor |
 | [Poly1305 MAC](https://systemslibrarian.github.io/crypto-lab-poly1305-mac/) | rule | needs specialist background: constant-time, GF(2 |
 | [Polynomial Forge](https://systemslibrarian.github.io/crypto-lab-polynomial-forge/) | rule | needs specialist background: zero-knowledge, polynomial commitment, BLS12 |
+| [Poseidon Forge](https://systemslibrarian.github.io/crypto-lab-poseidon-forge/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Works with polynomial equations over prime fields, round counts and R1CS constraint counting, and solves for a reduced-round key; expects algebra over finite fields. |
 | [Power Trace](https://systemslibrarian.github.io/crypto-lab-power-trace/) | rule | needs specialist background: side channel, side-channel, constant-time |
 | [PQ Chooser](https://systemslibrarian.github.io/crypto-lab-pq-chooser/) | rule | needs specialist background: ML-KEM, ML-DSA, Falcon |
 | [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/) | rule | needs specialist background: lattice, isogeny, SIKE |
@@ -277,6 +299,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Privacy Pass](https://systemslibrarian.github.io/crypto-lab-privacy-pass/) | rule | needs specialist background: VOPRF |
 | [Proof Tally](https://systemslibrarian.github.io/crypto-lab-proof-tally/) | rule | needs specialist background: secret sharing |
 | [Protocol Checker](https://systemslibrarian.github.io/crypto-lab-protocol-checker/) | rule | needs specialist background: OPAQUE |
+| [Proxy Sign](https://systemslibrarian.github.io/crypto-lab-proxy-sign/) | 2027-01-01: README, docs/brief.md and the Challenge panel (AI-assisted) | Works with Schnorr signatures in a 2048-bit group, delegation warrants and revocation, and compares three delegation schemes; expects discrete-log signature background. |
 | [Pseudorandom Code](https://systemslibrarian.github.io/crypto-lab-pseudorandom-code/) | brief | needs specialist background: LDPC codes, sparse parity checks, pseudorandomness as an indistinguishability property, and a weak-key distinguisher |
 | [PSI Gate](https://systemslibrarian.github.io/crypto-lab-psi-gate/) | rule | needs specialist background: private set intersection |
 | [Pulse Chain](https://systemslibrarian.github.io/crypto-lab-pulse-chain/) | rule | needs specialist background: pairing, BLS12 |

@@ -8,11 +8,172 @@
   <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Paul A. Clark</name><uri>https://crypto-lab.systemslibrarian.dev/about/</uri></author>
   <entry>
+    <title>New lab: 5G AKA</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-5g-aka/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-5g-aka</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Authenticate a phone with 5G AKA: MILENAGE f1–f5* checked against 3GPP test sets, the K_AUSF → K_SEAF → K_AMF key chain, USIM sequence numbers and AUTS resynchronisation, and a replayed challenge that still links the phone.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Advantage Lens</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-advantage-lens/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-advantage-lens</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>How well can any measurement tell two quantum states apart? Compute the Holevo–Helstrom ceiling from real 2×2 density matrices two ways, pick your own measurement axis, and see 25 copies beat the one-copy bound.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Byzantine Broadcast</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-byzantine-broadcast/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-byzantine-broadcast</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Oral-message agreement fails with three generals and one traitor; signed messages succeed with any number of traitors; Bracha's broadcast needs no clock. Real Ed25519 signatures, and every message in every round shown.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Code &amp; Design Atlas</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-code-design-atlas/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-code-design-atlas</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Build Hamming and Reed–Solomon codes from generator and parity-check matrices, measure minimum distance by enumeration, meet the Singleton bound with MDS codes, and see Shamir secret sharing revealed as Reed–Solomon encoding.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Fair Exchange</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-fair-exchange/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-fair-exchange</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Swap signatures without either side ending ahead: a naive swap, gradual key release and an optimistic trusted third party with BGLS verifiably encrypted BLS12-381 signatures. Race aborts against resolves, then watch a failing TTP pass every check.</summary>
+  </entry>
+  <entry>
+    <title>New lab: GMW Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-gmw-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-gmw-gate</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Compute on XOR-shared wires, with AND gates by Chou–Orlandi oblivious transfer on ristretto255 or by Beaver triples. Count rounds and OTs per AND depth, then play a malicious Bob who changes Alice's answer while her checks stay green.</summary>
+  </entry>
+  <entry>
+    <title>New lab: KDM Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-kdm-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-kdm-gate</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>One envelope over AES-256-GCM passes the chosen-plaintext game and fails the key-dependent-message game: read the key straight out of a 61-byte ciphertext, then watch AES-CTR accept a bit flip that AES-GCM refuses.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Key Evolve</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-key-evolve/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-key-evolve</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Break into a signer at a period you choose: a static Ed25519 key, Bellare–Miner's certification tree and per-period X25519 keys side by side, with real forgeries and decryptions either side of the break-in, and the backup that hands the past back.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Key Hierarchy</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-key-hierarchy/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-key-hierarchy</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Assign keys down a hierarchy with Akl–Taylor exponents, MacKinnon's canonical assignment, Yeh's time-bound scheme and Atallah's edge tokens over a real RSA modulus. Reproduce two published collusion breaks and derive a key no member holds.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Key Predistribution Grid</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-kpd-grid/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-key-predistribution-grid</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Deploy a sensor network live with Eschenauer–Gligor random key rings or Blom's λ-secure scheme, compare connectivity with the formula, then capture nodes and watch links fall, gradually for key rings and all at once past Blom's threshold.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Logic Lock</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-logic-lock/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-logic-lock</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Lock the ISCAS-85 c17 circuit with XOR/XNOR key gates, then run the oracle-guided SAT attack with a CDCL solver until a recovered key unlocks the chip without being the one the designer inserted. SARLock and Anti-SAT too.</summary>
+  </entry>
+  <entry>
+    <title>New lab: MDS Matrix Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-mds-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-mds-matrix-forge</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>AES MixColumns beside non-MDS matrices with branch numbers 2, 3 and 4, and one you build: every square submatrix checked for invertibility over GF(2⁸), branch numbers measured, and the active S-boxes each layer guarantees.</summary>
+  </entry>
+  <entry>
+    <title>New lab: OIDC Login</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-oidc-login/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-oidc-login</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Sign in with OAuth 2.0 and OpenID Connect, then switch off PKCE, state, nonce, ID-token and redirect checks one at a time and watch each attack land, ending with a mix-up attack that passes every check the client makes.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Poseidon Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-poseidon-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-poseidon-forge</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>MiMC and Poseidon against SHA-256: check the reference Poseidon test vectors, count R1CS constraints from real circuits, and recover a reduced-round key by solving equations while every differential and linear check stays green.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Privacy Lens</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-privacy-lens/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-privacy-lens</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Two friends learn only whether they are near each other: locations mapped to grid cells and an ElGamal private equality test run per cell, with the leakage of simply sending a coarse location measured beside it.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Proxy Sign</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-proxy-sign/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-proxy-sign</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Delegate signing three ways: Mambo–Usuda–Okamoto partial delegation, Lee–Kim–Kim warrants and certificates, with real Schnorr in a 2048-bit group, sanitizable signatures and revocation, and a revoked proxy backdating until a time-stamp stops it.</summary>
+  </entry>
+  <entry>
+    <title>New lab: RFID Tag Break</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-rfid-tag-break/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-rfid-tag-break</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Run Chien's SASI ultralightweight RFID protocol honestly, then mount the two Sun–Ting–Wang desynchronization attacks with every 96-bit message shown, and lock a genuine tag out without recovering a single key.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Secure Aggregation</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-secure-aggregation/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-secure-aggregation</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Sum everyone's inputs without seeing any one: pairwise masks, Shamir dropout recovery and double masking over ECDH P-256. Then play a server that calls a slow user dropped or splits the survivors, and unmask one input.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Secure Software Updates</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-tuf-update/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-secure-software-updates</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>A signed package list and The Update Framework against a malicious mirror: ECDSA P-256 roles, thresholds and expiry, a stolen key rotated through root, and a freeze window where every check passes on the release the fix replaced.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Storage Audit</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-storage-audit/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-storage-audit</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Split a file into blocks, tag them with the Shacham–Waters private-key proof of retrievability, and let the server silently drop data. Naive spot checks can miss it; one short audit response catches it.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Timestamp Chain</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-timestamp-chain/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-timestamp-chain</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Stamp documents with a Haber–Stornetta linked log, RFC 3161 tokens and published Merkle round roots. Then break a 16-bit hash in the page to see why RFC 4998 evidence must be renewed before the break.</summary>
+  </entry>
+  <entry>
     <title>U.S. agencies name what to replace first, and NIST sets new dates</title>
     <link href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-u-s-agencies-name-what-to-replace-first-and-nist-sets-new-dates</id>
     <updated>2026-12-31T00:00:00Z</updated>
     <summary>On 30 December, five U.S. agencies listed DSA, deprecated Diffie-Hellman groups and pairing-based cryptography as methods to mitigate immediately, and asked for a quick move from prime-field curves other than P-384 and P-521, such as P-256 and Ed25519. NIST replaced its transition dates the same day: curves smaller than 384 bits are deprecated now and disallowed after 2027 except for legacy use, and RSA, P-384 and P-521 are deprecated after 2028. The statement publishes no attack. The affected labs carry the new dates, and the labs that use pairings now say so.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Vault Recovery</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-vault-recovery/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-vault-recovery</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Five ways back into an end-to-end-encrypted vault: device key, password, recovery code, trustee shares and server escrow. A verified lost-device ceremony, a real offline dictionary attack on the stolen database, and the one wrap that hands a breach the key.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Wiretap Channel</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-wiretap-channel/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-31-wiretap-channel</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Three routes to secrecy with no computational assumption: Shannon's one-time pad, Wyner's wiretap code and Maurer's key from shared noise. Follow exact posteriors, then give Eve a better antenna and watch every check still pass.</summary>
   </entry>
   <entry>
     <title>New lab: Inside SHA-3</title>

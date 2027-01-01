@@ -11,10 +11,12 @@ const TIER_B_SEARCH = new Set([
 ]);
 const TIER_B_CONSTRUCT = new Set([
   'chain-of-trust', 'circuit-gate', 'shamir-gate', 'signed-bytes', 'vss-gate',
+  'byzantine-broadcast', 'mds-forge',
 ]);
 const COLLISION_OR_PREIMAGE = new Set([
   'aegis-gate', 'hash-hunt', 'hash-zoo', 'lattice-gentle', 'lthash',
   'merkle-proofs', 'merkle-vault', 'salamander', 'world-hashes',
+  'timestamp-chain',
 ]);
 const FORGERY_OR_INTEGRITY = new Set([
   'adaptor-gate', 'babel-hash', 'ed25519-forge', 'fold-gate', 'frozen-heart',
@@ -25,6 +27,8 @@ const FORGERY_OR_INTEGRITY = new Set([
   'simon-period', 'sm9-forge', 'snark-arena', 'sphincs-ledger', 'stark-tower',
   'stream-ward', 'tesla-broadcast', 'timing-oracle', 'vector-gate',
   'wep-crack', 'zk-proof-lab',
+  'oidc-login', 'tuf-update', 'code-design-atlas', 'storage-audit', 'key-evolve',
+  'gmw-gate', 'proxy-sign', 'rfid-tag-break',
 ]);
 
 function classify(row) {

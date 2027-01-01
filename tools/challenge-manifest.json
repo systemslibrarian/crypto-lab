@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "scope": {
-    "denominator": 279,
-    "mapBlob": "98dc3cac367722ca47d4c37ac9396417fe46d1d0",
+    "denominator": 302,
+    "mapBlob": "40a089ad441eb9c0869df510f481eafda4b7c26a",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -26417,6 +26417,742 @@
       "accuracy": {
         "state": "in-progress",
         "sectionKey": "inside-sha3",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "wiretap-channel",
+      "repo": "crypto-lab-wiretap-channel",
+      "title": "Wiretap Channel",
+      "url": "https://systemslibrarian.github.io/crypto-lab-wiretap-channel/",
+      "order": 280,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Recover",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "wiretap-channel",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "oidc-login",
+      "repo": "crypto-lab-oidc-login",
+      "title": "OIDC Login",
+      "url": "https://systemslibrarian.github.io/crypto-lab-oidc-login/",
+      "order": 281,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Forge",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "forgery / integrity attack",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "oidc-login",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "tuf-update",
+      "repo": "crypto-lab-tuf-update",
+      "title": "Secure Software Updates",
+      "url": "https://systemslibrarian.github.io/crypto-lab-tuf-update/",
+      "order": 282,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Forge",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "forgery / integrity attack",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "tuf-update",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "timestamp-chain",
+      "repo": "crypto-lab-timestamp-chain",
+      "title": "Timestamp Chain",
+      "url": "https://systemslibrarian.github.io/crypto-lab-timestamp-chain/",
+      "order": 283,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Forge",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "collision / preimage attack",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "timestamp-chain",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "secure-aggregation",
+      "repo": "crypto-lab-secure-aggregation",
+      "title": "Secure Aggregation",
+      "url": "https://systemslibrarian.github.io/crypto-lab-secure-aggregation/",
+      "order": 284,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Forge",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "secure-aggregation",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "code-design-atlas",
+      "repo": "crypto-lab-code-design-atlas",
+      "title": "Code & Design Atlas",
+      "url": "https://systemslibrarian.github.io/crypto-lab-code-design-atlas/",
+      "order": 285,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Forge",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "forgery / integrity attack",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "code-design-atlas",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "storage-audit",
+      "repo": "crypto-lab-storage-audit",
+      "title": "Storage Audit",
+      "url": "https://systemslibrarian.github.io/crypto-lab-storage-audit/",
+      "order": 286,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Forge",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "forgery / integrity attack",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "storage-audit",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "vault-recovery",
+      "repo": "crypto-lab-vault-recovery",
+      "title": "Vault Recovery",
+      "url": "https://systemslibrarian.github.io/crypto-lab-vault-recovery/",
+      "order": 287,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Recover",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "vault-recovery",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "byzantine-broadcast",
+      "repo": "crypto-lab-byzantine-broadcast",
+      "title": "Byzantine Broadcast",
+      "url": "https://systemslibrarian.github.io/crypto-lab-byzantine-broadcast/",
+      "order": 288,
+      "mapKind": "CONSTRUCT",
+      "ownership": "own; contract review pending",
+      "uiKind": "Build",
+      "level": "Advanced",
+      "tier": "B",
+      "tierBasis": "other Challenge",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "byzantine-broadcast",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "advantage-lens",
+      "repo": "crypto-lab-advantage-lens",
+      "title": "Advantage Lens",
+      "url": "https://systemslibrarian.github.io/crypto-lab-advantage-lens/",
+      "order": 289,
+      "mapKind": "GAME-DISTINGUISH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Distinguish",
+      "level": "Advanced",
+      "tier": "A",
+      "tierBasis": "distinguishing attack",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "advantage-lens",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "kdm-gate",
+      "repo": "crypto-lab-kdm-gate",
+      "title": "KDM Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-kdm-gate/",
+      "order": 290,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Recover",
+      "level": "Advanced",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "kdm-gate",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "key-evolve",
+      "repo": "crypto-lab-key-evolve",
+      "title": "Key Evolve",
+      "url": "https://systemslibrarian.github.io/crypto-lab-key-evolve/",
+      "order": 291,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Forge",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "forgery / integrity attack",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "key-evolve",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "mds-forge",
+      "repo": "crypto-lab-mds-forge",
+      "title": "MDS Matrix Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-mds-forge/",
+      "order": 292,
+      "mapKind": "CONSTRUCT",
+      "ownership": "own; contract review pending",
+      "uiKind": "Build",
+      "level": "Advanced",
+      "tier": "B",
+      "tierBasis": "other Challenge",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "mds-forge",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "privacy-lens",
+      "repo": "crypto-lab-privacy-lens",
+      "title": "Privacy Lens",
+      "url": "https://systemslibrarian.github.io/crypto-lab-privacy-lens/",
+      "order": 293,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Recover",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "privacy-lens",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "gmw-gate",
+      "repo": "crypto-lab-gmw-gate",
+      "title": "GMW Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-gmw-gate/",
+      "order": 294,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Forge",
+      "level": "Advanced",
+      "tier": "A",
+      "tierBasis": "forgery / integrity attack",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "gmw-gate",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "poseidon-forge",
+      "repo": "crypto-lab-poseidon-forge",
+      "title": "Poseidon Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-poseidon-forge/",
+      "order": 295,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Recover",
+      "level": "Advanced",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "poseidon-forge",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "fair-exchange",
+      "repo": "crypto-lab-fair-exchange",
+      "title": "Fair Exchange",
+      "url": "https://systemslibrarian.github.io/crypto-lab-fair-exchange/",
+      "order": 296,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Recover",
+      "level": "Advanced",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "fair-exchange",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "proxy-sign",
+      "repo": "crypto-lab-proxy-sign",
+      "title": "Proxy Sign",
+      "url": "https://systemslibrarian.github.io/crypto-lab-proxy-sign/",
+      "order": 297,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Forge",
+      "level": "Advanced",
+      "tier": "A",
+      "tierBasis": "forgery / integrity attack",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "proxy-sign",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "kpd-grid",
+      "repo": "crypto-lab-kpd-grid",
+      "title": "Key Predistribution Grid",
+      "url": "https://systemslibrarian.github.io/crypto-lab-kpd-grid/",
+      "order": 298,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Recover",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "kpd-grid",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "key-hierarchy",
+      "repo": "crypto-lab-key-hierarchy",
+      "title": "Key Hierarchy",
+      "url": "https://systemslibrarian.github.io/crypto-lab-key-hierarchy/",
+      "order": 299,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Recover",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "key-hierarchy",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "logic-lock",
+      "repo": "crypto-lab-logic-lock",
+      "title": "Logic Lock",
+      "url": "https://systemslibrarian.github.io/crypto-lab-logic-lock/",
+      "order": 300,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Recover",
+      "level": "Advanced",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "logic-lock",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "rfid-tag-break",
+      "repo": "crypto-lab-rfid-tag-break",
+      "title": "RFID Tag Break",
+      "url": "https://systemslibrarian.github.io/crypto-lab-rfid-tag-break/",
+      "order": 301,
+      "mapKind": "GAME-SEARCH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Forge",
+      "level": "Intermediate",
+      "tier": "A",
+      "tierBasis": "forgery / integrity attack",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "rfid-tag-break",
+        "blocker": null
+      },
+      "verifiedBuild": null,
+      "navigation": null,
+      "componentRelease": null
+    },
+    {
+      "id": "5g-aka",
+      "repo": "crypto-lab-5g-aka",
+      "title": "5G AKA",
+      "url": "https://systemslibrarian.github.io/crypto-lab-5g-aka/",
+      "order": 302,
+      "mapKind": "GAME-DISTINGUISH",
+      "ownership": "own; contract review pending",
+      "uiKind": "Distinguish",
+      "level": "Advanced",
+      "tier": "A",
+      "tierBasis": "distinguishing attack",
+      "challenge": {
+        "state": "in-progress",
+        "legacyAnchors": null,
+        "blocker": null
+      },
+      "reading": {
+        "state": "in-progress",
+        "sectionSelector": null,
+        "papers": [],
+        "blocker": null
+      },
+      "accuracy": {
+        "state": "in-progress",
+        "sectionKey": "5g-aka",
         "blocker": null
       },
       "verifiedBuild": null,

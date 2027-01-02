@@ -6,7 +6,7 @@ Write it yourself
 
 # Challenges
 
-Write a short Python program in your browser and test it against a real task: recover a secret, forge a message, or tell a cipher from random bytes. There are 211 to choose from.
+Write a short Python program in your browser and test it against a real task: recover a secret, forge a message, or tell a cipher from random bytes. There are 209 to choose from.
 
 - [Start here](https://crypto-lab.systemslibrarian.dev/challenges/#start)
 - [How a Challenge works](https://crypto-lab.systemslibrarian.dev/challenges/#how)
@@ -84,7 +84,6 @@ Guess a hidden bit using the game’s permitted oracle queries.
 - [Ring Sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/#challenge) Intermediate
 - [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/#challenge) Intermediate
 - [Subverted Cipher](https://systemslibrarian.github.io/crypto-lab-subverted-cipher/#challenge) Intermediate
-- [Token Tell](https://systemslibrarian.github.io/crypto-lab-token-tell/#challenge) Intermediate
 - [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/#challenge) Intermediate
 - [Blind Relay](https://systemslibrarian.github.io/crypto-lab-blind-relay/#challenge) Advanced
 - [Card Trick](https://systemslibrarian.github.io/crypto-lab-card-trick/#challenge) Advanced
@@ -92,7 +91,6 @@ Guess a hidden bit using the game’s permitted oracle queries.
 - [Covert Channel Studio](https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/#challenge) Advanced
 - [Dilithium Reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/#challenge) Advanced
 - [DP Noise](https://systemslibrarian.github.io/crypto-lab-dp-noise/#challenge) Advanced
-- [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/#challenge) Advanced
 - [ORAM Vault](https://systemslibrarian.github.io/crypto-lab-oram-vault/#challenge) Advanced
 - [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/#challenge) Advanced
 - [Patron Shield](https://systemslibrarian.github.io/crypto-lab-patron-shield/#challenge) Advanced

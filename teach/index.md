@@ -55,7 +55,7 @@ Fits an undergraduate or graduate LIS course on information ethics, privacy, or 
 
 Students write Python for a lab’s stated task and test it in the browser. The [Challenges page](https://crypto-lab.systemslibrarian.dev/challenges/) lists every verified one by task and level, and has a short [Start here](https://crypto-lab.systemslibrarian.dev/challenges/#start) sequence you can assign to newcomers. There are five kinds of task:
 
-- [Distinguish](https://crypto-lab.systemslibrarian.dev/challenges/#challenge-kind-distinguish) (28): Guess a hidden bit using the game’s permitted oracle queries.
+- [Distinguish](https://crypto-lab.systemslibrarian.dev/challenges/#challenge-kind-distinguish) (26): Guess a hidden bit using the game’s permitted oracle queries.
 - [Forge](https://crypto-lab.systemslibrarian.dev/challenges/#challenge-kind-forge) (32): Create a fresh forgery accepted by the game.
 - [Recover](https://crypto-lab.systemslibrarian.dev/challenges/#challenge-kind-recover) (85): Recover the key, plaintext or secret named in the task.
 - [Predict](https://crypto-lab.systemslibrarian.dev/challenges/#challenge-kind-predict) (51): Make a prediction, run the experiment and explain the result.
@@ -73,7 +73,7 @@ They are designed to run in three steps:
 
 The worked solutions are public, behind “Show solution” in each lab and in the instructor worksheets: the exercises are practice and participation, not graded assessment.
 
-- Hidden Bit: [the lab](https://systemslibrarian.github.io/crypto-lab-hidden-bit/#challenge) · [student worksheet](https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/) · [instructor worksheet with solutions](https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/instructor.html) · [take-home Python kit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/hidden-bit-python-kit.zip)
+- Hidden Bit: [the lab](https://systemslibrarian.github.io/crypto-lab-hidden-bit/#student-adversary) · [student worksheet](https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/) · [instructor worksheet with solutions](https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/instructor.html) · [take-home Python kit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/hidden-bit-python-kit.zip)
 - MAC Race: [the lab](https://systemslibrarian.github.io/crypto-lab-mac-race/#challenge) · [student worksheet](https://systemslibrarian.github.io/crypto-lab-mac-race/worksheets/) · [instructor worksheet with solutions](https://systemslibrarian.github.io/crypto-lab-mac-race/worksheets/instructor.html) · [take-home Python kit](https://systemslibrarian.github.io/crypto-lab-mac-race/mac-race-python-kit.zip)
 - Dual Counter Mode: P. Donescu, V. D. Gligor and D. Wagner, [“A Note on NSA’s Dual Counter Mode of Encryption”](https://people.eecs.berkeley.edu/~daw/papers/dcm-prelim.pdf) (2001). The mode was designed by M. Boyle and C. Salter (NSA).
 
@@ -194,10 +194,14 @@ An exhibit used in a course module also carries its citation on the module page,
 
 Every exhibit, grouped by the letter its title begins with. Each group lists what it holds, so you can open just the one you need.
 
-Titles beginning A Ablation Wire · Accumulator · Adaptor Gate · AEGIS Gate · AES Anatomy · AES Modes · Agreeing in Public · Air Stream · AKE Ladder · Anamorphic Channel · Ascon · Attestation Gate · Attribute Gate
+Titles beginning # 5G AKA
+- Clark, P. A. _5G AKA_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-5g-aka/
+
+Titles beginning A Ablation Wire · Accumulator · Adaptor Gate · Advantage Lens · AEGIS Gate · AES Anatomy · AES Modes · Agreeing in Public · Air Stream · AKE Ladder · Anamorphic Channel · Ascon · Attestation Gate · Attribute Gate
 - Clark, P. A. _Ablation Wire_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ablation-wire/
 - Clark, P. A. _Accumulator_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-accumulator/
 - Clark, P. A. _Adaptor Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-adaptor-gate/
+- Clark, P. A. _Advantage Lens_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-advantage-lens/
 - Clark, P. A. _AEGIS Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-aegis-gate/
 - Clark, P. A. _AES Anatomy_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-aes-anatomy/
 - Clark, P. A. (2026). _AES Modes_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-aes-modes/
@@ -209,7 +213,7 @@ Titles beginning A Ablation Wire · Accumulator · Adaptor Gate · AEGIS Gate ·
 - Clark, P. A. _Attestation Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-attestation-gate/
 - Clark, P. A. _Attribute Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-attribute-gate/
 
-Titles beginning B Babel Hash · BB84 · Bcrypt Forge · Beacon Lock · Biham Lens · BIKE Vault · Bitcoin Script · Bitcoin Wallet · Blind Hello · Blind Oracle · Blind Relay · Blind Sign · Boolean Function Bench · Broken Trust · Bulletproofs
+Titles beginning B Babel Hash · BB84 · Bcrypt Forge · Beacon Lock · Biham Lens · BIKE Vault · Bitcoin Script · Bitcoin Wallet · Blind Hello · Blind Oracle · Blind Relay · Blind Sign · Boolean Function Bench · Broken Trust · Bulletproofs · Byzantine Broadcast
 - Clark, P. A. _Babel Hash_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-babel-hash/
 - Clark, P. A. _BB84_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-bb84/
 - Clark, P. A. _Bcrypt Forge_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/
@@ -225,8 +229,9 @@ Titles beginning B Babel Hash · BB84 · Bcrypt Forge · Beacon Lock · Biham Le
 - Clark, P. A. _Boolean Function Bench_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-boolean-bench/
 - Clark, P. A. _Broken Trust_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-broken-trust/
 - Clark, P. A. _Bulletproofs_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-bulletproofs/
+- Clark, P. A. _Byzantine Broadcast_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-byzantine-broadcast/
 
-Titles beginning C Card Trick · ChaCha20 Stream · Chain of Trust · Ciphertext Mirror · Circuit Gate · CKKS Lab · Clock Arithmetic · Cold Boot · Collision Vault · Commit Gate · Compression Leak · Consensus Arena · Context Ward · Corrupted Oracle · Covert Channel Studio · Credential Veil · Curve Lens · Curve448
+Titles beginning C Card Trick · ChaCha20 Stream · Chain of Trust · Ciphertext Mirror · Circuit Gate · CKKS Lab · Clock Arithmetic · Code & Design Atlas · Cold Boot · Collision Vault · Commit Gate · Compression Leak · Consensus Arena · Context Ward · Corrupted Oracle · Covert Channel Studio · Credential Veil · Curve Lens · Curve448
 - Clark, P. A. _Card Trick_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-card-trick/
 - Clark, P. A. _ChaCha20 Stream_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-chacha20-stream/
 - Clark, P. A. _Chain of Trust_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-chain-of-trust/
@@ -234,6 +239,7 @@ Titles beginning C Card Trick · ChaCha20 Stream · Chain of Trust · Ciphertext
 - Clark, P. A. _Circuit Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-circuit-gate/
 - Clark, P. A. _CKKS Lab_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ckks-lab/
 - Clark, P. A. _Clock Arithmetic_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-clock-arithmetic/
+- Clark, P. A. _Code & Design Atlas_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-code-design-atlas/
 - Clark, P. A. _Cold Boot_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-cold-boot/
 - Clark, P. A. _Collision Vault_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-collision-vault/
 - Clark, P. A. _Commit Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-commit-gate/
@@ -276,8 +282,9 @@ Titles beginning E E91 · ECDSA Forge · Ed25519 Forge · Educational RSA · ElG
 - Clark, P. A. _Export Grade_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-export-grade/
 - Clark, P. A. _Exposure Notification_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-exposure-notification/
 
-Titles beginning F Factor Forge · Falcon Seal · Feistel Forge · FHE Arena · Fold Gate · Format Ward · Frodo Vault · FROST Threshold · Frozen Heart · Function Key
+Titles beginning F Factor Forge · Fair Exchange · Falcon Seal · Feistel Forge · FHE Arena · Fold Gate · Format Ward · Frodo Vault · FROST Threshold · Frozen Heart · Function Key
 - Clark, P. A. _Factor Forge_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-factor-forge/
+- Clark, P. A. _Fair Exchange_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-fair-exchange/
 - Clark, P. A. _Falcon Seal_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-falcon-seal/
 - Clark, P. A. _Feistel Forge_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-feistel-forge/
 - Clark, P. A. _FHE Arena_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-fhe-arena/
@@ -288,12 +295,13 @@ Titles beginning F Factor Forge · Falcon Seal · Feistel Forge · FHE Arena · 
 - Clark, P. A. _Frozen Heart_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-frozen-heart/
 - Clark, P. A. _Function Key_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-function-key/
 
-Titles beginning G Garbled Gate · GG20 Wallet · GGH Trapdoor · Ghost Commit · Glass Box · Good Randomness · Grover
+Titles beginning G Garbled Gate · GG20 Wallet · GGH Trapdoor · Ghost Commit · Glass Box · GMW Gate · Good Randomness · Grover
 - Clark, P. A. _Garbled Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-garbled-gate/
 - Clark, P. A. _GG20 Wallet_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-gg20-wallet/
 - Clark, P. A. _GGH Trapdoor_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/
 - Clark, P. A. _Ghost Commit_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ghost-commit/
 - Clark, P. A. _Glass Box_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-glass-box/
+- Clark, P. A. _GMW Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-gmw-gate/
 - Clark, P. A. _Good Randomness_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-good-randomness/
 - Clark, P. A. (2026). _Grover_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-grover/
 
@@ -332,20 +340,24 @@ Titles beginning J J-UNIWARD · Jevil · JWT Forge
 - Clark, P. A. _Jevil_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-jevil/
 - Clark, P. A. _JWT Forge_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-jwt-forge/
 
-Titles beginning K KDF Arena · KDF Chain · KEM Trap · Kerberos v5 · Key Exchange · Key Lifecycle · Key Mirror · KMAC Gate · KpqC Pair · Kyber Vault · KyberSlash
+Titles beginning K KDF Arena · KDF Chain · KDM Gate · KEM Trap · Kerberos v5 · Key Evolve · Key Exchange · Key Hierarchy · Key Lifecycle · Key Mirror · Key Predistribution Grid · KMAC Gate · KpqC Pair · Kyber Vault · KyberSlash
 - Clark, P. A. _KDF Arena_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-kdf-arena/
 - Clark, P. A. _KDF Chain_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-kdf-chain/
+- Clark, P. A. _KDM Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-kdm-gate/
 - Clark, P. A. _KEM Trap_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-kem-trap/
 - Clark, P. A. _Kerberos v5_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-kerberos/
+- Clark, P. A. _Key Evolve_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-key-evolve/
 - Clark, P. A. _Key Exchange_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-key-exchange/
+- Clark, P. A. _Key Hierarchy_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-key-hierarchy/
 - Clark, P. A. _Key Lifecycle_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-key-lifecycle/
 - Clark, P. A. _Key Mirror_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-key-mirror/
+- Clark, P. A. _Key Predistribution Grid_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-kpd-grid/
 - Clark, P. A. _KMAC Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-kmac-gate/
 - Clark, P. A. _KpqC Pair_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-kpqc-pair/
 - Clark, P. A. _Kyber Vault_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-kyber-vault/
 - Clark, P. A. _KyberSlash_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-kyberslash/
 
-Titles beginning L Lattice Builder · Lattice Fault · Lattice Gentle · Lattice IBE · LFSR Forge · Lightweight Bench · LLL Break · LMS Ledger · LMS/XMSS · Locks and Keys · Log Forge · LtHash · LWE Hints
+Titles beginning L Lattice Builder · Lattice Fault · Lattice Gentle · Lattice IBE · LFSR Forge · Lightweight Bench · LLL Break · LMS Ledger · LMS/XMSS · Locks and Keys · Log Forge · Logic Lock · LtHash · LWE Hints
 - Clark, P. A. _Lattice Builder_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-lattice-builder/
 - Clark, P. A. _Lattice Fault_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-lattice-fault/
 - Clark, P. A. _Lattice Gentle_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-lattice-gentle/
@@ -357,15 +369,17 @@ Titles beginning L Lattice Builder · Lattice Fault · Lattice Gentle · Lattice
 - Clark, P. A. _LMS/XMSS_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-lms-xmss/
 - Clark, P. A. _Locks and Keys_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-locks-and-keys/
 - Clark, P. A. _Log Forge_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-log-forge/
+- Clark, P. A. _Logic Lock_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-logic-lock/
 - Clark, P. A. _LtHash_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-lthash/
 - Clark, P. A. _LWE Hints_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-lwe-hints/
 
-Titles beginning M MAC Race · Masked Core · Matsui Line · MAYO Seal · McEliece Gate · Merkle Proofs · Merkle Vault · MGM Mode · Misty Lens · MLS Group · Model Breach · MPCitH Sign · Multivariate UOV · MuSig Gate
+Titles beginning M MAC Race · Masked Core · Matsui Line · MAYO Seal · McEliece Gate · MDS Matrix Forge · Merkle Proofs · Merkle Vault · MGM Mode · Misty Lens · MLS Group · Model Breach · MPCitH Sign · Multivariate UOV · MuSig Gate
 - Clark, P. A. _MAC Race_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-mac-race/
 - Clark, P. A. _Masked Core_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-masked-core/
 - Clark, P. A. _Matsui Line_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-matsui-line/
 - Clark, P. A. _MAYO Seal_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-mayo-seal/
 - Clark, P. A. _McEliece Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-mceliece-gate/
+- Clark, P. A. _MDS Matrix Forge_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-mds-forge/
 - Clark, P. A. _Merkle Proofs_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-merkle-proofs/
 - Clark, P. A. _Merkle Vault_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-merkle-vault/
 - Clark, P. A. _MGM Mode_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-mgm-mode/
@@ -386,15 +400,16 @@ Titles beginning N Next Number · Noise Pipe · Noise to Numbers · Noisy Parity
 - Clark, P. A. (2026). _Nonce Lattice_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-nonce-lattice/
 - Clark, P. A. _NTRU Classic_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ntru-classic/
 
-Titles beginning O Oblivious Shelf · OPAQUE Gate · ORAM Vault · Order Leak · OT Gate · OTP Vault
+Titles beginning O Oblivious Shelf · OIDC Login · OPAQUE Gate · ORAM Vault · Order Leak · OT Gate · OTP Vault
 - Clark, P. A. _Oblivious Shelf_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/
+- Clark, P. A. _OIDC Login_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-oidc-login/
 - Clark, P. A. _OPAQUE Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-opaque-gate/
 - Clark, P. A. _ORAM Vault_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-oram-vault/
 - Clark, P. A. _Order Leak_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-order-leak/
 - Clark, P. A. _OT Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ot-gate/
 - Clark, P. A. _OTP Vault_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-otp-vault/
 
-Titles beginning P Padding Oracle · Paillier Gate · Pairing Gate · PAKE Gate · Passport Key · Patron Shield · Phantom Vault · PKI Chain · Point Arithmetic · Point Ledger · Poly1305 MAC · Polynomial Forge · Power Trace · PQ Chooser · PQ Families · PQ Rotation · PQ TLS Handshake · PQXDH Wire · Predicate Gate · Prime Witness · Privacy Pass · Proof Tally · Protocol Checker · Protocol Compose · Pseudorandom Code · PSI Gate · PUF Gate · Pulse Chain
+Titles beginning P Padding Oracle · Paillier Gate · Pairing Gate · PAKE Gate · Passport Key · Patron Shield · Phantom Vault · PKI Chain · Point Arithmetic · Point Ledger · Poly1305 MAC · Polynomial Forge · Poseidon Forge · Power Trace · PQ Chooser · PQ Families · PQ Rotation · PQ TLS Handshake · PQXDH Wire · Predicate Gate · Prime Witness · Privacy Lens · Privacy Pass · Proof Tally · Protocol Checker · Protocol Compose · Proxy Sign · Pseudorandom Code · PSI Gate · PUF Gate · Pulse Chain
 - Clark, P. A. _Padding Oracle_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-padding-oracle/
 - Clark, P. A. _Paillier Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-paillier-gate/
 - Clark, P. A. _Pairing Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-pairing-gate/
@@ -407,6 +422,7 @@ Titles beginning P Padding Oracle · Paillier Gate · Pairing Gate · PAKE Gate 
 - Clark, P. A. _Point Ledger_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-point-ledger/
 - Clark, P. A. _Poly1305 MAC_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-poly1305-mac/
 - Clark, P. A. _Polynomial Forge_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-polynomial-forge/
+- Clark, P. A. _Poseidon Forge_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-poseidon-forge/
 - Clark, P. A. _Power Trace_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-power-trace/
 - Clark, P. A. _PQ Chooser_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-pq-chooser/
 - Clark, P. A. _PQ Families_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-pq-families/
@@ -415,10 +431,12 @@ Titles beginning P Padding Oracle · Paillier Gate · Pairing Gate · PAKE Gate 
 - Clark, P. A. _PQXDH Wire_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/
 - Clark, P. A. _Predicate Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-predicate-gate/
 - Clark, P. A. _Prime Witness_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-prime-witness/
+- Clark, P. A. _Privacy Lens_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-privacy-lens/
 - Clark, P. A. _Privacy Pass_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-privacy-pass/
 - Clark, P. A. _Proof Tally_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-proof-tally/
 - Clark, P. A. _Protocol Checker_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-protocol-checker/
 - Clark, P. A. _Protocol Compose_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-protocol-compose/
+- Clark, P. A. _Proxy Sign_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-proxy-sign/
 - Clark, P. A. _Pseudorandom Code_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-pseudorandom-code/
 - Clark, P. A. _PSI Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-psi-gate/
 - Clark, P. A. _PUF Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-puf-gate/
@@ -430,7 +448,7 @@ Titles beginning Q Quantum Entropy · Quantum Link · Quantum Vault KpqC · QUIC
 - Clark, P. A. _Quantum Vault KpqC_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/
 - Clark, P. A. _QUIC Packet_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-quic-packet/
 
-Titles beginning R Random Planes · Rank Metric · Ratchet Wire · Regex Veil — FTE · Rekey Relay · Reshare Circle · Residue Gate · Return Path · Ring Sign · RSA Forge · RSA Small Roots
+Titles beginning R Random Planes · Rank Metric · Ratchet Wire · Regex Veil — FTE · Rekey Relay · Reshare Circle · Residue Gate · Return Path · RFID Tag Break · Ring Sign · RSA Forge · RSA Small Roots
 - Clark, P. A. _Random Planes_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-random-planes/
 - Clark, P. A. _Rank Metric_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-rank-metric/
 - Clark, P. A. _Ratchet Wire_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ratchet-wire/
@@ -439,11 +457,12 @@ Titles beginning R Random Planes · Rank Metric · Ratchet Wire · Regex Veil �
 - Clark, P. A. _Reshare Circle_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-reshare-circle/
 - Clark, P. A. _Residue Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-residue-gate/
 - Clark, P. A. _Return Path_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-return-path/
+- Clark, P. A. _RFID Tag Break_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-rfid-tag-break/
 - Clark, P. A. _Ring Sign_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ring-sign/
 - Clark, P. A. (2026). _RSA Forge_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-rsa-forge/
 - Clark, P. A. _RSA Small Roots_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-rsa-small-roots/
 
-Titles beginning S Salamander · SAML Binding · SAT Break · Schnorr Forge · Scloud+ Vault · Search Vault · Sector Vault · Shadow Vault · Shamir Gate · Shamir vs FROST · Shelf Oracle · Shor · Signature Gate · Signed Bytes · Silent Tally · Simon's Period · Sleeve Check · SM2 Forge · SM9 Forge · SNARK Arena · SPAKE Gate · SPDZ Forge · SPHINCS+ Ledger · Sphinx Mix · Split Point · SSH Handshake · STARK Tower · Stego Suite · Stream Ward · Structure Lens · Structured vs Unstructured Lattices · Subliminal Channels · Subverted Cipher · Syndrome Drain · Syndrome Hints
+Titles beginning S Salamander · SAML Binding · SAT Break · Schnorr Forge · Scloud+ Vault · Search Vault · Sector Vault · Secure Aggregation · Secure Software Updates · Shadow Vault · Shamir Gate · Shamir vs FROST · Shelf Oracle · Shor · Signature Gate · Signed Bytes · Silent Tally · Simon's Period · Sleeve Check · SM2 Forge · SM9 Forge · SNARK Arena · SPAKE Gate · SPDZ Forge · SPHINCS+ Ledger · Sphinx Mix · Split Point · SSH Handshake · STARK Tower · Stego Suite · Storage Audit · Stream Ward · Structure Lens · Structured vs Unstructured Lattices · Subliminal Channels · Subverted Cipher · Syndrome Drain · Syndrome Hints
 - Clark, P. A. _Salamander_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-salamander/
 - Clark, P. A. _SAML Binding_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-saml-binding/
 - Clark, P. A. _SAT Break_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-sat-break/
@@ -451,6 +470,8 @@ Titles beginning S Salamander · SAML Binding · SAT Break · Schnorr Forge · S
 - Clark, P. A. _Scloud+ Vault_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-scloud-vault/
 - Clark, P. A. _Search Vault_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-search-vault/
 - Clark, P. A. _Sector Vault_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-sector-vault/
+- Clark, P. A. _Secure Aggregation_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-secure-aggregation/
+- Clark, P. A. _Secure Software Updates_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-tuf-update/
 - Clark, P. A. _Shadow Vault_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-shadow-vault/
 - Clark, P. A. _Shamir Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-shamir-gate/
 - Clark, P. A. _Shamir vs FROST_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/
@@ -472,6 +493,7 @@ Titles beginning S Salamander · SAML Binding · SAT Break · Schnorr Forge · S
 - Clark, P. A. _SSH Handshake_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ssh-handshake/
 - Clark, P. A. _STARK Tower_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-stark-tower/
 - Clark, P. A. _Stego Suite_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-stego-suite/
+- Clark, P. A. _Storage Audit_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-storage-audit/
 - Clark, P. A. _Stream Ward_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-stream-ward/
 - Clark, P. A. _Structure Lens_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-structure-lens/
 - Clark, P. A. _Structured vs Unstructured Lattices_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-structured-vs-unstructured-lattices/
@@ -480,13 +502,14 @@ Titles beginning S Salamander · SAML Binding · SAT Break · Schnorr Forge · S
 - Clark, P. A. _Syndrome Drain_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-syndrome-drain/
 - Clark, P. A. _Syndrome Hints_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-syndrome-hints/
 
-Titles beginning T TC26 Pair · TESLA Broadcast · Threshold Decrypt · Threshold ML-DSA · Time Trust · Time-Lock Puzzle · Timing Oracle · Timing Side-Channel · TLS Handshake · Token Tell · Traitor Trace · Tropical Exchange · Twist Trap
+Titles beginning T TC26 Pair · TESLA Broadcast · Threshold Decrypt · Threshold ML-DSA · Time Trust · Time-Lock Puzzle · Timestamp Chain · Timing Oracle · Timing Side-Channel · TLS Handshake · Token Tell · Traitor Trace · Tropical Exchange · Twist Trap
 - Clark, P. A. _TC26 Pair_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-tc26-pair/
 - Clark, P. A. _TESLA Broadcast_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/
 - Clark, P. A. _Threshold Decrypt_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/
 - Clark, P. A. _Threshold ML-DSA_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/
 - Clark, P. A. _Time Trust_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-time-trust/
 - Clark, P. A. _Time-Lock Puzzle_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/
+- Clark, P. A. _Timestamp Chain_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-timestamp-chain/
 - Clark, P. A. _Timing Oracle_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-timing-oracle/
 - Clark, P. A. _Timing Side-Channel_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/
 - Clark, P. A. _TLS Handshake_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-tls-handshake/
@@ -495,7 +518,8 @@ Titles beginning T TC26 Pair · TESLA Broadcast · Threshold Decrypt · Threshol
 - Clark, P. A. _Tropical Exchange_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-tropical-exchange/
 - Clark, P. A. _Twist Trap_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-twist-trap/
 
-Titles beginning V VDF · Vector Gate · Verifiable Ballot · Vigenère Break · VRF Gate · VSS Gate
+Titles beginning V Vault Recovery · VDF · Vector Gate · Verifiable Ballot · Vigenère Break · VRF Gate · VSS Gate
+- Clark, P. A. _Vault Recovery_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-vault-recovery/
 - Clark, P. A. _VDF_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-vdf/
 - Clark, P. A. _Vector Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-vector-gate/
 - Clark, P. A. _Verifiable Ballot_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-verifiable-ballot/
@@ -503,13 +527,14 @@ Titles beginning V VDF · Vector Gate · Verifiable Ballot · Vigenère Break ·
 - Clark, P. A. _VRF Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-vrf-gate/
 - Clark, P. A. _VSS Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-vss-gate/
 
-Titles beginning W Weak Curves · Web of Trust · WebAuthn · WEP Crack · What Is PQC · Who Can Read This · World Ciphers · World Hashes
+Titles beginning W Weak Curves · Web of Trust · WebAuthn · WEP Crack · What Is PQC · Who Can Read This · Wiretap Channel · World Ciphers · World Hashes
 - Clark, P. A. _Weak Curves_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-weak-curves/
 - Clark, P. A. _Web of Trust_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-web-of-trust/
 - Clark, P. A. _WebAuthn_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-webauthn/
 - Clark, P. A. _WEP Crack_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-wep-crack/
 - Clark, P. A. _What Is PQC_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-what-is-pqc/
 - Clark, P. A. _Who Can Read This_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/
+- Clark, P. A. _Wiretap Channel_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-wiretap-channel/
 - Clark, P. A. _World Ciphers_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-world-ciphers/
 - Clark, P. A. _World Hashes_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-world-hashes/
 

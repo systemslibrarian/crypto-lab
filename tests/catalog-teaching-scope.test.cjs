@@ -1959,17 +1959,23 @@ function checkEk09Lr02Scope(source, manifests = exhibitManifest, reviews = catal
   const lll = 'crypto-lab-lll-break';
   const lllOpening = openingFor(source, lll);
   assert.deepEqual(implementationsFor(source, lll), ['Algorithm SV', 'LWE', 'Merkle–Hellman']);
-  assert.deepEqual(attacksFor(source, lll), ['Brute force', 'Lattice reduction']);
+  assert.deepEqual(attacksFor(source, lll), ['Brute force', 'Key recovery', 'Lattice reduction']);
   assert.match(lllOpening, /Lattice reduction@src\/bkz\.ts:457/,
     'Lattice-reduction credit must point at the executable attackLWE entry point');
+  assert.match(lllOpening, /Key recovery@src\/shamir\.ts:396/,
+    'Key-recovery credit must point at shamirAttack, which derives a trapdoor pair from the public weights alone');
+  assert.ok(!implementationsFor(source, lll).includes('Shamir secret sharing'),
+    'A variable named for Shamir\'s attack is not secret sharing');
   assert.doesNotMatch(lllOpening, /Lattice reduction@playwright\.a11y\.config\.ts/,
     'The lab slug inside a Playwright base URL is not attack evidence');
-  assert.equal(reviews[lll].reviewedCommit || reviews[lll].commit, '9eb92e2d522f8aa55912eb4658f5d58eb094112a');
+  assert.equal(reviews[lll].reviewedCommit || reviews[lll].commit, '5806d2a56f3d1876f45b08043ad25429e02240d3');
   assert.ok(reviews[lll].addAttacks.includes('Lattice reduction@src/bkz.ts:457'));
+  assert.ok(reviews[lll].addAttacks.includes('Key recovery@src/shamir.ts:396'));
   assert.match(reviews[lll].note, /overrides the scanner's false playwright\.a11y\.config\.ts anchor/);
   assert.equal(manifests.labs[lll].commit, reviews[lll].reviewedCommit || reviews[lll].commit,
     'the exhibit map records what the last review read, so it tracks that commit');
   assert.ok(manifests.labs[lll].exhibits.some(exhibit => exhibit.id === 'merkle-hellman-algorithm-sv'));
+  assert.ok(manifests.labs[lll].exhibits.some(exhibit => exhibit.id === 'shamir-key-recovery'));
 
   const mac = 'crypto-lab-mac-race';
   const macOpening = openingFor(source, mac);

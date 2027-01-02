@@ -22916,8 +22916,8 @@
       "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. The page changes between the last map review and the last source review were read as well. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-lll-break": {
-      "commit": "9eb92e2d522f8aa55912eb4658f5d58eb094112a",
-      "reviewed": "2026-12-30",
+      "commit": "5806d2a56f3d1876f45b08043ad25429e02240d3",
+      "reviewed": "2027-01-01",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -22935,9 +22935,9 @@
             "integer span"
           ],
           "evidence": [
-            "src/main.ts:79",
-            "src/main.ts:83",
-            "src/main.ts:105",
+            "src/main.ts:88",
+            "src/main.ts:92",
+            "src/main.ts:114",
             "src/lattice.ts:1"
           ],
           "limits": "Low-dimensional visual example, not a cryptographic lattice parameter set."
@@ -22956,8 +22956,8 @@
             "LLL preparation"
           ],
           "evidence": [
-            "src/main.ts:119",
-            "src/main.ts:133",
+            "src/main.ts:128",
+            "src/main.ts:142",
             "src/lattice.ts:1"
           ],
           "limits": "Geometric display is low dimensional and does not implement high-dimensional numerical stabilization."
@@ -22978,9 +22978,9 @@
             "q-ary lattice"
           ],
           "evidence": [
-            "src/main.ts:156",
-            "src/main.ts:166",
-            "src/main.ts:177",
+            "src/main.ts:165",
+            "src/main.ts:175",
+            "src/main.ts:186",
             "src/lll.ts:1"
           ],
           "limits": "These are tiny instances for inspecting mechanics, not production lattice cryptanalysis."
@@ -23002,10 +23002,10 @@
             "secret recovery"
           ],
           "evidence": [
-            "src/main.ts:204",
-            "src/main.ts:240",
-            "src/main.ts:241",
-            "src/main.ts:278",
+            "src/main.ts:213",
+            "src/main.ts:249",
+            "src/main.ts:250",
+            "src/main.ts:287",
             "src/bkz.ts:1"
           ],
           "limits": "Toy BKZ omits projected blocks, pruning and numerical engineering; the Kyber-size action quotes historical figures from the version 3.02 submission and runs no attack."
@@ -23026,10 +23026,10 @@
             "dimension"
           ],
           "evidence": [
-            "src/main.ts:290",
-            "src/main.ts:293",
-            "src/main.ts:300",
-            "src/main.ts:320"
+            "src/main.ts:299",
+            "src/main.ts:302",
+            "src/main.ts:309",
+            "src/main.ts:329"
           ],
           "limits": "The formula is a rough toy slope, explicitly not a security estimate or extrapolation to production parameters."
         },
@@ -23050,10 +23050,10 @@
             "worst-case versus instance distribution"
           ],
           "evidence": [
-            "src/main.ts:339",
-            "src/main.ts:368",
-            "src/main.ts:372",
-            "src/main.ts:1539",
+            "src/main.ts:348",
+            "src/main.ts:377",
+            "src/main.ts:381",
+            "src/main.ts:1616",
             "src/knapsack.ts:271",
             "src/knapsack.ts:338",
             "src/knapsack.ts:364",
@@ -23061,6 +23061,35 @@
             "src/knapsack.ts:689"
           ],
           "limits": "Recovers message bits on selected toy instances, not the original or an equivalent trapdoor. It is the unscaled 1985 Algorithm SV embedding, not Shamir's attack or the later Coster variant; failures and the bounded seed sweep establish neither a density threshold nor security, and imply nothing about production lattice schemes."
+        },
+        {
+          "id": "shamir-key-recovery",
+          "title": "Shamir’s attack on the public key",
+          "section": "Exhibit 7 - Shamir's Attack: A Trapdoor from the Public Key",
+          "kind": "interactive",
+          "execution": "real-crypto",
+          "action": "Load Exhibit 6’s key or the 1978 paper’s n=5 key, choose the number of curves and the abort bound, and run Shamir’s attack on a frozen object holding only the public weights; a comparison row runs Lagarias–Odlyzko on the same key’s one ciphertext.",
+          "outcome": "Finds accumulation points of the sawtooth minima, examines the linear pieces with exact inequalities, and takes the smallest fraction W/M in a feasible piece; the recovered pair is checked by decrypting every message of the toy key, and the page shows that it need not be the designer’s pair.",
+          "concepts": [
+            "Shamir’s attack",
+            "Merkle–Hellman",
+            "trapdoor recovery",
+            "accumulation points",
+            "equivalent decryption pair",
+            "public-key cryptanalysis"
+          ],
+          "evidence": [
+            "src/main.ts:415",
+            "src/main.ts:423",
+            "src/main.ts:426",
+            "src/main.ts:445",
+            "src/main.ts:1934",
+            "src/main.ts:2065",
+            "src/shamir.ts:162",
+            "src/shamir.ts:248",
+            "src/shamir.ts:396"
+          ],
+          "limits": "Toy keys only: Part 1 scans every p below a_1 instead of running Lenstra’s fixed-dimension integer programming, refuses a_1 above 2^24, and so says nothing about the cost of the polynomial-time attack. Basic single-iteration Merkle–Hellman with weights in published order only; permuted orders and multi-iteration schemes are not run, and nothing here bears on ML-KEM or any lattice standard."
         },
         {
           "id": "challenges",
@@ -23077,16 +23106,16 @@
             "LWE recovery"
           ],
           "evidence": [
-            "src/main.ts:407",
-            "src/main.ts:412",
-            "src/main.ts:418",
-            "src/main.ts:424",
-            "src/main.ts:430"
+            "src/main.ts:484",
+            "src/main.ts:489",
+            "src/main.ts:495",
+            "src/main.ts:501",
+            "src/main.ts:507"
           ],
           "limits": "Challenges reuse the toy engines and their limits."
         }
       ],
-      "reviewNote": "Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
+      "reviewNote": "Re-read 2027-01-01 with the source pin at 5806d2a (AI-assisted), in the scope that pin states: src/main.ts and src/shamir.ts. Exhibits 1 to 6 and Challenges kept, their src/main.ts evidence lines re-pointed by exact line identity across 9eb92e2..5806d2a (each anchored line is unchanged, shifted by the new strip entry and section); Exhibit 7 added and placed by hand. Earlier note: Re-read 2026-12-30 with the source pin, in the scope that pin states. Exhibits kept; evidence lines re-pointed by exact line identity, and changed lines placed by hand."
     },
     "crypto-lab-lms-ledger": {
       "commit": "a5a0c8e988ecfa766597f9792543706f66d9575d",
